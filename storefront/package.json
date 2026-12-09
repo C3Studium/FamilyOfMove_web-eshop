@@ -26,7 +26,7 @@
     "webpack": "^5"
   },
   "dependencies": {
-    "@c3studium/valecms": "2.1.0-alpha.0",
+    "@c3studium/valecms": "2.1.0-alpha.3",
     "@headlessui/react": "^2.2.7",
     "@hookform/error-message": "^2.0.1",
     "@medusajs/icons": "2.18.0",

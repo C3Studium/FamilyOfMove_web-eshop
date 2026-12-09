@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@c3studium/valecms':
-        specifier: 2.1.0-alpha.0
-        version: 2.1.0-alpha.0(@electric-sql/pglite@0.6.1)(@react-email/render@2.1.0(react-dom@19.0.5(react@19.0.5))(react@19.0.5))(@supabase/supabase-js@2.117.2)(next@15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0))(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(resend@6.0.1(@react-email/render@2.1.0(react-dom@19.0.5(react@19.0.5))(react@19.0.5)))(sharp@0.35.4(@types/node@24.2.1))
+        specifier: 2.1.0-alpha.3
+        version: 2.1.0-alpha.3(@electric-sql/pglite@0.6.1)(next@15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0))(react-dom@19.0.5(react@19.0.5))(react@19.0.5)
       '@headlessui/react':
         specifier: ^2.2.7
         version: 2.2.7(react-dom@19.0.5(react@19.0.5))(react@19.0.5)
@@ -264,30 +264,15 @@ packages:
     resolution: {integrity: sha512-ruv7Ae4J5dUYULmeXw1gmb7rYRz57OWCPM57pHojnLq/3Z1CK2lNSLTCVjxVk1F/TZHwOZZrOWi0ur95BbLxNQ==}
     engines: {node: '>=6.9.0'}
 
-  '@c3studium/valecms@2.1.0-alpha.0':
-    resolution: {integrity: sha512-8wHDRsbrpAPJkP7BL2R96jEXY9/OgZ8svZIhtGGPX9I74t3ul+ZFyeFV0yXE1NpRxpTBM7vI2QwCJHVyJerGFA==, tarball: https://npm.pkg.github.com/download/@c3studium/valecms/2.1.0-alpha.0/4dffd91f36ab263ae0372056d95532d4e941f81e}
+  '@c3studium/valecms@2.1.0-alpha.3':
+    resolution: {integrity: sha512-wAPnz13gBAwkY0QLUWa/HrHjh+D/B3fgRwIDmEXhXZXzvK+OevppZbUcj4MkWi578+5m99YxteY7XQCIcusjwg==, tarball: https://npm.pkg.github.com/download/@c3studium/valecms/2.1.0-alpha.3/8736116c515b4c18a77d1b51f87d683f93cc3818}
     engines: {node: '>=18.18'}
     hasBin: true
     peerDependencies:
       '@electric-sql/pglite': '>=0.5.16'
-      '@react-email/render': '*'
-      '@supabase/supabase-js': '*'
       next: '>=15'
       react: '>=18'
       react-dom: '>=18'
-      resend: '*'
-      sharp: '*'
-    peerDependenciesMeta:
-      '@electric-sql/pglite':
-        optional: true
-      '@react-email/render':
-        optional: true
-      '@supabase/supabase-js':
-        optional: true
-      resend:
-        optional: true
-      sharp:
-        optional: true
 
   '@dnd-kit/accessibility@3.1.1':
     resolution: {integrity: sha512-2P+YgaXF+gRsIihwwY1gCsQSYnu9Zyj2py8kY5fFvUM1qm2WA2u639R6YNVfU4GWr+ZM5mqEsfHZZLoRONbemw==}
@@ -5566,18 +5551,13 @@ snapshots:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.27.1
 
-  '@c3studium/valecms@2.1.0-alpha.0(@electric-sql/pglite@0.6.1)(@react-email/render@2.1.0(react-dom@19.0.5(react@19.0.5))(react@19.0.5))(@supabase/supabase-js@2.117.2)(next@15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0))(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(resend@6.0.1(@react-email/render@2.1.0(react-dom@19.0.5(react@19.0.5))(react@19.0.5)))(sharp@0.35.4(@types/node@24.2.1))':
+  '@c3studium/valecms@2.1.0-alpha.3(@electric-sql/pglite@0.6.1)(next@15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0))(react-dom@19.0.5(react@19.0.5))(react@19.0.5)':
     dependencies:
+      '@electric-sql/pglite': 0.6.1
       next: 15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0)
       pg: 8.23.1
       react: 19.0.5
       react-dom: 19.0.5(react@19.0.5)
-    optionalDependencies:
-      '@electric-sql/pglite': 0.6.1
-      '@react-email/render': 2.1.0(react-dom@19.0.5(react@19.0.5))(react@19.0.5)
-      '@supabase/supabase-js': 2.117.2
-      resend: 6.0.1(@react-email/render@2.1.0(react-dom@19.0.5(react@19.0.5))(react@19.0.5))
-      sharp: 0.35.4(@types/node@24.2.1)
     transitivePeerDependencies:
       - pg-native
 
@@ -5606,8 +5586,7 @@ snapshots:
       react: 19.0.5
       tslib: 2.8.1
 
-  '@electric-sql/pglite@0.6.1':
-    optional: true
+  '@electric-sql/pglite@0.6.1': {}
 
   '@emnapi/core@1.4.5':
     dependencies:

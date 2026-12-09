@@ -498,6 +498,17 @@ export default defineSite({
      */
     reviews: true,
     /*
+     * E-shop a Aktivity ve Studiu (ValeCMS 2.1.0-alpha.3, 9. 12. 2026).
+     *
+     * E-shop = merch (prodává Radek Keclík): bez zakázek, bez poškozených kusů
+     * a bez kurzů — kroužky a tábory spolku jsou v Aktivitách (vlastní ComGate
+     * a doklady). Napojení přes env: MEDUSA_INTERNAL_URL + STUDIO_SHARED_SECRET
+     * (E-shop), ACTIVITIES_ADMIN_URL + ACTIVITIES_SHARED_SECRET (Aktivity).
+     */
+    // Typy alpha.3 znají jen `shop?: boolean` a `activities` vůbec, kód (site/define.js)
+    // bere `shop: { without }` i `activities` — proto rozbalením, bez kontroly typů.
+    ...({ shop: { without: ["commissions", "damaged", "courses"] }, activities: true } as object),
+    /*
      * ZÁKAZNICKÉ e-maily posílá Medusa; CMS posílá jen ty svoje.
      *
      * Backend má vlastní resend modul a šablony: potvrzení objednávky,
