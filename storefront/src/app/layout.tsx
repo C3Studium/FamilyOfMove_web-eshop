@@ -1,6 +1,7 @@
 import SiteChrome from "@modules/layout/components/site-chrome"
 import MotionPreferenceProvider from "@lib/context/MotionPreferenceProvider"
 import EffectBudgetFlag from "@modules/layout/components/effect-budget-flag"
+import ThemeBootFallback from "@modules/layout/components/theme-boot-fallback"
 import ScrollResetOnRoute from "@lib/helpers/scrollResetOnRoute"
 import SessionVersionWatch from "@modules/layout/components/session-version"
 import { bootResetScript } from "@lib/util/session-version"
@@ -130,6 +131,8 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         {/* Stamps the effect budget on <html> for every page, including the ones that render
             outside the (main) layout and have no shader of their own. */}
         <EffectBudgetFlag />
+        {/* Vzhled i tam, kde vložené skripty neproběhly (404 uvnitř skupiny). */}
+        <ThemeBootFallback />
         <MotionPreferenceProvider>
           {/* Lišta souhlasu s cookies — JEDNOU pro celý web, ne v layoutu
               každé skupiny. Tak funguje „Nastavení cookies" z patičky i v

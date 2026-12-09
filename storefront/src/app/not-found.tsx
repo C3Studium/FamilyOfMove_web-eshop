@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 
 // FoM „nenalezeno" (modules/common/FomNotFound); texty z bloku `global.nenalezeno`.
 export default function NotFound() {
-  return <NotFoundPage plain />
+  return <NotFoundPage plain bar />
 }

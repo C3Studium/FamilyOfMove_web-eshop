@@ -6,4 +6,10 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
+
+  // Stránka nenalezena (FomNotFound, `data-fom-404`) má vlastní scénu —
+  // banner pod ní by zdvojil slova.
+  :global(html:has([data-fom-404])) & {
+    display: none;
+  }
 }

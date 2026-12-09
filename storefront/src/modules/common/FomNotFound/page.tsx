@@ -10,13 +10,19 @@ import FomNotFound, { type NotFoundLink } from "./index"
  * Celá stránka „nenalezeno" pro všechny `not-found.tsx` (kořen, web, košík,
  * pokladny). `from="store"` = první cesta vede do obchodu (košík, pokladna),
  * jinak domů. `plain` = holý `next/link` (kořenový not-found mimo [countryCode]).
+ * `bar` = lišta s logem (stránky bez hlavičky webu), `scene={false}` tam,
+ * kde pouliční scénu kreslí už layout (pokladna).
  */
 export default async function NotFoundPage({
   from = "home",
   plain = false,
+  bar = false,
+  scene = true,
 }: {
   from?: "home" | "store"
   plain?: boolean
+  bar?: boolean
+  scene?: boolean
 }) {
   const copy = await getNotFoundCopy()
 
@@ -58,6 +64,8 @@ export default async function NotFoundPage({
         </CmsText>
       }
       links={links}
+      bar={bar}
+      scene={scene}
       renderLink={(link, className) =>
         plain ? (
           <Link href={link.href} className={className}>

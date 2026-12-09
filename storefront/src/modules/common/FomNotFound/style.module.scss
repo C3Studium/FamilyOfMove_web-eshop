@@ -12,7 +12,8 @@
   min-height: calc(100svh - var(--fom-nav));
   padding: 48px 20px 72px;
   overflow: hidden;
-  background: var(--fom-paper);
+  // Bez vlastního pozadí: papír dává `body`, nad ním pouliční scéna
+  // (StreetScene v index.tsx nebo v layoutu pokladny) — jako pokladna a košík.
   color: var(--fom-ink);
 
   @include h(sm) {
@@ -21,6 +22,53 @@
     gap: clamp(32px, 5vw, 96px);
     padding: 64px clamp(28px, 5vw, 96px) 96px;
   }
+}
+
+// Úzká lišta s logem tam, kde chybí hlavička webu (kořenový not-found,
+// rychlý nákup). Výška a linka jako hlavička pokladny.
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--fom-nav);
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  border-bottom: 2px solid var(--fom-ink);
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+
+  @include h(sm) {
+    padding: 10px clamp(24px, 2.4vw, 40px);
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 30px;
+
+  @include h(sm) {
+    height: 40px;
+  }
+}
+
+.barTag {
+  color: var(--fom-mute);
+
+  @include fom.label(0.2em);
 }
 
 // Obrysový nápis přes celé pozadí (jako v patičce).

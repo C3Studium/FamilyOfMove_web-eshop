@@ -17,7 +17,18 @@ export const THEME_KEY = "fom-theme"
 
 export const THEME_BOOT_JS = `try{var t=localStorage.getItem('${THEME_KEY}')||'system',d=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.dataset.themePref=t}catch(e){document.documentElement.dataset.theme='light'}`
 
-export const resolveTheme = (pref: ThemePref): "light" | "dark" =>
+/** Totéž co `THEME_BOOT_JS`, pro klienta (ThemeBootFallback). */
+export const bootTheme = () => {
+  const html = document.documentElement
+  let pref: ThemePref = "system"
+  try {
+    pref = (localStorage.getItem(THEME_KEY) as ThemePref) || "system"
+  } catch {}
+  html.dataset.theme = resolveTheme(pref)
+  html.dataset.themePref = pref
+}
+
+export const resolveTheme =(pref: ThemePref): "light" | "dark" =>
   pref === "dark" ||
   (pref === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
     ? "dark"
