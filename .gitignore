@@ -74,3 +74,6 @@ docs/cp-kalkulacka/cp-ceny-zahranici.full.json
 **/*.log
 **/tsconfig.tsbuildinfo
 local/data/
+
+# Veřejný kořenový certifikát PostSignum (Česká pošta) — build ho potřebuje, není tajný
+!backend/src/integrations/certs/*.pem
