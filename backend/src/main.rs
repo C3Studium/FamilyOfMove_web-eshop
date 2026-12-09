@@ -323,6 +323,13 @@ async fn run() -> Result<()> {
             );
             let state = Arc::new(AppState { cfg, db: pool, http, keys: Default::default(), auth: Default::default() });
             activities::ensure_schema(&state).await;
+            if state.cfg.writes {
+                match crate::auth::identity::ensure_bootstrap_admin(&state.db).await {
+                    Ok(true) => tracing::info!("založen správce obchodu z ADMIN_BOOTSTRAP_EMAIL"),
+                    Ok(false) => {}
+                    Err(e) => tracing::warn!(error = ?e, "správce z ADMIN_BOOTSTRAP_EMAIL se nepodařilo založit"),
+                }
+            }
             activities::jobs::spawn(state.clone());
             let listener = tokio::net::TcpListener::bind(addr).await?;
             axum::serve(listener, router(state))

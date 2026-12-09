@@ -312,3 +312,40 @@ mod tests {
         assert_eq!(token_hash("abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
     }
 }
+
+/// Správce obchodu pro Studio (9. 12. 2026, FOM bez Medusy): `ADMIN_BOOTSTRAP_EMAIL` založí při
+/// startu `user` + emailpass identitu s `app_metadata.user_id`, když pro ten e-mail ještě není.
+/// Studio se hlásí tokenem (`STUDIO_SHARED_SECRET`, sub = e-mail), heslo je náhodné a nikde se
+/// nepoužívá. Existujícího správce nechá být. Vrací `true`, když někoho založil.
+pub async fn ensure_bootstrap_admin(pool: &PgPool) -> ApiResult<bool> {
+    let Some(email) = std::env::var("ADMIN_BOOTSTRAP_EMAIL").ok().map(|e| e.trim().to_lowercase()).filter(|e| e.contains('@')) else {
+        return Ok(false);
+    };
+    if find(pool, &email, "emailpass").await?.is_some() {
+        return Ok(false);
+    }
+    let existing: Option<String> = sqlx::query_scalar("select id from \"user\" where lower(email) = $1 and deleted_at is null limit 1")
+        .bind(&email)
+        .fetch_optional(pool)
+        .await?;
+    let user_id = match existing {
+        Some(id) => id,
+        None => {
+            let id = ids::entity_id("user");
+            sqlx::query("insert into \"user\" (id, email, first_name, created_at, updated_at) values ($1, $2, 'Správce', now(), now())")
+                .bind(&id)
+                .bind(&email)
+                .execute(pool)
+                .await?;
+            id
+        }
+    };
+    let random = format!("{}{}", ids::ulid(), ids::ulid());
+    let identity = create(pool, &email, "emailpass", &crate::auth::password::hash(&random)).await?;
+    sqlx::query("update auth_identity set app_metadata = $2, updated_at = now() where id = $1")
+        .bind(&identity.auth_identity_id)
+        .bind(json!({ "user_id": user_id }))
+        .execute(pool)
+        .await?;
+    Ok(true)
+}
