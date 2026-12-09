@@ -147,6 +147,8 @@ pub const MODULE_MIGRATIONS: &[(&str, &str)] = &[
     ("0004_activities_trials_inquiries", include_str!("../migrations/0004_activities_trials_inquiries.sql")),
     ("0005_activities_events_makeups", include_str!("../migrations/0005_activities_events_makeups.sql")),
     ("0006_activities_email_texts", include_str!("../migrations/0006_activities_email_texts.sql")),
+    // Základ obchodu FOM (obchod, oblasti, klíč webu, sklad, doprava) — na prázdné DB po 0001/0002.
+    ("0007_fom_bootstrap", include_str!("../migrations/0007_fom_bootstrap.sql")),
 ];
 
 pub async fn migrate_modules(pool: &PgPool) -> Result<Vec<&'static str>> {
