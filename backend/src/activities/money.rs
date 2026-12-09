@@ -123,7 +123,7 @@ async fn insert_charge(db: &PgPool, c: NewCharge<'_>) -> Result<String, ApiError
 
 /// Rozvrh slotů textem: `St 16:00, Čt 16:00`.
 pub async fn slots_text(db: &PgPool, slot_ids: &[String]) -> Result<String, ApiError> {
-    let rs = sqlx::query("select weekday, to_char(starts_time, 'HH24:MI') as t from act_group_slot where id = any($1) order by weekday, starts_time")
+    let rs = sqlx::query("select weekday, to_char(starts_time, 'HH24:MI') as t from act_group_slot where id = any($1) and (valid_to is null or valid_to >= current_date) order by weekday, starts_time")
         .bind(slot_ids)
         .fetch_all(db)
         .await
@@ -170,7 +170,7 @@ async fn issue_club(db: &PgPool, reg_id: &str, force: Option<&str>) -> Result<Ve
     let mut slot_ids: Vec<String> = r.get("slot_ids");
     let group_id: String = r.get("group_id");
     if slot_ids.is_empty() {
-        slot_ids = sqlx::query_scalar("select id from act_group_slot where group_id = $1 order by weekday, starts_time").bind(&group_id).fetch_all(db).await.map_err(db_err)?;
+        slot_ids = sqlx::query_scalar("select id from act_group_slot where group_id = $1 and (valid_to is null or valid_to >= current_date) order by weekday, starts_time").bind(&group_id).fetch_all(db).await.map_err(db_err)?;
         sqlx::query("update act_registration set slot_ids = $2 where id = $1").bind(reg_id).bind(&slot_ids).execute(db).await.map_err(db_err)?;
     }
     let plan: String = r.get::<Option<String>, _>("plan").unwrap_or_else(|| "term".into());

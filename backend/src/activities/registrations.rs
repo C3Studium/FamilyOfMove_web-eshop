@@ -21,7 +21,8 @@ type St = State<Arc<AppState>>;
 type Q = Query<std::collections::HashMap<String, String>>;
 
 pub fn routes(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
-    r.route("/admin/activities/registrations", get(registrations))
+    r.route("/admin/activities/registrations", get(registrations).post(registration_create))
+        .route("/admin/activities/children", get(children_search))
         .route("/admin/activities/registrations/{id}", get(registration_detail).patch(registration_patch))
         .route("/admin/activities/registrations/{id}/confirm", post(confirm))
         .route("/admin/activities/registrations/{id}/waitlist", post(to_waitlist))
@@ -45,7 +46,7 @@ select r.id, r.no, r.kind, r.state, r.waitlist_pos, r.created_at, r.customer_id,
        case when g.id is null then null else json_build_object('id', g.id, 'name', g.name) end as "group",
        case when c.id is null then null else json_build_object('id', c.id, 'title', c.title) end as camp,
        coalesce((select json_agg(json_build_object('id', sl.id, 'weekday', sl.weekday % 7, 'from', to_char(sl.starts_time, 'HH24:MI'), 'to', to_char(sl.ends_time, 'HH24:MI')) order by sl.weekday)
-                   from act_group_slot sl where sl.id = any(r.slot_ids)), '[]') as slots,
+                   from act_group_slot sl where sl.id = any(r.slot_ids) and (sl.valid_to is null or sl.valid_to >= current_date)), '[]') as slots,
        coalesce((select sum(x.amount_minor) from act_charge x where x.registration_id = r.id and x.state = 'paid'), 0) as paid_minor,
        coalesce((select sum(x.amount_minor) from act_charge x where x.registration_id = r.id and x.state = 'open'), 0) as open_minor,
        exists(select 1 from act_charge x where x.registration_id = r.id and x.state = 'paid' and x.kind = 'camp_deposit') as deposit_paid
@@ -162,12 +163,25 @@ async fn reg_state(db: &PgPool, id: &str) -> Result<(String, String), ApiError> 
     Ok((r.get("state"), r.get("kind")))
 }
 
+/// Stav přihlášky česky (do hlášek pro Studio).
+fn reg_state_cs(state: &str) -> &str {
+    match state {
+        "submitted" => "nová",
+        "confirmed" => "potvrzená",
+        "waitlist" => "mezi náhradníky",
+        "prereg" => "předběžná",
+        "cancel_requested" => "s žádostí o zrušení",
+        "cancelled" => "zrušená",
+        other => other,
+    }
+}
+
 /// Potvrdí přihlášku a vystaví předpis. `spot_offered` = náhradník dostal místo.
 async fn do_confirm(s: &AppState, ctx: &ActCtx, id: &str, b: &Obj, spot_offered: bool) -> Result<Value, ApiError> {
     let db = super::act_db(s);
     let (state, kind) = reg_state(db, id).await?;
     if !["submitted", "waitlist", "prereg", "confirmed"].contains(&state.as_str()) {
-        return Err(ApiError::Invalid(format!("Přihlášku ve stavu {state} nejde potvrdit.")));
+        return Err(ApiError::Invalid(format!("Přihláška je {} — potvrdit ji nejde.", reg_state_cs(&state))));
     }
     if spot_offered && state != "waitlist" {
         return Err(ApiError::Invalid("Místo jde nabídnout jen náhradníkovi.".into()));
@@ -235,7 +249,7 @@ async fn to_waitlist(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id): 
         let db = super::act_db(&s);
         let (state, _) = reg_state(db, &id).await?;
         if !["submitted", "prereg"].contains(&state.as_str()) {
-            return Err(ApiError::Invalid(format!("Mezi náhradníky jde jen nová přihláška (teď {state}).")));
+            return Err(ApiError::Invalid(format!("Mezi náhradníky jde dát jen novou přihlášku (tahle je {}).", reg_state_cs(&state))));
         }
         sqlx::query(
             "update act_registration r set state = 'waitlist', updated_at = now(),
@@ -588,7 +602,7 @@ async fn open_payments(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id)
             .ok_or_else(|| ApiError::NotFound(format!("Tábor {id} nenalezen.")))?;
         let st: String = c.get("state");
         if !["prereg", "draft", "open"].contains(&st.as_str()) {
-            return Err(ApiError::Invalid(format!("Tábor ve stavu {st} nejde otevřít k platbám.")));
+            return Err(ApiError::Invalid("Tento tábor už k platbám otevřít nejde.".to_string()));
         }
         sqlx::query("update act_camp set state = 'open', updated_at = now() where id = $1").bind(&id).execute(db).await.map_err(db_err)?;
         let cap = c.get::<i16, _>("capacity") as i64;
@@ -682,7 +696,7 @@ async fn group_message(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id)
         may_group(db, &ctx, &id).await?;
         let g = sqlx::query("select name, venue_short from act_group where id = $1").bind(&id).fetch_optional(db).await.map_err(db_err)?
             .ok_or_else(|| ApiError::NotFound(format!("Skupina {id} nenalezena.")))?;
-        let slot_ids: Vec<String> = sqlx::query_scalar("select id from act_group_slot where group_id = $1").bind(&id).fetch_all(db).await.map_err(db_err)?;
+        let slot_ids: Vec<String> = sqlx::query_scalar("select id from act_group_slot where group_id = $1 and (valid_to is null or valid_to >= current_date)").bind(&id).fetch_all(db).await.map_err(db_err)?;
         let when = super::money::slots_text(db, &slot_ids).await?;
         let parents: Vec<String> = sqlx::query_scalar("select customer_id from act_registration where group_id = $1 and state = 'confirmed' and deleted_at is null")
             .bind(&id).fetch_all(db).await.map_err(db_err)?;
@@ -728,4 +742,143 @@ mod tests {
         assert_eq!(tier_percent(&t, 5), 60);
         assert_eq!(tier_percent(&t, 1), 30);
     }
+}
+
+// ── ruční přihláška a hledání dětí (Studio „Přidat dítě“ / „Přidat náhradníka“, 9. 12. 2026) ──
+
+fn conflict(msg: &str) -> ApiError {
+    ApiError::Json(axum::http::StatusCode::CONFLICT, json!({ "type": "conflict", "message": msg }))
+}
+
+/// `POST /admin/activities/registrations` — správce přihlásí dítě do skupiny sám, jako by to udělal
+/// rodič, a hned ho potvrdí (stejné kroky jako `/confirm`) nebo zařadí mezi náhradníky.
+/// E-mail rodiči jen s `notify: true`.
+async fn registration_create(State(s): St, Extension(ctx): Extension<ActCtx>, body: Bytes) -> Response {
+    if let Err(e) = ctx.require_manager() { return err(e) }
+    let r: Result<Value, ApiError> = async {
+        let db = super::act_db(&s);
+        let b = body_obj(&body)?;
+        let txt = |k: &str| b.get(k).and_then(Value::as_str).map(|x| x.trim().to_string()).filter(|x| !x.is_empty());
+        if txt("kind").is_some_and(|k| k != "club") {
+            return Err(ApiError::Invalid("Ručně jde zatím přihlásit jen do kroužku.".into()));
+        }
+        let child_id = txt("child_id").ok_or_else(|| ApiError::Invalid("Vyberte dítě.".into()))?;
+        let group_id = txt("group_id").ok_or_else(|| ApiError::Invalid("Vyberte skupinu.".into()))?;
+        let state = txt("state").unwrap_or_else(|| "confirmed".into());
+        if !["confirmed", "waitlist"].contains(&state.as_str()) {
+            return Err(ApiError::Invalid("Stav musí být „confirmed“ (přidat dítě) nebo „waitlist“ (náhradník).".into()));
+        }
+        let period = txt("period");
+        if period.as_deref().is_some_and(|p| !["h1", "h2", "year"].contains(&p)) {
+            return Err(ApiError::Invalid("Období musí být h1, h2 nebo year.".into()));
+        }
+        let notify = b.get("notify") == Some(&Value::Bool(true));
+        let customer: String = sqlx::query_scalar("select customer_id from act_child where id = $1 and deleted_at is null")
+            .bind(&child_id).fetch_optional(db).await.map_err(db_err)?
+            .ok_or_else(|| ApiError::NotFound("Dítě nenalezeno.".into()))?;
+        let g = sqlx::query("select g.capacity, g.state, s.starts_on, coalesce(cl.prices, '{}'::jsonb) as prices from act_group g join act_season s on s.id = g.season_id left join act_club cl on cl.id = g.club_id where g.id = $1 and g.deleted_at is null")
+            .bind(&group_id).fetch_optional(db).await.map_err(db_err)?
+            .ok_or_else(|| ApiError::NotFound("Skupina nenalezena.".into()))?;
+        if g.get::<String, _>("state") == "archived" {
+            return Err(conflict("Skupina je archivovaná."));
+        }
+        let active: bool = sqlx::query_scalar(
+            "select exists(select 1 from act_registration where child_id = $1 and group_id = $2 and deleted_at is null and state in ('submitted','confirmed','waitlist','prereg','cancel_requested'))",
+        )
+        .bind(&child_id).bind(&group_id).fetch_one(db).await.map_err(db_err)?;
+        if active {
+            return Err(conflict("Dítě už ve skupině je."));
+        }
+        if state == "confirmed" {
+            if let Some(cap) = g.get::<Option<i16>, _>("capacity") {
+                let taken: i64 = sqlx::query_scalar("select count(distinct child_id) from act_registration where group_id = $1 and state = 'confirmed' and deleted_at is null")
+                    .bind(&group_id).fetch_one(db).await.map_err(db_err)?;
+                if taken >= cap as i64 {
+                    return Err(ApiError::Json(axum::http::StatusCode::UNPROCESSABLE_ENTITY, json!({ "type": "full", "message": "Skupina je plná, přidejte dítě jako náhradníka." })));
+                }
+            }
+        }
+        let slot_ids: Vec<String> = sqlx::query_scalar(
+            "select id from act_group_slot where group_id = $1 and (valid_to is null or valid_to >= current_date) and (valid_from is null or valid_to is null or valid_to >= valid_from)",
+        )
+        .bind(&group_id).fetch_all(db).await.map_err(db_err)?;
+        let plan = if period.as_deref() == Some("year") { "year" } else { "term" };
+        // Cena se ověří předem: potvrzená přihláška s nulovým kurzovným by po sobě nechala řádek bez předpisu.
+        if state == "confirmed" && super::money::club_price(&g.get::<Value, _>("prices"), slot_ids.len(), plan) <= 0 {
+            return Err(ApiError::Json(axum::http::StatusCode::UNPROCESSABLE_ENTITY, json!({ "type": "no_price", "message": format!("Kroužek nemá cenu {} pro {}× týdně — doplňte ceník kroužku.", if plan == "year" { "za celý rok" } else { "za pololetí" }, slot_ids.len().clamp(1, 2)) })));
+        }
+        let year = chrono::Datelike::year(&g.get::<NaiveDate, _>("starts_on"));
+        let no = super::store::reg_number(db, "PK", year).await?;
+        let id = crate::ids::entity_id("areg");
+        sqlx::query(
+            "insert into act_registration (id, no, kind, customer_id, child_id, group_id, slot_ids, plan, period, state, note_internal)
+             values ($1, $2, 'club', $3, $4, $5, $6, $7, $8, 'submitted', $9)",
+        )
+        .bind(&id).bind(&no).bind(&customer).bind(&child_id).bind(&group_id).bind(&slot_ids).bind(plan).bind(&period).bind(txt("note_internal"))
+        .execute(db).await.map_err(|e| match db_err(e) { ApiError::Duplicate(_) => conflict("Dítě už ve skupině je."), o => o })?;
+        audit(db, &ctx, "registration.create", "act_registration", &id, json!({ "state": state, "notify": notify })).await;
+        if state == "confirmed" {
+            let mut o = Obj::new();
+            o.insert("notify".into(), Value::Bool(notify));
+            // Selže-li potvrzení (předpis, ceník), ruční přihláška po sobě nic nenechá.
+            if let Err(e) = do_confirm(&s, &ctx, &id, &o, false).await {
+                let _ = sqlx::query("delete from act_charge where registration_id = $1").bind(&id).execute(db).await;
+                let _ = sqlx::query("delete from act_registration where id = $1").bind(&id).execute(db).await;
+                return Err(e);
+            }
+        } else {
+            sqlx::query(
+                "update act_registration set state = 'waitlist', updated_at = now(),
+                        waitlist_pos = 1 + coalesce((select max(o.waitlist_pos) from act_registration o where o.group_id = $2 and o.state = 'waitlist' and o.deleted_at is null), 0)
+                  where id = $1",
+            )
+            .bind(&id).bind(&group_id).execute(db).await.map_err(db_err)?;
+            if notify {
+                super::notify::registration_received(&s, &id, "waitlist").await;
+            }
+        }
+        reg_rows(&s, " and r.id = $1", &[id.clone()]).await?.into_iter().next().ok_or_else(|| ApiError::NotFound(format!("Přihláška {id} nenalezena.")))
+    }
+    .await;
+    match r { Ok(v) => ok(v), Err(e) => err(e) }
+}
+
+/// `GET /admin/activities/children?q=` — všechny děti (i bez přihlášky) pro výběr v „Přidat dítě“.
+async fn children_search(State(s): St, Extension(ctx): Extension<ActCtx>, Query(q): Q) -> Response {
+    if let Err(e) = ctx.require_manager() { return err(e) }
+    let r: Result<Response, ApiError> = async {
+        let db = super::act_db(&s);
+        let t = q.get("q").map(|t| t.trim().to_string()).unwrap_or_default();
+        let limit = q.get("limit").and_then(|l| l.parse::<i64>().ok()).unwrap_or(50).clamp(1, 200);
+        let cust = if t.is_empty() { vec![] } else { super::money::customers_matching(&s.db, &t).await? };
+        let rows = sqlx::query(
+            "select ch.id, ch.first_name || ' ' || ch.last_name as name, ch.birth_date::text as born, date_part('year', age(ch.birth_date))::int as age, ch.customer_id,
+                    coalesce((select json_agg(json_build_object('id', g.id, 'name', g.name, 'state', r.state) order by g.name)
+                                from act_registration r join act_group g on g.id = r.group_id
+                               where r.child_id = ch.id and r.deleted_at is null and r.state in ('submitted','confirmed','waitlist','prereg')), '[]') as groups
+               from act_child ch
+              where ch.deleted_at is null
+                and ($1 = '' or (ch.first_name || ' ' || ch.last_name) ilike '%' || $1 || '%' or ch.customer_id = any($2))
+              order by ch.last_name, ch.first_name limit $3",
+        )
+        .bind(&t).bind(&cust).bind(limit).fetch_all(db).await.map_err(db_err)?;
+        let ids: Vec<String> = rows.iter().map(|r| r.get::<String, _>("customer_id")).collect();
+        let ps = super::parents(&s.db, &ids).await?;
+        let items: Vec<Value> = rows
+            .iter()
+            .map(|r| {
+                let c: String = r.get("customer_id");
+                let p = ps.get(&c).cloned().unwrap_or(json!({}));
+                json!({
+                    "id": r.get::<String, _>("id"), "name": r.get::<String, _>("name"), "born": r.get::<Option<String>, _>("born"), "age": r.get::<Option<i32>, _>("age"),
+                    "parent": { "customer_id": c, "name": p.get("name").cloned().unwrap_or(Value::Null), "email": p.get("email").cloned().unwrap_or(Value::Null) },
+                    "groups": r.get::<Value, _>("groups"),
+                })
+            })
+            .collect();
+        let n = items.len() as i64;
+        Ok(list(items, n))
+    }
+    .await;
+    r.unwrap_or_else(err)
 }

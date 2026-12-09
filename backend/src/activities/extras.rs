@@ -177,6 +177,7 @@ async fn makeup_book(State(st): St, Extension(a): Extension<AuthContext>, body: 
         let b = body_obj(&body)?;
         let sid = b.get("session_id").and_then(Value::as_str).ok_or_else(|| ApiError::Invalid("Vyberte trénink.".into()))?.to_string();
         let child = b.get("child_id").and_then(Value::as_str).ok_or_else(|| ApiError::Invalid("Vyberte dítě.".into()))?.to_string();
+        let cust = super::series::parent_for(db, &cust, &child).await;
         own_child(db, &cust, &child).await?;
         let (slots, _, _) = makeup_state(db, &cust).await?;
         let slot = slots.iter().find(|x| x["id"] == sid.as_str()).ok_or_else(|| conflict("Na tenhle trénink náhradu zapsat nejde."))?;
@@ -205,6 +206,7 @@ async fn makeup_unbook(State(st): St, Extension(a): Extension<AuthContext>, Path
     let r: Result<Value, ApiError> = async {
         let db = super::act_db(&st);
         let cust = me(&a);
+        let cust = super::series::parent_for(db, &cust, &child).await;
         own_child(db, &cust, &child).await?;
         sqlx::query(
             "update act_makeup_credit m set state = 'available', booked_session_id = null, updated_at = now()
@@ -225,7 +227,7 @@ pub async fn makeup_guests(db: &PgPool, session_id: &str) -> Result<Vec<Value>, 
     json_query(
         db,
         "select ch.id as child_id, ch.first_name || ' ' || ch.last_name as name, date_part('year', age(ch.birth_date))::int as age,
-                a.status, false as excused_by_parent, false as unpaid, (coalesce(ch.health_note, '') <> '') as health_flag, ch.health_note as health, ch.contacts,
+                a.status, null::text as parent_excuse, false as excused_by_parent, false as unpaid, (coalesce(ch.health_note, '') <> '') as health_flag, ch.health_note as health, ch.contacts,
                 json_build_object('photo', ch.consent_photo, 'alone', ch.consent_alone) as consents, 'guest' as role, true as makeup,
                 (select g.name from act_registration r join act_group g on g.id = r.group_id where r.child_id = ch.id and r.state = 'confirmed' limit 1) as home_group
            from act_makeup_credit m join act_child ch on ch.id = m.child_id
@@ -362,6 +364,7 @@ async fn event_join(State(st): St, Extension(a): Extension<AuthContext>, Path(id
         let db = super::act_db(&st);
         let cust = me(&a);
         let child = body_obj(&body)?.get("child_id").and_then(Value::as_str).ok_or_else(|| ApiError::Invalid("Vyberte dítě.".into()))?.to_string();
+        let cust = super::series::parent_for(db, &cust, &child).await;
         own_child(db, &cust, &child).await?;
         let e = sqlx::query("select state, capacity, members_only, (select count(*) from act_event_signup x where x.event_id = act_event.id and x.state = 'joined') as joined from act_event where id = $1 and deleted_at is null and public")
             .bind(&id).fetch_optional(db).await.map_err(db_err)?.ok_or_else(|| ApiError::NotFound("Akce nenalezena.".into()))?;
@@ -391,7 +394,7 @@ async fn event_join(State(st): St, Extension(a): Extension<AuthContext>, Path(id
 async fn event_leave(State(st): St, Extension(a): Extension<AuthContext>, Path((id, child)): Path<(String, String)>) -> Response {
     let r: Result<Value, ApiError> = async {
         let db = super::act_db(&st);
-        let cust = me(&a);
+        let cust = super::series::parent_for(db, &me(&a), &child).await;
         sqlx::query("update act_event_signup set state = 'cancelled', updated_at = now() where event_id = $1 and child_id = $2 and customer_id = $3")
             .bind(&id).bind(&child).bind(&cust).execute(db).await.map_err(db_err)?;
         Ok(json!({ "joined": account_events(db, &cust).await?.1 }))
@@ -444,7 +447,7 @@ async fn admin_event_create(State(st): St, Extension(ctx): Extension<ActCtx>, bo
     let r: Result<Value, ApiError> = async {
         let mut f = super::pick(&body_obj(&body)?, EVENT_FIELDS)?;
         if f.get("title").and_then(Value::as_str).is_none_or(|t| t.trim().is_empty()) || f.get("starts_on").is_none() {
-            return Err(ApiError::Invalid("Akce potřebuje název a datum (starts_on).".into()));
+            return Err(ApiError::Invalid("Vyplňte název a datum akce.".into()));
         }
         let id = ids::entity_id("aevt");
         f.insert("id".into(), json!(id));

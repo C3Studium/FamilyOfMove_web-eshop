@@ -403,7 +403,7 @@ pub async fn export(db: &PgPool) -> Result<Value, ApiError> {
         }
         let mut groups = Vec::new();
         for g in json_query(db, "select g.*, s.code as season from act_group g join act_season s on s.id = g.season_id where g.club_id = $1 and g.deleted_at is null order by g.sort, g.name", &[s(&c["id"])]).await? {
-            let slots = json_query(db, "select weekday, to_char(starts_time, 'HH24:MI') as \"from\", to_char(ends_time, 'HH24:MI') as \"to\" from act_group_slot where group_id = $1 order by weekday, starts_time", &[s(&g["id"])]).await?;
+            let slots = json_query(db, "select weekday, to_char(starts_time, 'HH24:MI') as \"from\", to_char(ends_time, 'HH24:MI') as \"to\" from act_group_slot where group_id = $1 and (valid_to is null or valid_to >= current_date) order by weekday, starts_time", &[s(&g["id"])]).await?;
             let coaches: Vec<Value> = json_query(db, "select st.name from act_group_staff gs join act_staff st on st.id = gs.staff_id where gs.group_id = $1 order by gs.role, st.name", &[s(&g["id"])]).await?.into_iter().map(|x| x["name"].clone()).collect();
             groups.push(json!({
                 "key": s(&g["id"]).trim_start_matches("agrp_"), "season": g["season"], "name": g["name"], "level": g["level"], "age_label": g["age_label"], "age_min": g["age_min"], "age_max": g["age_max"],

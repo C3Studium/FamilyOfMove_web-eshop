@@ -66,10 +66,33 @@ pub async fn generate_for_group(db: &PgPool, group_id: &str) -> Result<usize, Ap
     let (from, to): (NaiveDate, NaiveDate) = (g.get("from_on"), g.get("ends_on"));
     // Jen od dneška: minulé tréninky bez docházky nemají smysl (spuštění uprostřed sezóny).
     let from = from.max(super::today());
-    let slots = sqlx::query("select id, weekday, starts_time, ends_time from act_group_slot where group_id = $1").bind(group_id).fetch_all(db).await.map_err(db_err)?;
+    // Řady (0008): slot platí jen v rozsahu valid_from–valid_to; smazané tréninky (act_session_skip)
+    // se nevracejí; místo a trenér řady se propíšou do tréninku.
+    let slots = sqlx::query(
+        "select id, weekday, starts_time, ends_time, series_id, valid_from, valid_to, venue, coach_staff_id from act_group_slot where group_id = $1",
+    )
+    .bind(group_id)
+    .fetch_all(db)
+    .await
+    .map_err(db_err)?;
     if slots.is_empty() {
         return Ok(0);
     }
+    // Klíč je řada (u slotu bez řady slot): po změně řady „tento a další“ vzniknou nové sloty, ale
+    // smazaný den ani ponechaný trénink (upravený, s docházkou) se nesmí zdvojit.
+    let skips: std::collections::HashSet<(String, NaiveDate)> = sqlx::query(
+        "select coalesce(k.series_id, sl.series_id, k.slot_id) as k, k.on_date from act_session_skip k left join act_group_slot sl on sl.id = k.slot_id
+          where sl.group_id = $1 or k.series_id in (select series_id from act_group_slot where group_id = $1)
+         union
+         select coalesce(se.series_id, se.slot_id), se.on_date from act_session se where se.group_id = $1 and se.slot_id is not null and se.on_date >= current_date",
+    )
+    .bind(group_id)
+    .fetch_all(db)
+    .await
+    .map_err(db_err)?
+    .iter()
+    .map(|r| (r.get::<String, _>("k"), r.get::<NaiveDate, _>("on_date")))
+    .collect();
     let closures = sqlx::query("select from_on, to_on, label from act_closure where (season_id = $1 or season_id is null) and (group_id is null or group_id = $2)")
         .bind(&season_id)
         .bind(group_id)
@@ -82,14 +105,19 @@ pub async fn generate_for_group(db: &PgPool, group_id: &str) -> Result<usize, Ap
     while d <= to {
         let wd = d.weekday().number_from_monday() as i16;
         for sl in slots.iter().filter(|sl| sl.get::<i16, _>("weekday") == wd) {
+            let (vf, vt): (Option<NaiveDate>, Option<NaiveDate>) = (sl.get("valid_from"), sl.get("valid_to"));
+            let key = sl.get::<Option<String>, _>("series_id").unwrap_or_else(|| sl.get::<String, _>("id"));
+            if vf.is_some_and(|v| d < v) || vt.is_some_and(|v| d > v) || skips.contains(&(key, d)) {
+                continue;
+            }
             let closed = closures.iter().find(|c| c.get::<NaiveDate, _>("from_on") <= d && d <= c.get::<NaiveDate, _>("to_on"));
             let (state, reason): (&str, Option<String>) = match closed {
                 Some(c) => ("cancelled", Some(c.get::<String, _>("label"))),
                 None => ("scheduled", None),
             };
             let r = sqlx::query(
-                "insert into act_session (id, group_id, slot_id, on_date, starts_time, ends_time, state, cancel_reason, checklist)
-                 values ($1, $2, $3, $4, $5, $6, $7, $8, $9) on conflict (group_id, slot_id, on_date) do nothing",
+                "insert into act_session (id, group_id, slot_id, on_date, starts_time, ends_time, state, cancel_reason, checklist, series_id, venue, coach_staff_id)
+                 values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) on conflict (group_id, slot_id, on_date) do nothing",
             )
             .bind(ids::entity_id("ases"))
             .bind(group_id)
@@ -100,6 +128,9 @@ pub async fn generate_for_group(db: &PgPool, group_id: &str) -> Result<usize, Ap
             .bind(state)
             .bind(reason)
             .bind(&checklist)
+            .bind(sl.get::<Option<String>, _>("series_id"))
+            .bind(sl.get::<Option<String>, _>("venue"))
+            .bind(sl.get::<Option<String>, _>("coach_staff_id"))
             .execute(db)
             .await
             .map_err(db_err)?;
@@ -186,10 +217,15 @@ pub async fn child_rows_for_group(db: &PgPool, shop: &PgPool, group_id: &str, _m
 
 // ── seznam a detail tréninku ─────────────────────────────────────────────────
 
-const SESSION_ROW_SQL: &str = r#"
+pub(crate) const SESSION_ROW_SQL: &str = r#"
 select se.id, se.group_id, g.name as "group", se.on_date::text as date,
        to_char(se.starts_time, 'HH24:MI') as "from", to_char(se.ends_time, 'HH24:MI') as "to",
-       g.venue_short as place, se.state, se.cancel_reason, se.note, (se.closed_at is not null) as closed, se.closed_at, se.closed_by,
+       coalesce(nullif(se.venue, ''), g.venue_short) as place, se.state, se.cancel_reason,
+       coalesce(nullif(se.note, ''), (select nullif(sl.note, '') from act_group_slot sl where sl.id = se.slot_id)) as note, (se.closed_at is not null) as closed, se.closed_at, se.closed_by,
+       se.series_id, se.overridden, g.color, g.club_id, (select c.title from act_club c where c.id = g.club_id) as club, coalesce(se.coach_staff_id,
+                (select st.id from act_group_staff gs join act_staff st on st.id = gs.staff_id where gs.group_id = se.group_id order by st.name limit 1)) as coach_id,
+       coalesce((select st.name from act_staff st where st.id = se.coach_staff_id),
+                (select st.name from act_group_staff gs join act_staff st on st.id = gs.staff_id where gs.group_id = se.group_id order by st.name limit 1)) as coach,
        (select count(*) from act_registration r where r.group_id = se.group_id and r.state = 'confirmed' and r.deleted_at is null
           and (se.slot_id is null or se.slot_id = any(r.slot_ids))) as expected,
        (select count(*) from act_attendance a where a.session_id = se.id and a.status = 'present') as present,
@@ -237,10 +273,20 @@ async fn session_group(db: &PgPool, id: &str) -> Result<String, ApiError> {
 pub async fn session_json(db: &PgPool, id: &str) -> Result<Value, ApiError> {
     let row = sqlx::query(&format!("{SESSION_ROW_SQL} and se.id = $1")).bind(id).fetch_optional(db).await.map_err(db_err)?
         .ok_or_else(|| ApiError::NotFound(format!("Trénink {id} nenalezen.")))?;
-    let session = Value::Object(crate::db::row_json(&row));
+    let mut session = crate::db::row_json(&row);
+    // Stejný tvar jako položka kalendáře: `venue` (místo tréninku, jinak skupiny) a `coach: {id, name}`.
+    let venue = session.get("place").cloned().unwrap_or(Value::Null);
+    session.insert("venue".into(), venue);
+    let coach = match session.get("coach").filter(|c| !c.is_null()) {
+        Some(name) => json!({ "id": session.get("coach_id").cloned().unwrap_or(Value::Null), "name": name }),
+        None => Value::Null,
+    };
+    session.insert("coach".into(), coach);
+    let session = Value::Object(session);
     let children = sqlx::query(
         r#"select ch.id as child_id, ch.first_name || ' ' || ch.last_name as name, date_part('year', age(ch.birth_date))::int as age,
-                  a.status, (a.source = 'parent' and a.status = 'excused') as excused_by_parent,
+                  case when a.status = 'excused' and a.parent_excuse = 'excused_late' then 'excused_late' else a.status end as status,
+                  a.parent_excuse, (a.parent_excuse is not null) as excused_by_parent,
                   exists(select 1 from act_charge c where c.registration_id = r.id and c.state = 'open' and c.due_on < current_date) as unpaid,
                   (coalesce(ch.health_note, '') <> '') as health_flag, ch.health_note as health, ch.contacts,
                   json_build_object('photo', ch.consent_photo, 'alone', ch.consent_alone) as consents, 'regular' as role
@@ -292,18 +338,25 @@ async fn put_attendance(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id
                 continue;
             }
             match m.get("status") {
+                // Bez značky: omluva rodiče (pokud je) se vrátí, jinak řádek zmizí.
                 Some(Value::Null) => {
-                    sqlx::query("delete from act_attendance where session_id = $1 and child_id = $2").bind(&id).bind(child).execute(super::act_db(&s)).await.map_err(db_err)?;
+                    let db = super::act_db(&s);
+                    sqlx::query("update act_attendance set status = 'excused', source = 'parent', recorded_at = coalesce(parent_excused_at, now()) where session_id = $1 and child_id = $2 and parent_excuse is not null")
+                        .bind(&id).bind(child).execute(db).await.map_err(db_err)?;
+                    sqlx::query("delete from act_attendance where session_id = $1 and child_id = $2 and parent_excuse is null").bind(&id).bind(child).execute(db).await.map_err(db_err)?;
                 }
-                Some(Value::String(st)) if ["present", "absent", "excused"].contains(&st.as_str()) => {
+                // Značka trenéra omluvu rodiče (parent_excuse) nikdy nesmaže ani nezmění; „excused“ ji vrátí.
+                // „excused_late“ = totéž (Studio posílá, co ukazuje); bez omluvy rodiče je to omluva trenérem.
+                Some(Value::String(st)) if ["present", "absent", "excused", "excused_late"].contains(&st.as_str()) => {
+                    let status = if st == "excused_late" { "excused" } else { st.as_str() };
                     sqlx::query(
                         "insert into act_attendance (session_id, child_id, status, source, recorded_by, recorded_at) values ($1, $2, $3, $4, $5, now())
                          on conflict (session_id, child_id) do update set status = excluded.status, source = excluded.source, recorded_by = excluded.recorded_by, recorded_at = now()",
                     )
-                    .bind(&id).bind(child).bind(st).bind(source).bind(&ctx.actor)
+                    .bind(&id).bind(child).bind(status).bind(source).bind(&ctx.actor)
                     .execute(super::act_db(&s)).await.map_err(db_err)?;
                 }
-                _ => return Err(ApiError::Invalid("mark: status musí být present, absent, excused nebo null.".into())),
+                _ => return Err(ApiError::Invalid("Neznámý stav docházky (present, absent, excused, excused_late nebo null).".into())),
             }
         }
         audit(super::act_db(&s), &ctx, "attendance.put", "act_session", &id, json!({ "marks": marks.len() })).await;
@@ -394,14 +447,17 @@ async fn create_session(State(s): St, Extension(ctx): Extension<ActCtx>, body: B
     if let Err(e) = ctx.require_manager() { return err(e) }
     let r: Result<Value, ApiError> = async {
         let b = body_obj(&body)?;
-        let g = b.get("group_id").and_then(Value::as_str).ok_or_else(|| ApiError::Invalid("Chybí group_id.".into()))?;
-        let on = b.get("on_date").and_then(Value::as_str).ok_or_else(|| ApiError::Invalid("Chybí on_date.".into()))?;
-        let from = b.get("from").and_then(Value::as_str).ok_or_else(|| ApiError::Invalid("Chybí from (HH:MM).".into()))?;
-        let to = b.get("to").and_then(Value::as_str).ok_or_else(|| ApiError::Invalid("Chybí to (HH:MM).".into()))?;
+        let db = super::act_db(&s);
+        // „Jen jednou“: ověření s českými chybami (skupina, sezóna, čas, trenér) v series.rs.
+        let o = super::series::one_off(db, &b).await?;
         let id = ids::entity_id("ases");
-        let checklist = checklist_template(super::act_db(&s), g).await?;
-        sqlx::query("insert into act_session (id, group_id, slot_id, on_date, starts_time, ends_time, checklist) values ($1, $2, null, $3::date, $4::time, $5::time, $6)")
-            .bind(&id).bind(g).bind(on).bind(from).bind(to).bind(checklist).execute(super::act_db(&s)).await.map_err(db_err)?;
+        let checklist = checklist_template(db, &o.group_id).await?;
+        sqlx::query(
+            "insert into act_session (id, group_id, slot_id, on_date, starts_time, ends_time, checklist, venue, coach_staff_id, note)
+             values ($1, $2, null, $3, $4, $5, $6, $7, $8, $9)",
+        )
+        .bind(&id).bind(&o.group_id).bind(o.on_date).bind(o.from).bind(o.to).bind(checklist).bind(&o.venue).bind(&o.coach).bind(&o.note)
+        .execute(db).await.map_err(db_err)?;
         audit(super::act_db(&s), &ctx, "create", "act_session", &id, Value::Object(b.clone())).await;
         session_json(super::act_db(&s), &id).await
     }

@@ -252,9 +252,66 @@ async fn clubs(State(s): St, Extension(c): Extension<ActCtx>) -> Response {
         Err(e) => err(db_err(e)),
     }
 }
-async fn club_create(State(s): St, Extension(c): Extension<ActCtx>, b: Bytes) -> Response { simple_create(&s, &c, "act_club", "aclub", CLUB, &b).await }
-async fn club_update(State(s): St, Extension(c): Extension<ActCtx>, Path(id): Path<String>, b: Bytes) -> Response { simple_update(&s, &c, "act_club", &id, CLUB, &b).await }
-async fn club_delete(State(s): St, Extension(c): Extension<ActCtx>, Path(id): Path<String>) -> Response { soft_delete(&s, &c, "act_club", &id).await }
+/// Ceny kroužku se zapisují ve stejném tvaru, v jakém je vrací `club_view`: `{ term, year, term_two, year_two }`
+/// v Kč → úložiště `{"1": {term, year}, "2": {term, year}}` v haléřích. Úložný tvar projde beze změny.
+fn club_body(b: &Bytes) -> Result<Bytes, ApiError> {
+    let mut o = body_obj(b)?;
+    if let Some(p) = o.get("prices").filter(|p| p.is_object() && p.get("1").is_none() && p.get("2").is_none()).cloned() {
+        let minor = |k: &str| -> Result<Value, ApiError> {
+            match p.get(k) {
+                None | Some(Value::Null) => Ok(Value::Null),
+                Some(Value::String(x)) if x.trim().is_empty() => Ok(Value::Null),
+                Some(v) => {
+                    let n = v.as_f64().or_else(|| v.as_str().and_then(|x| x.trim().replace(',', ".").replace(' ', "").parse().ok()))
+                        .filter(|n: &f64| *n >= 0.0)
+                        .ok_or_else(|| ApiError::Invalid(format!("Cena „{k}“ musí být číslo v Kč.")))?;
+                    Ok(json!((n * 100.0).round() as i64))
+                }
+            }
+        };
+        o.insert("prices".into(), json!({
+            "1": { "term": minor("term")?, "year": minor("year")? },
+            "2": { "term": minor("term_two")?, "year": minor("year_two")? },
+        }));
+    }
+    Ok(Bytes::from(serde_json::to_vec(&Value::Object(o)).unwrap_or_default()))
+}
+async fn club_create(State(s): St, Extension(c): Extension<ActCtx>, b: Bytes) -> Response {
+    if let Err(e) = c.require_manager() { return err(e) }
+    let r: Result<Value, ApiError> = async {
+        let mut f = pick(&body_obj(&club_body(&b)?)?, CLUB)?;
+        let id = ids::entity_id("aclub");
+        f.insert("id".into(), Value::String(id.clone()));
+        let v = insert_row(super::act_db(&s), "act_club", &f).await?;
+        audit(super::act_db(&s), &c, "create", "act_club", &id, Value::Object(f)).await;
+        Ok(club_view(v))
+    }
+    .await;
+    match r { Ok(v) => ok(v), Err(e) => err(e) }
+}
+async fn club_update(State(s): St, Extension(c): Extension<ActCtx>, Path(id): Path<String>, b: Bytes) -> Response {
+    if let Err(e) = c.require_manager() { return err(e) }
+    let r: Result<Value, ApiError> = async {
+        let f = pick(&body_obj(&club_body(&b)?)?, CLUB)?;
+        let v = update_row(super::act_db(&s), "act_club", &id, &f).await?.ok_or_else(|| ApiError::NotFound(format!("Kroužek {id} nenalezen.")))?;
+        audit(super::act_db(&s), &c, "update", "act_club", &id, Value::Object(f)).await;
+        Ok(club_view(v))
+    }
+    .await;
+    match r { Ok(v) => ok(v), Err(e) => err(e) }
+}
+/// Smazat jde jen prázdný kroužek (bez skupin) a skupinu bez přihlášek; jinak 409 s českou větou.
+async fn delete_guard(s: &AppState, sql: &str, id: &str, msg: &str) -> Option<Response> {
+    match sqlx::query_scalar::<_, bool>(sql).bind(id).fetch_one(super::act_db(s)).await {
+        Ok(true) => Some(err(ApiError::Json(axum::http::StatusCode::CONFLICT, json!({ "type": "conflict", "message": msg })))),
+        Ok(false) => None,
+        Err(e) => Some(err(db_err(e))),
+    }
+}
+async fn club_delete(State(s): St, Extension(c): Extension<ActCtx>, Path(id): Path<String>) -> Response {
+    if let Some(r) = delete_guard(&s, "select exists(select 1 from act_group where club_id = $1 and deleted_at is null)", &id, "Kroužek má skupiny — nejdřív smažte je.").await { return r }
+    soft_delete(&s, &c, "act_club", &id).await
+}
 
 // ── skupiny ──────────────────────────────────────────────────────────────────
 
@@ -270,7 +327,8 @@ select g.*, c.title as club,
       'from', to_char(sl.starts_time, 'HH24:MI'), 'to', to_char(sl.ends_time, 'HH24:MI'),
       'taken', (select count(*) from act_registration r where r.group_id = g.id and r.state = 'confirmed' and r.deleted_at is null and sl.id = any(r.slot_ids)),
       'free', case when g.capacity is null then null else greatest(0, g.capacity - (select count(*) from act_registration r where r.group_id = g.id and r.state = 'confirmed' and r.deleted_at is null and sl.id = any(r.slot_ids))) end
-    ) order by sl.weekday, sl.starts_time) from act_group_slot sl where sl.group_id = g.id), '[]') as slots,
+    ) order by sl.weekday, sl.starts_time) from act_group_slot sl where sl.group_id = g.id and (sl.valid_to is null or sl.valid_to >= current_date)
+          and (sl.valid_from is null or sl.valid_to is null or sl.valid_to >= sl.valid_from)), '[]') as slots,
   coalesce((select json_agg(json_build_object('id', st.id, 'name', st.name, 'role', gs.role) order by gs.role, st.name)
     from act_group_staff gs join act_staff st on st.id = gs.staff_id where gs.group_id = g.id), '[]') as staff,
   (select count(*) from act_registration r where r.group_id = g.id and r.state = 'confirmed' and r.deleted_at is null) as taken,
@@ -341,7 +399,8 @@ async fn group_detail(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id):
 async fn save_slots_staff(db: &sqlx::PgPool, group_id: &str, b: &Obj) -> Result<(), ApiError> {
     if let Some(Value::Array(slots)) = b.get("slots") {
         let keep: Vec<String> = slots.iter().filter_map(|s| s.get("id").and_then(Value::as_str).map(String::from)).collect();
-        sqlx::query("delete from act_group_slot sl where sl.group_id = $1 and not (sl.id = any($2))
+        sqlx::query("delete from act_group_slot sl where sl.group_id = $1 and not (sl.id = any($2)) and (sl.valid_to is null or sl.valid_to >= current_date)
+                       and not exists(select 1 from act_registration r where sl.id = any(r.slot_ids))
                        and not exists(select 1 from act_session se where se.slot_id = sl.id and se.state <> 'scheduled')")
             .bind(group_id).bind(&keep).execute(db).await.map_err(db_err)?;
         for sl in slots {
@@ -354,8 +413,8 @@ async fn save_slots_staff(db: &sqlx::PgPool, group_id: &str, b: &Obj) -> Result<
                         .bind(sid).bind(wd as i16).bind(from).bind(to).bind(group_id).execute(db).await.map_err(db_err)?;
                 }
                 None => {
-                    sqlx::query("insert into act_group_slot (id, group_id, weekday, starts_time, ends_time) values ($1, $2, $3, $4::time, $5::time)")
-                        .bind(ids::entity_id("aslot")).bind(group_id).bind(wd as i16).bind(from).bind(to).execute(db).await.map_err(db_err)?;
+                    sqlx::query("insert into act_group_slot (id, group_id, weekday, starts_time, ends_time, series_id) values ($1, $2, $3, $4::time, $5::time, $6)")
+                        .bind(ids::entity_id("aslot")).bind(group_id).bind(wd as i16).bind(from).bind(to).bind(ids::entity_id("aser")).execute(db).await.map_err(db_err)?;
                 }
             }
         }
@@ -386,6 +445,9 @@ async fn group_create(State(s): St, Extension(ctx): Extension<ActCtx>, body: Byt
         f.insert("id".into(), Value::String(id.clone()));
         insert_row(super::act_db(&s), "act_group", &f).await?;
         save_slots_staff(super::act_db(&s), &id, &b).await?;
+        // Studio posílá jen krátké místo; plný název místa (web, PDF) se doplní z něj, když chybí.
+        sqlx::query("update act_group set venue_name = venue_short where id = $1 and coalesce(venue_name, '') = '' and coalesce(venue_short, '') <> ''")
+            .bind(&id).execute(super::act_db(&s)).await.map_err(db_err)?;
         super::sessions::generate_for_group(super::act_db(&s), &id).await?;
         audit(super::act_db(&s), &ctx, "create", "act_group", &id, Value::Object(b)).await;
         group_row(super::act_db(&s), &id).await?.ok_or_else(|| ApiError::NotFound(id))
@@ -406,6 +468,9 @@ async fn group_update(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id):
         }
         update_row(super::act_db(&s), "act_group", &id, &f).await?.ok_or_else(|| ApiError::NotFound(format!("Skupina {id} nenalezena.")))?;
         save_slots_staff(super::act_db(&s), &id, &b).await?;
+        // Studio posílá jen krátké místo; plný název místa (web, PDF) se doplní z něj, když chybí.
+        sqlx::query("update act_group set venue_name = venue_short where id = $1 and coalesce(venue_name, '') = '' and coalesce(venue_short, '') <> ''")
+            .bind(&id).execute(super::act_db(&s)).await.map_err(db_err)?;
         if b.contains_key("slots") || b.contains_key("checklist") {
             super::sessions::generate_for_group(super::act_db(&s), &id).await?;
         }
@@ -416,7 +481,22 @@ async fn group_update(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id):
     match r { Ok(v) => ok(v), Err(e) => err(e) }
 }
 
-async fn group_delete(State(s): St, Extension(c): Extension<ActCtx>, Path(id): Path<String>) -> Response { soft_delete(&s, &c, "act_group", &id).await }
+async fn group_delete(State(s): St, Extension(c): Extension<ActCtx>, Path(id): Path<String>) -> Response {
+    if let Some(r) = delete_guard(&s, "select exists(select 1 from act_registration where group_id = $1 and deleted_at is null and state in ('submitted','confirmed','waitlist','prereg','cancel_requested'))", &id, "Ve skupině jsou přihlášené děti — skupinu archivujte, nebo nejdřív zrušte přihlášky.").await { return r }
+    if let Err(e) = c.require_manager() { return err(e) }
+    // Prázdná skupina: budoucí tréninky bez docházky zmizí a řady skončí (odehrané zůstanou v historii).
+    let db = super::act_db(&s);
+    let cleanup = async {
+        sqlx::query("delete from act_session se where se.group_id = $1 and se.on_date >= current_date and se.closed_at is null
+                       and not exists (select 1 from act_attendance a where a.session_id = se.id)")
+            .bind(&id).execute(db).await?;
+        sqlx::query("update act_group_slot set valid_to = current_date - 1, updated_at = now() where group_id = $1 and (valid_to is null or valid_to >= current_date)")
+            .bind(&id).execute(db).await?;
+        Ok::<_, sqlx::Error>(())
+    };
+    if let Err(e) = cleanup.await { return err(db_err(e)) }
+    soft_delete(&s, &c, "act_group", &id).await
+}
 
 // ── přehled ──────────────────────────────────────────────────────────────────
 

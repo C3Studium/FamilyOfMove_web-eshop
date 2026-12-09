@@ -17,6 +17,7 @@ pub mod money;
 pub mod notify;
 pub mod payments;
 pub mod registrations;
+pub mod series;
 pub mod sessions;
 pub mod store;
 pub mod trials;
@@ -115,6 +116,7 @@ pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
     }
     let admin = admin::routes(Router::new())
         .merge(sessions::routes(Router::new()))
+        .merge(series::routes(Router::new()))
         .merge(registrations::routes(Router::new()))
         .merge(money::routes(Router::new()))
         .merge(docs::routes(Router::new()))

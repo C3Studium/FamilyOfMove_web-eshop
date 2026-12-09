@@ -265,7 +265,7 @@ pub async fn guests(db: &PgPool, session_id: &str) -> Result<Vec<Value>, ApiErro
                 "name": r.get::<String, _>("child_name"),
                 "age": born.and_then(|b| today().years_since(b)),
                 "status": match r.get::<String, _>("state").as_str() { "attended" => json!("present"), "no_show" => json!("absent"), _ => Value::Null },
-                "excused_by_parent": false, "unpaid": false, "health_flag": false, "health": null,
+                "parent_excuse": null, "excused_by_parent": false, "unpaid": false, "health_flag": false, "health": null,
                 "contacts": [{ "name": r.get::<String, _>("parent_name"), "rel": "rodič", "tel": r.get::<String, _>("phone") }],
                 "consents": { "photo": false, "alone": false },
                 "role": "guest", "trial": true,

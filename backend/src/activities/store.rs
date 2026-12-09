@@ -47,6 +47,7 @@ pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
         .route("/store/activities/documents/{id}", get(document))
         .route("/store/activities/insurance-requests", post(insurance_request).route_layer(writes()))
         .route("/store/activities/notifications", put(notifications).route_layer(writes()))
+        .route_layer(middleware::from_fn_with_state(state.clone(), super::series::child_guard))
         .route_layer(auth());
     Router::new()
         .route("/store/activities/offer", get(offer))
@@ -54,7 +55,8 @@ pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
         .route("/store/activities/insurers", get(insurers))
         .merge(super::trials::store_routes(Router::new()))
         .merge(private)
-        .merge(super::extras::store_routes(Router::new()).route_layer(auth()))
+        .merge(super::extras::store_routes(Router::new()).route_layer(middleware::from_fn_with_state(state.clone(), super::series::child_guard)).route_layer(auth()))
+        .merge(super::series::store_routes(Router::new()).route_layer(middleware::from_fn_with_state(state.clone(), super::series::child_guard)).route_layer(auth()))
         .route_layer(middleware::from_fn_with_state(state, keys::require_publishable_key))
 }
 
@@ -102,7 +104,7 @@ async fn offer_groups(db: &PgPool, only: Option<&str>, section: &str) -> Result<
                 c.terms_version, s.code as season_code,
                 coalesce((select json_agg(json_build_object('id', sl.id, 'weekday', sl.weekday, 'from', to_char(sl.starts_time, 'HH24:MI'), 'to', to_char(sl.ends_time, 'HH24:MI'),
                     'taken', (select count(*) from act_registration r where r.group_id = g.id and r.state = 'confirmed' and r.deleted_at is null and sl.id = any(r.slot_ids)))
-                    order by sl.weekday, sl.starts_time) from act_group_slot sl where sl.group_id = g.id), '[]') as slots,
+                    order by sl.weekday, sl.starts_time) from act_group_slot sl where sl.group_id = g.id and (sl.valid_to is null or sl.valid_to >= current_date)), '[]') as slots,
                 (select st.name from act_group_staff gs join act_staff st on st.id = gs.staff_id where gs.group_id = g.id order by gs.role, st.name limit 1) as coach
            from act_group g join act_club c on c.id = g.club_id join act_season s on s.id = g.season_id
           where g.deleted_at is null and g.public and g.state = 'open' and s.current",
@@ -299,7 +301,7 @@ async fn kid_json(db: &PgPool, child: &Value, idx: usize) -> Result<Value, ApiEr
     let (mut slots, mut since, mut attendance) = (Vec::new(), Value::Null, Vec::new());
     if let Some(c) = &club {
         let ids: Vec<String> = c["slot_ids"].as_array().cloned().unwrap_or_default().iter().map(s).collect();
-        slots = json_query(db, "select weekday % 7 as d, to_char(starts_time, 'HH24:MI') as \"from\", to_char(ends_time, 'HH24:MI') as \"to\" from act_group_slot where id = any(string_to_array($1, ',')) order by weekday",
+        slots = json_query(db, "select weekday % 7 as d, to_char(starts_time, 'HH24:MI') as \"from\", to_char(ends_time, 'HH24:MI') as \"to\" from act_group_slot where id = any(string_to_array($1, ',')) and (valid_to is null or valid_to >= current_date) order by weekday",
             &[ids.join(",")]).await?;
         if let Some(d) = c["confirmed_at"].as_str().and_then(|x| NaiveDate::parse_from_str(&x[..10], "%Y-%m-%d").ok()) {
             since = json!(format!("{} {}", MONTHS[d.month0() as usize].to_lowercase(), d.year()));
@@ -437,7 +439,7 @@ async fn account_json(st: &AppState, customer: &str) -> Result<Value, ApiError> 
     let excused: Vec<Value> = json_query(
         db,
         "select a.child_id || '-' || se.on_date::text as k from act_attendance a join act_session se on se.id = a.session_id join act_child ch on ch.id = a.child_id
-          where ch.customer_id = $1 and a.status = 'excused' and a.source = 'parent' and se.on_date >= current_date - 60",
+          where ch.customer_id = $1 and a.parent_excuse is not null and se.on_date >= current_date - 60",
         &[customer.to_string()],
     )
     .await?
@@ -465,7 +467,12 @@ async fn account_json(st: &AppState, customer: &str) -> Result<Value, ApiError> 
 }
 
 async fn account(State(st): St, Extension(a): Extension<AuthContext>) -> Response {
-    match account_json(&st, &me(&a)).await { Ok(v) => Json(v).into_response(), Err(e) => err(e) }
+    // Vlastní účet staršího dítěte (9. 12. 2026): účet rodiče zúžený na to dítě.
+    let actor = me(&a);
+    match super::series::child_view(&st, &actor).await {
+        Some((parent, child)) => match account_json(&st, &parent).await { Ok(v) => Json(super::series::restrict_to_child(v, &child)).into_response(), Err(e) => err(e) },
+        None => match account_json(&st, &actor).await { Ok(v) => Json(v).into_response(), Err(e) => err(e) },
+    }
 }
 
 // ── děti ─────────────────────────────────────────────────────────────────────
@@ -603,7 +610,7 @@ async fn child_delete(State(st): St, Extension(a): Extension<AuthContext>, Path(
 
 // ── přihlášky ────────────────────────────────────────────────────────────────
 
-async fn reg_number(db: &PgPool, series: &str, year: i32) -> Result<String, ApiError> {
+pub(crate) async fn reg_number(db: &PgPool, series: &str, year: i32) -> Result<String, ApiError> {
     let n = next_number(db, series, year).await?;
     Ok(format!("{series}-{year}-{n:04}"))
 }
@@ -663,7 +670,7 @@ async fn register(State(st): St, Extension(a): Extension<AuthContext>, body: Byt
                 if g.get::<String, _>("state") != "open" || !g.get::<bool, _>("public") || !g.get::<bool, _>("registration_open") {
                     return Err(conflict("Do skupiny se teď přihlásit nedá."));
                 }
-                let all_slots: Vec<String> = sqlx::query_scalar("select id from act_group_slot where group_id = $1").bind(&gid).fetch_all(&mut *tx).await.map_err(db_err)?;
+                let all_slots: Vec<String> = sqlx::query_scalar("select id from act_group_slot where group_id = $1 and (valid_to is null or valid_to >= current_date)").bind(&gid).fetch_all(&mut *tx).await.map_err(db_err)?;
                 let mut slot_ids: Vec<String> = b.get("slot_ids").and_then(Value::as_array).map(|x| x.iter().map(s).collect()).unwrap_or_default();
                 if slot_ids.is_empty() { slot_ids = all_slots.clone(); }
                 if slot_ids.iter().any(|x| !all_slots.contains(x)) {
@@ -789,7 +796,7 @@ async fn excused_list(db: &PgPool, customer: &str) -> Result<Vec<Value>, ApiErro
     Ok(json_query(
         db,
         "select a.child_id || '-' || se.on_date::text as k from act_attendance a join act_session se on se.id = a.session_id join act_child ch on ch.id = a.child_id
-          where ch.customer_id = $1 and a.status = 'excused' and a.source = 'parent' and se.on_date >= current_date - 60 order by se.on_date",
+          where ch.customer_id = $1 and a.parent_excuse is not null and se.on_date >= current_date - 60 order by se.on_date",
         &[customer.to_string()],
     )
     .await?
@@ -817,6 +824,7 @@ async fn excuse(State(st): St, Extension(a): Extension<AuthContext>, body: Bytes
         let cust = me(&a);
         let b = body_obj(&body)?;
         let child = b.get("child_id").and_then(Value::as_str).ok_or_else(|| ApiError::Invalid("Chybí dítě.".into()))?.to_string();
+        let cust = super::series::parent_for(db, &cust, &child).await;
         own_child(db, &cust, &child).await?;
         let date = b.get("date").and_then(Value::as_str).and_then(|d| NaiveDate::parse_from_str(&d[..d.len().min(10)], "%Y-%m-%d").ok()).ok_or_else(|| ApiError::Invalid("Datum ve tvaru RRRR-MM-DD.".into()))?;
         let ss = sessions_for(db, &child, date).await?;
@@ -828,9 +836,16 @@ async fn excuse(State(st): St, Extension(a): Extension<AuthContext>, body: Bytes
         }
         for (sid, _) in ss.iter().filter(|x| x.1) {
             sqlx::query(
-                "insert into act_attendance (session_id, child_id, status, source, recorded_by) values ($1, $2, 'excused', 'parent', $3)
-                 on conflict (session_id, child_id) do update set status = 'excused', source = 'parent', recorded_by = excluded.recorded_by, recorded_at = now()
-                 where act_attendance.source = 'parent'",
+                // Omluva rodiče žije v parent_excuse; značku trenéra (pokud už je) nepřepíše.
+                "insert into act_attendance (session_id, child_id, status, source, recorded_by, parent_excuse, parent_excused_at)
+                 select $1, $2, 'excused', 'parent', $3,
+                        case when (se.on_date + se.starts_time) - (coalesce((select makeup_hours_before from act_settings where id = 'fom'), 2) * interval '1 hour')
+                                  > (now() at time zone 'Europe/Prague') then 'excused' else 'excused_late' end, now()
+                   from act_session se where se.id = $1
+                 on conflict (session_id, child_id) do update set
+                        parent_excuse = excluded.parent_excuse, parent_excused_at = now(),
+                        status = case when act_attendance.source = 'parent' then 'excused' else act_attendance.status end,
+                        recorded_by = case when act_attendance.source = 'parent' then excluded.recorded_by else act_attendance.recorded_by end",
             )
             .bind(sid).bind(&child).bind(format!("customer:{cust}")).execute(db).await.map_err(db_err)?;
             super::extras::credit_on_excuse(db, &cust, &child, sid).await?;
@@ -844,12 +859,14 @@ async fn excuse(State(st): St, Extension(a): Extension<AuthContext>, body: Bytes
 async fn excuse_delete(State(st): St, Extension(a): Extension<AuthContext>, Path((child, date)): Path<(String, String)>) -> Response {
     let r: Result<Value, ApiError> = async {
         let db = super::act_db(&st);
-        let cust = me(&a);
+        let cust = super::series::parent_for(db, &me(&a), &child).await;
         own_child(db, &cust, &child).await?;
         let date = NaiveDate::parse_from_str(&date, "%Y-%m-%d").map_err(|_| ApiError::Invalid("Datum ve tvaru RRRR-MM-DD.".into()))?;
         for (sid, upcoming) in sessions_for(db, &child, date).await? {
             if upcoming {
                 sqlx::query("delete from act_attendance where session_id = $1 and child_id = $2 and source = 'parent'").bind(&sid).bind(&child).execute(db).await.map_err(db_err)?;
+                // Trenér už dítě označil: jeho značka zůstává, zmizí jen omluva.
+                sqlx::query("update act_attendance set parent_excuse = null, parent_excused_at = null where session_id = $1 and child_id = $2").bind(&sid).bind(&child).execute(db).await.map_err(db_err)?;
                 super::extras::revoke_on_unexcuse(db, &child, &sid).await?;
             }
         }

@@ -317,10 +317,18 @@ mod tests {
 /// startu `user` + emailpass identitu s `app_metadata.user_id`, když pro ten e-mail ještě není.
 /// Studio se hlásí tokenem (`STUDIO_SHARED_SECRET`, sub = e-mail), heslo je náhodné a nikde se
 /// nepoužívá. Existujícího správce nechá být. Vrací `true`, když někoho založil.
+/// Víc správců (majitel klienta, vývojář) = e-maily oddělené čárkou.
 pub async fn ensure_bootstrap_admin(pool: &PgPool) -> ApiResult<bool> {
-    let Some(email) = std::env::var("ADMIN_BOOTSTRAP_EMAIL").ok().map(|e| e.trim().to_lowercase()).filter(|e| e.contains('@')) else {
-        return Ok(false);
-    };
+    let list = std::env::var("ADMIN_BOOTSTRAP_EMAIL").unwrap_or_default();
+    let mut any = false;
+    for email in list.split(',').map(|e| e.trim().to_lowercase()).filter(|e| e.contains('@')) {
+        any |= ensure_admin_email(pool, &email).await?;
+    }
+    Ok(any)
+}
+
+async fn ensure_admin_email(pool: &PgPool, email: &str) -> ApiResult<bool> {
+    let email = email.to_string();
     if find(pool, &email, "emailpass").await?.is_some() {
         return Ok(false);
     }
