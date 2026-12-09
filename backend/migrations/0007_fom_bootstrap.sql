@@ -153,3 +153,27 @@ INSERT INTO "tax_region" ("id", "provider_id", "country_code", "province_code", 
 -- notification_provider: 2
 INSERT INTO "notification_provider" ("id", "handle", "name", "is_enabled", "channels", "created_at", "updated_at", "deleted_at") VALUES ('local', 'local', 'local', true, ARRAY['feed']::text[], '2026-12-05T01:03:56.730Z', '2026-12-05T01:03:56.730Z', NULL) ON CONFLICT DO NOTHING;
 INSERT INTO "notification_provider" ("id", "handle", "name", "is_enabled", "channels", "created_at", "updated_at", "deleted_at") VALUES ('resend', 'resend', 'resend', true, ARRAY['email']::text[], '2026-12-07T21:08:40.553Z', '2026-12-07T21:08:40.553Z', NULL) ON CONFLICT DO NOTHING;
+
+-- E-shop FOM: prodávající je Radek Keclík (OSVČ), NE spolek. Aktivity mají vlastní údaje
+-- (act_settings: Family of move, z.s., IČO 06262112) — přijdou importem fom-web-setup.json.
+-- Zdroj: eshop.familyofmove.cz/obchodni-podminky + /kontakt (9. 12. 2026). Měnit ve Studiu → Právní údaje.
+UPDATE "store" SET "name" = 'Family of move — e-shop' WHERE "id" = 'store_01M91VPT45SA0AG032RQ86AB9Y' AND "name" = 'Demo Shop';
+UPDATE "store" SET "metadata" = jsonb_set(
+  coalesce("metadata", '{}'::jsonb),
+  '{merchant_settings}',
+  coalesce("metadata"->'merchant_settings', '{}'::jsonb) || jsonb_build_object(
+    'legal_facts', coalesce("metadata"->'merchant_settings'->'legal_facts', '{}'::jsonb) || '{
+      "seller.name": "Radek Keclík",
+      "seller.address": "Mírové náměstí 1396, 397 01 Písek",
+      "seller.ico": "04495233",
+      "seller.register": "Podnikatel zapsaný v živnostenském rejstříku, Městský úřad Písek",
+      "seller.email": "eshop@familyofmove.cz",
+      "seller.phone": "+420 728 181 288",
+      "seller.web": "familyofmove.cz",
+      "seller.webUrl": "https://familyofmove.cz",
+      "bank.account": "2601260173/2010"
+    }'::jsonb,
+    'legal_facts_updated_at', to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+  )
+) WHERE "id" = 'store_01M91VPT45SA0AG032RQ86AB9Y'
+  AND coalesce("metadata"->'merchant_settings'->'legal_facts'->>'seller.ico', '') = '';
