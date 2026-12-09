@@ -1,7 +1,14 @@
 import "server-only"
 
+import { draftMode } from "next/headers"
+import { readerFor, stringValue } from "@c3studium/valecms/server/site"
+
 /**
- * Aktuality (blog) — ZATÍM ZKUŠEBNÍ DATA V KÓDU.
+ * Aktuality (blog) — články ze Studia (typ `aktualita`, 10. 12. 2026: přenesené
+ * z familyofmove.cz). Dokud ve Studiu není jediný článek, platí ukázky níž
+ * (`POSTS`, prototyp 03-blog-clanek).
+ *
+ * Původní poznámka k ukázkám:
  *
  * Blog ještě nemá zdroj (Studio ani backend). Stránky `/aktuality`
  * a `/aktuality/<slug>` čtou jen přes funkce níž — `listNews`, `getNews`,
@@ -615,6 +622,114 @@ const POSTS: NewsPost[] = [
 
 /* --------------------------------------------------------------- čtení -- */
 
+type CmsRow = Record<string, unknown>
+type CmsImage = { url?: unknown; alt?: unknown }
+type DocReader = (options: { type: string; sort?: { field: string; direction: "asc" | "desc" }; perPage?: number }) => Promise<CmsRow[]>
+
+const FALLBACK_COVER = { url: `${A}training.jpg`, alt: "Parkourový trénink" }
+
+const entity = (s: string) =>
+  s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#8211;|&ndash;/g, "–").replace(/&#8222;|&#8220;|&quot;/g, '"').replace(/&#8230;/g, "…")
+
+const textOf = (html: string) => entity(html.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()
+
+/** Bohatý text ze Studia jen s povolenými značkami (`<b>`, `<i>`, `<a href>`). */
+const inline = (html: string) =>
+  entity(
+    html
+      .replace(/<(\/?)strong\b[^>]*>/gi, "<$1b>")
+      .replace(/<(\/?)em\b[^>]*>/gi, "<$1i>")
+      .replace(/<a\b[^>]*href="([^"]+)"[^>]*>/gi, (_m, href: string) => (/^(https:\/\/|\/|mailto:|tel:)/.test(href) ? `<a href="${href.replace(/"/g, "&quot;")}">` : "<a>"))
+      .replace(/<(?!\/?(?:b|i|a)\b)[^>]+>/gi, " ")
+  )
+    .replace(/\s+/g, " ")
+    .trim()
+
+const anchor = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "oddil"
+
+/** HTML článku → bloky stránky (odstavce, mezititulky, seznamy, citáty). První odstavec = úvod. */
+function htmlToBlocks(html: string): NewsBlock[] {
+  const blocks: NewsBlock[] = []
+  const re = /<(h[1-6]|p|ul|ol|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/gi
+  let m: RegExpExecArray | null
+  let found = false
+  while ((m = re.exec(html))) {
+    found = true
+    const tag = m[1].toLowerCase()
+    const inner = m[2]
+    if (tag.startsWith("h")) {
+      const text = textOf(inner)
+      if (text) blocks.push({ type: "heading", id: anchor(text), text })
+    } else if (tag === "ul" || tag === "ol") {
+      const items = Array.from(inner.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi), (li) => ({ text: inline(li[1]) })).filter((i) => i.text)
+      if (items.length) blocks.push({ type: "list", style: "bullet", items })
+    } else if (tag === "blockquote") {
+      const text = textOf(inner)
+      if (text) blocks.push({ type: "quote", text })
+    } else {
+      const h = inline(inner)
+      if (textOf(h)) blocks.push({ type: blocks.some((b) => b.type === "lede") ? "paragraph" : "lede", html: h })
+    }
+  }
+  if (!found) {
+    for (const part of html.split(/<br\s*\/?>\s*<br\s*\/?>|\n\s*\n/)) {
+      const h = inline(part)
+      if (textOf(h)) blocks.push({ type: blocks.length ? "paragraph" : "lede", html: h })
+    }
+  }
+  return blocks
+}
+
+const imageOf = (v: unknown, fallbackAlt: string): NewsImage | null => {
+  const img = v as CmsImage | null
+  const url = img && typeof img.url === "string" ? img.url : ""
+  return url ? { url, alt: stringValue(img?.alt).trim() || fallbackAlt } : null
+}
+
+const slugOf = (v: unknown) => (v && typeof v === "object" ? stringValue((v as { current?: unknown }).current) : stringValue(v)).trim()
+
+function toPost(d: CmsRow): NewsPost | null {
+  const slug = slugOf(d.slug)
+  const title = stringValue(d.title).trim()
+  if (!slug || !title) return null
+  const bodyHtml = stringValue(d.body)
+  const body = htmlToBlocks(bodyHtml)
+  const photos = (Array.isArray(d.fotky) ? d.fotky : []).map((f) => imageOf(f, title)).filter((x): x is NewsImage => !!x)
+  for (let i = 0; i < photos.length; i += 2) body.push({ type: "image", images: photos.slice(i, i + 2), wide: photos.length === 1 })
+  const words = textOf(bodyHtml).split(" ").filter(Boolean).length
+  const perex = stringValue(d.perex).trim() || textOf(bodyHtml).slice(0, 180)
+  const cat = (NEWS_CATEGORIES as Record<string, NewsCategory>)[stringValue(d.rubrika)] ?? NEWS_CATEGORIES.krouzky
+  const tags = (Array.isArray(d.stitky) ? d.stitky : []).map((x) => stringValue(x).trim()).filter(Boolean)
+  return {
+    slug,
+    title,
+    perex,
+    category: cat,
+    tags: tags.length ? tags : undefined,
+    date: stringValue(d.datum) || new Date(0).toISOString(),
+    readMinutes: Math.max(1, Math.round(words / 200)),
+    author: { name: stringValue(d.autor).trim() || "Family of Move", role: "Family of Move" },
+    cover: imageOf(d.cover, title) ?? FALLBACK_COVER,
+    body,
+  }
+}
+
+/** Články ze Studia; prázdné Studio (nebo výpadek) = ukázky z prototypu. */
+async function allPosts(): Promise<NewsPost[]> {
+  // `draftMode()` mimo try/catch — v Next je to dynamické API, ne chyba.
+  const preview = (await draftMode()).isEnabled
+  try {
+    const read = readerFor({ draft: preview }) as DocReader
+    const rows = await read({ type: "aktualita", sort: { field: "data.datum", direction: "desc" }, perPage: 500 })
+    const posts = rows.map(toPost).filter((p): p is NewsPost => !!p)
+    if (posts.length) return posts
+  } catch {
+    /* výpadek CMS: ukázky */
+  }
+  return POSTS
+}
+
 const byDateDesc = (a: NewsPost, b: NewsPost) => Date.parse(b.date) - Date.parse(a.date)
 
 /** Štítek do adresy (`?stitek=`): malými písmeny, mezery jako pomlčky. */
@@ -637,7 +752,7 @@ export async function listNews({
   limit?: number
   offset?: number
 } = {}): Promise<{ posts: NewsPost[]; count: number }> {
-  let all = [...POSTS].sort(byDateDesc)
+  let all = [...(await allPosts())].sort(byDateDesc)
   if (category) all = all.filter((p) => p.category.slug === category)
   if (tag) all = all.filter((p) => p.tags?.some((t) => tagSlug(t) === tag))
   const start = Math.max(0, offset)
@@ -647,12 +762,12 @@ export async function listNews({
 
 /** Jeden článek podle slugu, nebo `null`. */
 export async function getNews(slug: string): Promise<NewsPost | null> {
-  return POSTS.find((p) => p.slug === slug) ?? null
+  return (await allPosts()).find((p) => p.slug === slug) ?? null
 }
 
 /** Kategorie, které mají aspoň jeden článek (pro filtr), v pořadí `NEWS_CATEGORIES`. */
 export async function listNewsCategories(): Promise<NewsCategory[]> {
-  const used = new Set(POSTS.map((p) => p.category.slug))
+  const used = new Set((await allPosts()).map((p) => p.category.slug))
   return Object.values(NEWS_CATEGORIES).filter((c) => used.has(c.slug))
 }
 
@@ -661,8 +776,9 @@ export async function listNewsCategories(): Promise<NewsCategory[]> {
  * nejnovější ostatní. Nikdy nevrátí článek sám sebe.
  */
 export async function relatedNews(slug: string, n = 3): Promise<NewsPost[]> {
-  const post = POSTS.find((p) => p.slug === slug)
-  const others = POSTS.filter((p) => p.slug !== slug).sort(byDateDesc)
+  const all = await allPosts()
+  const post = all.find((p) => p.slug === slug)
+  const others = all.filter((p) => p.slug !== slug).sort(byDateDesc)
   if (!post) return others.slice(0, n)
   const tags = new Set((post.tags ?? []).map(tagSlug))
   const score = (p: NewsPost) =>

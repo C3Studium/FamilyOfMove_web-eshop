@@ -897,9 +897,75 @@ const certifikat = defineType({
     },
 })
 
+
+/*
+ * Aktuality (10. 12. 2026) — články z familyofmove.cz a nové. Web je čte
+ * v `@lib/data/news` (typ `aktualita`); bez jediného článku ve Studiu
+ * ukáže web ukázky z prototypu.
+ */
+const RUBRIKY_AKTUALIT = [
+    { value: 'krouzky', title: 'Kroužky' },
+    { value: 'tabory', title: 'Tábory' },
+    { value: 'workshopy', title: 'Workshopy' },
+    { value: 'komunita', title: 'Komunita' },
+    { value: 'zavody', title: 'Závody' },
+    { value: 'eshop', title: 'E-shop' },
+    { value: 'tym', title: 'Tým' },
+    { value: 'trenink', title: 'Trénink' },
+]
+
+const aktualita = defineType({
+    name: 'aktualita',
+    title: 'Aktuality',
+    description: 'Jeden článek = jeden dokument. Na webu je výpis na /aktuality, článek na /aktuality/<adresa>.',
+    fields: [
+        defineField({ name: 'title', title: 'Nadpis', type: 'string', validation: (rule) => rule.required().max(200) }),
+        defineField({
+            name: 'slug',
+            title: 'Adresa',
+            type: 'slug',
+            options: { source: 'title' },
+            description: 'Konec adresy článku, např. registrace-na-krouzek-2026-2027.',
+            validation: (rule) => rule.required(),
+        }),
+        defineField({ name: 'datum', title: 'Datum vydání', type: 'datetime', validation: (rule) => rule.required() }),
+        defineField({
+            name: 'perex',
+            title: 'Perex',
+            type: 'text',
+            options: { rows: 3 },
+            description: 'Krátký výtah — karta ve výpisu a popis pro vyhledávače.',
+            validation: (rule) => rule.max(400),
+        }),
+        defineField({
+            name: 'rubrika',
+            title: 'Rubrika',
+            type: 'select',
+            options: { list: RUBRIKY_AKTUALIT },
+            initialValue: 'krouzky',
+            validation: (rule) => rule.required(),
+        }),
+        defineField({ name: 'stitky', title: 'Štítky', type: 'array', of: [{ type: 'string' }] }),
+        defineField({ name: 'autor', title: 'Autor', type: 'string', initialValue: 'Family of Move' }),
+        defineField({ name: 'cover', title: 'Úvodní fotka', type: 'image', validation: (rule) => rule.required() }),
+        defineField({ name: 'body', title: 'Text článku', type: 'richText' }),
+        defineField({
+            name: 'fotky',
+            title: 'Fotky v článku',
+            type: 'array',
+            of: [{ type: 'image' }],
+            description: 'Vykreslí se pod textem článku, po dvou.',
+        }),
+    ],
+    preview: (doc: Record<string, unknown>) => ({
+        title: String(doc?.title || 'Bez nadpisu'),
+        subtitle: typeof doc?.datum === 'string' ? new Date(doc.datum).toLocaleDateString('cs-CZ') : '',
+    }),
+})
+
 /* Ukázkový typ „Článek" ze šablony ValeCMS je pryč (15. 11. 2026) — web ho
    nikde nezobrazoval a ve Studiu žádný článek nebyl. */
-export const types = [siteCopy, review, tlacitko, soubor, pravniDokument, faqKategorie, faqOtazka, certifikat, siteSeo]
+export const types = [siteCopy, review, aktualita, tlacitko, soubor, pravniDokument, faqKategorie, faqOtazka, certifikat, siteSeo]
 
 // Typ, o kterém se píšou recenze (např. 'consultant'), nebo null.
 export const reviewSubjectType = null
