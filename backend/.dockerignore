@@ -1,0 +1,6 @@
+target
+tools
+.env
+.env.*
+!.env.example
+*.log

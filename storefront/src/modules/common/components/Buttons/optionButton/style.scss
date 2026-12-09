@@ -1,0 +1,53 @@
+@use "../../../../../styles/system/_shortcuts.scss" as *;
+.productOptionButton {
+  --pill-h: clamp(2.375rem, 3.7vh, 2.75rem);
+
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-width: 3.625rem;
+  max-width: 100%;
+  height: var(--pill-h);
+  min-height: var(--pill-h);
+  padding: 0 clamp(0.75rem, 1vw, 1.0625rem);
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  cursor: pointer;
+
+  &:focus-visible,
+  &.productOptionButton--active {
+    outline: 2px solid var(--wf-ink);
+  }
+
+  &.productOptionButton--active {
+    background: var(--wf-surface);
+    outline: 2px solid var(--wf-ink);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  .productOptionButton__indicator {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--wf-surface);
+  }
+
+  .productOptionButton__label {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    justify-self: stretch;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+    text-overflow: ellipsis;
+  }
+}
+.productOptionButton--color {
+  min-width: 5.125rem;
+}

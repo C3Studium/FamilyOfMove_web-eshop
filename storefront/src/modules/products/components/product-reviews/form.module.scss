@@ -1,0 +1,265 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.container {
+  width: 100%;
+  min-width: 0;
+  max-width: 42.5rem;
+}
+
+.rail {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: clamp(2.125rem, 5vh, 3.625rem);
+}
+
+.rail i {
+  height: 1px;
+}
+.invitation {
+  display: grid;
+  grid-template-columns: 1fr clamp(4.75rem, 7vw, 7.375rem);
+  gap: clamp(1.375rem, 3vw, 2.875rem);
+  align-items: center;
+}
+
+.invitationCopy {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 0.875rem;
+}
+.invitation h2 {
+  margin: 0;
+}
+
+.invitation h2 em {
+  display: block;
+  margin-top: 0.1875rem;
+}
+
+.invitationCopy > p {
+  max-width: 37ch;
+  margin: clamp(1.125rem, 2.2vh, 1.5rem) 0 0;
+}
+.invitationCopy > p.policy {
+  max-width: 52ch;
+  margin-top: 0.75rem;
+}
+
+.reviewSeal {
+  position: relative;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+
+.reviewSeal::before,
+.reviewSeal::after,
+.reviewSeal i {
+  position: absolute;
+  border: 1px solid var(--wf-line);
+  content: "";
+}
+
+.reviewSeal i:first-child {
+  inset: -7%
+}
+
+.reviewSeal i:nth-child(2) {
+  inset: 34%;
+}
+
+.reviewSeal span,
+.reviewSeal small {
+  position: relative;
+  z-index: 1;
+}
+
+.reviewSeal span {
+  margin-top: -0.5rem;
+}
+
+.reviewSeal small {
+  position: absolute;
+  bottom: 22%;
+}
+
+.authPrompt,
+.memberPrompt,
+.formSection,
+.loadingState {
+  margin-top: clamp(2.375rem, 6vh, 4.25rem);
+  padding-top: clamp(0.875rem, 1.9vh, 1.125rem);
+  border-top: 1px solid var(--wf-line);
+}
+
+.authPrompt > p,
+.memberPrompt > p {
+  max-width: 36ch;
+  margin: 0;
+}
+.authActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: clamp(1.125rem, 2.2vh, 1.5rem);
+  align-items: stretch;
+}
+
+.primaryAction,
+.secondaryAction {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 0 1.375rem;
+  border: 1px solid var(--wf-line);
+}
+
+.primaryAction {
+  background: var(--wf-surface);
+}
+
+.secondaryAction {
+  background: transparent;
+}
+
+.loadingState {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.loadingState i {
+  width: 2.125rem;
+  height: 1px;
+  background: var(--wf-ink);
+}
+
+.formSection,
+.field,
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.formSection {
+  gap: clamp(1rem, 2.2vh, 1.25rem);
+}
+
+.formHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.formHeader button {
+  padding: 0 0 0.1875rem;
+  border: 0;
+  border-bottom: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+  @include touch {
+    position: relative
+  }
+}
+
+.form {
+  gap: clamp(0.875rem, 1.9vh, 1.125rem);
+}
+
+.field {
+  gap: 0.4375rem;
+}
+
+.field input,
+.field textarea {
+  min-height: 3rem;
+  padding-right: 0 !important;
+  padding-left: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--wf-line) !important;
+  background: transparent !important;
+}
+
+.field textarea {
+  min-height: clamp(6rem, 14vh, 7.5rem);
+  resize: vertical;
+}
+
+.starsRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5625rem;
+}
+
+.stars {
+  display: flex;
+  gap: 0.1875rem;
+}
+
+.starBtn {
+  display: grid !important;
+  width: 2.375rem !important;
+  min-width: 2.375rem !important;
+  height: 2.375rem !important;
+  padding: 0 !important;
+  place-items: center !important;
+  background: transparent !important;
+  @include touch {
+    min-width: 2.75rem !important;
+  }
+}
+
+.starBtn svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.ClickButton {
+  display: flex;
+  margin-top: 0.75rem;
+}
+.button {
+  position: relative;
+  width: 12.25rem;
+  height: 3rem;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: wait;
+}
+
+.slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: 200%;
+  flex-direction: column;
+}
+
+.el {
+  display: grid;
+  width: 100%;
+  height: 50%;
+  flex: 0 0 50%;
+  place-items: center;
+  background: var(--wf-surface);
+}
+
+.el:nth-child(2) {
+  background: var(--wf-surface);
+}

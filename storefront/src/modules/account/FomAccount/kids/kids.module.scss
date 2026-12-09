@@ -1,0 +1,346 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../kit" as *;
+
+// Děti (prototyp my-account/components/kids): karty, detail, lístek
+// přidat / upravit.
+
+.kids {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 18px;
+}
+
+.kc {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px;
+  border: 1.5px solid $l3;
+  background: $boxbg;
+  color: $ink;
+  text-decoration: none;
+  transition: border-color 0.3s, transform 0.4s $out;
+
+  > span:first-child {
+    width: 72px !important;
+    height: 84px !important;
+
+    span {
+      font-size: 40px;
+    }
+  }
+
+  h3 {
+    text-transform: uppercase;
+    font: 400 30px/0.95 $fa;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    margin: 10px 0;
+    font-size: 12.5px;
+  }
+
+  dt {
+    color: $mute;
+  }
+
+  dd {
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ball;
+    outline-offset: 3px;
+  }
+
+  @include mid {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 18px;
+
+    > span:first-child {
+      width: 96px !important;
+      height: 112px !important;
+
+      span {
+        font-size: 54px;
+      }
+    }
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: $ink;
+      transform: translateY(-3px) rotate(-0.3deg);
+    }
+  }
+
+  @include reduced-motion {
+    transition: border-color 0.3s;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.age {
+  margin-left: 6px;
+  color: $t2;
+  font: 400 16px $fm;
+  text-transform: none;
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  min-height: 150px;
+  padding: 24px;
+  border: 1.5px dashed $l4;
+  background: none;
+  color: $ink;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s;
+
+  b {
+    font: 400 40px/1 $fa;
+  }
+
+  span {
+    font: 700 9.5px $fb;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: $ink;
+      background: $card;
+    }
+  }
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+
+  button,
+  a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 9px 14px 9px 9px;
+    border: 1.5px solid $l3;
+    background: none;
+    color: $ink;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.25s, background 0.25s;
+    font: 600 13px $fb;
+
+    i {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      background: var(--kc);
+      color: var(--kt);
+      clip-path: var(--chipEdge);
+      font: 400 12px/1 $fa;
+      font-style: normal;
+    }
+
+    &[aria-current="page"] {
+      border-color: $ink;
+      background: $card;
+      box-shadow: 4px 4px 0 $acid;
+    }
+  }
+
+  button {
+    padding-left: 14px;
+  }
+}
+
+.big {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px 22px;
+  margin-bottom: 22px;
+
+  h2 {
+    text-transform: uppercase;
+    font: 400 clamp(44px, 4.6vw, 80px) / 0.86 $fa;
+  }
+
+  p {
+    margin-top: 8px;
+    color: $t2;
+    font-size: 13.5px;
+  }
+
+  .mk {
+    margin-top: 6px;
+    color: $ink;
+    font-size: 20px;
+  }
+
+  @include mid {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.det {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+
+  > div {
+    padding-bottom: clamp(26px, 3vw, 40px);
+  }
+
+  @include wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.full {
+  grid-column: 1 / -1;
+  padding-top: clamp(26px, 3vw, 40px);
+  border-top: 1px solid $l2;
+}
+
+.ok {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 28px;
+
+  @include wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.acts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+
+  > :last-child {
+    margin-left: auto;
+  }
+}
+
+.contact {
+  display: block;
+
+  & + & {
+    margin-top: 6px;
+  }
+
+  small {
+    display: inline;
+  }
+}
+
+// ── lístek přidat / upravit (portál do <body>) ──
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  justify-items: end;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s 0.6s;
+}
+
+.sheetOn {
+  pointer-events: auto;
+  visibility: visible;
+  transition: none;
+
+  .scrim {
+    opacity: 1;
+  }
+
+  .panel {
+    transform: none;
+  }
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(17 17 17 / 0.33);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.panel {
+  position: relative;
+  width: min(560px, 100%);
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 30px clamp(20px, 3vw, 36px) calc(40px + env(safe-area-inset-bottom, 0px));
+  background: var(--fom-paper);
+  color: $ink;
+  font-family: $fb;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 8px 100%, 3px 92%, 9px 81%, 2px 70%, 8px 58%, 4px 47%, 10px 35%, 3px 24%, 8px 12%);
+  transform: translateX(104%);
+  transition: transform 0.6s $out;
+
+  h3 {
+    margin-bottom: 6px;
+    padding-right: 50px;
+    text-transform: uppercase;
+    font: 400 clamp(40px, 4vw, 64px) / 0.9 $fa;
+  }
+
+  form {
+    margin-top: 18px;
+
+    > * + * {
+      margin-top: 14px;
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.x {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid $ink;
+  background: none;
+  color: $ink;
+  cursor: pointer;
+  font-size: 18px;
+
+  @include fine-pointer {
+    &:hover {
+      background: $acid;
+      color: #111;
+    }
+  }
+}

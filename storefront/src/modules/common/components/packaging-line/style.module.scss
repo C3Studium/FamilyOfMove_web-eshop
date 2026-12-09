@@ -1,0 +1,41 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .55rem 1rem .6rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.compact {
+  padding: .35rem 0 .45rem 1rem;
+}
+
+.label {
+  min-width: 0;
+}
+
+.price {
+  flex: none;
+  white-space: nowrap;
+}
+.note {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  max-width: 22rem;
+  margin: .5rem 0 0;
+  padding-top: .4rem;
+  border-top: 1px solid var(--wf-line);
+}
+.noteCompact {
+  margin-top: .2rem;
+  padding-top: .15rem;
+}
+
+.notePrice {
+  flex: none;
+  white-space: nowrap;
+}

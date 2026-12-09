@@ -1,0 +1,41 @@
+@use "../../../../../../../../styles/system/_shortcuts.scss" as *;
+
+.MButton {
+  position: relative;
+  display: flex;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.button {
+  position: relative;
+  display: grid;
+  width: var(--cta-pill-w, clamp(13.125rem, 16vw, 15rem));
+  height: var(--cta-pill-h, clamp(2.75rem, 4.63vh, 3.125rem));
+  padding: 0 var(--cta-pill-px, clamp(1.5rem, 2vw, 1.75rem));
+  box-sizing: border-box;
+  container-type: inline-size;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--wf-surface);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}

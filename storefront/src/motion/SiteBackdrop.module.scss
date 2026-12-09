@@ -1,0 +1,9 @@
+@use "../styles/system/_shortcuts.scss" as *;
+// Pozadí webu (SiteBackdrop.tsx): vrstva pod obsahem; plátno scény uvnitř
+// (`position: fixed; z-index: -1`) se kreslí nad podkladem stránky.
+.wrap {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}

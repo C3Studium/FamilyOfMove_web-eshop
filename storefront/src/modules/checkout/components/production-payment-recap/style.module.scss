@@ -1,0 +1,30 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.5rem, 1vh, .75rem);
+  margin-top: clamp(.875rem, 1.6vh, 1.25rem);
+  padding-top: clamp(.875rem, 1.6vh, 1.25rem);
+  border-top: 1px solid var(--wf-line);
+}
+
+.eyebrow {
+  margin: 0;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: .375rem;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.note {
+  margin: 0;
+}

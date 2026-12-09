@@ -1,0 +1,49 @@
+@use "../../../../../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(0.25rem, 0.6vh, 0.5rem);
+}
+
+.button {
+  position: relative;
+  display: grid;
+  width: var(--cta-pill-w, clamp(13.125rem, 14vw, 15.625rem));
+  max-width: 100%;
+  height: var(--cta-pill-h, clamp(2.75rem, 4.63vh, 3.125rem));
+  padding: 0 var(--cta-pill-px, clamp(1.25rem, 1.6vw, 1.625rem));
+  container-type: inline-size;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--wf-surface);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.hint {
+  margin: 0;
+  text-align: right;
+}
+
+.error {
+  margin: 0;
+  text-align: right;
+}

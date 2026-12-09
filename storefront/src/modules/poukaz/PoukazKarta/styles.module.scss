@@ -1,0 +1,154 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+.card {
+
+  width: min(40rem, 100%);
+  padding: clamp(0.5rem, 1.2vw, 0.75rem);
+  border: 1px solid var(--wf-line);
+  print-color-adjust: exact;
+  break-inside: avoid;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.75rem, 1.8vh, 1.125rem);
+  padding: clamp(1.75rem, 4.4vh, 3rem) clamp(1rem, calc(3 * var(--fvw)), 2.75rem)
+    clamp(1.5rem, 3.6vh, 2.5rem);
+  border: 1px solid var(--wf-line);
+  text-align: center;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem 0.75rem;
+}
+
+.dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--wf-surface);
+}
+
+.recipient {
+  margin: clamp(0.25rem, 1vh, 0.75rem) 0 0;
+  overflow-wrap: anywhere
+}
+
+.dedication {
+  max-width: 30rem;
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+
+  &::before {
+    content: "„";
+  }
+
+  &::after {
+    content: "“";
+  }
+}
+
+.value {
+  margin: clamp(0.25rem, 1vh, 0.75rem) 0 0;
+}
+
+.codeBox {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 26rem;
+  padding: clamp(0.875rem, 2vh, 1.25rem) 0.75rem;
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.code {
+  white-space: nowrap;
+  user-select: all;
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2rem;
+  margin: 0;
+
+  > div {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.foot {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 30rem;
+  margin-top: clamp(0.25rem, 1vh, 0.75rem);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media print {
+  :global(html):has(.card) :global(*):not(:has(.card)):not(.card):not(.card *) {
+    display: none !important;
+  }
+
+  :global(html):has(.card),
+  :global(html):has(.card) :global(*):has(.card) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    transform: none !important;
+    overflow: visible !important;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 150mm;
+    margin: 0 auto !important;
+  }
+
+  .frame {
+    padding: 12mm 10mm 9mm;
+  }
+
+  .copy,
+  .srOnly {
+    display: none !important;
+  }
+}

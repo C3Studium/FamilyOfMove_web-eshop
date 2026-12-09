@@ -1,0 +1,2610 @@
+{
+ "_zdroj": "backend/src/lib/shop-texty.ts + legal-facts.ts — needitovat, obnovit: node backend-rs/tools/texts-snapshot.mjs",
+ "shop_text_keys": [
+  "produkt.cekani",
+  "produkt.cena_po_domluve",
+  "produkt.recenze_pravidla",
+  "zakazka.panel_nadpis",
+  "zakazka.panel_lhuta",
+  "zakazka.panel_lhuta_rozmezi",
+  "zakazka.panel_zaloha",
+  "zakazka.panel_zaloha_po_domluve",
+  "zakazka.panel_kosik",
+  "zakazka.panel_bez_vraceni",
+  "zakazka.stitek",
+  "zakazka.stitek_zaloha",
+  "zakazka.stitek_zaloha_po_domluve",
+  "zakazka.stitek_vyroba",
+  "zakazka.kroky_nadpis",
+  "zakazka.krok_zahajeni_nazev",
+  "zakazka.krok_zahajeni",
+  "zakazka.krok_dokonceni_nazev",
+  "zakazka.krok_dokonceni",
+  "zakazka.krok_dokonceni_bez_lhuty",
+  "zakazka.krok_schvaleni_nazev",
+  "zakazka.krok_schvaleni",
+  "zakazka.krok_odeslani_nazev",
+  "zakazka.krok_odeslani",
+  "zakazka.kroky_zruseni",
+  "bezpecnost.nadpis",
+  "bezpecnost.kotveni",
+  "bezpecnost.mraz",
+  "bezpecnost.strepy",
+  "bezpecnost.elektro",
+  "bezpecnost.zpetny_odber",
+  "kosik.cena_po_domluve",
+  "kosik.poukaz_vse",
+  "kosik.poukaz_nastavit",
+  "slevy.jeden_kod",
+  "slevy.poukaz",
+  "slevy.zlevnene",
+  "pokladna.cena_po_domluve_nula",
+  "pokladna.doprava_krehke",
+  "pokladna.doprava_zakazka",
+  "pokladna.doprava_cena_po_domluve",
+  "pokladna.platba_uvod",
+  "pokladna.platba_zaloha_kartou",
+  "pokladna.platba_na_miste",
+  "objednavka.potvrzeni",
+  "objednavka.poskozeny_obal",
+  "kosik.prazdny",
+  "kosik.prihlaseni",
+  "kosik.doruceni_cz",
+  "kosik.platby_cz",
+  "kosik.doruceni_sk",
+  "kosik.platby_sk",
+  "kosik.baleni",
+  "kosik.dobirka_poplatek",
+  "kosik.platba_zrusena",
+  "kosik.platba_zrusena_vyzva",
+  "kosik.platba_ceka_brana",
+  "kosik.platba_ceka_prevod",
+  "kosik.platba_ceka_obnova",
+  "kosik.platba_potvrzuje",
+  "pokladna.adresa_vyber",
+  "pokladna.firma_uvod",
+  "pokladna.firma_nazev",
+  "pokladna.firma_dic",
+  "pokladna.doprava_poukaz",
+  "pokladna.doprava_balikovna_vyber",
+  "pokladna.doprava_vydejni_vyber",
+  "pokladna.doprava_zmena",
+  "pokladna.odber_info",
+  "pokladna.platba_balikovna_karta",
+  "zakazka.brief_uvod",
+  "zakazka.brief_kosik",
+  "zakazka.brief_vyzva",
+  "zakazka.brief_poznamka",
+  "zakazka.doplatek_recap",
+  "zakazka.seznam_uvod",
+  "objednavka.doplatek_prisel",
+  "objednavka.doplatek_zrusen",
+  "objednavka.doplatek_zpracovava",
+  "objednavka.doplatek_odkaz_neplati",
+  "objednavka.prevzeti_obal",
+  "objednavka.prevzeti_stav",
+  "objednavka.podrobnosti_email",
+  "order.carrier_damage_2",
+  "order.claim_status_8",
+  "order.commission_conversation_1",
+  "order.commission_conversation_2",
+  "order.order_edit_1",
+  "order.order_edit_2",
+  "order.order_edit_3",
+  "order.order_edit_4",
+  "order.order_edit_5",
+  "order.order_edit_6",
+  "order.order_edit_7",
+  "order.order_edit_8",
+  "order.order_edit_9",
+  "order.order_edit_10",
+  "order.order_edit_11",
+  "order.order_edit_12",
+  "order.order_edit_13",
+  "order.order_edit_14",
+  "order.order_edit_15",
+  "order.order_edit_22",
+  "order.order_edit_23",
+  "order.order_edit_24",
+  "order.order_edit_25",
+  "order.order_edit_26",
+  "order.order_edit_27",
+  "order.order_edit_28",
+  "order.order_edit_29",
+  "order.transfer_actions_1",
+  "order.transfer_actions_2",
+  "order.transfer_actions_3",
+  "order.withdrawal_1",
+  "order.withdrawal_2",
+  "order.templates_6",
+  "order.templates_7",
+  "order.templates_8",
+  "order.templates_9",
+  "order.templates_10",
+  "kurzy.accountkurzy_1",
+  "kurzy.accountkurzy_2",
+  "kurzy.rezervacemodal_2",
+  "kurzy.rezervacemodal_3",
+  "kurzy.rezervacemodal_4",
+  "kurzy.rezervacemodal_5",
+  "kurzy.rezervacemodal_6",
+  "kurzy.rezervacemodal_7",
+  "kurzy.rezervacemodal_8",
+  "kurzy.rezervacemodal_9",
+  "kurzy.rezervacemodal_10",
+  "kurzy.rezervacemodal_11",
+  "kurzy.rezervacemodal_12",
+  "kurzy.rezervacemodal_13",
+  "account.address_card_1",
+  "account.delete_account_1",
+  "account.delete_account_2",
+  "account.profile_password_1",
+  "account.share_button_1",
+  "account.transfer_request_form_1",
+  "account.templates_2",
+  "account.templates_3",
+  "account.templates_4",
+  "account.templates_7",
+  "account.templates_8",
+  "account.templates_9",
+  "account.templates_10",
+  "account.templates_11",
+  "account.templates_12",
+  "account.templates_13",
+  "account.templates_14",
+  "account.templates_15",
+  "account.templates_16",
+  "account.templates_17",
+  "account.templates_18",
+  "account.templates_19",
+  "account.templates_20",
+  "account.templates_21",
+  "account.templates_22",
+  "account.templates_23",
+  "account.templates_24",
+  "account.templates_25",
+  "account.templates_26",
+  "products.bundle_actions_1",
+  "products.bundle_actions_2",
+  "products.made_to_order_notice_1",
+  "products.product_reviews_1",
+  "products.product_reviews_2",
+  "products.product_reviews_3",
+  "products.product_reviews_4",
+  "products.details_2",
+  "products.chapter_1",
+  "products.chapter_2",
+  "products.chapter_3",
+  "products.chapter_4",
+  "products.buy_now_1",
+  "products.price_1",
+  "products.price_3",
+  "products.price_4",
+  "products.price_5",
+  "products.details_3",
+  "products.sold_1",
+  "products.sold_2",
+  "products.sold_3",
+  "checkout.address_select_1",
+  "checkout.addresses_1",
+  "checkout.addresses_2",
+  "checkout.commission_brief_1",
+  "checkout.discount_code_1",
+  "checkout.order_summary_disclosure_1",
+  "checkout.payment_1",
+  "checkout.payment_2",
+  "checkout.production_payment_mode_1",
+  "checkout.shipping_1",
+  "checkout.shipping_2",
+  "checkout.shipping_address_1",
+  "poukaz.poukazdetail_1",
+  "poukaz.poukazdetail_2",
+  "poukaz.poukazdetail_3",
+  "poukaz.poukazdetail_4",
+  "poukaz.poukazdetail_5",
+  "poukaz.poukazdetail_7",
+  "poukaz.poukazdetail_8",
+  "poukaz.poukazdetail_9",
+  "poukaz.poukazdetail_10",
+  "poukaz.poukazdetail_12",
+  "poukaz.poukazdetail_14",
+  "poukaz.poukazdetail_15",
+  "poukaz.poukazdetail_16",
+  "poukaz.poukazdetail_17",
+  "poukaz.poukazkarta_1",
+  "store.shophero_1",
+  "legal.downloads_1",
+  "legal.legaldocument_1",
+  "certifikaty.certifikaty_1",
+  "certifikaty.certifikaty_2",
+  "certifikaty.certifikaty_3",
+  "certifikaty.certifikaty_4",
+  "certifikaty.certifikaty_5",
+  "certifikaty.certifikaty_6",
+  "certifikaty.certifikaty_7",
+  "cart.item_1"
+ ],
+ "shop_text_defaults": [
+  [
+   "produkt.cekani",
+   "Není skladem — výroba obvykle trvá 3–10 dní."
+  ],
+  [
+   "produkt.cena_po_domluve",
+   "Objednáte teď za 0 Kč; cenu vám po domluvě pošlu e-mailem a pak zaplatíte zálohu nebo celou částku."
+  ],
+  [
+   "produkt.recenze_pravidla",
+   "Recenze mohou psát přihlášení zákazníci. Štítek „Ověřený nákup“ má jen recenze od zákazníka, který si výrobek u nás koupil. Recenze schvalujeme ručně kvůli spamu a vulgaritám; negativní hodnocení nemažeme."
+  ],
+  [
+   "zakazka.panel_nadpis",
+   "Vyrábí se na zakázku"
+  ],
+  [
+   "zakazka.panel_lhuta",
+   "Na výrobu potřebuji alespoň 6–8 týdnů, dle aktuálních podmínek."
+  ],
+  [
+   "zakazka.panel_lhuta_rozmezi",
+   "Hotovo zhruba za {{rozmezi}}."
+  ],
+  [
+   "zakazka.panel_zaloha",
+   "Platí se záloha {{procento}} %{{castka}}. Zbytek doplatíte, až bude hotovo. Po zahájení výroby se záloha nevrací."
+  ],
+  [
+   "zakazka.panel_zaloha_po_domluve",
+   "Zálohu domluvíme spolu s cenou — pošlu vám ji e-mailem po objednávce. Zaplatíte buď zálohu, nebo rovnou celou částku; zbytek doplatíte, až bude hotovo. Po zahájení výroby se záloha nevrací."
+  ],
+  [
+   "zakazka.panel_kosik",
+   "Popis a fotky k zakázce přiložíte v košíku."
+  ],
+  [
+   "zakazka.panel_bez_vraceni",
+   "Zboží vyrobené na zakázku nelze vrátit ve 14denní lhůtě (§ 1837 písm. d) OZ); záloha se po zahájení výroby nevrací."
+  ],
+  [
+   "zakazka.stitek",
+   "Na zakázku · {{zaloha}} · {{vyroba}} · bez 14denní lhůty na vrácení"
+  ],
+  [
+   "zakazka.stitek_zaloha",
+   "záloha {{procento}} %"
+  ],
+  [
+   "zakazka.stitek_zaloha_po_domluve",
+   "záloha po domluvě ceny"
+  ],
+  [
+   "zakazka.stitek_vyroba",
+   "výroba 6–8 týdnů"
+  ],
+  [
+   "zakazka.kroky_nadpis",
+   "Jak zakázka probíhá"
+  ],
+  [
+   "zakazka.krok_zahajeni_nazev",
+   "Zahájení výroby"
+  ],
+  [
+   "zakazka.krok_zahajeni",
+   "Začneme po připsání platby. V den, kdy začneme, vám pošleme e-mail „Zakázka je ve výrobě“ s datem a časem — od něj je výroba zahájena."
+  ],
+  [
+   "zakazka.krok_dokonceni_nazev",
+   "Dokončení"
+  ],
+  [
+   "zakazka.krok_dokonceni",
+   "Do {{dny}} dnů od zahájení výroby. Praskne-li kus při výrobě, uděláme ho znovu bez příplatku a dáme vědět o novém termínu."
+  ],
+  [
+   "zakazka.krok_dokonceni_bez_lhuty",
+   "Lhůtu od zahájení výroby najdete v potvrzení zakázky. Praskne-li kus při výrobě, uděláme ho znovu bez příplatku a dáme vědět o novém termínu."
+  ],
+  [
+   "zakazka.krok_schvaleni_nazev",
+   "Schválení před dokončením"
+  ],
+  [
+   "zakazka.krok_schvaleni",
+   "Pošleme vám fotografii hotového tvaru. Máte 5 pracovních dnů (připomeneme se). Schválená podoba je ujednanou vlastností výrobku; nesoulad se zadáním zůstává vadou vždy."
+  ],
+  [
+   "zakazka.krok_odeslani_nazev",
+   "Odeslání"
+  ],
+  [
+   "zakazka.krok_odeslani",
+   "Do 2 pracovních dnů od doplatku, pojištěný křehký balík — nebo vám dáme vědět, že je kus připravený k vyzvednutí."
+  ],
+  [
+   "zakazka.kroky_zruseni",
+   "Zrušíte-li zakázku před zahájením výroby, vrátíme vám všechno; po zahájení se záloha nevrací, zbytek ano. Celé znění v"
+  ],
+  [
+   "bezpecnost.nadpis",
+   "Bezpečné používání"
+  ],
+  [
+   "bezpecnost.kotveni",
+   "Kotvěte do nosného podkladu hmoždinkami a vruty odpovídajícími zdivu a hmotnosti kusu; nezavěšujte nad místa, kde by pád mohl někoho zranit."
+  ],
+  [
+   "bezpecnost.mraz",
+   "V zimě v nádobě nenechávejte zamrznout vodu — led ji může roztrhnout."
+  ],
+  [
+   "bezpecnost.strepy",
+   "Výrobky jsou křehké: rozbitý kus má ostré hrany, střepy ukliďte opatrně a mimo dosah dětí."
+  ],
+  [
+   "bezpecnost.elektro",
+   "Tlačítko je jen spínač pro zvonkový obvod s bezpečným malým napětím (zvonkový transformátor, nejvýše 48 V DC), ne síťové napětí 230 V."
+  ],
+  [
+   "bezpecnost.zpetny_odber",
+   "Elektrozařízení nepatří do směsného odpadu — vysloužilý kus odevzdejte na sběrném místě nebo nám ho vraťte."
+  ],
+  [
+   "kosik.cena_po_domluve",
+   "Výrobky s cenou po domluvě nejsou v částkách výš — cenu vám pošlu e-mailem a zaplatíte ji potom."
+  ],
+  [
+   "kosik.poukaz_vse",
+   "Celou objednávku hradí dárkový poukaz — nic dalšího neplatíte."
+  ],
+  [
+   "kosik.poukaz_nastavit",
+   "Nejdřív prosím nastavte dárkový poukaz — hodnotu a podobu zvolíte u něj v košíku."
+  ],
+  [
+   "slevy.jeden_kod",
+   "Slevový kód jde na objednávku jen jeden — zůstane ten, který slevuje víc. Dárkových poukazů můžete uplatnit víc, i spolu se slevovým kódem."
+  ],
+  [
+   "slevy.poukaz",
+   "Poukaz se odečítá ze zboží, které není ve slevě, ne z poštovného — zbytek doplatíte."
+  ],
+  [
+   "slevy.zlevnene",
+   "Na zlevněné kusy se slevové kódy nevztahují."
+  ],
+  [
+   "pokladna.cena_po_domluve_nula",
+   "Teď se nic neplatí. Až spolu domluvíme cenu, pošlu vám ji e-mailem — i s poštovným, pokud si kus necháte poslat — a zaplatíte zálohu nebo celou částku."
+  ],
+  [
+   "pokladna.doprava_krehke",
+   "Vybrali jste křehký kus. Aby dorazil v pořádku, pošleme ho jako křehký balík — Českou poštou nebo Balíkovnou na adresu, s příplatkem za křehké. Nebo si pro něj můžete přijet do provozovny."
+  ],
+  [
+   "pokladna.doprava_zakazka",
+   "Zakázkovou výrobu posíláme jen jako křehký balík. Nebo si pro ni můžete přijet do provozovny."
+  ],
+  [
+   "pokladna.doprava_cena_po_domluve",
+   "V košíku máte výrobek s cenou po domluvě. Vyberte si tady, jak vám ho mám doručit; posílám jen jako křehký balík, nebo si pro kus můžete přijet do provozovny. Cenu výrobku vám pak pošlu e-mailem a zaplatíte ji až potom."
+  ],
+  [
+   "pokladna.platba_uvod",
+   "Vyberte si způsob platby. V dalším kroku uvidíte celou objednávku a teprve pak budete platit."
+  ],
+  [
+   "pokladna.platba_zaloha_kartou",
+   "Zálohu u zakázky platíte předem kartou (nebo přes peněženku či banku). Při osobním odběru pak na místě doplatíte zbytek."
+  ],
+  [
+   "pokladna.platba_na_miste",
+   "Zaplatíte na místě, až si to vyzvednete v provozovně"
+  ],
+  [
+   "objednavka.potvrzeni",
+   "Potvrzení jsme poslali na {{email}}. Jakmile se něco pohne, ozveme se vám znovu."
+  ],
+  [
+   "objednavka.poskozeny_obal",
+   "Poškozený obal je škoda dopravce: nahlaste prosím zásilku na kterékoli poště, nejlépe do dvou pracovních dnů od převzetí — náhradu Česká pošta vyplácí adresátovi, tedy vám. Vezměte s sebou zásilku i s obalem a výplní, nebo aspoň fotky obalu a zboží. Napište prosím i nám; pokud vám na poště reklamaci nepřijmou, vyřídíme ji my — vaše práva u nás na dopravci nezávisí."
+  ],
+  [
+   "kosik.doruceni_cz",
+   "Doručujeme pouze na adresy v České republice."
+  ],
+  [
+   "kosik.platby_cz",
+   "Zaplatit můžete kartou, Apple Pay nebo Google Pay, online převodem přes banku, na dobírku (Česká pošta na adresu) nebo v hotovosti při osobním odběru."
+  ],
+  [
+   "kosik.doruceni_sk",
+   "V této části obchodu doručujeme na adresy na Slovensku."
+  ],
+  [
+   "kosik.platby_sk",
+   "Zaplatit můžete v eurech kartou, Apple Pay nebo Google Pay nebo online převodem přes banku. Dobírku na Slovensko nenabízíme."
+  ],
+  [
+   "kosik.prazdny",
+   "Zatím je prázdný. Podívejte se, co je v provozovně — třeba vás něco chytne."
+  ],
+  [
+   "kosik.prihlaseni",
+   "Přihlaste se a nemusíte znovu vyplňovat adresu."
+  ],
+  [
+   "kosik.baleni",
+   "Všechno je dělané rukama. Než to pošleme, pečlivě to v provozovně zabalíme."
+  ],
+  [
+   "kosik.dobirka_poplatek",
+   "Poplatek za dobírku — zmizí, když zvolíte jiný způsob platby."
+  ],
+  [
+   "kosik.platba_zrusena",
+   "Platba se nedokončila a nic jsme vám nestrhli."
+  ],
+  [
+   "kosik.platba_zrusena_vyzva",
+   "Zaplaťte prosím objednávku, ať ji můžeme co nejdřív poslat — do té doby ji nemáme jak odeslat. Zboží vám v košíku zůstalo, stačí pokračovat."
+  ],
+  [
+   "kosik.platba_ceka_brana",
+   "Platba k nám zatím nedorazila. Pokud jste ji na platební bráně nedokončili, dokončete ji tlačítkem níže. Pokud jste posílali převod, nemusíte nic dělat — jakmile peníze dorazí, objednávku dokončíme a pošleme potvrzení e-mailem."
+  ],
+  [
+   "kosik.platba_ceka_prevod",
+   "Platbu jsme odeslali, banka ji ale zatím nepotvrdila. U převodu to bývá i pár hodin, o víkendu klidně déle. Nemusíte nic dělat — jakmile ji potvrdíme, napíšeme vám."
+  ],
+  [
+   "kosik.platba_ceka_obnova",
+   "Stránka se sama každých pár vteřin obnoví. Klidně ji zavřete, na výsledek to nemá vliv."
+  ],
+  [
+   "kosik.platba_potvrzuje",
+   "Ještě chviličku — objednávku potvrzujeme a ukládáme. Stránku nemusíte obnovovat."
+  ],
+  [
+   "pokladna.adresa_vyber",
+   "Vyberte si uloženou adresu, nebo vyplňte novou níž."
+  ],
+  [
+   "pokladna.firma_uvod",
+   "Fakturační údaje firmy nebo OSVČ. Doklad vystavíme na ně, zboží pošleme na adresu výš."
+  ],
+  [
+   "pokladna.firma_nazev",
+   "U firmy název, u OSVČ jméno a příjmení tak, jak jsou v rejstříku."
+  ],
+  [
+   "pokladna.firma_dic",
+   "Tvar CZ a osm až deset číslic, například CZ27074358. Neplátce DPH nechá prázdné."
+  ],
+  [
+   "pokladna.doprava_poukaz",
+   "Doprava není potřeba — elektronický poukaz pošleme e-mailem."
+  ],
+  [
+   "pokladna.doprava_balikovna_vyber",
+   "Vyberte prosím Balíkovnu, kam vám balík pošleme."
+  ],
+  [
+   "pokladna.doprava_vydejni_vyber",
+   "Vyberte prosím výdejní místo v mapě."
+  ],
+  [
+   "pokladna.doprava_zmena",
+   "Dopravu můžete změnit, dokud objednávku nepotvrdíte."
+  ],
+  [
+   "pokladna.odber_info",
+   "Až bude objednávka připravená, pošleme vám e-mail a domluvíme se, kdy si pro ni přijdete."
+  ],
+  [
+   "pokladna.platba_balikovna_karta",
+   "Na výdejní místo Balíkovny posíláme jen s platbou předem kartou — zásilku si pak jen vyzvednete. Dobírku nabízíme při doručení na adresu."
+  ],
+  [
+   "zakazka.brief_uvod",
+   "Napište, jak si to představujete, a přiložte fotky. Podle toho se to vyrobí — bez zadání nevíme, co máme udělat."
+  ],
+  [
+   "zakazka.brief_kosik",
+   "Napište, jak si to představujete, a přiložte fotky. Podle toho to vyrobím."
+  ],
+  [
+   "zakazka.brief_vyzva",
+   "Napište prosím pár slov, nebo přiložte fotku."
+  ],
+  [
+   "zakazka.brief_poznamka",
+   "Napadlo vás ještě něco? Napište mi a klidně přiložte fotky — čtu to u rozdělané práce."
+  ],
+  [
+   "zakazka.doplatek_recap",
+   "Zbytek doplatíte, až bude zakázka hotová. Částku zvolíte v kroku Platba."
+  ],
+  [
+   "zakazka.seznam_uvod",
+   "Každá zakázka má svůj stav, zálohu a doplatek — níž po jedné."
+  ],
+  [
+   "objednavka.doplatek_prisel",
+   "Platba dorazila, děkuji. Potvrzení vám přijde e-mailem."
+  ],
+  [
+   "objednavka.doplatek_zrusen",
+   "Platba se zrušila a nic se nestrhlo. Zkusit to můžete znovu z odkazu v e-mailu, nebo mi napište."
+  ],
+  [
+   "objednavka.doplatek_zpracovava",
+   "Platba se ještě zpracovává. Jakmile dorazí, dám vám vědět e-mailem."
+  ],
+  [
+   "objednavka.doplatek_odkaz_neplati",
+   "Odkaz na platbu už neplatí. Napište mi prosím a pošlu vám nový."
+  ],
+  [
+   "objednavka.prevzeti_obal",
+   "Prohlédněte si prosím obal ještě při převzetí. Je-li promáčklý, protržený nebo něčím prosakuje, rozbalte zásilku před doručovatelem a poškození s ním rovnou sepište — se záznamem pošta reklamaci vyřídí nejsnáz. Podmínkou to ale není: výrobky se rozbije tiše a poškození často najdete až doma."
+  ],
+  [
+   "objednavka.prevzeti_stav",
+   "Záleží na tom, v jakém stavu dorazila krabice. Poškozený obal je škoda dopravce a hlásí se na poště; rozbitý kus v nepoškozené krabici je na nás."
+  ],
+  [
+   "objednavka.podrobnosti_email",
+   "Podrobnosti najdete v e-mailu s potvrzením nebo ve svém účtu."
+  ],
+  [
+   "order.carrier_damage_2",
+   "Krabice v pořádku, rozbitý výrobek"
+  ],
+  [
+   "order.claim_status_8",
+   "Vráceno méně než cena vybraných položek — důvod najdete v protokolu a v e-mailu o vyřízení."
+  ],
+  [
+   "order.commission_conversation_1",
+   "Napište mi — čtu to u rozdělané práce."
+  ],
+  [
+   "order.commission_conversation_2",
+   "Napadlo vás ještě něco? Napište mi."
+  ],
+  [
+   "order.order_edit_1",
+   "K objednávce běží dřívější úprava, která čeká na doplacení rozdílu — do té doby objednávka zůstává, jak byla. Když ji nechcete dokončit, zrušte ji; o změnu se pak domluvíme spolu."
+  ],
+  [
+   "order.order_edit_2",
+   "Jiný kus, jiné provedení, něco přidat nebo ubrat? Změny zboží domlouváme osobně — napište, co potřebujete, a majitelka vám zavolá nebo odepíše. Do té doby objednávka zůstává, jak je."
+  ],
+  [
+   "order.order_edit_3",
+   "Objednávka už se chystá na cestu — doručení tady změnit nejde. Napište nám a domluvíme se."
+  ],
+  [
+   "order.order_edit_4",
+   "Výdejní místo můžete změnit, dokud zásilku nepřipravíme k odeslání."
+  ],
+  [
+   "order.order_edit_5",
+   "Doručovací adresu můžete změnit, dokud zásilku nepřipravíme k odeslání."
+  ],
+  [
+   "order.order_edit_6",
+   "Objednávku si vyzvednete osobně — doručení tu není co měnit."
+  ],
+  [
+   "order.order_edit_7",
+   "Zatím žádná změna. Upravte počet, vyměňte provedení nebo přidejte kus — rozdíl ceny uvidíte tady, ještě než cokoli uložíte."
+  ],
+  [
+   "order.order_edit_8",
+   "Víc než 30 změn najednou uložit nejde — nejdřív uložte tyhle."
+  ],
+  [
+   "order.order_edit_9",
+   "Přesměrováváme vás na platbu rozdílu…"
+  ],
+  [
+   "order.order_edit_10",
+   "Víc změn najednou uložit nejde — nejdřív uložte tyhle."
+  ],
+  [
+   "order.order_edit_11",
+   "Zabaleno — vyměnit jde jen varianta za stejnou cenu."
+  ],
+  [
+   "order.order_edit_12",
+   "Upravit můžete, dokud nezačneme balit."
+  ],
+  [
+   "order.order_edit_13",
+   "Úpravu jste uložili, ale rozdíl ještě není zaplacený — do té doby objednávka zůstává, jak byla. Když platbu nedokončíte, úpravu zrušte a můžete ji udělat znovu."
+  ],
+  [
+   "order.order_edit_14",
+   "K objednávce běží nedokončená úprava. Když ji nechcete dokončit, zrušte ji a můžete začít znovu."
+  ],
+  [
+   "order.order_edit_15",
+   "U dobírky nabízíme jen kusy, které jde poslat na dobírku."
+  ],
+  [
+   "order.order_edit_22",
+   "Tohle provedení za váš kus vyměnit nejde — po zabalení jen za stejnou cenu, nebo ho nemáme na počet kusů."
+  ],
+  [
+   "order.order_edit_23",
+   "Tohle provedení za váš kus vyměnit nejde — vyberte prosím jiné."
+  ],
+  [
+   "order.order_edit_24",
+   "Jen kusy, které jde k objednávce přidat. Rozdíl ceny i poštovné uvidíte v souhrnu úpravy, ještě než cokoli uložíte."
+  ],
+  [
+   "order.order_edit_25",
+   "Objednávka je zabalená — vyměnit jde jen za provedení nebo výrobek ve stejné ceně."
+  ],
+  [
+   "order.order_edit_26",
+   "Jiné provedení · rozdíl za kus"
+  ],
+  [
+   "order.order_edit_27",
+   "Jiné provedení teď vybrat nejde. Kdybyste potřebovali něco jiného, napište nám na"
+  ],
+  [
+   "order.order_edit_28",
+   "Jen za výrobek ve stejné ceně."
+  ],
+  [
+   "order.order_edit_29",
+   "Cokoli z obchodu, rozdíl ceny se vyrovná."
+  ],
+  [
+   "order.transfer_actions_1",
+   "Objednávka teď patří novému majiteli."
+  ],
+  [
+   "order.transfer_actions_2",
+   "Podrobnosti najdete ve svém účtu."
+  ],
+  [
+   "order.transfer_actions_3",
+   "S touhle žádostí už nemusíte nic dělat."
+  ],
+  [
+   "order.withdrawal_1",
+   "Rozmysleli jste si to? Od smlouvy můžete odstoupit bez udání důvodu už teď — i před doručením. Lhůta 14 dnů poběží od převzetí zboží."
+  ],
+  [
+   "order.withdrawal_2",
+   "Od smlouvy můžete odstoupit bez udání důvodu do"
+  ],
+  [
+   "order.templates_6",
+   "05 · odstoupení, reklamace a vrácení"
+  ],
+  [
+   "order.templates_7",
+   "Úprava objednávky čeká na zaplacení rozdílu — dokončete ji, nebo ji zrušte."
+  ],
+  [
+   "order.templates_8",
+   "Potřebujete změnit doručovací adresu nebo něco v objednávce? Adresu změníte sami, změnu zboží domluvíme osobně."
+  ],
+  [
+   "order.templates_9",
+   "Objednávka je zabalená — vyměnit jde ještě provedení za stejnou cenu."
+  ],
+  [
+   "order.templates_10",
+   "Objednávku můžete ještě upravit — počet kusů, provedení, přidat něco z obchodu."
+  ],
+  [
+   "kurzy.accountkurzy_1",
+   "Rezervovaná místa v provozovně — termín, počet lidí a stav platby na jednom místě."
+  ],
+  [
+   "kurzy.accountkurzy_2",
+   "Vypsané termíny kurzů najdete na stránce Kurzy — rezervace zabere minutu."
+  ],
+  [
+   "kurzy.rezervacemodal_2",
+   "Kurzy probíhají v provozovně a rezervují se v korunách, proto je jde rezervovat jen v české verzi obchodu. Přepněte si obchod na Česko — okno rezervace zůstane otevřené."
+  ],
+  [
+   "kurzy.rezervacemodal_3",
+   "Ceny se u jednotlivých termínů liší — najdete je u každého termínu."
+  ],
+  [
+   "kurzy.rezervacemodal_4",
+   "E-mail a telefon použijeme jen k vyřízení téhle žádosti — nic dalšího na ně posílat nebudeme."
+  ],
+  [
+   "kurzy.rezervacemodal_5",
+   "Bezpečně přes ComGate, místo máte jisté hned."
+  ],
+  [
+   "kurzy.rezervacemodal_6",
+   "Hotově nebo převodem na účet před začátkem kurzu."
+  ],
+  [
+   "kurzy.rezervacemodal_7",
+   "Kurz má pevný termín, proto u něj neplatí zákonné odstoupení do 14 dnů bez udání důvodu (§ 1837 písm. j) občanského zákoníku). Místo něj platí storno podmínky výše."
+  ],
+  [
+   "kurzy.rezervacemodal_8",
+   "Souhlasím s pořízením fotografií z kurzu a jejich zveřejněním na webu a sociálních sítích (za dítě souhlasí zákonný zástupce)."
+  ],
+  [
+   "kurzy.rezervacemodal_9",
+   "Vyberte prosím termín s volnými místy."
+  ],
+  [
+   "kurzy.rezervacemodal_10",
+   "Před rezervací prosím potvrďte souhlas s obchodními podmínkami."
+  ],
+  [
+   "kurzy.rezervacemodal_11",
+   "Platí se za každou osobu. Celkovou cenu spočítáme v dalším kroku."
+  ],
+  [
+   "kurzy.rezervacemodal_12",
+   "Vyberte termín v seznamu nebo v kalendáři"
+  ],
+  [
+   "kurzy.rezervacemodal_13",
+   "Nejdřív prosím potvrďte obchodní podmínky."
+  ],
+  [
+   "account.address_card_1",
+   "Opravdu chcete odstranit tuto adresu? Tuto akci nelze vrátit zpět."
+  ],
+  [
+   "account.delete_account_1",
+   "Objednávky nám musí zůstat kvůli účetnictví, ale přijdete o svůj profil, adresy, recenze i uložené kousky. Zpátky to už nevrátíme."
+  ],
+  [
+   "account.delete_account_2",
+   "Nic se nestane, dokud to nepotvrdíte tímhle tlačítkem."
+  ],
+  [
+   "account.profile_password_1",
+   "Nové heslo musí mít aspoň 8 znaků."
+  ],
+  [
+   "account.share_button_1",
+   "Moje oblíbené · Demo Shop"
+  ],
+  [
+   "account.transfer_request_form_1",
+   "Nevidíte tu objednávku, kterou hledáte?"
+  ],
+  [
+   "account.templates_2",
+   "Zadejte prosím platnou e-mailovou adresu."
+  ],
+  [
+   "account.templates_3",
+   "Poslali jsme vám odkaz pro nastavení nového hesla. Když nedorazí do pár minut, podívejte se i do spamu."
+  ],
+  [
+   "account.templates_4",
+   "Napište e-mail, na který máte účet. Pošleme vám odkaz pro nastavení nového hesla."
+  ],
+  [
+   "account.templates_7",
+   "Odkaz není celý — otevřete ho prosím z e-mailu znovu."
+  ],
+  [
+   "account.templates_8",
+   "Heslo musí mít aspoň 8 znaků."
+  ],
+  [
+   "account.templates_9",
+   "Nové přístupové údaje · 03"
+  ],
+  [
+   "account.templates_10",
+   "Zvolte si nové heslo a vraťte se ke svým objednávkám i uloženým kouskům."
+  ],
+  [
+   "account.templates_11",
+   "Co jste napsali o věcech, které už máte doma. Ostatním to hodně pomáhá při výběru."
+  ],
+  [
+   "account.templates_12",
+   "Tohle jsou jen ukázky. Zmizí, jakmile napíšete první vlastní recenzi."
+  ],
+  [
+   "account.templates_13",
+   "Recenzi napíšete u výrobku, který už máte doma."
+  ],
+  [
+   "account.templates_14",
+   "Váš účet · poslední krok"
+  ],
+  [
+   "account.templates_15",
+   "Odkazem si potvrdíte e-mail a rovnou se dostanete do svého účtu."
+  ],
+  [
+   "account.templates_16",
+   "Nový odkaz je na cestě."
+  ],
+  [
+   "account.templates_17",
+   "Mrkněte do doručené pošty i do spamu. Někdy odkaz dorazí s malým zpožděním."
+  ],
+  [
+   "account.templates_18",
+   "Odkaz není celý — zkopírujte ho prosím z e-mailu znovu."
+  ],
+  [
+   "account.templates_19",
+   "Ověřujeme odkaz, chviličku to zabere."
+  ],
+  [
+   "account.templates_20",
+   "E-mail je potvrzený. Účet máte hotový."
+  ],
+  [
+   "account.templates_21",
+   "S odkazem něco není v pořádku"
+  ],
+  [
+   "account.templates_22",
+   "Můžete se podívat na objednávky i na uložené kousky."
+  ],
+  [
+   "account.templates_23",
+   "Nový e-mail je na cestě."
+  ],
+  [
+   "account.templates_24",
+   "Kousky, které se vám líbí. Zůstanou tu, dokud se nerozhodnete."
+  ],
+  [
+   "account.templates_25",
+   "Tohle jsou jen ukázky. Zmizí, jakmile si uložíte první vlastní kousek."
+  ],
+  [
+   "account.templates_26",
+   "Až vás něco zaujme, klepněte na srdíčko a uloží se to sem."
+  ],
+  [
+   "products.bundle_actions_1",
+   "Ukázka · koupit půjde, až budou napojená data."
+  ],
+  [
+   "products.bundle_actions_2",
+   "Všechny vybrané kusy přidáme do košíku najednou."
+  ],
+  [
+   "products.made_to_order_notice_1",
+   "obchodních podmínkách, čl. Výroba na zakázku"
+  ],
+  [
+   "products.product_reviews_1",
+   "Doplňte prosím text recenze a hvězdičky."
+  ],
+  [
+   "products.product_reviews_2",
+   "Toto je dočasný designový náhled. Recenze nebyla odeslána."
+  ],
+  [
+   "products.product_reviews_3",
+   "Recenzi jsme dostali, ještě ji projdeme a zveřejníme."
+  ],
+  [
+   "products.product_reviews_4",
+   "Jak se vám to doma osvědčilo?"
+  ],
+  [
+   "products.details_2",
+   "Odvíjí se od velikosti a váhy zásilky. Přesnou částku uvidíte v pokladně ještě před dokončením objednávky."
+  ],
+  [
+   "products.chapter_1",
+   "02 · Jak to vzniká"
+  ],
+  [
+   "products.chapter_2",
+   "Ruce · materiál · čas"
+  ],
+  [
+   "products.chapter_3",
+   "Od prvního nápadu až po poslední detail."
+  ],
+  [
+   "products.chapter_4",
+   "Aby vám to dlouho vydrželo."
+  ],
+  [
+   "products.buy_now_1",
+   "Doručíme na vaši uloženou adresu."
+  ],
+  [
+   "products.price_1",
+   "Záznam cen za celých 30 dní před slevou nemáme."
+  ],
+  [
+   "products.price_3",
+   "Nejnižší cena za 30 dní před slevou:"
+  ],
+  [
+   "products.price_4",
+   "— v eurech ji přepočteme kurzem ČNB."
+  ],
+  [
+   "products.price_5",
+   "Balné u tohoto výrobku neúčtujeme."
+  ],
+  [
+   "products.details_3",
+   "Cena se odvíjí od rozsahu — pošlete nám poptávku a připravíme nabídku s cenou, lhůtou a výší zálohy."
+  ],
+  [
+   "products.sold_1",
+   "Další kusy ze stejné kolekce."
+  ],
+  [
+   "products.sold_2",
+   "Další kusy, které mám teď v provozovně."
+  ],
+  [
+   "products.sold_3",
+   "Všechno vzniká ručně a jen v malém počtu."
+  ],
+  [
+   "checkout.address_select_1",
+   "Kam vám to máme poslat?"
+  ],
+  [
+   "checkout.addresses_1",
+   "Použijeme stejnou adresu jako pro doručení."
+  ],
+  [
+   "checkout.addresses_2",
+   "Používáme vaši uloženou adresu — změnit ji můžete tlačítkem Upravit."
+  ],
+  [
+   "checkout.commission_brief_1",
+   "Uloženo — díky, mám to."
+  ],
+  [
+   "checkout.discount_code_1",
+   "Mám slevový kód nebo poukaz"
+  ],
+  [
+   "checkout.order_summary_disclosure_1",
+   "slevový kód a dárkový poukaz"
+  ],
+  [
+   "checkout.payment_1",
+   "Zaplatíte doručovateli, až vám zásilku předá"
+  ],
+  [
+   "checkout.payment_2",
+   "Platit budete bezpečně až v dalším kroku."
+  ],
+  [
+   "checkout.production_payment_mode_1",
+   "celá částka, pak už nic neřešíte"
+  ],
+  [
+   "checkout.shipping_1",
+   "Network error while saving Balíkovna point:"
+  ],
+  [
+   "checkout.shipping_2",
+   "Ještě načítáme mapu výdejních míst, moment…"
+  ],
+  [
+   "checkout.shipping_address_1",
+   "Podle verze obchodu, kterou máte zvolenou"
+  ],
+  [
+   "poukaz.poukazdetail_1",
+   "V obchodě zadejte kód v košíku nebo v pokladně do pole Slevový kód nebo dárkový poukaz — částka se odečte hned. Odečítá se ze zboží, které není ve slevě; poštovné doplatíte."
+  ],
+  [
+   "poukaz.poukazdetail_2",
+   "V dílně stačí poukaz ukázat."
+  ],
+  [
+   "poukaz.poukazdetail_3",
+   "Platí na výrobky i na zakázky, na kurzy zatím ne. Co neutratíte, zůstane na poukazu."
+  ],
+  [
+   "poukaz.poukazdetail_4",
+   "Peníze za tenhle poukaz se vrátily, takže ho už nejde uplatnit. Kdyby vám něco nesedělo, napište mi na"
+  ],
+  [
+   "poukaz.poukazdetail_5",
+   "Zrušený poukaz už nejde uplatnit. Pokud si myslíte, že jde o omyl, ozvěte se mi na"
+  ],
+  [
+   "poukaz.poukazdetail_7",
+   "Celá hodnota poukazu už byla uplatněna, takže na něm nic nezbývá. Kdyby vám něco nesedělo, napište mi na"
+  ],
+  [
+   "poukaz.poukazdetail_8",
+   "Po konci platnosti už poukaz uplatnit nejde. Kdybyste se chtěli na cokoli zeptat, ozvěte se mi na"
+  ],
+  [
+   "poukaz.poukazdetail_9",
+   "Platba je na cestě, jen se k nám ještě nedostala zpráva od banky. Stránka se sama obnoví, jakmile dorazí — nemusíte nic dělat ani platit znovu."
+  ],
+  [
+   "poukaz.poukazdetail_10",
+   "Někdy to bance trvá déle. Pokud vám peníze z účtu odešly, neplaťte prosím znovu — zkuste platbu za pár minut zkontrolovat, nebo mi napište na"
+  ],
+  [
+   "poukaz.poukazdetail_12",
+   "Peníze se vám nestrhly. Můžete to zkusit znovu, nebo mi napište na"
+  ],
+  [
+   "poukaz.poukazdetail_14",
+   "a posílám ho i e-mailem."
+  ],
+  [
+   "poukaz.poukazdetail_15",
+   "— vytisknu ho a pošlu poštou."
+  ],
+  [
+   "poukaz.poukazdetail_16",
+   "Hned po zaplacení vám poukaz přijde e-mailem a uvidíte ho i tady, i s kódem."
+  ],
+  [
+   "poukaz.poukazdetail_17",
+   "Po zaplacení poukaz vytisknu a pošlu poštou. Kód uvidíte i tady, hned jak platba dorazí."
+  ],
+  [
+   "poukaz.poukazkarta_1",
+   "V obchodě zadejte kód do pole Slevový kód nebo dárkový poukaz v košíku, v dílně v provozovně stačí poukaz ukázat. Platí na výrobky i na zakázky, na kurzy zatím ne. Co neutratíte, zůstane na poukazu."
+  ],
+  [
+   "store.shophero_1",
+   "Každý kus dělám rukama. Dva úplně stejné mi nevyjdou, ani kdybych chtěla."
+  ],
+  [
+   "legal.downloads_1",
+   "Doplňkové materiály k dokumentu. Závazné je znění dokumentu výše."
+  ],
+  [
+   "legal.legaldocument_1",
+   "Nebo uložit jako PDF přes tisk v prohlížeči"
+  ],
+  [
+   "certifikaty.certifikaty_1",
+   "Certifikáty a protokoly o nezávadnosti glazur"
+  ],
+  [
+   "certifikaty.certifikaty_2",
+   "Výrobky, kterou nabízím na jídlo a pití nebo u které uvádím „zdravotně nezávadné glazury“, musí splňovat limity pro uvolňování olova a kadmia (nařízení (ES) č. 1935/2004, vyhláška č. 38/2001 Sb.). Tady jsou protokoly ze zkoušek — u každého je datum a glazura, které se týká."
+  ],
+  [
+   "certifikaty.certifikaty_3",
+   "Elektrozařízení nepatří do směsného odpadu — vysloužilý zvonek odevzdejte na sběrném místě nebo nám ho vraťte."
+  ],
+  [
+   "certifikaty.certifikaty_4",
+   "Co to znamená v praxi"
+  ],
+  [
+   "certifikaty.certifikaty_5",
+   "Výrobek bez uvedené nezávadnosti (dekorace, výrobky z kurzů) pro jídlo a pití nepoužívejte."
+  ],
+  [
+   "certifikaty.certifikaty_6",
+   "Výrobky jsou křehké: rozbitý kus má ostré hrany, střepy ukliďte opatrně a mimo dosah dětí."
+  ],
+  [
+   "certifikaty.certifikaty_7",
+   "V zimě v pítku ani jiné nádobě nenechávejte zamrznout vodu — led ji může roztrhnout."
+  ],
+  [
+   "cart.item_1",
+   "Zatím nenastavený — hodnotu a podobu zvolte níž"
+  ]
+ ],
+ "shop_text_meta": [
+  [
+   "produkt.cekani",
+   400,
+   "Není skladem — jak dlouho se čeká",
+   []
+  ],
+  [
+   "produkt.cena_po_domluve",
+   400,
+   "Cena po domluvě — věta pod cenou",
+   []
+  ],
+  [
+   "produkt.recenze_pravidla",
+   600,
+   "Pravidla recenzí",
+   []
+  ],
+  [
+   "zakazka.panel_nadpis",
+   80,
+   "Nadpis panelu",
+   []
+  ],
+  [
+   "zakazka.panel_lhuta",
+   300,
+   "Jak dlouho trvá výroba",
+   []
+  ],
+  [
+   "zakazka.panel_lhuta_rozmezi",
+   300,
+   "Lhůta (jen rozpětí, bez nejdelší)",
+   [
+    [
+     "{{rozmezi}}",
+     "rozpětí z profilu, např. „14–42 dní“"
+    ]
+   ]
+  ],
+  [
+   "zakazka.panel_zaloha",
+   400,
+   "Záloha v procentech",
+   [
+    [
+     "{{procento}}",
+     "záloha v procentech z profilu"
+    ]
+   ]
+  ],
+  [
+   "zakazka.panel_zaloha_po_domluve",
+   500,
+   "Záloha u ceny po domluvě",
+   []
+  ],
+  [
+   "zakazka.panel_kosik",
+   300,
+   "Kde se zadává popis a fotky",
+   []
+  ],
+  [
+   "zakazka.panel_bez_vraceni",
+   400,
+   "Poučení o 14denní lhůtě",
+   []
+  ],
+  [
+   "zakazka.stitek",
+   300,
+   "Štítek pod cenou — skladba",
+   []
+  ],
+  [
+   "zakazka.stitek_zaloha",
+   100,
+   "Štítek — část o záloze",
+   [
+    [
+     "{{procento}}",
+     "záloha v procentech"
+    ]
+   ]
+  ],
+  [
+   "zakazka.stitek_zaloha_po_domluve",
+   100,
+   "Štítek — záloha u ceny po domluvě",
+   []
+  ],
+  [
+   "zakazka.stitek_vyroba",
+   100,
+   "Štítek — část o lhůtě",
+   []
+  ],
+  [
+   "zakazka.kroky_nadpis",
+   80,
+   "Nadpis bloku",
+   []
+  ],
+  [
+   "zakazka.krok_zahajeni_nazev",
+   60,
+   "Krok 1 — název",
+   []
+  ],
+  [
+   "zakazka.krok_zahajeni",
+   600,
+   "Krok 1 — text",
+   []
+  ],
+  [
+   "zakazka.krok_dokonceni_nazev",
+   60,
+   "Krok 2 — název",
+   []
+  ],
+  [
+   "zakazka.krok_dokonceni",
+   600,
+   "Krok 2 — text (se lhůtou)",
+   [
+    [
+     "{{dny}}",
+     "nejdelší lhůta ve dnech z profilu výroby"
+    ]
+   ]
+  ],
+  [
+   "zakazka.krok_dokonceni_bez_lhuty",
+   600,
+   "Krok 2 — text (bez lhůty)",
+   []
+  ],
+  [
+   "zakazka.krok_schvaleni_nazev",
+   60,
+   "Krok 3 — název",
+   []
+  ],
+  [
+   "zakazka.krok_schvaleni",
+   600,
+   "Krok 3 — text",
+   []
+  ],
+  [
+   "zakazka.krok_odeslani_nazev",
+   60,
+   "Krok 4 — název",
+   []
+  ],
+  [
+   "zakazka.krok_odeslani",
+   600,
+   "Krok 4 — text",
+   []
+  ],
+  [
+   "zakazka.kroky_zruseni",
+   400,
+   "Zrušení zakázky (věta pod kroky)",
+   []
+  ],
+  [
+   "bezpecnost.nadpis",
+   80,
+   "Nadpis bloku",
+   []
+  ],
+  [
+   "bezpecnost.kotveni",
+   400,
+   "Kotvení na zeď",
+   []
+  ],
+  [
+   "bezpecnost.mraz",
+   400,
+   "Mráz v nádobě",
+   []
+  ],
+  [
+   "bezpecnost.strepy",
+   400,
+   "Křehkost a střepy",
+   []
+  ],
+  [
+   "bezpecnost.elektro",
+   400,
+   "Zvonková tlačítka — napětí",
+   []
+  ],
+  [
+   "bezpecnost.zpetny_odber",
+   400,
+   "Elektrozařízení — zpětný odběr",
+   []
+  ],
+  [
+   "kosik.cena_po_domluve",
+   400,
+   "Cena po domluvě — věta v souhrnu",
+   []
+  ],
+  [
+   "kosik.poukaz_vse",
+   400,
+   "Celou objednávku hradí poukaz",
+   []
+  ],
+  [
+   "kosik.poukaz_nastavit",
+   300,
+   "Poukaz ještě není nastavený",
+   []
+  ],
+  [
+   "slevy.jeden_kod",
+   400,
+   "Jen jeden slevový kód",
+   []
+  ],
+  [
+   "slevy.poukaz",
+   400,
+   "Z čeho se odečítá poukaz",
+   []
+  ],
+  [
+   "slevy.zlevnene",
+   400,
+   "Zlevněné kusy a slevové kódy",
+   []
+  ],
+  [
+   "pokladna.cena_po_domluve_nula",
+   500,
+   "Teď se neplatí nic",
+   []
+  ],
+  [
+   "pokladna.doprava_krehke",
+   500,
+   "Doručení — křehký kus",
+   []
+  ],
+  [
+   "pokladna.doprava_zakazka",
+   500,
+   "Doručení — zakázková výroba",
+   []
+  ],
+  [
+   "pokladna.doprava_cena_po_domluve",
+   600,
+   "Doručení — cena po domluvě",
+   []
+  ],
+  [
+   "pokladna.platba_uvod",
+   400,
+   "Úvodní věta kroku Platba",
+   []
+  ],
+  [
+   "pokladna.platba_zaloha_kartou",
+   400,
+   "Záloha u zakázky se platí kartou",
+   []
+  ],
+  [
+   "pokladna.platba_na_miste",
+   200,
+   "Platba při osobním odběru",
+   []
+  ],
+  [
+   "objednavka.potvrzeni",
+   400,
+   "Po odeslání objednávky",
+   [
+    [
+     "{{email}}",
+     "e-mail, na který potvrzení odešlo"
+    ]
+   ]
+  ],
+  [
+   "objednavka.poskozeny_obal",
+   800,
+   "Poškozený obal zásilky",
+   []
+  ],
+  [
+   "kosik.doruceni_cz",
+   200,
+   "Kam doručujeme — Česko",
+   []
+  ],
+  [
+   "kosik.platby_cz",
+   300,
+   "Jak lze zaplatit — Česko",
+   []
+  ],
+  [
+   "kosik.doruceni_sk",
+   200,
+   "Kam doručujeme — Slovensko",
+   []
+  ],
+  [
+   "kosik.platby_sk",
+   300,
+   "Jak lze zaplatit — Slovensko",
+   []
+  ],
+  [
+   "kosik.prazdny",
+   200,
+   "Prázdný košík",
+   []
+  ],
+  [
+   "kosik.prihlaseni",
+   200,
+   "Pozvánka k přihlášení",
+   []
+  ],
+  [
+   "kosik.baleni",
+   200,
+   "Jak balíte",
+   []
+  ],
+  [
+   "kosik.dobirka_poplatek",
+   200,
+   "Poplatek za dobírku",
+   []
+  ],
+  [
+   "kosik.platba_zrusena",
+   200,
+   "Platba se nedokončila",
+   []
+  ],
+  [
+   "kosik.platba_zrusena_vyzva",
+   250,
+   "Výzva k zaplacení po zrušené platbě",
+   []
+  ],
+  [
+   "kosik.platba_ceka_brana",
+   400,
+   "Platba zatím nedorazila",
+   []
+  ],
+  [
+   "kosik.platba_ceka_prevod",
+   300,
+   "Čekání na potvrzení převodu",
+   []
+  ],
+  [
+   "kosik.platba_ceka_obnova",
+   200,
+   "Stránka se obnoví sama",
+   []
+  ],
+  [
+   "kosik.platba_potvrzuje",
+   200,
+   "Objednávka se ukládá",
+   []
+  ],
+  [
+   "pokladna.adresa_vyber",
+   200,
+   "Výběr uložené adresy",
+   []
+  ],
+  [
+   "pokladna.firma_uvod",
+   200,
+   "Nákup na firmu — úvod",
+   []
+  ],
+  [
+   "pokladna.firma_nazev",
+   200,
+   "Nákup na firmu — název",
+   []
+  ],
+  [
+   "pokladna.firma_dic",
+   200,
+   "Nákup na firmu — DIČ",
+   []
+  ],
+  [
+   "pokladna.doprava_poukaz",
+   200,
+   "Elektronický poukaz bez dopravy",
+   []
+  ],
+  [
+   "pokladna.doprava_balikovna_vyber",
+   200,
+   "Vyberte Balíkovnu",
+   []
+  ],
+  [
+   "pokladna.doprava_vydejni_vyber",
+   200,
+   "Vyberte výdejní místo",
+   []
+  ],
+  [
+   "pokladna.doprava_zmena",
+   200,
+   "Dopravu jde ještě změnit",
+   []
+  ],
+  [
+   "pokladna.odber_info",
+   300,
+   "Osobní odběr — kdy a jak",
+   []
+  ],
+  [
+   "pokladna.platba_balikovna_karta",
+   250,
+   "Na Balíkovnu jen kartou",
+   []
+  ],
+  [
+   "zakazka.brief_uvod",
+   200,
+   "Zadání zakázky — úvod (krok v pokladně)",
+   []
+  ],
+  [
+   "zakazka.brief_kosik",
+   200,
+   "Zadání zakázky — úvod (košík)",
+   []
+  ],
+  [
+   "zakazka.brief_vyzva",
+   200,
+   "Zadání zakázky — výzva",
+   []
+  ],
+  [
+   "zakazka.brief_poznamka",
+   200,
+   "Zadání zakázky — poznámka",
+   []
+  ],
+  [
+   "zakazka.doplatek_recap",
+   200,
+   "Kdy se platí zbytek",
+   []
+  ],
+  [
+   "zakazka.seznam_uvod",
+   200,
+   "Seznam zakázek v objednávce",
+   []
+  ],
+  [
+   "objednavka.doplatek_prisel",
+   200,
+   "Doplatek dorazil",
+   []
+  ],
+  [
+   "objednavka.doplatek_zrusen",
+   200,
+   "Doplatek se zrušil",
+   []
+  ],
+  [
+   "objednavka.doplatek_zpracovava",
+   200,
+   "Doplatek se zpracovává",
+   []
+  ],
+  [
+   "objednavka.doplatek_odkaz_neplati",
+   200,
+   "Odkaz na doplatek vypršel",
+   []
+  ],
+  [
+   "objednavka.prevzeti_obal",
+   500,
+   "Co dělat při převzetí",
+   []
+  ],
+  [
+   "objednavka.prevzeti_stav",
+   250,
+   "Kdo za co odpovídá",
+   []
+  ],
+  [
+   "objednavka.podrobnosti_email",
+   200,
+   "Kde najít podrobnosti",
+   []
+  ],
+  [
+   "order.carrier_damage_2",
+   200,
+   "Krabice v pořádku, rozbitý výrobek",
+   []
+  ],
+  [
+   "order.claim_status_8",
+   200,
+   "Vráceno méně než cena vybraných položek —…",
+   []
+  ],
+  [
+   "order.commission_conversation_1",
+   200,
+   "Napište mi — čtu to u rozdělané práce.",
+   []
+  ],
+  [
+   "order.commission_conversation_2",
+   200,
+   "Napadlo vás ještě něco? Napište mi.",
+   []
+  ],
+  [
+   "order.order_edit_1",
+   350,
+   "K objednávce běží dřívější úprava, která…",
+   []
+  ],
+  [
+   "order.order_edit_2",
+   350,
+   "Jiný kus, jiné provedení, něco přidat nebo…",
+   []
+  ],
+  [
+   "order.order_edit_3",
+   200,
+   "Objednávka už se chystá na cestu — doručení…",
+   []
+  ],
+  [
+   "order.order_edit_4",
+   200,
+   "Výdejní místo můžete změnit, dokud zásilku…",
+   []
+  ],
+  [
+   "order.order_edit_5",
+   200,
+   "Doručovací adresu můžete změnit, dokud…",
+   []
+  ],
+  [
+   "order.order_edit_6",
+   200,
+   "Objednávku si vyzvednete osobně — doručení…",
+   []
+  ],
+  [
+   "order.order_edit_7",
+   250,
+   "Zatím žádná změna. Upravte počet, vyměňte…",
+   []
+  ],
+  [
+   "order.order_edit_8",
+   200,
+   "Víc než 30 změn najednou uložit nejde —…",
+   []
+  ],
+  [
+   "order.order_edit_9",
+   200,
+   "Přesměrováváme vás na platbu rozdílu…",
+   []
+  ],
+  [
+   "order.order_edit_10",
+   200,
+   "Víc změn najednou uložit nejde — nejdřív…",
+   []
+  ],
+  [
+   "order.order_edit_11",
+   200,
+   "Zabaleno — vyměnit jde jen varianta za…",
+   []
+  ],
+  [
+   "order.order_edit_12",
+   200,
+   "Upravit můžete, dokud nezačneme balit.",
+   []
+  ],
+  [
+   "order.order_edit_13",
+   300,
+   "Úpravu jste uložili, ale rozdíl ještě není…",
+   []
+  ],
+  [
+   "order.order_edit_14",
+   200,
+   "K objednávce běží nedokončená úprava. Když…",
+   []
+  ],
+  [
+   "order.order_edit_15",
+   200,
+   "U dobírky nabízíme jen kusy, které jde…",
+   []
+  ],
+  [
+   "order.order_edit_22",
+   200,
+   "Tohle provedení za váš kus vyměnit nejde —…",
+   []
+  ],
+  [
+   "order.order_edit_23",
+   200,
+   "Tohle provedení za váš kus vyměnit nejde —…",
+   []
+  ],
+  [
+   "order.order_edit_24",
+   250,
+   "Jen kusy, které jde k objednávce přidat.…",
+   []
+  ],
+  [
+   "order.order_edit_25",
+   200,
+   "Objednávka je zabalená — vyměnit jde jen za…",
+   []
+  ],
+  [
+   "order.order_edit_26",
+   200,
+   "Jiné provedení · rozdíl za kus",
+   []
+  ],
+  [
+   "order.order_edit_27",
+   200,
+   "Jiné provedení teď vybrat nejde. Kdybyste…",
+   []
+  ],
+  [
+   "order.order_edit_28",
+   200,
+   "Jen za výrobek ve stejné ceně.",
+   []
+  ],
+  [
+   "order.order_edit_29",
+   200,
+   "Cokoli z obchodu, rozdíl ceny se vyrovná.",
+   []
+  ],
+  [
+   "order.transfer_actions_1",
+   200,
+   "Objednávka teď patří novému majiteli.",
+   []
+  ],
+  [
+   "order.transfer_actions_2",
+   200,
+   "Podrobnosti najdete ve svém účtu.",
+   []
+  ],
+  [
+   "order.transfer_actions_3",
+   200,
+   "S touhle žádostí už nemusíte nic dělat.",
+   []
+  ],
+  [
+   "order.withdrawal_1",
+   250,
+   "Rozmysleli jste si to? Od smlouvy můžete…",
+   []
+  ],
+  [
+   "order.withdrawal_2",
+   200,
+   "Od smlouvy můžete odstoupit bez udání důvodu…",
+   []
+  ],
+  [
+   "order.templates_6",
+   200,
+   "05 · odstoupení, reklamace a vrácení",
+   []
+  ],
+  [
+   "order.templates_7",
+   200,
+   "Úprava objednávky čeká na zaplacení rozdílu…",
+   []
+  ],
+  [
+   "order.templates_8",
+   200,
+   "Potřebujete změnit doručovací adresu nebo…",
+   []
+  ],
+  [
+   "order.templates_9",
+   200,
+   "Objednávka je zabalená — vyměnit jde ještě…",
+   []
+  ],
+  [
+   "order.templates_10",
+   200,
+   "Objednávku můžete ještě upravit — počet…",
+   []
+  ],
+  [
+   "kurzy.accountkurzy_1",
+   200,
+   "Rezervovaná místa v provozovně — termín, počet…",
+   []
+  ],
+  [
+   "kurzy.accountkurzy_2",
+   200,
+   "Vypsané termíny kurzů najdete na stránce…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_2",
+   350,
+   "Kurzy probíhají v provozovně a…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_3",
+   200,
+   "Ceny se u jednotlivých termínů liší —…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_4",
+   200,
+   "E-mail a telefon použijeme jen k vyřízení…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_5",
+   200,
+   "Bezpečně přes ComGate, místo máte jisté hned.",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_6",
+   200,
+   "Hotově nebo převodem na účet před začátkem…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_7",
+   300,
+   "Kurz má pevný termín, proto u něj neplatí…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_8",
+   250,
+   "Souhlasím s pořízením fotografií z kurzu a…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_9",
+   200,
+   "Vyberte prosím termín s volnými místy.",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_10",
+   200,
+   "Před rezervací prosím potvrďte souhlas s…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_11",
+   200,
+   "Platí se za každou osobu.…",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_12",
+   200,
+   "Vyberte termín v seznamu nebo v kalendáři",
+   []
+  ],
+  [
+   "kurzy.rezervacemodal_13",
+   200,
+   "Nejdřív prosím potvrďte obchodní podmínky.",
+   []
+  ],
+  [
+   "account.address_card_1",
+   200,
+   "Opravdu chcete odstranit tuto adresu? Tuto…",
+   []
+  ],
+  [
+   "account.delete_account_1",
+   250,
+   "Objednávky nám musí zůstat kvůli účetnictví,…",
+   []
+  ],
+  [
+   "account.delete_account_2",
+   200,
+   "Nic se nestane, dokud to nepotvrdíte tímhle…",
+   []
+  ],
+  [
+   "account.profile_password_1",
+   200,
+   "Nové heslo musí mít aspoň 8 znaků.",
+   []
+  ],
+  [
+   "account.share_button_1",
+   200,
+   "Moje oblíbené · Demo Shop",
+   []
+  ],
+  [
+   "account.transfer_request_form_1",
+   200,
+   "Nevidíte tu objednávku, kterou hledáte?",
+   []
+  ],
+  [
+   "account.templates_2",
+   200,
+   "Zadejte prosím platnou e-mailovou adresu.",
+   []
+  ],
+  [
+   "account.templates_3",
+   200,
+   "Pokud u nás účet s tímhle e-mailem máte,…",
+   []
+  ],
+  [
+   "account.templates_4",
+   200,
+   "Napište e-mail, na který máte účet. Pošleme…",
+   []
+  ],
+  [
+   "account.templates_7",
+   200,
+   "Odkaz není celý — otevřete ho prosím z…",
+   []
+  ],
+  [
+   "account.templates_8",
+   200,
+   "Heslo musí mít aspoň 8 znaků.",
+   []
+  ],
+  [
+   "account.templates_9",
+   200,
+   "Nové přístupové údaje · 03",
+   []
+  ],
+  [
+   "account.templates_10",
+   200,
+   "Zvolte si nové heslo a vraťte se ke svým…",
+   []
+  ],
+  [
+   "account.templates_11",
+   200,
+   "Co jste napsali o věcech, které už máte…",
+   []
+  ],
+  [
+   "account.templates_12",
+   200,
+   "Tohle jsou jen ukázky. Zmizí, jakmile…",
+   []
+  ],
+  [
+   "account.templates_13",
+   200,
+   "Recenzi napíšete u výrobku, který už máte doma.",
+   []
+  ],
+  [
+   "account.templates_14",
+   200,
+   "Váš účet · poslední krok",
+   []
+  ],
+  [
+   "account.templates_15",
+   200,
+   "Odkazem si potvrdíte e-mail a rovnou se…",
+   []
+  ],
+  [
+   "account.templates_16",
+   200,
+   "Nový odkaz je na cestě.",
+   []
+  ],
+  [
+   "account.templates_17",
+   200,
+   "Mrkněte do doručené pošty i do spamu. Někdy…",
+   []
+  ],
+  [
+   "account.templates_18",
+   200,
+   "Odkaz není celý — zkopírujte ho prosím z…",
+   []
+  ],
+  [
+   "account.templates_19",
+   200,
+   "Ověřujeme odkaz, chviličku to zabere.",
+   []
+  ],
+  [
+   "account.templates_20",
+   200,
+   "E-mail je potvrzený. Účet máte hotový.",
+   []
+  ],
+  [
+   "account.templates_21",
+   200,
+   "S odkazem něco není v pořádku",
+   []
+  ],
+  [
+   "account.templates_22",
+   200,
+   "Můžete se podívat na objednávky i na uložené…",
+   []
+  ],
+  [
+   "account.templates_23",
+   200,
+   "Nový e-mail je na cestě.",
+   []
+  ],
+  [
+   "account.templates_24",
+   200,
+   "Kousky, které se vám líbí. Zůstanou tu,…",
+   []
+  ],
+  [
+   "account.templates_25",
+   200,
+   "Tohle jsou jen ukázky. Zmizí, jakmile si…",
+   []
+  ],
+  [
+   "account.templates_26",
+   200,
+   "Až vás něco zaujme, klepněte na srdíčko a…",
+   []
+  ],
+  [
+   "products.bundle_actions_1",
+   200,
+   "Ukázka · koupit půjde, až budou napojená data.",
+   []
+  ],
+  [
+   "products.bundle_actions_2",
+   200,
+   "Všechny vybrané kusy přidáme do košíku najednou.",
+   []
+  ],
+  [
+   "products.made_to_order_notice_1",
+   200,
+   "obchodních podmínkách, čl. Výroba na zakázku",
+   []
+  ],
+  [
+   "products.product_reviews_1",
+   200,
+   "Doplňte prosím text recenze a hvězdičky.",
+   []
+  ],
+  [
+   "products.product_reviews_2",
+   200,
+   "Toto je dočasný designový náhled. Recenze…",
+   []
+  ],
+  [
+   "products.product_reviews_3",
+   200,
+   "Recenzi jsme dostali, ještě ji projdeme a…",
+   []
+  ],
+  [
+   "products.product_reviews_4",
+   200,
+   "Jak se vám to doma osvědčilo?",
+   []
+  ],
+  [
+   "products.details_2",
+   200,
+   "Odvíjí se od velikosti a váhy zásilky.…",
+   []
+  ],
+  [
+   "products.chapter_1",
+   200,
+   "02 · Jak to vzniká",
+   []
+  ],
+  [
+   "products.chapter_2",
+   200,
+   "Ruce · materiál · čas",
+   []
+  ],
+  [
+   "products.chapter_3",
+   200,
+   "Od prvního nápadu až po poslední detail.",
+   []
+  ],
+  [
+   "products.chapter_4",
+   200,
+   "Aby vám to dlouho vydrželo.",
+   []
+  ],
+  [
+   "products.buy_now_1",
+   200,
+   "Doručíme na vaši uloženou adresu.",
+   []
+  ],
+  [
+   "products.price_1",
+   200,
+   "Záznam cen za celých 30 dní před slevou nemáme.",
+   []
+  ],
+  [
+   "products.price_3",
+   200,
+   "Nejnižší cena za 30 dní před slevou:",
+   []
+  ],
+  [
+   "products.price_4",
+   200,
+   "— v eurech ji přepočteme kurzem ČNB.",
+   []
+  ],
+  [
+   "products.price_5",
+   200,
+   "Balné u tohoto výrobku neúčtujeme.",
+   []
+  ],
+  [
+   "products.details_3",
+   200,
+   "Cena se odvíjí od rozsahu — pošlete nám…",
+   []
+  ],
+  [
+   "products.sold_1",
+   200,
+   "Další kusy ze stejné kolekce.",
+   []
+  ],
+  [
+   "products.sold_2",
+   200,
+   "Další kusy, které mám teď v provozovně.",
+   []
+  ],
+  [
+   "products.sold_3",
+   200,
+   "Všechno vzniká ručně a jen v malém počtu.",
+   []
+  ],
+  [
+   "checkout.address_select_1",
+   200,
+   "Kam vám to máme poslat?",
+   []
+  ],
+  [
+   "checkout.addresses_1",
+   200,
+   "Použijeme stejnou adresu jako pro doručení.",
+   []
+  ],
+  [
+   "checkout.addresses_2",
+   200,
+   "Používáme vaši uloženou adresu — změnit ji…",
+   []
+  ],
+  [
+   "checkout.commission_brief_1",
+   200,
+   "Uloženo — díky, mám to.",
+   []
+  ],
+  [
+   "checkout.discount_code_1",
+   200,
+   "Mám slevový kód nebo poukaz",
+   []
+  ],
+  [
+   "checkout.order_summary_disclosure_1",
+   200,
+   "slevový kód a dárkový poukaz",
+   []
+  ],
+  [
+   "checkout.payment_1",
+   200,
+   "Zaplatíte doručovateli, až vám zásilku předá",
+   []
+  ],
+  [
+   "checkout.payment_2",
+   200,
+   "Platit budete bezpečně až v dalším kroku.",
+   []
+  ],
+  [
+   "checkout.production_payment_mode_1",
+   200,
+   "celá částka, pak už nic neřešíte",
+   []
+  ],
+  [
+   "checkout.shipping_1",
+   200,
+   "Network error while saving Balíkovna point:",
+   []
+  ],
+  [
+   "checkout.shipping_2",
+   200,
+   "Ještě načítáme mapu výdejních míst, moment…",
+   []
+  ],
+  [
+   "checkout.shipping_address_1",
+   200,
+   "Podle verze obchodu, kterou máte zvolenou",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_1",
+   350,
+   "V obchodě zadejte kód v košíku nebo v…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_2",
+   200,
+   "V dílně stačí poukaz ukázat.",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_3",
+   200,
+   "Platí na výrobky i na zakázky, na kurzy…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_4",
+   200,
+   "Peníze za tenhle poukaz se vrátily, takže ho…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_5",
+   200,
+   "Zrušený poukaz už nejde uplatnit. Pokud si…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_7",
+   200,
+   "Celá hodnota poukazu už byla uplatněna,…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_8",
+   200,
+   "Po konci platnosti už poukaz uplatnit nejde.…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_9",
+   300,
+   "Platba je na cestě, jen se k nám ještě…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_10",
+   300,
+   "Někdy to bance trvá déle. Pokud vám peníze z…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_12",
+   200,
+   "Peníze se vám nestrhly. Můžete to zkusit…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_14",
+   200,
+   "a posílám ho i e-mailem.",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_15",
+   200,
+   "— vytisknu ho a pošlu poštou.",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_16",
+   200,
+   "Hned po zaplacení vám poukaz přijde e-mailem…",
+   []
+  ],
+  [
+   "poukaz.poukazdetail_17",
+   200,
+   "Po zaplacení poukaz vytisknu a pošlu poštou.…",
+   []
+  ],
+  [
+   "poukaz.poukazkarta_1",
+   350,
+   "V obchodě zadejte kód do pole Slevový kód…",
+   []
+  ],
+  [
+   "store.shophero_1",
+   200,
+   "Každý kus dělám rukama. Dva úplně stejné mi…",
+   []
+  ],
+  [
+   "legal.downloads_1",
+   200,
+   "Doplňkové materiály k dokumentu. Závazné je…",
+   []
+  ],
+  [
+   "legal.legaldocument_1",
+   200,
+   "Nebo uložit jako PDF přes tisk v prohlížeči",
+   []
+  ],
+  [
+   "certifikaty.certifikaty_1",
+   200,
+   "Certifikáty a protokoly o nezávadnosti glazur",
+   []
+  ],
+  [
+   "certifikaty.certifikaty_2",
+   500,
+   "Výrobky, kterou nabízím na jídlo a pití…",
+   []
+  ],
+  [
+   "certifikaty.certifikaty_3",
+   200,
+   "Elektrozařízení nepatří do směsného odpadu —…",
+   []
+  ],
+  [
+   "certifikaty.certifikaty_4",
+   200,
+   "Co to znamená v praxi",
+   []
+  ],
+  [
+   "certifikaty.certifikaty_5",
+   200,
+   "Výrobek bez uvedené nezávadnosti (dekorace,…",
+   []
+  ],
+  [
+   "certifikaty.certifikaty_6",
+   200,
+   "Výrobky jsou křehké: rozbitý kus má ostré…",
+   []
+  ],
+  [
+   "certifikaty.certifikaty_7",
+   200,
+   "V zimě v pítku ani jiné nádobě nenechávejte…",
+   []
+  ],
+  [
+   "cart.item_1",
+   200,
+   "Zatím nenastavený — hodnotu a podobu zvolte níž",
+   []
+  ]
+ ],
+ "legal_fact_keys": [
+  "seller.name",
+  "seller.address",
+  "seller.ico",
+  "seller.register",
+  "seller.email",
+  "seller.phone",
+  "seller.web",
+  "seller.webUrl",
+  "bank.account",
+  "vat.status",
+  "mto.deposit",
+  "course.cancellation",
+  "voucher.validity",
+  "voucher.remainder",
+  "privacy.newsletterTool",
+  "privacy.hosting",
+  "privacy.analyticsTransfer",
+  "withdrawal.returnCostEstimate",
+  "course.minAge",
+  "course.pickupDeadline",
+  "course.organizerCancellation",
+  "course.payment",
+  "course.children",
+  "course.products",
+  "course.photos",
+  "delivery.dispatchTime"
+ ],
+ "legal_fact_defaults": [
+  [
+   "seller.name",
+   "Alex Novak"
+  ],
+  [
+   "seller.address",
+   "Ulice 1, 100 00 Praha"
+  ],
+  [
+   "seller.ico",
+   "12345678"
+  ],
+  [
+   "seller.register",
+   "Městským úřadem Praha (Kraj)"
+  ],
+  [
+   "seller.email",
+   "info@eshop.example"
+  ],
+  [
+   "seller.phone",
+   "+420 000 000 000"
+  ],
+  [
+   "seller.web",
+   "eshop.example"
+  ],
+  [
+   "seller.webUrl",
+   "https://eshop.example"
+  ],
+  [
+   "bank.account",
+   null
+  ],
+  [
+   "vat.status",
+   null
+  ],
+  [
+   "mto.deposit",
+   null
+  ],
+  [
+   "course.cancellation",
+   null
+  ],
+  [
+   "voucher.validity",
+   null
+  ],
+  [
+   "voucher.remainder",
+   "zbytek hodnoty zůstává na poukazu a můžete ho využít při dalším nákupu do konce jeho platnosti"
+  ],
+  [
+   "privacy.newsletterTool",
+   null
+  ],
+  [
+   "privacy.hosting",
+   "Railway Corporation, San Francisco, USA — aplikace obchodu a databáze běží v jejím datovém centru v Amsterdamu (Nizozemsko); Cloudflare, Inc., San Francisco, USA — soubory ukládá v úložišti R2 omezeném na Evropskou unii; Supabase Pte. Ltd., Singapur — obsah webu ukládá v datovém centru ve Frankfurtu nad Mohanem (Německo)"
+  ],
+  [
+   "privacy.analyticsTransfer",
+   "data ukládá u Amazon Web Services v USA a v Singapuru; předání se opírá o standardní smluvní doložky Evropské komise, které jsou přílohou smlouvy o zpracování osobních údajů s Ahrefs"
+  ],
+  [
+   "withdrawal.returnCostEstimate",
+   "150 až 250 Kč za křehký balík Českou poštou"
+  ],
+  [
+   "course.minAge",
+   "doporučujeme od 6 let, mladší děti mohou přijít s doprovodem rodiče"
+  ],
+  [
+   "course.pickupDeadline",
+   "1 měsíce od kurzu, termín si domluvíme; můžu je poslat i poštou"
+  ],
+  [
+   "course.organizerCancellation",
+   "Vrátím vám celou zaplacenou částku, nebo si vyberete náhradní termín."
+  ],
+  [
+   "course.payment",
+   "Předem online, nebo na místě v den kurzu. Online rezervace, která není do 24 hodin zaplacená, propadne a místo se uvolní."
+  ],
+  [
+   "course.children",
+   "Rezervaci dělá rodič nebo jiný zákonný zástupce. Mimo vedenou práci (příchod, přestávky, odchod) za dítě odpovídá rodič."
+  ],
+  [
+   "course.products",
+   "Po kurzu je dokončím."
+  ],
+  [
+   "course.photos",
+   "Fotky, na kterých jste vy nebo vaše dítě, zveřejním jen s vaším souhlasem."
+  ],
+  [
+   "delivery.dispatchTime",
+   "předáváme dopravci do 3 pracovních dnů od přijetí platby (u dobírky od objednávky), doručení pak obvykle trvá 1 až 3 pracovní dny"
+  ]
+ ]
+}

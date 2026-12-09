@@ -1,0 +1,152 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root,
+.rootCart {
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: clamp(.75rem, 1.7vh, 1.25rem) clamp(1.125rem, 2vw, 1.625rem);
+  border: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.eyebrow {
+  margin: 0;
+}
+
+.heading {
+  margin: 0;
+}
+
+.lede {
+  margin: 0;
+}
+
+.amount {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem
+}
+.slider {
+  width: 100%;
+  height: 1.625rem;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.9rem;
+}
+
+.exactField {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.exactField input {
+  width: 8.5ch;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  text-align: right
+}
+
+.exactHint {
+  margin: 0;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.preset,
+.presetActive {
+  padding: 0.6rem 1.05rem;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  outline: 2px solid var(--wf-ink)
+}
+
+.presetActive {
+  background: var(--wf-surface);
+  outline: 2px solid var(--wf-ink);
+}
+
+@include below-px(560px) {
+  .presets {
+    .preset,
+    .presetActive {
+      flex: 1 1 auto;
+      text-align: center;
+    }
+  }
+}
+.nowTotal { display: block; margin-top: .35rem; }
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.choice,
+.choiceActive {
+  position: relative;
+  display: grid;
+  gap: .375rem;
+  min-height: 44px;
+  padding: .875rem 1rem .875rem 2.75rem;
+  border: 1px solid var(--wf-line);
+  text-align: left;
+  cursor: pointer;
+  outline: 2px solid var(--wf-ink);
+}
+
+.choiceActive {
+  outline: 2px solid var(--wf-ink);
+}
+
+.choiceTitle strong {
+  white-space: nowrap;
+}
+
+.other {
+  margin-top: 1rem;
+}
+
+.other > summary {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: .625rem;
+  cursor: pointer;
+}

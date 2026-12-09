@@ -1,0 +1,40 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  --em-gutter: 2.125rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--em-gutter) 1fr;
+  align-items: stretch;
+  min-height: clamp(2.4rem, 5vh, 3rem);
+  margin-top: clamp(.6rem, 1.5vh, .9rem);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+}
+
+.root::before {
+  content: "!";
+}
+
+.root span {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: clamp(.5rem, 1.2vh, .7rem) clamp(.7rem, .9vw, .9rem);
+}
+
+.marker {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: var(--em-gutter);
+  height: 1px;
+  background: var(--wf-ink);
+}
+
+.info::before {
+  content: "i";
+}
+
+.info .marker {
+  background: var(--wf-surface);
+}

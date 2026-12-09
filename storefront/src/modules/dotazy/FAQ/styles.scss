@@ -1,0 +1,327 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+.FAQBody {
+    --faq-num-col: 2.625rem;
+    --faq-title-gap: 0.75rem;
+    --faq-title-pad: 0.5rem;
+
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: clamp(6.5rem, 18vh, 14.375rem) clamp(1.375rem, 3vw, 3.5rem) clamp(4rem, 12vh, 10rem);
+}
+
+.faqIntro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(17.5rem, 0.65fr);
+    align-items: end;
+    column-gap: clamp(2.25rem, 7vw, 8.125rem);
+    row-gap: clamp(1.625rem, 3.4vh, 2.75rem);
+    padding-bottom: clamp(2.25rem, 7vh, 5.625rem);
+
+    h2 {
+        max-width: 56.25rem;
+        margin: 0.625rem 0 0;
+    }
+
+    > p {
+        max-width: 32.5rem;
+        margin: 0 0 0.375rem;
+    }
+}
+
+.faqToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 1.4vw, 1.75rem);
+    padding: clamp(0.5rem, 0.7vw, 0.875rem);
+    border: 1px solid var(--wf-line);
+}
+
+.faqSearch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: clamp(15rem, 34vw, 42rem);
+    height: clamp(2.375rem, 3.9vh, 3.25rem);
+    padding: 0 2.75rem 0 1rem;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+
+    > span:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    input {
+        width: 100%;
+        border: 0;
+        background: transparent
+    }
+}
+
+.faqSearchIcon {
+    position: absolute;
+    right: 0.9375rem;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--wf-line)
+}
+
+.faqCategories {
+    display: flex;
+    align-items: center;
+    gap: 0.1875rem;
+
+    button {
+        position: relative;
+        flex: 0 0 auto;
+        height: clamp(2.125rem, 3.5vh, 2.875rem);
+        padding: 0 clamp(1rem, 1.05vw, 1.25rem);
+        overflow: hidden;
+        border: 0;
+        background: transparent;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &.active {
+            background: transparent;
+            outline: 2px solid var(--wf-ink);
+        }
+    }
+}
+
+.faqCategoryIndicator {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: var(--wf-surface);
+}
+
+.faqCategoryLabel {
+    position: relative;
+    z-index: 1;
+}
+
+.faqLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.62fr) minmax(20.625rem, 0.78fr);
+    column-gap: clamp(2.125rem, 5vw, 5.625rem);
+    row-gap: clamp(2.125rem, 4vh, 5.625rem);
+    align-items: start;
+    padding-top: clamp(2.25rem, 5vh, 4rem);
+}
+
+.faqList {
+    border-top: 1px solid var(--wf-line);
+}
+.faqGroupTitle {
+    margin: 0;
+    padding: clamp(1.5rem, 3.5vh, 2.25rem) 0 .625rem;
+    border-bottom: 1px solid var(--wf-line);
+
+    &:first-child {
+        padding-top: 0;
+    }
+}
+
+.question {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--wf-line)
+}
+
+.questionTitle {
+    display: grid;
+    grid-template-columns: var(--faq-num-col) minmax(0, 1fr) 1.875rem;
+    align-items: center;
+    gap: var(--faq-title-gap);
+    width: 100%;
+    min-height: clamp(4.25rem, 7vh, 5.75rem);
+    padding: 0.75rem 0.875rem 0.75rem var(--faq-title-pad);
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+}
+
+.questionToggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    aspect-ratio: 1;
+    border: 1px solid var(--wf-line);
+
+    i {
+        position: absolute;
+        width: 0.625rem;
+        height: 1px;
+        background: var(--wf-ink);
+
+        &:last-child { transform: rotate(90deg); }
+    }
+
+    .active & {
+        background: var(--wf-surface);
+        transform: rotate(45deg);
+        outline: 2px solid var(--wf-ink);
+    }
+}
+
+.faqAnswer {
+    overflow: hidden;
+
+    p {
+        max-width: 48.75rem;
+        margin: 0;
+        padding: 0 3.625rem 1.75rem calc(var(--faq-title-pad) + var(--faq-num-col) + var(--faq-title-gap));
+    }
+}
+.faqAnswerCopy {
+    p:not(:last-child) {
+        padding-bottom: .75rem;
+    }
+}
+.faqPlaceholder {
+    padding: .05em .3em;
+    background: var(--wf-surface);
+}
+
+.faqEmpty {
+    margin: 0;
+    padding: 2.5rem 0.5rem;
+    border-bottom: 1px solid var(--wf-line);
+}
+
+.faqContact {
+    position: sticky;
+    top: 5.5rem;
+    overflow: hidden;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+}
+
+.faqContactImage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 420 / 265;
+    overflow: hidden;
+
+    img {
+        object-fit: cover;
+        transform: scale(1.015);
+    }
+
+    span {
+        position: absolute;
+        inset: 0;
+    }
+}
+
+.faqContactCopy {
+    padding: clamp(1.375rem, 3.5vh, 2.375rem) clamp(1.375rem, 2.4vw, 2.375rem);
+
+    h3 {
+        margin: 0.75rem 0 0.625rem;
+    }
+
+    > p {
+        max-width: 26.875rem;
+        margin: 0;
+    }
+}
+
+.faqContactActions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: clamp(1.25rem, 2.6vh, 2rem);
+    .faqContactButton {
+        --web-button-label-size: clamp(0.875rem, calc(1.05vw * var(--ui-scale)), 1.125rem);
+        --web-button-label-padding: clamp(0.2rem, 0.4vh, 0.5rem) clamp(0.625rem, 0.85vw, 1rem);
+
+        width: clamp(9.5rem, 13vw, 13rem);
+        > div { width: 100%; }
+    }
+
+    > a {
+        padding-bottom: 0.125rem;
+        border-bottom: 1px solid var(--wf-line);
+        white-space: nowrap
+    }
+}
+
+@include below-px(1100px) {
+    .faqToolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .faqSearch { width: 100%; flex: none; max-width: none; }
+    .faqCategories { overflow-x: auto; }
+    .faqLayout { grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.8fr); }
+}
+
+@include below-px(800px) {
+    .FAQBody {
+        padding-top: 120px;
+        --faq-num-col: 32px;
+    }
+
+    .faqIntro,
+    .faqLayout { grid-template-columns: 1fr; }
+
+    .faqIntro { gap: 26px; }
+    .faqToolbar { margin-inline: -8px; }
+    .faqCategories button { padding-inline: 13px; }
+    .faqContact { position: relative; top: auto; }
+    .questionTitle { min-height: 68px; }
+    .faqAnswer p { padding-right: 20px; }
+}
+
+@include v(xs) {
+    .faqToolbar {
+        gap: 1rem;
+        margin-inline: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+    }
+
+    .faqSearch {
+        width: 100%;
+        height: 3rem;
+        padding: 0 3rem 0 1.25rem;
+        border: 1px solid var(--wf-line);
+    }
+
+    .faqCategories {
+        padding-inline: 0.25rem;
+    }
+}
+
+@include v(s) {
+    .faqSearch {
+        height: 3.25rem;
+    }
+}
+@include v(md) {
+  @include below-px(1180px) {
+
+    .faqContactActions {
+      align-items: flex-start;
+      justify-content: flex-start;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+  }
+}

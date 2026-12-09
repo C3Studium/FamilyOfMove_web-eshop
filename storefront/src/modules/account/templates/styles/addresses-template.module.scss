@@ -1,0 +1,58 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.content {
+  display: grid;
+  gap: clamp(2.6rem, 6vh, 4.5rem);
+  width: 100%;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(.85rem, 1.8vh, 1.4rem) clamp(1.75rem, 5vw, 4.5rem);
+  align-items: end;
+  padding-bottom: clamp(1.1rem, 2.4vh, 1.9rem);
+  border-bottom: 1px solid var(--wf-line);
+
+  @include v(md) {
+    grid-template-columns: minmax(0, 1fr) minmax(13.75rem, .48fr);
+  }
+
+  @include h(xs) {
+    grid-template-columns: minmax(0, 1fr) minmax(13.75rem, .48fr);
+  }
+}
+
+.eyebrow {
+  grid-column: auto;
+  margin: 0;
+
+  @include v(md) {
+    grid-column: 1 / -1;
+  }
+
+  @include h(xs) {
+    grid-column: 1 / -1;
+  }
+}
+
+.title {
+  margin: 0;
+}
+
+.title em {
+  display: block;
+  margin-left: 14%;
+}
+
+.desc {
+  max-width: 31rem;
+  margin: 0 0 .25rem;
+}
+
+.header .divider {
+  display: none;
+}
+
+.divider {
+  height: 1px;
+}

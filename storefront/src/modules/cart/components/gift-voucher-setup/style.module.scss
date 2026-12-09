@@ -1,0 +1,90 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.inline {
+  --voucher-label-col: 6rem;
+  scroll-margin-top: clamp(4.5rem, 10vh, 7rem);
+  container: voucher-setup / inline-size;
+  width: 100%;
+  margin-top: clamp(.6rem, 1.2vh, .9rem);
+  padding-top: clamp(.6rem, 1.2vh, .9rem);
+  border-top: 1px solid var(--wf-line);
+}
+
+.card {
+  display: grid;
+  gap: .5rem;
+}
+.saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .9rem;
+}
+
+.dedication {
+  max-width: 32ch;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hint {
+  max-width: 52ch;
+  margin: 0;
+  margin-left: var(--voucher-indent, 0);
+}
+
+.actions {
+  display: flex;
+  margin-left: var(--voucher-indent, 0);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .9rem;
+}
+
+.save {
+  min-height: 2.25rem;
+  padding: 0 1.2rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  cursor: pointer;
+
+  @include touch { min-height: 2.75rem; }
+}
+
+.save:disabled {
+  cursor: progress;
+}
+.link {
+  min-height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  @include touch { min-height: 2.25rem; }
+}
+
+.link:disabled {
+  cursor: not-allowed;
+}
+
+.error {
+  max-width: 52ch;
+  margin: 0;
+  margin-left: var(--voucher-indent, 0);
+}
+@container voucher-setup (min-width: 25rem) {
+  .card {
+    --voucher-cols: var(--voucher-label-col) minmax(0, 1fr);
+    --voucher-c2: 2;
+    --voucher-row-display: contents;
+    --voucher-label-ghost: block;
+    --voucher-indent: calc(var(--voucher-label-col) + .9rem);
+  }
+}
+@container voucher-setup (min-width: 34rem) {
+  .card {
+    --voucher-optional-cols: repeat(2, minmax(0, 1fr));
+  }
+}

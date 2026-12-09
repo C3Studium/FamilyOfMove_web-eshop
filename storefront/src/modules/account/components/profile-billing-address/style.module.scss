@@ -1,0 +1,48 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  width: 100%;
+
+  .currentInfo {
+    display: grid;
+    grid-template-columns: minmax(8rem, 0.8fr) minmax(9rem, 1fr);
+    gap: clamp(0.3rem, 0.55vh, 0.5rem) clamp(1.1rem, 2vw, 2.1rem);
+    align-items: baseline;
+
+    strong {
+      grid-row: 1 / span 2;
+    }
+
+    span:last-child {
+      outline: 2px solid var(--wf-ink);
+    }
+
+    outline: 2px solid var(--wf-ink)
+  }
+  .formGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: clamp(0.55rem, 1.35vh, 1rem);
+  }
+  .rowTwo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    column-gap: clamp(0.85rem, 1.4vw, 1.4rem);
+    row-gap: clamp(0.7rem, 1.6vh, 1.1rem);
+  }
+  .rowPostal {
+    display: grid;
+    grid-template-columns: clamp(7rem, 8vw, 9.5rem) minmax(0, 1fr);
+    column-gap: clamp(0.85rem, 1.4vw, 1.4rem);
+  }
+}
+
+@include below-px(980px) {
+  .root .currentInfo {
+    grid-template-columns: 1fr;
+  }
+
+  .root .currentInfo strong {
+    grid-row: auto;
+  }
+}

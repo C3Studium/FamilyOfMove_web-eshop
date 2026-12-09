@@ -1,0 +1,73 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  width: 100%;
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+}
+
+.select {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: inherit;
+  padding: 0.72rem 2.8rem 0.72rem 1rem;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.icon {
+  position: absolute;
+  right: 1rem;
+  z-index: 1;
+  display: grid;
+  width: 1.125rem;
+  height: 1.125rem;
+  place-items: center;
+  pointer-events: none;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+.focusLine {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: var(--wf-ink);
+
+  &[data-invalid="true"] {
+    background: var(--wf-surface);
+  }
+}
+.contact {
+  --select-height: clamp(2.6rem, 6.5vh, 3.4rem);
+  .wrapper {
+    min-height: var(--select-height);
+    padding-inline: .875rem;
+    border: 1px solid var(--wf-line);
+  }
+
+  .select {
+    min-height: var(--select-height);
+    padding: clamp(.73rem, 1.94vh, 1.1rem) 2.5rem clamp(.3rem, .79vh, .45rem) 0;
+  }
+
+  .icon {
+    right: 0;
+  }
+}

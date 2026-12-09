@@ -1,0 +1,118 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  position: relative;
+  display: grid;
+  gap: clamp(1.125rem, 1.47vw, 1.375rem);
+  margin-top: clamp(1.5rem, 2vw, 1.875rem);
+  padding: clamp(1.3125rem, 1.73vw, 1.625rem) 0 0.5rem;
+  border-top: 1px solid var(--wf-line);
+}
+
+.heading {
+  display: grid;
+  gap: 0.5rem;
+
+  p {
+    max-width: 38ch;
+    margin: 0;
+  }
+}
+
+.form {
+  display: grid;
+  gap: 0.5625rem
+}
+@mixin restock-compact {
+  grid-template-columns: 1fr var(--restock-h);
+
+  button {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0;
+    width: var(--restock-h);
+    padding: 0;
+
+    > span:not(.buttonFill) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    i {
+      border: 0;
+    }
+  }
+}
+
+.control {
+  --restock-h: clamp(2.75rem, 3.667vw, 3.209rem);
+  --restock-dot: 1.625rem;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(0.5rem, 0.67vw, 0.625rem);
+
+  input {
+    min-width: 0;
+    height: var(--restock-h);
+    padding: 0 0.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--wf-line);
+    background: transparent
+  }
+
+  button {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    height: var(--restock-h);
+    padding: 0 0.5625rem 0 1.125rem;
+    overflow: hidden;
+    border: 1px solid var(--wf-line);
+    background: transparent;
+    cursor: pointer;
+
+    > span:not(.buttonFill),
+    i {
+      position: relative;
+      z-index: 1;
+    }
+
+    i {
+      display: grid;
+      width: var(--restock-dot);
+      height: var(--restock-dot);
+      place-items: center;
+      border: 1px solid var(--wf-line);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+  @include v(md) {
+    @include restock-compact;
+  }
+
+  @include h(xxs) {
+    @include restock-compact;
+  }
+}
+
+.buttonFill {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--wf-surface);
+}
+
+.success,
+.error {
+  margin: -0.25rem 0 0;
+}

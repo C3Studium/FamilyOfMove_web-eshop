@@ -1,0 +1,135 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.accountAddressSelectRoot {
+  --address-ledge-depth: clamp(.7rem, 1.55vh, .9rem);
+
+  position: relative;
+  width: 100%;
+}
+
+.accountAddressSelectButton {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.25rem, 1.9vw, 2rem);
+  align-items: center;
+  width: 100%;
+  min-height: clamp(6rem, 13vh, 7rem);
+  padding: clamp(1rem, 2.4vh, 1.35rem) clamp(1rem, 1.5vw, 1.4rem);
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accountAddressSelectedCopy {
+  display: grid;
+  min-width: 0;
+  gap: clamp(.25rem, .5vh, .4rem);
+}
+
+.accountAddressSelectedCopy small,
+.accountAddressOptionIndex,
+.accountAddressOptionState {
+  outline: 2px solid var(--wf-ink);
+}
+
+.accountAddressSelectedCopy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountAddressSelectedCopy > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  outline: 2px solid var(--wf-ink);
+}
+
+.accountAddressSelectControl {
+  display: grid;
+  width: clamp(2.1rem, 2.9vw, 2.75rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+
+.accountAddressSelectControl svg {
+  width: clamp(.9rem, 1.25vw, 1.15rem);
+  aspect-ratio: 1;
+}
+
+.accountAddressOptionsClip {
+  position: absolute;
+  top: calc(100% + var(--address-ledge-depth) + 1px);
+  right: 0;
+  left: 0;
+  z-index: 40;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  border-top: 0;
+  background: var(--wf-surface);
+}
+
+.accountAddressOptions {
+  max-height: clamp(15rem, 38vh, 24rem);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.accountAddressOption {
+  padding: 0;
+  border-bottom: 1px solid var(--wf-line);
+  cursor: pointer;
+}
+
+.accountAddressOption:last-child {
+  border-bottom: 0;
+}
+
+.accountAddressOptionInner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(.6rem, 1.3vh, .9rem) clamp(.75rem, 1.15vw, 1.1rem);
+  align-items: start;
+  min-height: clamp(6.5rem, 15vh, 8rem);
+  padding: clamp(1rem, 2.3vh, 1.5rem) clamp(1rem, 1.6vw, 1.5rem);
+}
+
+.accountAddressOptionHighlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.accountAddressOptionInner > *:not(.accountAddressOptionHighlight) {
+  position: relative;
+  z-index: 1;
+}
+
+.accountAddressOptionIndex {
+  padding-top: .2rem;
+  display: none;
+}
+
+.accountAddressOptionCopy {
+  display: grid;
+  min-width: 0;
+  gap: clamp(.2rem, .4vh, .35rem);
+  grid-column: 2;
+}
+
+.accountAddressOptionCopy strong {
+  margin-bottom: clamp(.2rem, .4vh, .35rem);
+}
+
+.accountAddressOptionState {
+  padding-top: .2rem;
+  display: none;
+}

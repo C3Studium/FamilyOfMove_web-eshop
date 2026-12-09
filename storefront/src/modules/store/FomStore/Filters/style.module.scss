@@ -1,0 +1,584 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+
+// Filtry — port `.filters` z prototypu 04-eshop.
+// Spodní list (telefon, tablet na výšku, telefon na šířku) × lepivý sloupec
+// (tablet na šířku ≥ 900, počítač, velký tablet na výšku ≥ 1000).
+
+@mixin sheet {
+  position: fixed;
+  z-index: 80;
+  inset: auto 0 0;
+  top: auto;
+  max-height: 86svh;
+  padding: 22px 22px calc(28px + env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--fom-card);
+  clip-path: var(--fsEdge);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform 0.55s var(--fom-out), visibility 0s linear 0.55s;
+
+  &.on {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.55s var(--fom-out), visibility 0s;
+  }
+
+  .done { display: block; }
+}
+
+@mixin rail {
+  position: sticky;
+  z-index: auto;
+  inset: auto;
+  top: calc(var(--fom-nav) + 20px);
+  max-height: calc(100svh - var(--fom-nav) - 40px);
+  padding: 0 6px 0 0;
+  overflow: auto;
+  background: none;
+  clip-path: none;
+  transform: none;
+  visibility: visible;
+  transition: none;
+  scrollbar-width: thin;
+
+  .done { display: none; }
+}
+
+.filters {
+  outline: none;
+  @include sheet;
+
+  @include h(sm) { @include rail; }
+  @include v(lg) { @include rail; }
+  @include h(phs) { @include sheet; }
+
+  @include reduced-motion {
+    transition: none !important;
+  }
+}
+
+.on {}
+
+/* ── hlavička ────────────────────────────────────────────────────────────── */
+
+.fhd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--fom-ink);
+
+  h3 {
+    margin: 0;
+    font-family: var(--fom-font-display);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+}
+
+.clear {
+  position: relative;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  color: var(--fom-mute);
+  font-family: var(--fom-font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -14px -6px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      color: var(--fom-ink);
+      border-color: var(--fom-ball);
+    }
+  }
+}
+
+/* ── akordeon ────────────────────────────────────────────────────────────── */
+
+.accI {
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+
+  > button {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border: 0;
+    background: none;
+    color: var(--fom-ink);
+    font-family: var(--fom-font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-align: left;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+  }
+
+  em {
+    @include fom.fixed-palette;
+    margin-left: 8px;
+    padding: 1px 6px;
+    background: var(--fom-ball);
+    color: var(--fom-black);
+    font-size: 9.5px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    vertical-align: 1px;
+  }
+}
+
+.pl {
+  position: relative;
+  flex: none;
+  width: 13px;
+  height: 13px;
+  transition: transform 0.45s var(--fom-out);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    right: 0;
+    height: 1.6px;
+    background: currentColor;
+  }
+
+  &::after {
+    transform: rotate(90deg);
+    transition: transform 0.45s var(--fom-out);
+  }
+
+  .open & { transform: rotate(180deg); }
+  .open &::after { transform: rotate(0); }
+}
+
+.accB {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--fom-out);
+
+  > div { overflow: hidden; }
+
+  .open & { grid-template-rows: 1fr; }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.inner {
+  padding: 0 0 18px;
+}
+
+/* ── zaškrtávátka ────────────────────────────────────────────────────────── */
+
+.opt {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  cursor: pointer;
+  font-size: 14px;
+  user-select: none;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  input:checked + .bx {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-ball);
+
+    &::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+  }
+
+  input:focus-visible + .bx {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include touch {
+    min-height: 44px;
+  }
+}
+
+.bx {
+  display: grid;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  border: 1.5px solid var(--fom-ink);
+  transition: background-color 0.2s;
+
+  &::after {
+    content: "";
+    width: 8px;
+    height: 4px;
+    border: solid var(--fom-ink);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) translate(1px, -1px) scale(0);
+    transition: transform 0.25s var(--fom-out);
+  }
+}
+
+.n {
+  margin-left: auto;
+  color: var(--fom-mute);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dis { opacity: 0.4; }
+
+/* ── barvy ───────────────────────────────────────────────────────────────── */
+
+.sw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  label {
+    position: relative;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  i {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--c, var(--fom-paper-2));
+    box-shadow: inset 0 0 0 1px rgb(var(--fom-ink-rgb) / 0.2);
+    pointer-events: none;
+    transition: transform 0.3s var(--fom-out);
+  }
+
+  input:checked + i {
+    box-shadow: inset 0 0 0 1px rgb(var(--fom-ink-rgb) / 0.2), 0 0 0 2.5px var(--fom-paper), 0 0 0 4.5px var(--fom-ink);
+  }
+
+  input:focus-visible + i {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 5px;
+  }
+
+  @include fine-pointer {
+    label:hover i { transform: scale(1.08); }
+  }
+
+  @include touch {
+    label { width: 44px; height: 44px; }
+  }
+}
+
+/* ── velikosti ───────────────────────────────────────────────────────────── */
+
+.sz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: grid;
+    min-width: 42px;
+    height: 34px;
+    place-items: center;
+    padding: 0 8px;
+    border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.27);
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  input:checked + span {
+    border-color: var(--fom-ink);
+    background: var(--fom-ink);
+    color: var(--fom-paper);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    label:hover span { border-color: var(--fom-ink); }
+  }
+
+  @include touch {
+    span { min-width: 44px; height: 44px; }
+  }
+}
+
+/* ── cena ────────────────────────────────────────────────────────────────── */
+
+.vals {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-family: var(--fom-font-display);
+  font-size: 18px;
+  letter-spacing: 0.03em;
+}
+
+.rng {
+  position: relative;
+  height: 22px;
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 22px;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    appearance: none;
+    -webkit-appearance: none;
+
+    &::-webkit-slider-thumb {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--fom-ink);
+      border-radius: 50%;
+      background: var(--fom-ball);
+      cursor: grab;
+      pointer-events: auto;
+      -webkit-appearance: none;
+    }
+
+    &::-moz-range-thumb {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--fom-ink);
+      border-radius: 50%;
+      background: var(--fom-ball);
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--fom-ball); }
+      &::-moz-range-thumb { box-shadow: 0 0 0 3px var(--fom-ball); }
+    }
+  }
+
+  @include touch {
+    input::-webkit-slider-thumb { width: 26px; height: 26px; }
+    input::-moz-range-thumb { width: 24px; height: 24px; }
+  }
+}
+
+.tr {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgb(var(--fom-ink-rgb) / 0.13);
+}
+
+.fl {
+  position: absolute;
+  top: 9px;
+  height: 4px;
+  background: var(--fom-ink);
+}
+
+.price {}
+
+/* ── dostupnost ──────────────────────────────────────────────────────────── */
+
+.switch {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 14px;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  i {
+    position: relative;
+    flex: none;
+    width: 38px;
+    height: 22px;
+    border: 1.5px solid var(--fom-ink);
+    border-radius: 11px;
+    transition: background-color 0.25s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--fom-ink);
+      transition: transform 0.35s var(--fom-out);
+    }
+  }
+
+  input:checked + i {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-ball);
+
+    &::after { transform: translateX(16px); }
+  }
+
+  input:focus-visible + i {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include touch {
+    min-height: 44px;
+  }
+}
+
+.hint {
+  margin: 8px 0 0;
+  color: var(--fom-mute);
+  font-size: 12px;
+}
+
+/* ── poznámka (lístek s páskou) ──────────────────────────────────────────── */
+
+.fnote {
+  position: relative;
+  margin-top: 22px;
+  padding: 14px 16px 12px;
+  background: var(--fom-card);
+  clip-path: var(--nc);
+  box-shadow: var(--fom-shadow-note);
+  transform: rotate(-2deg);
+
+  small {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--fom-mute);
+    font-family: var(--fom-font-body);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  span {
+    font-family: var(--fom-font-brush);
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  // Na listu (papírová karta) by lístek splynul — dostane papír.
+  .filters & { background: var(--fom-paper); }
+
+  @include h(sm) {
+    .filters & { background: var(--fom-card); }
+  }
+
+  @include v(lg) {
+    .filters & { background: var(--fom-card); }
+  }
+
+  @include h(phs) {
+    .filters & { background: var(--fom-paper); }
+  }
+}
+
+/* ── tlačítko listu ──────────────────────────────────────────────────────── */
+
+.done {
+  display: none;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 18px;
+  padding: 14px;
+  border: 0;
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  font-family: var(--fom-font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+}

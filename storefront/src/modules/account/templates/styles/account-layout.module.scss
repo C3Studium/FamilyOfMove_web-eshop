@@ -1,0 +1,148 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(4.5rem, 11vh, 9.375rem) clamp(.375rem, 1vw, 1.25rem) clamp(2.375rem, 6vh, 5rem);
+  overflow: clip;
+}
+
+.archiveWord {
+  position: fixed;
+  right: -2vw;
+  bottom: -3vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.container {
+  width: min(100%, 120rem);
+  min-height: calc(100svh - clamp(8.75rem, 17vh, 13.4375rem));
+  margin-inline: auto;
+  padding: 0 clamp(1.25rem, 2.5vw, 3rem);
+}
+
+.verifiedGrid {
+  display: grid;
+  grid-template-columns: clamp(20.625rem, 21vw, 25rem) minmax(0, 1fr);
+  min-height: calc(100svh - clamp(8.75rem, 17vh, 13.4375rem));
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.nav {
+  position: relative;
+  min-width: 0;
+  padding: clamp(2.125rem, 5vh, 3.375rem) clamp(1.875rem, 3vw, 3.125rem);
+  overflow: visible;
+  background: var(--wf-surface);
+}
+
+.children {
+  position: relative;
+  min-width: 0;
+  padding: clamp(4rem, 10vh, 6.75rem) clamp(2rem, 3.6vw, 4.25rem);
+}
+
+.children::before {
+  content: "Demo Shop · váš účet";
+}
+
+.center,
+.centerZ1 {
+  width: 100%;
+  min-height: calc(100svh - clamp(8.75rem, 17vh, 13.4375rem));
+}
+
+.centerZ1 {
+  display: grid;
+  place-items: center;
+}
+
+@include below-px(1180px) {
+  .verifiedGrid {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+
+  .children {
+    padding: 68px 30px 52px;
+  }
+
+  .nav {
+    padding-inline: 26px;
+  }
+}
+@include from-px(760px) {
+  @include below-px(1180px) {
+    @include v(md) {
+      .verifiedGrid {
+        grid-template-columns: clamp(4.5rem, 8vw, 5.5rem) minmax(0, 1fr);
+      }
+
+      .nav {
+        padding-inline: clamp(0.5rem, 1.2vw, 0.9rem);
+      }
+
+      .children {
+        padding: clamp(2rem, 4.5vh, 3.25rem) clamp(1.25rem, 2.6vw, 2rem)
+          clamp(1.75rem, 4vh, 2.75rem);
+        --account-zoom: 0.75;
+      }
+    }
+  }
+}
+
+@include below-px(760px) {
+  .section {
+    padding: 82px 10px 28px;
+  }
+
+  .verifiedGrid {
+    display: block;
+    min-height: 0;
+  }
+
+  .nav {
+    padding: 12px 8px 16px;
+  }
+
+  .children {
+    padding: 62px 18px 42px;
+    --account-zoom: 0.9;
+  }
+
+  .center,
+  .centerZ1 {
+    min-height: calc(100svh - 110px);
+  }
+}
+@media (orientation: landscape) {
+  .section {
+    --account-zoom: 0.8;
+    --account-display-zoom: 0.75;
+  }
+  @include from-px(1180px) {
+    @include below(lg) {
+      .section {
+        --account-zoom: 1;
+      }
+    }
+  }
+  @include from-px(1400px) {
+    @include below(huge) {
+      .section {
+        --account-zoom: 1.1;
+      }
+    }
+  }
+}
+.section,
+.container {
+  --account-display-zoom: .62 !important;
+}
+.section,
+.container {
+  --button-text-min: var(--text-min);
+}

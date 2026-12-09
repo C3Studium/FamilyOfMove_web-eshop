@@ -1,0 +1,163 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: flex;
+  flex-direction: column;
+  row-gap: 1rem;
+
+  .eyebrow {
+    margin: 0;
+  }
+
+  .title {
+    margin: 0;
+  }
+
+}
+
+.LinkButton{
+    width: 100%;
+    height: auto;
+    min-height: 2.75rem;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    @include vb((
+      xs: (width: fit-content, height: fit-content),
+    ));
+    .button{
+        position: relative;
+        display: grid;
+        width: 100%;
+        height: clamp(2.75rem, 5.2vh, 3.5rem);
+        padding: 0 1.75rem;
+        place-items: center;
+        cursor: pointer;
+        overflow: hidden;
+        border: 1px solid var(--wf-line);
+        background: var(--wf-surface)
+    }
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--wf-surface);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+.head,
+.heading,
+.discountSlot {
+  display: contents;
+}
+.titleNarrow {
+  display: none;
+}
+.blocked {
+  display: grid;
+  gap: .5rem;
+}
+
+.blockedLink {
+  display: grid;
+  min-height: 2.75rem;
+  height: clamp(2.75rem, 5.2vh, 3.5rem);
+  padding: 0 1.75rem;
+  border: 1px solid var(--wf-line);
+  place-items: center;
+  text-align: center;
+}
+
+.blockedNote {
+  margin: 0;
+}
+
+@media (orientation: portrait) and (max-width: 1179.98px) {
+  .head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+  }
+
+  .heading {
+    display: block;
+    min-width: 0;
+  }
+
+  .discountSlot {
+    display: block;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  .title {
+    margin-top: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .titleWide {
+    display: none;
+  }
+
+  .titleNarrow {
+    display: inline;
+  }
+  .root {
+    row-gap: 0.625rem;
+  }
+  .LinkButton,
+  /* Zámek nenastaveného poukazu je na jeho místě — a nese ho i ten pruh. */
+  .blocked {
+    display: none;
+  }
+}
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1179.98px) {
+  .totalsSlot {
+    display: none;
+  }
+}
+.LinkButton:focus-visible .plainButton {
+  background: var(--wf-surface);
+}
+.button.plainButton {
+  background: var(--wf-surface);
+}
+.LinkButton:focus-visible .button.plainButton {
+  background: var(--wf-surface);
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .LinkButton,
+  .button,
+  .plainButton {
+    min-height: 0 !important;
+    height: auto !important;
+    margin-block: 0 !important;
+    padding-block: 2.5px !important;
+  }
+}
+@media (orientation: portrait) and (max-width: 1199.98px) {
+  .LinkButton .button.plainButton {
+    min-height: 3rem !important;
+    padding-block: .75rem !important;
+    justify-content: center;
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .LinkButton,
+  .blocked {
+    display: flex !important;
+    width: 100% !important;
+  }
+}

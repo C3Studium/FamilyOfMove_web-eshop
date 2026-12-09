@@ -1,0 +1,47 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+.secondary:hover { opacity: 1; }
+
+.result {
+  display: grid;
+  gap: .7rem;
+  padding-block: 1.2rem;
+  border-block: 1px solid var(--wf-line);
+}
+
+.result strong {
+  max-width: 30rem;
+}
+
+.result p {
+  margin: 0;
+}
+
+.error {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--wf-line);
+}
+
+@include below-px(620px) {
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actions > * {
+    width: 100%;
+  }
+}

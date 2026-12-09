@@ -1,0 +1,147 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Společné kusy tří stylopisů sekce (panel, „Psali o nás", recenze).
+//
+// ## Dva režimy: koláž a sloupec
+//
+// Prototyp má dvě rozvržení: koláž na výšku 80 % okna (nad 900 px) a pod ní
+// sloupec (telefon, tablet na výšku). Tady:
+// - sloupec = základ (telefon na výšku) a tablet do 999 px na výšku / 899 px na šířku;
+// - koláž = tablet na šířku od 900 px a výš (`h(sm)`), velký tablet na výšku (`v(lg)`);
+// - telefon na šířku (`h(phs)`) zůstává sloupec, i když je širší než 900 px —
+//   koláž s min. výškou 640 px se do 430 px nevejde.
+//
+// `layout` posílá do bloku `$m` = `stack | desk`. Blok `stack` musí vyjmenovat
+// VŠECHNY vlastnosti, které `desk` mění: znovu se vypíše pro telefon na šířku
+// a koláž tam musí přebít celou.
+@mixin desk {
+  @include h(sm) {
+    @content;
+  }
+  @include v(lg) {
+    @content;
+  }
+}
+
+@mixin layout {
+  & {
+    @content (stack);
+  }
+  @include desk {
+    @content (desk);
+  }
+  @include h(phs) {
+    @content (stack);
+  }
+}
+
+// Olivová karta recenze z prototypu (#222A13) — v paletě FoM chybí, do té
+// doby míchaná z tmavého podkladu a kyselé žluté. Viz hlášení: token `--fom-olive`.
+$olive: color-mix(in srgb, var(--fom-dark-bg) 92%, var(--fom-acid));
+
+/// Žlutá tečka za nadpisem.
+@mixin dot($size: 0.2em) {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  display: inline-block;
+  width: $size;
+  height: $size;
+  margin-left: 0.04em;
+  border-radius: 50%;
+  background: var(--fom-ball);
+}
+
+/// Páska přes roh (lístky, papír) — tvar z prototypu nad `fom.tape`.
+@mixin torn-tape($w: 54px, $h: 18px) {
+  @include fom.tape;
+  width: $w;
+  height: $h;
+  pointer-events: none;
+  clip-path: polygon(3% 0, 97% 6%, 100% 30%, 95% 52%, 100% 78%, 96% 100%, 4% 94%, 0 70%, 5% 46%, 0 18%);
+}
+
+/// Ručně kreslené korunky a smyčky: kreslí se, jakmile panel nese `data-drawn`.
+@mixin doodles {
+  .doo {
+    position: absolute;
+    z-index: 8;
+    overflow: visible;
+    pointer-events: none;
+
+    path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+  }
+
+  .dooYellow path {
+    stroke: var(--fom-acid);
+  }
+
+  .dooInk path {
+    stroke: var(--fom-ink);
+  }
+
+  .dooStroke {
+    stroke-width: 3.6;
+  }
+
+  .dooThin {
+    stroke-width: 2;
+    opacity: 0.85;
+  }
+
+  [data-drawn="true"] {
+    .doo path {
+      animation: draw 0.9s var(--fom-ease) forwards;
+
+      @include reduced-motion {
+        stroke-dashoffset: 0;
+        animation: none;
+      }
+    }
+
+    .doo .dooThin {
+      animation-delay: 0.25s;
+    }
+
+    .dooD2 path {
+      animation-delay: 0.5s;
+    }
+
+    .dooD2 .dooThin {
+      animation-delay: 0.75s;
+    }
+
+    .dooD3 path {
+      animation-delay: 0.9s;
+    }
+
+    .dooD3 .dooThin {
+      animation-delay: 1.15s;
+    }
+  }
+
+  [data-motion="reduced"] .doo path,
+  [data-motion="reduced"][data-drawn="true"] .doo path {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .doo path {
+    @include reduced-motion {
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+  }
+
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

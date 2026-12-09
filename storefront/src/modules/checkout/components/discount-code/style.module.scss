@@ -1,0 +1,188 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+$field-floor: 8.5rem;
+$hair-y: clamp(.375rem, .75vh, .5rem);
+$touch-floor: 2.75rem;
+
+.root {
+  width: 100%;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.125rem, 2.6vh, 1.75rem);
+
+    .form {
+      width: 100%;
+
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        margin: $hair-y 0;
+        .toggleBtn button {
+          min-height: $touch-floor;
+          @media (orientation: portrait) and (max-width: 599.98px) {
+            min-width: 11.5rem;
+            white-space: nowrap;
+          }
+        }
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 0.5rem;
+        padding-top: clamp(.5rem, 1.1vh, .75rem);
+        .input {
+          flex: 1 1 auto;
+          min-width: $field-floor;
+        }
+
+        .input {
+          appearance: none;
+          padding: 0 0.875rem;
+          border: 1px solid var(--wf-line);
+          background: var(--wf-surface);
+          width: 100%;
+          max-width: 18.75rem;
+          min-width: $field-floor;
+          min-height: $touch-floor;
+          &:focus {
+            background: var(--wf-surface);
+          }
+        }
+
+        .applyBtn {
+          flex: 0 0 auto;
+
+          button { min-height: $touch-floor; }
+        }
+      }
+
+      .promoReveal {
+        width: 100%;
+        overflow: hidden;
+      }
+    }
+    .poznamky {
+      display: flex;
+      flex-direction: column;
+      gap: $hair-y;
+    }
+    .poznamka {
+      margin: 0;
+    }
+
+    .promotionsWrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+
+      .promotionsCol {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+
+        .heading {
+          margin-bottom: $hair-y;
+        }
+
+        .promoRow {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          max-width: 100%;
+          margin-bottom: $hair-y;
+
+          .promoText {
+            display: flex;
+            align-items: baseline;
+            gap: 0.25rem;
+            width: 80%;
+            padding-right: 0.25rem;
+          }
+          .voucherCode {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem;
+            white-space: nowrap;
+          }
+
+          .removeBtn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: $touch-floor;
+            min-height: $touch-floor;
+          }
+        }
+      }
+    }
+  }
+}
+.root.inline {
+  width: auto;
+  margin: 5px;
+
+  .content .form {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.625rem, 1.4vw, 1rem);
+
+    .label {
+      margin-block: 0;
+    }
+    .promoReveal {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .row {
+      gap: clamp(0.625rem, 1.4vw, 1rem);
+      padding-top: 0;
+    }
+    .input {
+      max-width: 22rem;
+    }
+  }
+}
+.promotionsWrap { margin-top: .5rem; }
+.heading {
+  margin: 0 0 .375rem !important;
+}
+.promoRow {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between;
+  gap: .5rem;
+  min-height: 0 !important;
+  padding: .25rem 0 !important;
+}
+.promoRow button {
+  min-height: 0 !important;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .input,
+  input.input {
+    min-height: 3.5rem !important;
+  }
+  .applyBtn button,
+  .toggleBtn button,
+  .applyBtn :global(button),
+  .toggleBtn :global(button) {
+    min-height: 3.5rem !important;
+    padding-block: .5rem !important;
+  }
+  .promoRow button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}

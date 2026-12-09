@@ -1,0 +1,146 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+
+// Kostra e-shopu FoM — rozměry jako FomStore (hero, nadpis, filtry, mřížka).
+
+.root {
+  min-height: 100svh;
+  color: var(--fom-ink);
+
+  i {
+    display: block;
+    background: rgb(var(--fom-ink-rgb) / 0.08);
+  }
+}
+
+.hero {
+  padding: 12px;
+
+  @include h(sm) {
+    height: calc(100svh - var(--fom-nav));
+    min-height: 600px;
+  }
+
+  @include h(phs) {
+    height: auto;
+    min-height: 0;
+  }
+}
+
+.film {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 12px;
+  height: 100%;
+  min-height: 440px;
+  padding: clamp(20px, 4vw, 56px);
+  background: var(--fom-card);
+
+  i {
+    background: rgb(var(--fom-ink-rgb) / 0.12);
+  }
+}
+
+.kick { width: 10rem; height: 14px; }
+.ghost { width: min(30rem, 80%); height: clamp(48px, 9vw, 140px); }
+.ghostB { width: min(22rem, 60%); height: clamp(48px, 9vw, 140px); }
+
+.shop {
+  width: min(1480px, 100%);
+  margin: 0 auto;
+  padding: clamp(48px, 7vw, 110px) clamp(16px, 3vw, 44px) 80px;
+}
+
+.head {
+  display: grid;
+  gap: 16px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.title { width: min(36rem, 85%); height: clamp(48px, 7vw, 110px); }
+.lead { width: min(28rem, 70%); height: 18px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+
+  @include h(sm) {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  @include v(lg) {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  @include h(phs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.rail {
+  display: none;
+  gap: 14px;
+  align-content: start;
+
+  i { height: 16px; }
+  i:nth-child(odd) { width: 75%; }
+
+  @include h(sm) {
+    display: grid;
+  }
+
+  @include v(lg) {
+    display: grid;
+  }
+
+  @include h(phs) {
+    display: none;
+  }
+}
+
+.bar { height: 48px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px;
+  padding-top: clamp(44px, 4.4vw, 64px);
+
+  @include v(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 14px;
+  }
+
+  @include v(lg) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include h(xxs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 14px;
+  }
+
+  @include h(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include h(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include h(phs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h(phl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card { display: grid; gap: 10px; }
+.image { aspect-ratio: 1; margin-bottom: 6px; }
+.kicker { width: 40%; height: 11px; }
+.cardTitle { width: 80%; height: 22px; }
+.price { width: 30%; height: 18px; }

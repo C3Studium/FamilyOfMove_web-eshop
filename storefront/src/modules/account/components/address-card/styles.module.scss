@@ -1,0 +1,212 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "./address-modal-shared.module" as shared;
+
+.modal {
+  position: relative;
+  z-index: 1200;
+}
+
+.backdrop,
+.deleteModal {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / .35);
+}
+.container,
+.deleteModal {
+  --modal-inset: clamp(.75rem, 2.2vh, 1.25rem);
+  padding: var(--modal-inset);
+}
+
+.container {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow-y: auto;
+  overflow-x: clip;
+}
+
+.container.search {
+  align-items: start;
+}
+
+.panel {
+  position: relative;
+  width: min(100%, 45rem);
+  max-height: calc(100svh - 2 * var(--modal-inset));
+  padding: clamp(1.15rem, 3.4vh, 3.4rem) clamp(1.5rem, 3.4vw, 3.4rem);
+  overflow-y: auto;
+  overflow-x: clip;
+  border: 1px solid var(--wf-line);
+}
+
+.small {
+  max-width: 30rem;
+}
+.medium {
+  max-width: 45rem;
+}
+.large {
+  width: min(100%, 64rem);
+  max-width: 64rem;
+}
+.transparent {
+  border: 0;
+  background: transparent;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: clamp(1.25rem, 2.8vh, 1.875rem);
+}
+
+.text {
+  flex: 1;
+}
+
+.closeBtn {
+  display: grid;
+  flex: 0 0 auto;
+  width: 2.625rem;
+  height: 2.625rem;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.description,
+.body,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.body {
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.editAddress {
+  min-width: 0;
+}
+
+.card {
+  border: 1px solid var(--wf-line);
+}
+
+.cardContent {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 18.75rem;
+  padding: clamp(1.25rem, 3.55vh, 2.4rem) clamp(1.4rem, 2.6vw, 2.4rem);
+}
+
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardActive {
+  outline: 2px solid var(--wf-ink);
+}
+
+.name {
+  margin: 0 0 .625rem;
+}
+
+.company,
+.addressLines {
+  margin: 0;
+}
+
+.addressLines {
+  display: grid;
+  margin-top: 1.25rem;
+}
+
+.actions,
+.modalActions {
+  @include shared.button-row;
+}
+
+.linkBtn,
+.cancelBtn,
+.saveBtn,
+.deleteBtn {
+  --premium-button-surface: transparent;
+}
+
+.modalTitleContent {
+  @include shared.modal-title-content;
+}
+
+.modalTitle {
+  @include shared.modal-title;
+}
+
+.addressForm {
+  @include shared.form-grid;
+}
+
+.rowTwo,
+.rowPostal {
+  @include shared.form-row;
+}
+
+.rowPostal {
+  @include shared.form-row-postal;
+}
+
+.error {
+  @include shared.form-error;
+}
+
+.actionsRow {
+  @include shared.button-row-end;
+}
+
+.deleteModal {
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+}
+
+.deleteModal .modal {
+  width: min(100%, 33.75rem);
+  padding: clamp(1.25rem, 3.6vh, 3.5rem) clamp(1.6rem, 4vw, 3.5rem);
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+
+.deleteModal h2 {
+  @include shared.modal-title;
+  margin-bottom: clamp(.75rem, 1.7vh, 1.125rem);
+}
+
+.deleteModal p {
+  max-width: 31rem;
+}
+
+@include below-px(560px) {
+  .rowTwo,
+  .rowPostal {
+    @include shared.form-row-stacked;
+  }
+
+  .panel {
+    padding: 26px 22px;
+  }
+}

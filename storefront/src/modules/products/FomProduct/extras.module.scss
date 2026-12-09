@@ -1,0 +1,463 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Pod nákupem: recenze (`#recenze`), „Mohlo by se hodit" a lísteček konce
+// stránky (prototyp `.parkend`). Prototyp recenze ani související výrobky
+// nekreslí — podoba z jeho lístků (`.note`, `--nc`), štítků a nadpisů.
+
+$line: rgb(var(--fom-ink-rgb) / 0.2);
+$text-2: rgb(var(--fom-ink-rgb) / 0.8);
+
+%section {
+  --pad: clamp(16px, 2.4vw, 40px);
+  max-width: min(1880px, 100%);
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 96px) var(--pad) 0;
+  color: var(--fom-ink);
+}
+
+.reviews,
+.related {
+  @extend %section;
+}
+
+.head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: clamp(22px, 3vw, 40px);
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--fom-ink);
+
+  > small {
+    color: var(--fom-mute);
+    @include fom.label;
+  }
+
+  h2 {
+    margin: 0;
+    @include fom.display(0.9);
+    @include font(fom-display);
+  }
+}
+
+.srOnly {
+  @include fom.visually-hidden;
+}
+
+/* ── recenze ───────────────────────────────────────────────── */
+
+.avg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 4px 0 0;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  > span {
+    color: var(--fom-mute);
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--fom-ball);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+  }
+
+  svg path:not([fill]) {
+    fill: currentColor;
+  }
+}
+
+.revList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include v(s) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h(xs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include h(phs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rev {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 16px;
+  background: var(--fom-card);
+  clip-path: var(--nc);
+  box-shadow: var(--fom-shadow-note);
+  transform: rotate(var(--r, 0deg));
+
+  p {
+    flex: 1;
+    margin: 0;
+    color: $text-2;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px 12px;
+    padding-top: 10px;
+    border-top: 1px dashed $line;
+    color: var(--fom-mute);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  footer button {
+    min-height: 32px;
+    border: 0;
+    background: none;
+    color: var(--fom-mute);
+    cursor: pointer;
+    font-family: var(--fom-font-body);
+    font-size: 11px;
+    text-decoration: underline;
+  }
+
+  @include reduced-motion {
+    transform: none;
+  }
+}
+
+.revTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.verified {
+  @include fom.fixed-palette;
+  padding: 3px 8px 2px;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+.revTitle {
+  font-family: var(--fom-font-brush);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.empty {
+  display: inline-block;
+  margin: 0;
+  padding: 18px 22px;
+  background: var(--fom-card);
+  box-shadow: var(--fom-shadow-note);
+  font-family: var(--fom-font-brush);
+  font-size: 20px;
+  transform: rotate(-1.5deg);
+}
+
+.error {
+  margin: 16px 0 0;
+  color: var(--fom-red);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.moreBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  margin-top: 26px;
+  padding: 0 22px;
+  border: 1.5px solid var(--fom-ink);
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+  font-family: var(--fom-font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: background 0.3s;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover:not(:disabled) {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+    }
+  }
+}
+
+/* Formulář recenze je převzatý (`product-reviews/form`) — jen rámec FoM. */
+.form {
+  max-width: 760px;
+  margin-top: clamp(30px, 4vw, 56px);
+  color: var(--fom-ink);
+
+  input,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* ── mohlo by se hodit ─────────────────────────────────────── */
+
+.relList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 30px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include v(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include h(xs) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include h(phs) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  color: var(--fom-ink);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 4px;
+  }
+
+  @include fine-pointer {
+    &:hover .cardCut,
+    &:hover .cardMark {
+      transform: translateY(-6px) rotate(-1.5deg);
+    }
+
+    &:hover .cardBody b {
+      text-decoration: underline;
+      text-decoration-color: var(--fom-ball);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+.cardSheet {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--fom-paper-2);
+  clip-path: var(--tear);
+
+  &[data-tone="acid"] {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-acid);
+  }
+
+  &[data-tone="paper"] {
+    background: var(--fom-paper-2);
+  }
+
+  &[data-tone="dark"] {
+    background: var(--fom-dark-card);
+    color: var(--fom-dark-ink);
+  }
+
+  &[data-tone="stone"] {
+    @include fom.concrete;
+  }
+
+  &[data-tone="ball"] {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-ball);
+  }
+
+  &[data-tone="sand"] {
+    background: var(--fom-card);
+  }
+}
+
+.cardCut {
+  object-fit: contain;
+  padding: 12% 10% 10%;
+  filter: drop-shadow(0 14px 14px rgb(var(--fom-ink-rgb) / 0.3));
+  transition: transform 0.5s var(--fom-out);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.cardPhoto {
+  object-fit: cover;
+}
+
+.cardMark {
+  position: absolute;
+  inset: 26%;
+  width: 48%;
+  height: 48%;
+  color: currentColor;
+  opacity: 0.85;
+  transition: transform 0.5s var(--fom-out);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.cardNum {
+  position: absolute;
+  left: 10px;
+  bottom: 4px;
+  font-family: var(--fom-font-display);
+  font-size: 34px;
+  font-style: normal;
+  line-height: 1;
+  opacity: 0.25;
+}
+
+.cardBody {
+  display: grid;
+  gap: 4px;
+
+  b {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  > span {
+    font-family: var(--fom-font-display);
+    font-size: 20px;
+    letter-spacing: 0.02em;
+  }
+
+  em {
+    color: var(--fom-red);
+    font-family: var(--fom-font-body);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+}
+
+/* ── konec stránky ─────────────────────────────────────────── */
+
+.parkend {
+  display: flex;
+  align-items: flex-start;
+  max-width: min(2100px, 100%);
+  min-height: 38svh;
+  margin: 0 auto;
+  padding: 8svh clamp(16px, 2.4vw, 40px) calc(var(--nav-bottom-clearance, 0px) + 90px);
+  pointer-events: none;
+}
+
+.endNote {
+  position: relative;
+  max-width: 260px;
+  margin: 0;
+  padding: 14px 16px 12px;
+  background: var(--fom-card);
+  clip-path: var(--nc);
+  box-shadow: var(--fom-shadow-note);
+  font-family: var(--fom-font-brush);
+  font-size: 18px;
+  line-height: 1.2;
+  transform: rotate(-3deg);
+
+  small {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--fom-mute);
+    font-family: var(--fom-font-body);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+}
+
+/* ── načítání ──────────────────────────────────────────────── */
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 70svh;
+  color: var(--fom-ink);
+}
+
+.loadingMark {
+  width: 64px;
+  height: 64px;
+  opacity: 0.2;
+  animation: breathe 1.6s ease-in-out infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes breathe {
+  50% { opacity: 0.6; transform: rotate(-6deg) scale(1.06); }
+}

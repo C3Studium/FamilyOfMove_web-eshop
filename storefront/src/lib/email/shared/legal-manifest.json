@@ -1,0 +1,106 @@
+{
+  "_generated": "Generuje `pnpm legal:build` (storefront/scripts/legal-build.mjs) z registru storefrontu; URL doplňuje `pnpm legal:upload`. Needitovat ručně.",
+  "schema": 1,
+  "seller": {
+    "name": "Alex Novak",
+    "address": "Ulice 1, 100 00 Praha",
+    "ico": "12345678",
+    "email": "info@eshop.example",
+    "phone": "+420 000 000 000",
+    "web": "eshop.example",
+    "webUrl": "https://eshop.example"
+  },
+  "documents": {
+    "obchodni-podminky": {
+      "title": "Obchodní podmínky",
+      "path": "/smluvni-podminky",
+      "versions": [
+        {
+          "version": "2026-01-01",
+          "effectiveFrom": "2026-01-01",
+          "title": "Obchodní podmínky",
+          "archived": false,
+          "pdf": null
+        }
+      ]
+    },
+    "reklamacni-rad": {
+      "title": "Reklamační řád",
+      "path": "/reklamacni-rad",
+      "versions": [
+        {
+          "version": "2026-01-01",
+          "effectiveFrom": "2026-01-01",
+          "title": "Reklamační řád",
+          "archived": false,
+          "pdf": null
+        }
+      ]
+    },
+    "reklamacni-protokol": {
+      "title": "Reklamační protokol",
+      "path": "/reklamacni-protokol",
+      "versions": [
+        {
+          "version": "2026-01-01",
+          "effectiveFrom": "2026-01-01",
+          "title": "Reklamační protokol",
+          "archived": false,
+          "pdf": null
+        }
+      ]
+    },
+    "odstoupeni-od-smlouvy": {
+      "title": "Odstoupení od smlouvy",
+      "path": "/odstoupeni-od-smlouvy",
+      "versions": [
+        {
+          "version": "2026-01-01",
+          "effectiveFrom": "2026-01-01",
+          "title": "Odstoupení od smlouvy",
+          "archived": false,
+          "pdf": null
+        }
+      ]
+    },
+    "ochrana-osobnich-udaju": {
+      "title": "Ochrana osobních údajů",
+      "path": "/ochrana-osobnich-udaju",
+      "versions": [
+        {
+          "version": "2026-01-01",
+          "effectiveFrom": "2026-01-01",
+          "title": "Ochrana osobních údajů",
+          "archived": false,
+          "pdf": null
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Používání cookies",
+      "path": "/cookies",
+      "versions": [
+        {
+          "version": "2026-01-01",
+          "effectiveFrom": "2026-01-01",
+          "title": "Používání cookies",
+          "archived": false,
+          "pdf": null
+        }
+      ]
+    },
+    "doprava-a-platba": {
+      "title": "Doprava a platba",
+      "path": "/doprava-a-platba",
+      "versions": [
+        {
+          "version": "2026-01-01",
+          "effectiveFrom": "2026-01-01",
+          "title": "Doprava a platba",
+          "archived": false,
+          "pdf": null
+        }
+      ]
+    }
+  }
+}

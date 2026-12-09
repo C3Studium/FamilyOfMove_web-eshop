@@ -1,0 +1,413 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "./kit" as *;
+
+// Obal účtu (prototyp my-account/style.module.scss + components/shell):
+// levý sloupec (kdo je přihlášený, sekce s počty, odhlásit, pomoc) a sloupec
+// stránky. Na telefonu a menším tabletu jeden sloupec a sekce jako
+// vodorovný pás nahoře (prototyp 11-telefon-a-tablet/account).
+
+@include frames;
+
+.wrap {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: min(1640px, 100%);
+  min-height: 70svh;
+  margin: 0 auto;
+  padding: 18px 16px 70px;
+  color: $ink;
+  font-family: $fb;
+
+  @include v(md) {
+    padding: 24px 28px 96px;
+  }
+
+  @include h(xs) {
+    padding: clamp(24px, 3.4vw, 56px) clamp(18px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
+  }
+
+  @include h(phs) {
+    padding: 14px 20px 60px;
+  }
+}
+
+.view {
+  animation: vin 0.7s $out backwards;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+
+  @include wide {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 80px);
+  }
+
+  @include desk {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+}
+
+.side {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  @include paper-panel;
+
+  @include wide {
+    position: sticky;
+    top: calc(var(--fom-nav, 60px) + 40px);
+  }
+}
+
+.main {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  @include paper-panel;
+}
+
+.who {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid $ink;
+
+  > div {
+    min-width: 0;
+  }
+
+  b {
+    display: block;
+    font: 400 18px/1.05 $fm;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    overflow: hidden;
+    color: $t2;
+    font-size: 12.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @include wide {
+    display: flex;
+  }
+}
+
+.av {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: $paper;
+  box-shadow: 0 0 0 2px $paper, 0 0 0 3.5px $ball;
+
+  img,
+  svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-ini] {
+    color: #111;
+    font: 400 20px/1 $fa;
+  }
+}
+
+.yi {
+  background: $acid;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 2px solid $ink;
+  list-style: none;
+  scrollbar-width: none;
+  // Pás se dá posouvat — na krajích jemně mizí.
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px;
+    color: $t2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s, padding 0.35s $out;
+    font: 600 11.5px $fb;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    b {
+      color: rgb(var(--fom-ink-rgb) / 0.42);
+      letter-spacing: 0.02em;
+      transition: color 0.3s;
+      font: 400 18px/1 $fa;
+    }
+
+    span {
+      position: relative;
+      z-index: 0;
+      justify-self: start;
+
+      &::before {
+        content: "";
+        position: absolute;
+        // Přes celou výšku písmen (dřív jen spodní dvě třetiny — horní půlka
+        // tmavých písmen ležela v tmavém vzhledu na tmavém podkladu).
+        left: -0.35em;
+        right: -0.35em;
+        top: -0.28em;
+        bottom: -0.3em;
+        z-index: -1;
+        background: $acid;
+        clip-path: var(--hl);
+        transform: scaleX(0) skewX(-8deg);
+        transform-origin: left;
+        transition: transform 0.55s $ease;
+      }
+    }
+
+    em {
+      display: none;
+      min-width: 18px;
+      padding: 2px 6px;
+      background: $ink;
+      color: $paper;
+      text-align: center;
+      font: 700 10.5px $fb;
+      font-style: normal;
+      letter-spacing: 0.04em;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $ball;
+      outline-offset: -2px;
+    }
+
+    &[aria-current="page"] {
+      color: $ink;
+
+      b {
+        color: $ink;
+      }
+
+      span {
+        color: #111;
+      }
+
+      span::before {
+        transform: scaleX(1) skewX(-8deg);
+      }
+    }
+
+    @include fine-pointer {
+      &:hover {
+        color: $ink;
+      }
+    }
+
+    @include reduced-motion {
+      span::before {
+        transition: none;
+      }
+    }
+  }
+
+  @include wide {
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+    border-bottom: 0;
+    mask-image: none;
+
+    a {
+      grid-template-columns: 34px 1fr auto;
+      padding: 11px 0;
+      border-bottom: 1px dashed $l3;
+      white-space: normal;
+
+      em {
+        display: block;
+      }
+
+      @include fine-pointer {
+        &:hover {
+          padding-left: 4px;
+        }
+      }
+    }
+  }
+}
+
+.emY {
+  background: $acid !important;
+  color: #111 !important;
+}
+
+.out {
+  display: none;
+  margin-top: 18px;
+
+  @include wide {
+    display: inline-flex;
+  }
+}
+
+.help {
+  display: none;
+  margin-top: 26px;
+  padding: 14px 16px;
+  --r: -2deg;
+  font: 400 15px/1.2 $fm;
+
+  a {
+    border-bottom: 2px solid $ball;
+    color: $ink;
+    text-decoration: none;
+    font: 600 12px $fb;
+  }
+
+  @include wide {
+    display: block;
+  }
+}
+
+// ── ukázka: přepínač dat (jen NEXT_PUBLIC_DEMO=1) ──
+.dsw {
+  @include note;
+
+  & {
+    position: fixed;
+    left: 10px;
+    bottom: calc(10px + var(--nav-bottom-clearance, env(safe-area-inset-bottom, 0px))); // nad lištou FAQ / spodní lištou
+    z-index: 80;
+    --r: -1.5deg;
+    max-width: 300px;
+    padding: 12px 14px;
+    color: $ink;
+    font-size: 12px;
+  }
+
+  &::after {
+    @include tape;
+  }
+
+  small {
+    display: block;
+    margin-bottom: 8px;
+    padding-right: 18px;
+    color: $mute;
+    font: 700 8.5px $fb;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  p {
+    margin-top: 7px;
+    color: $mute;
+    font-size: 11px;
+
+    button {
+      border: 0;
+      border-bottom: 2px solid $ball;
+      background: none;
+      color: $ink;
+      cursor: pointer;
+      font: 700 8.5px $fb;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+  }
+
+  @include wide {
+    left: 18px;
+    bottom: calc(18px + var(--nav-bottom-clearance, 0px));
+  }
+}
+
+.dswMin {
+  padding: 8px 12px;
+
+  .seg,
+  p {
+    display: none;
+  }
+
+  small {
+    margin: 0;
+  }
+
+  &::after {
+    display: none;
+  }
+}
+
+.dswX {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: none;
+  color: $mute;
+  cursor: pointer;
+  font: 700 13px/1 $fb;
+}
+
+.seg {
+  display: flex;
+  border: 1.5px solid $ink;
+
+  button {
+    flex: 1;
+    min-height: 32px;
+    padding: 7px 10px;
+    border: 0;
+    background: none;
+    color: $ink;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.25s;
+    font: 700 9px $fb;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    & + button {
+      border-left: 1.5px solid $ink;
+    }
+
+    &[aria-pressed="true"] {
+      background: $acid;
+      color: #111;
+    }
+  }
+}

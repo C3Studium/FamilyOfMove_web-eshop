@@ -1,0 +1,403 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "./kit" as kit;
+
+// Řádek výrobku (prototyp `.ln`, `.qbox`, `.tot`). Telefon / tablet na výšku:
+// fotka | text + počet pod ním | cena přes oba řádky. Od h(sm) čtyři sloupce.
+
+.ln {
+  position: relative;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 14px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  transition: opacity 0.35s, translate 0.45s var(--fom-out);
+
+  &[data-leaving] {
+    opacity: 0;
+    translate: -30px 0;
+  }
+
+  &[aria-busy="true"] .qbox output {
+    opacity: 0.45;
+  }
+
+  @include h(sm) {
+    grid-template-columns: 116px minmax(0, 1fr) auto auto;
+    gap: 22px;
+    padding: 22px 0;
+  }
+
+  @include h(phs) {
+    grid-template-columns: 90px minmax(0, 1fr) auto auto;
+    gap: 14px;
+  }
+
+  @include reduced-motion {
+    transition: opacity 0.2s;
+
+    &[data-leaving] {
+      translate: none;
+    }
+  }
+}
+
+.fee {
+  grid-template-columns: minmax(0, 1fr) auto;
+
+  @include h(sm) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  @include h(phs) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+// ── fotka ──
+.th {
+  position: relative;
+  display: block;
+  grid-row: 1 / 3;
+  width: 90px;
+  height: 104px;
+  overflow: hidden;
+  background: var(--fom-paper-2);
+  clip-path: kit.$torn-thumb;
+
+  // Betonová textura přes podklad (prototyp `.th::after`).
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/fom/concrete.jpg") center / cover;
+    mix-blend-mode: multiply;
+    opacity: 0.2;
+    filter: grayscale(1);
+    pointer-events: none;
+  }
+
+  &[data-variant="1"] {
+    background: rgb(var(--fom-ball-rgb) / 0.35);
+  }
+
+  &[data-variant="2"] {
+    background: rgb(var(--fom-ink-rgb) / 0.1);
+  }
+
+  &[data-variant="3"] {
+    background: rgb(var(--fom-acid-rgb) / 0.4);
+  }
+
+  @include h(sm) {
+    grid-row: auto;
+    width: 116px;
+    height: 132px;
+  }
+
+  @include h(phs) {
+    grid-row: auto;
+  }
+
+  @include reduced-fx {
+    &::after {
+      content: none;
+    }
+  }
+}
+
+.img {
+  z-index: 1;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.22));
+  transition: transform 0.5s var(--fom-out);
+
+  @include reduced-fx {
+    filter: none;
+  }
+}
+
+@include fine-pointer {
+  .ln:hover .img {
+    transform: scale(1.05);
+  }
+}
+
+// ── text ──
+.body {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+
+  @include h(sm) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  @include h(phs) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.fee .body {
+  grid-column: 1;
+}
+
+.name {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+  @include font(fom-body);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(var(--fom-ball), var(--fom-ball)) 0 100% / 0 2px no-repeat;
+    transition: background-size 0.35s var(--fom-out);
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        background-size: 100% 2px;
+      }
+    }
+  }
+}
+
+.meta {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--fom-mute);
+
+  em {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--fom-ink);
+  }
+}
+
+.todo {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fom-red);
+}
+
+.mto {
+  display: inline-block;
+  margin-top: 8px;
+  color: rgb(var(--fom-ink-rgb) / 0.78);
+  font: 500 11.5px/1.35 var(--fom-font-body);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--fom-ball);
+}
+
+.stk {
+  margin: 8px 0 0;
+  color: rgb(var(--fom-ink-rgb) / 0.78);
+  font: 500 11px/1.3 var(--fom-font-body);
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--fom-ink);
+    vertical-align: 1px;
+  }
+
+  &[data-kind="made-to-order"]::before,
+  &[data-kind="last-one"]::before {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-ball);
+  }
+}
+
+.acts {
+  display: flex;
+  gap: 16px;
+  margin-top: 6px;
+
+  button {
+    min-height: 32px;
+    padding: 0 0 1px;
+    border: 0;
+    border-bottom: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
+    background: none;
+    color: var(--fom-mute);
+    cursor: pointer;
+    transition: color 0.25s, border-color 0.25s;
+    @include fom.label(0.18em);
+
+    &:disabled {
+      cursor: wait;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        color: var(--fom-ink);
+        border-color: var(--fom-ball);
+      }
+    }
+  }
+}
+
+.error {
+  margin: 6px 0 0;
+  color: var(--fom-red);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+// ── počet ──
+.qbox {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border: 1.5px solid var(--fom-ink);
+
+  button {
+    width: 40px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fom-ink);
+    cursor: pointer;
+    font: 400 16px/1 var(--fom-font-body);
+    transition: background-color 0.2s;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: -2px;
+    }
+
+    @include fine-pointer {
+      &:hover:not(:disabled) {
+        @include fom.fixed-palette;
+        color: var(--fom-ink);
+        background: var(--fom-acid);
+      }
+    }
+  }
+
+  output {
+    min-width: 24px;
+    text-align: center;
+    font: 600 14px/1 var(--fom-font-body);
+    font-variant-numeric: tabular-nums;
+    transition: opacity 0.2s;
+  }
+
+  @include h(sm) {
+    grid-column: auto;
+    grid-row: auto;
+
+    button {
+      width: 34px;
+    }
+  }
+
+  @include h(phs) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+// ── cena ──
+.tot {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  align-self: center;
+  min-width: 80px;
+  text-align: right;
+
+  b {
+    display: block;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    @include font(fom-display-s);
+  }
+
+  b[data-bump] {
+    animation: bumpN 0.5s var(--fom-out);
+  }
+
+  small {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--fom-mute);
+    white-space: nowrap;
+  }
+
+  @include h(sm) {
+    grid-column: auto;
+    grid-row: auto;
+    min-width: 96px;
+  }
+
+  @include h(phs) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  @include reduced-motion {
+    b[data-bump] {
+      animation: none;
+    }
+  }
+}
+
+.fee .tot {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.was {
+  display: block;
+  color: var(--fom-mute);
+  font-size: 12px;
+}
+
+@keyframes bumpN {
+  30% {
+    transform: scale(1.18) rotate(-3deg);
+    color: var(--fom-ball);
+  }
+}
+
+// ── nastavení poukazu přes celou šířku ──
+.voucher {
+  grid-column: 1 / -1;
+  padding: 14px 16px;
+  border: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.27);
+  background: rgb(var(--fom-card-rgb) / 0.5);
+}

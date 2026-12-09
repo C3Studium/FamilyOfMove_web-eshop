@@ -1,0 +1,349 @@
+{
+  "format": "valeecom.activities.setup",
+  "version": 1,
+  "_source": {
+    "web": "https://familyofmove.cz",
+    "read_on": "2026-12-07",
+    "pages": [
+      "https://familyofmove.cz/krouzek/",
+      "https://familyofmove.cz/tabory/",
+      "https://familyofmove.cz/produkt/parkour-camp-stedronin/",
+      "https://familyofmove.cz/produkt/parkour-camp-pisek/",
+      "https://familyofmove.cz/workshopy/",
+      "https://familyofmove.cz/kontakt/",
+      "https://familyofmove.cz/zakladni-informace/"
+    ],
+    "not_on_web": [
+      "věk skupin a kapacita skupin",
+      "prázdniny a volna kroužku",
+      "výše slevy pro členy kroužku na táborech",
+      "záloha a splatnost doplatku tábora (Štědronín je předregistrace: neplatit)",
+      "dokumenty s sebou na Štědronín, velikosti triček",
+      "e-maily a telefony jednotlivých trenérů (bez e-mailu se trenér do Studia nepřihlásí)",
+      "pojišťovny: částky jsou z webů pojišťoven 2026, ne z webu spolku"
+    ],
+    "assumed": [
+      "pololetí = školní pololetí (1. 9. – 31. 1., 1. 2. – 30. 6.)",
+      "checklist tréninku = výchozí návrh, spolek si ho upraví ve Studiu",
+      "Štědronín: lékařský posudek doplněn jako povinný dokument (zákonná povinnost u zotavovacích akcí; web ho uvádí u příměstského tábora)"
+    ]
+  },
+  "settings": {
+    "org_name": "Family of move, z.s.",
+    "org_ico": "06262112",
+    "org_address": "Otavská 1072, 397 01 Písek",
+    "org_registry": "L 7340 vedená u Krajského soudu v Českých Budějovicích",
+    "org_email": "info@familyofmove.cz",
+    "org_phone": "+420 605 987 193",
+    "org_web": "familyofmove.cz",
+    "signer_name": "Martin Mužík",
+    "signer_role": "předseda spolku",
+    "coach_qualification": "Trenéři spolku mají trenérské licence III. třídy od Sokola.",
+    "bank_account": "2501267570/2010",
+    "bank_name": "Fio banka",
+    "vat_note": "Spolek není plátcem DPH.",
+    "checklist": [
+      {
+        "id": "space",
+        "label": "Kontrola prostoru a překážek"
+      },
+      {
+        "id": "mats",
+        "label": "Dopadové plochy a žíněnky"
+      },
+      {
+        "id": "firstaid",
+        "label": "Lékárnička na místě"
+      },
+      {
+        "id": "warmup",
+        "label": "Rozcvička"
+      },
+      {
+        "id": "attendance",
+        "label": "Docházka zapsaná"
+      },
+      {
+        "id": "cleanup",
+        "label": "Úklid a zamčení"
+      }
+    ]
+  },
+  "staff": [
+    {
+      "name": "Martin Mužík",
+      "email": null,
+      "qualification": "předseda spolku, trenér"
+    },
+    {
+      "name": "Radek Keclík",
+      "email": null,
+      "qualification": "trenér"
+    },
+    {
+      "name": "Ondřej Raffel",
+      "email": null,
+      "qualification": "trenér"
+    },
+    {
+      "name": "Vít Krejčí",
+      "email": null,
+      "qualification": "trenér"
+    }
+  ],
+  "seasons": [
+    {
+      "code": "2026/27",
+      "title": "Školní rok 2026/27",
+      "starts_on": "2026-09-01",
+      "ends_on": "2027-06-30",
+      "lessons_start_on": "2026-09-23",
+      "h1": [
+        "2026-09-01",
+        "2027-01-31"
+      ],
+      "h2": [
+        "2027-02-01",
+        "2027-06-30"
+      ],
+      "registration_open": true,
+      "current": true,
+      "closures": []
+    }
+  ],
+  "clubs": [
+    {
+      "key": "parkour_pisek",
+      "title": "Parkourový kroužek v Písku",
+      "section": "krouzky",
+      "description": "Pravidelné tréninky parkouru v Písku. Kroužek vedeme už sedmým rokem.",
+      "insurable": true,
+      "prices": {
+        "1": {
+          "term": 2000,
+          "year": 4000
+        },
+        "2": {
+          "term": 3700,
+          "year": 7400
+        }
+      },
+      "groups": [
+        {
+          "key": "zacatecnici",
+          "season": "2026/27",
+          "name": "Začátečníci",
+          "level": "začátečníci",
+          "age_label": "",
+          "age_min": null,
+          "age_max": null,
+          "venue_name": "ZŠ Edvarda Beneše a MŠ Písek, Mírové nám. 1466, Písek",
+          "venue_short": "Písek · ZŠ E. Beneše",
+          "capacity": null,
+          "state": "open",
+          "slots": [
+            {
+              "day": "st",
+              "from": "16:00",
+              "to": "17:00"
+            },
+            {
+              "day": "čt",
+              "from": "16:00",
+              "to": "17:00"
+            }
+          ],
+          "coaches": []
+        },
+        {
+          "key": "pokrocili",
+          "season": "2026/27",
+          "name": "Pokročilí",
+          "level": "pokročilejší (čtvrtek pokročilí a starší)",
+          "age_label": "",
+          "age_min": null,
+          "age_max": null,
+          "venue_name": "ZŠ Edvarda Beneše a MŠ Písek, Mírové nám. 1466, Písek",
+          "venue_short": "Písek · ZŠ E. Beneše",
+          "capacity": null,
+          "state": "open",
+          "slots": [
+            {
+              "day": "st",
+              "from": "17:00",
+              "to": "18:00"
+            },
+            {
+              "day": "čt",
+              "from": "17:00",
+              "to": "18:00"
+            }
+          ],
+          "coaches": []
+        }
+      ]
+    }
+  ],
+  "camps": [
+    {
+      "key": "stedronin_2027",
+      "title": "Parkour camp Štědronín 2027",
+      "short": "T1",
+      "kind": "residential",
+      "state": "prereg",
+      "starts_on": "2027-07-17",
+      "ends_on": "2027-07-24",
+      "place": "Štědronín",
+      "address": "Rekreační středisko Štědronín",
+      "age_min": 9,
+      "age_label": "od 9 let",
+      "capacity": 34,
+      "price": 7500,
+      "member_price": null,
+      "deposit": null,
+      "includes": [
+        "ubytování ve čtyřlůžkových nebo pětilůžkových chatkách",
+        "strava 5× denně",
+        "neomezený pitný režim",
+        "originální táborové tričko na památku",
+        "vybavení pro parkour",
+        "vedení certifikovanými trenéry",
+        "certifikovaný hlavní vedoucí a zdravotník"
+      ],
+      "required_docs": [
+        {
+          "key": "posudek",
+          "title": "Lékařský posudek o zdravotní způsobilosti",
+          "note": "povinný pro tábory, platí 2 roky"
+        }
+      ],
+      "cancellation_tiers": [
+        {
+          "days_before": 14,
+          "fee_percent": 80
+        },
+        {
+          "days_before": 7,
+          "fee_percent": 60
+        },
+        {
+          "days_before": 3,
+          "fee_percent": 30
+        }
+      ],
+      "tshirt_sizes": [],
+      "info_sections": [
+        {
+          "title": "Předregistrace",
+          "text": "Jedná se o předběžnou registraci na rok 2027. Registraci zatím neplaťte. Detailní program a veškeré informace pošleme cca měsíc před začátkem campu."
+        },
+        {
+          "title": "Sleva",
+          "text": "Pro členy parkourového kroužku je připravena sleva."
+        }
+      ]
+    },
+    {
+      "key": "primestsky_pisek_2026",
+      "title": "Příměstský parkourový tábor Písek 2026",
+      "short": "P1",
+      "kind": "day",
+      "state": "finished",
+      "public": false,
+      "starts_on": "2026-07-06",
+      "ends_on": "2026-07-10",
+      "daily_time": "8:00–16:00",
+      "place": "Písek",
+      "address": "Sraz na určeném místě v Písku (upřesní se); za nepříznivého počasí tělocvična",
+      "age_min": 8,
+      "age_label": "od 8 let",
+      "price": 4500,
+      "includes": [
+        "strava 3× denně (svačina, oběd a svačina)",
+        "neomezený pitný režim",
+        "originální táborové tričko na památku",
+        "vedení certifikovanými trenéry",
+        "tělocvična za nepříznivého počasí",
+        "certifikovaný hlavní vedoucí a zdravotník"
+      ],
+      "required_docs": [
+        {
+          "key": "posudek",
+          "title": "Lékařský posudek o zdravotní způsobilosti k účasti na zotavovací akci"
+        }
+      ],
+      "cancellation_tiers": [
+        {
+          "days_before": 14,
+          "fee_percent": 80
+        },
+        {
+          "days_before": 7,
+          "fee_percent": 60
+        },
+        {
+          "days_before": 3,
+          "fee_percent": 30
+        }
+      ]
+    }
+  ],
+  "insurers": [
+    {
+      "code": "111",
+      "short": "VZP",
+      "name": "Všeobecná zdravotní pojišťovna ČR",
+      "amount": 2000,
+      "how": "Příspěvek na pohybové aktivity dětí; žádost s naším potvrzením.",
+      "year": 2026
+    },
+    {
+      "code": "201",
+      "short": "VoZP",
+      "name": "Vojenská zdravotní pojišťovna ČR",
+      "amount": 1000,
+      "how": "Žádost na pobočce nebo online s naším potvrzením.",
+      "year": 2026
+    },
+    {
+      "code": "205",
+      "short": "ČPZP",
+      "name": "Česká průmyslová zdravotní pojišťovna",
+      "amount": 700,
+      "how": "Kroužky; u pobytů vlastní formulář pojišťovny.",
+      "year": 2026
+    },
+    {
+      "code": "207",
+      "short": "OZP",
+      "name": "Oborová zdravotní pojišťovna",
+      "amount": 1000,
+      "how": "Proplácí 50 % z dokladu.",
+      "year": 2026
+    },
+    {
+      "code": "209",
+      "short": "ZPŠ",
+      "name": "Zaměstnanecká pojišťovna Škoda",
+      "amount": 800,
+      "how": "Žádost s naším potvrzením.",
+      "year": 2026
+    },
+    {
+      "code": "211",
+      "short": "ZPMV",
+      "name": "Zdravotní pojišťovna ministerstva vnitra ČR",
+      "amount": 1500,
+      "how": "Žádost s naším potvrzením.",
+      "year": 2026
+    },
+    {
+      "code": "213",
+      "short": "RBP",
+      "name": "RBP, zdravotní pojišťovna",
+      "amount": 1000,
+      "how": "Žádost s naším potvrzením (částka neověřena).",
+      "year": 2026
+    }
+  ]
+}

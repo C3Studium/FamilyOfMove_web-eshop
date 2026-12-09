@@ -1,0 +1,449 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fomp;
+
+// Panel FAQ (prototyp fom-aktuality `faq.css`). Vyjíždí z lišty „Máš otázku?"
+// (bars.module.scss `.faqbar`): na tabletu a počítači sedí těsně nad ní, na
+// telefonu, kde lišta pevná není, zabere obrazovku odspodu.
+
+$ease: cubic-bezier(0.76, 0, 0.24, 1);
+$bar: calc(58px + env(safe-area-inset-bottom));
+$line: rgb(var(--fom-dark-ink-rgb) / 0.12);
+
+// Kde je lišta FAQ pevně dole (stejné jako `tablet-up` v bars.module.scss).
+@mixin barFixed {
+  @include v(md) {
+    @content;
+  }
+
+  @include h(xxs) {
+    @content;
+  }
+}
+
+// Dva sloupce (otázky | odpověď) s linkou mezi nimi.
+@mixin wide {
+  @include h(sm) {
+    @content;
+  }
+}
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgb(var(--fom-ink-rgb) / 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s linear;
+
+  &[data-on] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 59; // nad lištou telefonu (58)
+  max-height: calc(100% - 56px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--fom-dark-bg);
+  color: var(--fom-dark-ink);
+  border-top: 1px solid $line;
+  clip-path: inset(100% 0 0 0);
+  visibility: hidden;
+  transition:
+    clip-path 0.8s $ease,
+    visibility 0s 0.8s;
+
+  &[data-on] {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition:
+      clip-path 0.8s $ease,
+      visibility 0s;
+  }
+
+  @include barFixed {
+    bottom: $bar;
+    max-height: calc(100% - #{$bar} - var(--fom-nav, 72px));
+  }
+
+  @include h(phs) {
+    bottom: 0;
+    max-height: 100%;
+  }
+
+  @include reduced-motion {
+    transition: visibility 0s;
+
+    &[data-on] {
+      transition: none;
+    }
+  }
+}
+
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 44px 20px 36px;
+
+  @include wide {
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+    column-gap: clamp(72px, 11vw, 192px);
+    row-gap: 48px;
+    align-items: start;
+    padding: 72px 48px 68px;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--fom-dark-mute);
+  font: 500 13px/1 var(--fom-font-body);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 0.25s;
+
+  &:hover {
+    color: var(--fom-dark-ink);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 2px;
+  }
+
+  @include wide {
+    top: 22px;
+    right: 48px;
+  }
+}
+
+.link {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--fom-acid);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 6;
+  }
+
+  circle {
+    fill: var(--fom-acid);
+  }
+
+  @include wide {
+    display: block;
+  }
+}
+
+.left {
+  h2 {
+    margin: 0 0 28px;
+    color: var(--fom-acid);
+    font-family: var(--fom-font-display);
+    font-size: clamp(34px, 5vw, 60px);
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+}
+
+.hint {
+  margin: -12px 0 20px;
+  color: var(--fom-dark-mute);
+  font: 500 12px/1.4 var(--fom-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  em {
+    display: none;
+    color: var(--fom-acid);
+    font-style: normal;
+  }
+
+  @include wide {
+    margin: -18px 0 30px;
+    font-size: 13px;
+
+    em {
+      display: inline;
+    }
+  }
+}
+
+.hintWide {
+  display: none;
+
+  @include wide {
+    display: inline;
+  }
+}
+
+.hintNarrow {
+  @include wide {
+    display: none;
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li:first-child .row {
+    border-top: 1px solid $line;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 20px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 18px 2px;
+  border: 0;
+  border-bottom: 1px solid $line;
+  background: none;
+  color: var(--fom-dark-ink);
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 2px;
+  }
+
+  @include wide {
+    grid-template-columns: 40px minmax(0, 1fr) auto 24px;
+    gap: 22px;
+    padding: 30px 4px;
+  }
+}
+
+.n {
+  color: rgb(var(--fom-dark-ink-rgb) / 0.4);
+  font-family: var(--fom-font-display);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  transition: color 0.3s;
+}
+
+.qq {
+  font-family: var(--fom-font-display);
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1.12;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.tag {
+  display: none;
+  color: var(--fom-dark-mute);
+  font: 500 12px/1 var(--fom-font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  @include wide {
+    display: block;
+  }
+}
+
+.arrow {
+  color: var(--fom-acid);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    opacity 0.3s,
+    transform 0.45s $ease;
+}
+
+.row[data-on] .n,
+.row[data-on] .qq {
+  color: var(--fom-acid);
+}
+
+.row[data-on] .arrow,
+.row:hover .arrow {
+  opacity: 1;
+  transform: none;
+}
+
+.all {
+  display: inline-block;
+  margin-top: 26px;
+  padding-bottom: 3px;
+  border-bottom: 1.5px solid var(--fom-acid);
+  color: var(--fom-dark-ink);
+  font: 700 11px/1 var(--fom-font-body);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+
+  &:hover {
+    color: var(--fom-acid);
+  }
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+
+  @include wide {
+    position: sticky;
+    top: 24px;
+    align-self: center;
+  }
+}
+
+.answer {
+  padding: 28px 26px 30px;
+  border-left: 3px solid var(--fom-acid);
+  background: color-mix(in srgb, var(--fom-acid) 9%, var(--fom-dark-bg));
+
+  small {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--fom-dark-mute);
+    font: 500 11px/1 var(--fom-font-body);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    b {
+      color: var(--fom-acid);
+    }
+  }
+
+  h3 {
+    margin: 0 0 16px;
+    font-family: var(--fom-font-display);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.12;
+    text-transform: uppercase;
+  }
+
+  h3,
+  .text {
+    animation: answerIn 0.55s $ease;
+  }
+
+  @include wide {
+    padding: 32px 34px 36px;
+  }
+
+  @include reduced-motion {
+    h3,
+    .text {
+      animation: none;
+    }
+  }
+}
+
+.text {
+  color: rgb(var(--fom-dark-ink-rgb) / 0.82);
+  font: 400 15px/1.6 var(--fom-font-body);
+
+  p + p {
+    margin-top: 0.8em;
+  }
+
+  a {
+    color: var(--fom-acid);
+    text-decoration: underline;
+  }
+}
+
+.cta {
+  @include fomp.fixed-palette;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 22px;
+  border: 0;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  font: 600 14px/1.2 var(--fom-font-body);
+  letter-spacing: 0.02em;
+  text-align: left;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fom-ball);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s $ease;
+  }
+
+  em {
+    font-style: normal;
+    transition: transform 0.45s $ease;
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+
+  &:hover em {
+    transform: translateX(4px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-dark-ink);
+    outline-offset: 2px;
+  }
+}
+
+.sub {
+  color: var(--fom-dark-mute);
+  font: 400 12px/1.4 var(--fom-font-body);
+}
+
+@keyframes answerIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-6px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}

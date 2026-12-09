@@ -1,0 +1,24 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: flex;
+  width: 100%;
+  min-height: 64svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.75rem, 2vh, 1.25rem);
+  padding: clamp(2.5rem, 6vh, 7rem) clamp(1rem, 2vw, 2rem);
+  text-align: center;
+}
+.root::before {
+  content: "VÁŠ VÝBĚR · 00";
+}
+
+.title {
+  margin: 0;
+}
+
+.desc {
+  max-width: 32.5rem;
+  margin: .25rem 0 clamp(.5rem, 1.4vh, .9rem);
+}

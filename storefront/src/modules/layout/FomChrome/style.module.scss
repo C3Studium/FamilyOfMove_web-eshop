@@ -1,0 +1,252 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Společné kusy oken chromu (prototyp `.ch-btn`, `.ch-x`, `.ch-k`, `.ch-title`,
+// `.ch-scrim`, `.ch-panel`, `.ch-sheet`, `.ch-toast`…).
+
+.btn {
+  @include fom.button(line);
+}
+
+.btnInk {
+  @include fom.button(ink);
+}
+
+.wide {
+  width: 100%;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 10px 0 2px;
+  border-bottom: 2px solid var(--fom-ball);
+  color: var(--fom-ink);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fom.label(0.2em);
+}
+
+.x {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--fom-ink);
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+  transition: background-color 0.25s var(--fom-out);
+
+  @include font(fom-body);
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+    }
+  }
+}
+
+.k {
+  color: var(--fom-mute);
+
+  @include fom.label(0.26em);
+}
+
+.title {
+  margin: 0;
+
+  em {
+    color: var(--fom-mute);
+    font-family: var(--fom-font-body);
+    font-style: normal;
+    font-weight: 500;
+    font-size: 0.42em;
+    text-transform: none;
+    vertical-align: 0.42em;
+  }
+
+  @include fom.display(1);
+  @include font(fom-display-s);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.mk {
+  margin: -6px 0 14px;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+
+  @include font(fom-brush);
+
+  & {
+    line-height: 1.1;
+  }
+}
+
+// Vrstva vysunovacích oken (košík, rychlý vstup, FAQ).
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 72;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--fom-ink-rgb) / 0.53);
+  opacity: 0;
+  transition: opacity 0.4s;
+
+  [data-on] > & {
+    opacity: 1;
+  }
+}
+
+.grab {
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: -6px auto 14px;
+  border-radius: 4px;
+  background: rgb(var(--fom-ink-rgb) / 0.2);
+}
+
+// Panel zprava (košík).
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 100%);
+  padding: 18px 20px calc(24px + env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  transform: translateX(104%);
+  transition: transform 0.6s var(--fom-out);
+
+  [data-on] > & {
+    transform: none;
+  }
+
+  @include reduced-motion {
+    transition-duration: 0.01s;
+  }
+}
+
+// List zdola (rychlý vstup, FAQ) s natrženou horní hranou.
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 88svh;
+  padding: 16px 20px calc(28px + env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  transform: translateY(104%);
+  transition: transform 0.6s var(--fom-out);
+  clip-path: polygon(0 1.2%, 6% 0, 14% 0.8%, 24% 0.1%, 36% 0.9%, 48% 0, 60% 0.7%, 72% 0.1%, 84% 0.8%, 94% 0, 100% 0.9%, 100% 100%, 0 100%);
+
+  [data-on] > & {
+    transform: none;
+  }
+
+  // Od tabletu list uprostřed (prototyp ≥700 px).
+  @include v(md) {
+    left: 50%;
+    right: auto;
+    width: min(720px, 94vw);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    translate: -50% 0;
+  }
+
+  @include h(xs) {
+    left: 50%;
+    right: auto;
+    width: min(720px, 94vw);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    translate: -50% 0;
+  }
+
+  @include reduced-motion {
+    transition-duration: 0.01s;
+  }
+}
+
+.tall {
+  max-height: 92svh;
+}
+
+// Oznámení — nahoře pod hlavičkou, na telefonu nad spodní lištou.
+.toast {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  bottom: calc(var(--nav-bottom-clearance, 0px) + 20px);
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 0;
+  transition: opacity 0.3s;
+
+  &:empty {
+    padding: 0;
+  }
+
+  &[data-on] {
+    opacity: 1;
+  }
+
+  @include font(fom-body);
+
+  & {
+    font-weight: 600;
+  }
+
+  @include v(md) {
+    top: calc(var(--fom-nav) + 10px);
+    bottom: auto;
+  }
+
+  @include h(xxs) {
+    top: calc(var(--fom-nav) + 10px);
+    bottom: auto;
+  }
+
+  @include h(phs) {
+    top: auto;
+    bottom: calc(var(--nav-bottom-clearance, 0px) + 20px);
+  }
+}

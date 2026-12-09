@@ -1,0 +1,47 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+.root { width: 100%; }
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: clamp(1rem, 2vh, 1.5rem);
+  padding: 0 0 clamp(1rem, 2vh, 1.75rem);
+  border-bottom: 1px solid var(--wf-line);
+  flex-direction: column;
+}
+
+.title {
+  margin: 0;
+}
+
+.sectionMeta {
+  display: flex;
+  align-items: center;
+  gap: clamp(.5rem, .9vw, .85rem);
+  margin: 0 0 .25rem;
+}
+
+.sectionMeta span {
+  display: inline-grid;
+  width: clamp(1.6rem, 2vw, 2.1rem);
+  height: clamp(1.6rem, 2vw, 2.1rem);
+  place-items: center;
+}
+
+.tableBody {
+  display: block;
+  padding-top: clamp(.75rem, 1.6vh, 1.25rem);
+}
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .tableBody {
+    --cart-row: 10rem;
+
+    max-height: min(calc(5 * var(--cart-row)), 88svh);
+    overflow-y: auto;
+    overscroll-behavior-y: contain
+  }
+}
+.headerRow { border-bottom: 0; padding-bottom: clamp(.5rem, 1.2vh, .9rem); }
+.tableBody { padding-top: 0; }

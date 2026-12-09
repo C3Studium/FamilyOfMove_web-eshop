@@ -1,0 +1,140 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  --row-min: clamp(5rem, 12.5vh, 8.6rem);
+  --label-col: clamp(9.5rem, 11.8vw, 12rem);
+
+  position: relative;
+  width: 100%;
+  border-bottom: 1px solid var(--wf-line);
+
+  .summaryRow {
+    min-height: var(--row-min);
+  }
+
+  .headerRow {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 3.4rem);
+    min-height: var(--row-min);
+    padding: clamp(1rem, 2.6vh, 2.4rem) clamp(.25rem, .7vw, .75rem);
+  }
+
+  .labelUpper {
+    white-space: nowrap;
+  }
+
+  .currentValue {
+    min-width: 0;
+  }
+
+  .valueText {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .editAction {
+    justify-self: end;
+  }
+
+  .editBtn,
+  .saveBtn {
+    --premium-button-surface: transparent;
+  }
+
+  .successPanel,
+  .errorPanel,
+  .editPanel {
+    overflow: hidden;
+  }
+
+  .editPanel {
+    width: 100%;
+  }
+
+  .successPanel p,
+  .errorPanel p {
+    margin: 0 0 clamp(.7rem, 1.6vh, 1.3rem);
+    padding: clamp(.55rem, 1.2vh, .85rem) clamp(.75rem, 1.1vw, 1.2rem);
+    border-left: 1px solid var(--wf-line);
+  }
+
+  .editContent {
+    display: grid;
+    grid-template-columns: var(--label-col) minmax(0, 1fr);
+    gap: clamp(1.1rem, 2.4vh, 1.8rem) clamp(1.25rem, 4vw, 3.4rem);
+    padding: clamp(.4rem, 1vh, .8rem) clamp(.25rem, .7vw, .75rem)
+      clamp(1.4rem, 3.4vh, 2.6rem);
+
+    > div:first-child {
+      grid-column: 2 / -1;
+    }
+
+    .editActions {
+      grid-column: 2 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-top: 0.4rem;
+
+      .saveBtn {
+        width: min(100%, 13.75rem);
+      }
+    }
+  }
+}
+
+@include below-px(720px) {
+  .root .headerRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .root .labelUpper {
+    grid-column: 1;
+  }
+
+  .root .currentValue {
+    grid-column: 1;
+  }
+
+  .root .editAction {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .root .editContent {
+    grid-template-columns: 1fr;
+  }
+
+  .root .editContent > div:first-child,
+  .root .editContent .editActions {
+    grid-column: 1;
+  }
+}
+@include below-px(560px) {
+  .root .headerRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .root .editAction {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 4px;
+  }
+}
+@include from-px(760px) {
+  @include below-px(1180px) {
+    @include v(md) {
+      .root {
+        --row-min: clamp(3.75rem, 9.4vh, 6.45rem);
+      }
+
+      .root .headerRow {
+        padding-block: clamp(0.75rem, 1.95vh, 1.8rem);
+      }
+    }
+  }
+}

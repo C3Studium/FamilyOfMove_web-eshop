@@ -1,0 +1,917 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "./kit" as *;
+
+// Stavební kousky účtu (prototyp my-account/components/ui): tlačítka,
+// štítky, nadpisy, lístky, seznamy, přepínače, pole formuláře, platební
+// brána, toast.
+
+@include frames;
+
+// ── tlačítka a odkazy ──
+.cta {
+  @include cta;
+
+  & {
+    background: none;
+    color: $ink;
+  }
+}
+
+.ctaK {
+  background: $ink;
+  color: $paper;
+
+  @include fine-pointer {
+    &:hover {
+      color: #111;
+    }
+  }
+}
+
+.ctaW {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.cta[disabled],
+.btn[disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
+  border: 1.5px solid $ink;
+  padding: 10px 14px;
+  background: none;
+  color: $ink;
+  cursor: pointer;
+  text-decoration: none;
+  font: 700 9.5px $fb;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+
+  svg {
+    width: 16px;
+    height: 9px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ball;
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      background: $acid;
+      color: #111;
+      border-color: #111;
+    }
+  }
+}
+
+.btnK {
+  background: $ink;
+  color: $paper;
+
+  @include fine-pointer {
+    &:hover {
+      background: $ball;
+      color: #111;
+    }
+  }
+}
+
+.btnSm {
+  min-height: 34px;
+  padding: 7px 10px;
+  font-size: 9px;
+}
+
+.lnk {
+  display: inline-block;
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 2px solid $ball;
+  background: none;
+  color: $ink;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  font: 700 9.5px $fb;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  &:focus-visible {
+    outline: 2px solid $ball;
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      color: $mute;
+    }
+  }
+}
+
+.red {
+  border-color: $red;
+  color: $red;
+}
+
+// ── štítky, zvýraznění, lístky ──
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid $l3;
+  background: $card;
+  color: $ink;
+  white-space: nowrap;
+  font: 700 9.5px $fb;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: $green;
+  }
+}
+
+.pillW::before {
+  background: $ball;
+}
+
+.pillB::before {
+  background: $red;
+}
+
+.pillN::before {
+  background: $l4;
+}
+
+.pillY {
+  background: $acid;
+  color: #111;
+  border-color: transparent;
+
+  &::before {
+    background: #111;
+  }
+}
+
+.hl {
+  @include marker-hl;
+}
+
+.mkr {
+  display: inline-block;
+  transform: rotate(-3deg);
+  font: 400 clamp(20px, 1.8vw, 28px) / 1.1 $fm;
+}
+
+.note {
+  @include note;
+
+  &::after {
+    @include tape;
+  }
+
+  small {
+    display: block;
+    margin-bottom: 6px;
+    color: $mute;
+    font: 700 9px $fb;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+}
+
+.lab {
+  color: $mute;
+  font: 700 9.5px $fb;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.sub {
+  margin-bottom: 18px;
+  color: $t2;
+  font-size: 14px;
+
+  b {
+    margin-right: 4px;
+    color: $ink;
+    font: 400 15px $fm;
+  }
+}
+
+.help {
+  margin-top: 14px;
+  color: $t2;
+  font-size: 13px;
+
+  a,
+  b {
+    color: $ink;
+    font-weight: 700;
+  }
+
+  a {
+    border-bottom: 2px solid $ball;
+    text-decoration: none;
+  }
+}
+
+// ── nadpisy a bloky ──
+.phead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 20px;
+  margin-bottom: clamp(22px, 2.6vw, 36px);
+
+  h1 {
+    animation: gxh 0.45s steps(1, end) 1;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    font: 400 clamp(52px, 6.6vw, 124px) / 0.84 $fa;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+
+  .mkr {
+    margin-bottom: 0.3em;
+  }
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  @include wide {
+    margin-left: auto;
+  }
+}
+
+.blk {
+  position: relative;
+  padding: 0 0 clamp(30px, 3.4vw, 48px);
+
+  & + & {
+    padding-top: clamp(26px, 3vw, 40px);
+    border-top: 1px solid $l2;
+  }
+}
+
+.sh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+
+  i {
+    padding: 4px 7px 3px;
+    background: $acid;
+    color: #111;
+    clip-path: var(--chipEdge);
+    transform: rotate(-3deg);
+    font: 400 15px $fa;
+    font-style: normal;
+    letter-spacing: 0.06em;
+  }
+
+  h2 {
+    text-transform: uppercase;
+    font: 400 clamp(28px, 2.6vw, 42px) / 1 $fa;
+  }
+
+  small {
+    color: $mute;
+    font-size: 13px;
+  }
+}
+
+.end {
+  margin-left: auto;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 56px);
+  align-items: start;
+
+  @include wide {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+}
+
+.empty {
+  padding: 26px 0;
+
+  .note {
+    display: inline-block;
+    max-width: 440px;
+    padding: 18px 22px;
+    --r: -1.5deg;
+    font: 400 21px/1.2 $fm;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rowStart {
+  justify-content: flex-start;
+}
+
+.emptyRow {
+  margin-top: 22px;
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+// ── seznamy ──
+.dlist {
+  border-top: 2px solid $ink;
+
+  > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px dashed $l3;
+    font-size: 13.5px;
+
+    > dt {
+      grid-column: 1 / -1;
+    }
+
+    @include wide {
+      grid-template-columns: 150px minmax(0, 1fr) auto;
+
+      > dt {
+        grid-column: auto;
+      }
+    }
+  }
+
+  dt {
+    color: $mute;
+    font: 700 9.5px $fb;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    font-weight: 600;
+
+    small {
+      display: block;
+      margin-top: 2px;
+      color: $mute;
+      font-weight: 400;
+    }
+  }
+}
+
+.tbl {
+  border-top: 2px solid $ink;
+}
+
+// ── zaškrtávátko a přepínač ──
+.chk {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 6px 0;
+  color: $t2;
+  cursor: pointer;
+  font-size: 13.5px;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  i {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    border: 1.5px solid $ink;
+    transition: background 0.2s;
+
+    &::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border: solid $ink;
+      border-width: 0 0 2px 2px;
+      transform: rotate(-45deg) translate(1px, -1px) scale(0);
+      transition: transform 0.25s $out;
+    }
+  }
+
+  input:checked + i {
+    background: $acid;
+
+    &::after {
+      border-color: #111;
+      transform: rotate(-45deg) translate(1px, -1px) scale(1);
+    }
+  }
+
+  input:focus-visible + i {
+    outline: 2px solid $ball;
+    outline-offset: 2px;
+  }
+
+  a {
+    border-bottom: 1.5px solid $ball;
+    color: $ink;
+    text-decoration: none;
+  }
+}
+
+.chkErr i {
+  border-color: $red;
+  animation: shA 0.4s;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.sw {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px dashed $l3;
+  cursor: pointer;
+
+  b {
+    display: block;
+    font: 600 14px $fb;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    color: $mute;
+    font-size: 12.5px;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  i {
+    position: relative;
+    flex: none;
+    width: 44px;
+    height: 24px;
+    border: 1.5px solid $ink;
+    border-radius: 20px;
+    transition: background 0.3s;
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 3px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: $ink;
+      transition: transform 0.4s $out, background 0.3s;
+    }
+  }
+
+  input:checked + i {
+    background: $acid;
+
+    &::after {
+      background: #111;
+      transform: translateX(20px);
+    }
+  }
+
+  input:focus-visible + i {
+    outline: 2px solid $ball;
+    outline-offset: 2px;
+  }
+}
+
+// ── kroky (onboarding, potvrzení) ──
+.steps3 {
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px 16px;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px dashed $l3;
+
+    > :nth-child(3) {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    @include mid {
+      grid-template-columns: 54px minmax(0, 1fr) auto;
+
+      > :nth-child(3) {
+        grid-column: auto;
+      }
+    }
+  }
+
+  li > b {
+    color: $l4;
+    font: 400 44px/1 $fa;
+  }
+
+  span b {
+    display: block;
+    font: 600 15px $fb;
+  }
+
+  span small {
+    display: block;
+    margin-top: 3px;
+    color: $mute;
+    font-size: 12.5px;
+  }
+}
+
+.on > b {
+  color: $ink;
+}
+
+// ── síla hesla ──
+.meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-top: 8px;
+
+  i {
+    height: 4px;
+    background: $l2;
+    transition: background 0.3s;
+  }
+
+  &[data-s="1"] i:nth-child(-n + 1) {
+    background: $red;
+  }
+
+  &[data-s="2"] i:nth-child(-n + 2),
+  &[data-s="3"] i:nth-child(-n + 3) {
+    background: $ball;
+  }
+
+  &[data-s="4"] i {
+    background: $green;
+  }
+}
+
+.saved {
+  display: inline-flex;
+  color: $green;
+  opacity: 0;
+  transition: opacity 0.3s;
+  font: 400 15px $fm;
+}
+
+.savedOn {
+  opacity: 1;
+}
+
+// ── děti: obličej a čip ──
+.kface {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 112px;
+  overflow: hidden;
+  background: var(--kc);
+  clip-path: var(--nc);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/fom/concrete.jpg") center / cover;
+    mix-blend-mode: multiply;
+    opacity: 0.28;
+    filter: grayscale(1);
+  }
+
+  span {
+    position: relative;
+    z-index: 1;
+    color: var(--kt);
+    letter-spacing: 0.02em;
+    font: 400 54px/1 $fa;
+  }
+}
+
+.chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 34px;
+  background: var(--kc);
+  color: var(--kt);
+  clip-path: var(--nc);
+  font: 400 15px/1 $fa;
+  font-style: normal;
+}
+
+// ── pole formuláře ──
+.fs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 16px;
+
+  @include mid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.fd {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  @include err-shake;
+
+  label {
+    color: $t2;
+    font: 700 9.5px $fb;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  label em {
+    margin-left: 4px;
+    color: $mute;
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: none;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 14px;
+    border: 1.5px solid $l3;
+    border-radius: 0;
+    outline: none;
+    background: $boxbg;
+    color: $ink;
+    transition: border-color 0.25s, box-shadow 0.25s;
+    // 16 px na telefonu — iOS jinak při psaní přibližuje stránku.
+    font: 500 16px $fb;
+
+    @include wide {
+      font-size: 14px;
+    }
+  }
+
+  textarea {
+    min-height: 84px;
+    resize: vertical;
+  }
+
+  select {
+    appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, $ink 50%), linear-gradient(-45deg, transparent 50%, $ink 50%);
+    background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: $ink;
+    box-shadow: 4px 4px 0 $acid;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: $t3;
+  }
+
+  input[readonly] {
+    color: $mute;
+    border-style: dashed;
+  }
+
+  > small {
+    color: $mute;
+    font-size: 11.5px;
+  }
+}
+
+.fdW {
+  grid-column: 1 / -1;
+}
+
+.fdErr {
+  input,
+  select {
+    border-color: $red;
+  }
+}
+
+.em {
+  color: $red;
+  font: 600 11.5px $fb;
+}
+
+.addon {
+  position: relative;
+
+  input {
+    padding-right: 76px;
+  }
+
+  > button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    min-height: 32px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: $mute;
+    cursor: pointer;
+    translate: 0 -50%;
+    font: 700 9px $fb;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+
+    @include fine-pointer {
+      &:hover {
+        color: $ink;
+      }
+    }
+  }
+}
+
+.formErr {
+  padding: 10px 12px;
+  border-left: 3px solid $red;
+  background: rgb(184 49 47 / 0.08);
+  color: $red;
+  font: 600 13px/1.4 $fb;
+}
+
+// ── platební brána (překryv) ──
+.paying {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  place-items: center;
+  background: rgb(14 13 11 / 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0s 0.3s;
+}
+
+.payingOn {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s;
+}
+
+.payNote {
+  @include note;
+
+  & {
+    --r: -2deg;
+    min-width: min(300px, 86vw);
+    padding: 26px 30px;
+    text-align: center;
+    color: $ink;
+    font: 400 24px/1.15 $fm;
+  }
+
+  &::before {
+    @include tape;
+  }
+
+  small {
+    display: block;
+    margin-bottom: 8px;
+    color: $mute;
+    font: 700 9px $fb;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+}
+
+.bar {
+  height: 6px;
+  margin-top: 16px;
+  overflow: hidden;
+  background: $l2;
+
+  i {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: $ball;
+    animation: load 1s $ease infinite;
+
+    @include reduced-motion {
+      animation: none;
+      width: 100%;
+    }
+  }
+}
+
+// ── toast ──
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + var(--nav-bottom-clearance, env(safe-area-inset-bottom, 0px)));
+  z-index: 140;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  max-width: min(520px, calc(100vw - 24px));
+  padding: 12px 18px;
+  background: $ink;
+  color: $paper;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 20px;
+  transition: opacity 0.3s, translate 0.45s $out;
+  font: 500 13px/1.35 $fb;
+
+  b {
+    flex: none;
+    color: $acid;
+    font: 700 9.5px $fb;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  @include reduced-motion {
+    transition: opacity 0.2s;
+  }
+}
+
+.toastOn {
+  opacity: 1;
+  translate: -50% 0;
+}
+
+// ── QR ──
+.qr {
+  display: block;
+}

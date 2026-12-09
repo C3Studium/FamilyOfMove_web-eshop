@@ -1,0 +1,869 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// NÁŠ TÝM — okno člena (prototyp `#t-modal`). Vykreslené přes portál do <body>.
+// Dvě kolony od tabletu na šířku (`h(sm)`, bez `h(phs)`), jinak jedna
+// posuvná kolona — prototyp do 860 px.
+
+@mixin desk {
+  @include h(sm) {
+    @content;
+  }
+}
+
+@mixin phone-land {
+  @include h(phs) {
+    @content;
+  }
+}
+
+$tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4% 34%);
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: start center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: none;
+
+  @include desk {
+    place-items: center;
+    overflow-y: hidden;
+  }
+
+  @include phone-land {
+    place-items: start center;
+    overflow-y: auto;
+  }
+
+  &.open {
+    pointer-events: auto;
+  }
+
+  @include reduced-motion {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01s !important;
+      animation: none !important;
+    }
+  }
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  background: var(--fom-dark-bg);
+  opacity: 0;
+  transition: opacity 0.55s var(--fom-ease);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .open & {
+    opacity: 0.97;
+  }
+
+  .fading & {
+    opacity: 0;
+  }
+}
+
+// Obří přezdívka za kartou.
+.bigname {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2vh;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.5s 0.15s;
+
+  .open & {
+    opacity: 1;
+  }
+
+  div {
+    font-family: var(--fom-font-display);
+    font-size: 22svh;
+    line-height: 0.84;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgb(var(--fom-acid-rgb) / 0.11);
+    opacity: 0;
+    transform: translateX(-7%);
+    transition:
+      opacity 0.35s var(--dl),
+      transform 1.1s var(--fom-out) var(--dl);
+
+    @include desk {
+      font-size: 34svh;
+    }
+
+    @include phone-land {
+      font-size: 30svh;
+    }
+  }
+
+  div:nth-child(2) {
+    color: rgb(var(--fom-acid-rgb) / 0.025);
+    -webkit-text-stroke-color: rgb(var(--fom-acid-rgb) / 0.17);
+  }
+
+  .open & div {
+    opacity: 1;
+    transform: none;
+  }
+
+  span {
+    display: inline-block;
+    animation: drift var(--sp) ease-in-out infinite alternate;
+    animation-delay: var(--dl);
+
+    @include reduced-fx {
+      animation: none;
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(var(--dx));
+  }
+}
+
+.close {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: fixed;
+  z-index: 3;
+  top: 14px;
+  right: 14px;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: var(--fom-acid);
+  cursor: pointer;
+  clip-path: polygon(4% 6%, 96% 0, 100% 92%, 6% 100%);
+  opacity: 0;
+  transform: rotate(-8deg) scale(0.6);
+  transition:
+    opacity 0.4s,
+    transform 0.6s var(--fom-out);
+
+  @include desk {
+    top: 22px;
+    right: 24px;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 3px;
+    background: var(--fom-ink);
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+
+  &::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px var(--fom-ink);
+  }
+
+  .ready & {
+    opacity: 1;
+    transform: rotate(-4deg);
+  }
+}
+
+.mwrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 44px;
+  width: min(1180px, 92vw);
+  padding: 84px 0 60px;
+
+  @include v(md) {
+    width: min(680px, 86vw);
+    padding: 110px 0 80px;
+  }
+
+  @include desk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+    gap: clamp(24px, 4vw, 64px);
+    padding: 0;
+  }
+
+  @include phone-land {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: 32px;
+    padding: 64px 0 48px;
+  }
+}
+
+// ── 3D karta ─────────────────────────────────────────────────────────────
+.stagewrap {
+  position: relative;
+  justify-self: center;
+  width: min(78vw, 380px);
+  perspective: 1100px;
+
+  @include v(md) {
+    width: min(64vw, 440px);
+  }
+
+  @include desk {
+    // Karta se vejde i na krátký notebook (výška = šířka / 0,8).
+    width: min(100%, 520px, 64svh);
+  }
+
+  @include phone-land {
+    width: min(100%, 300px);
+  }
+}
+
+.stage {
+  position: relative;
+  aspect-ratio: 0.8;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ly {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 1s var(--fom-out);
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  background: var(--fom-paper-2);
+  clip-path: var(--ft);
+  transition: clip-path 0.9s var(--fom-ease);
+}
+
+.lbg {
+  position: absolute;
+  inset: 12px;
+  overflow: hidden;
+  background: var(--fom-dark-card);
+  clip-path: var(--fi);
+  transition: clip-path 0.9s var(--fom-ease);
+
+  img {
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.15) brightness(0.62) blur(1.5px);
+    transform: scale(1.12);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(var(--fom-acid-rgb) / 0) 30%, rgb(var(--fom-acid-rgb) / 0.55));
+    mix-blend-mode: multiply;
+  }
+
+  // Člen bez výřezu: fotka je hlavní vrstva, ne rozmazané pozadí.
+  .noCut & img {
+    filter: saturate(0.95) contrast(1.06);
+    transform: none;
+  }
+
+  .noCut &::after {
+    opacity: 0.45;
+  }
+}
+
+.lname {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 20%;
+  pointer-events: none;
+
+  span {
+    font-family: var(--fom-font-display);
+    font-size: clamp(70px, 9vw, 140px);
+    line-height: 0.8;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--fom-acid);
+    text-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+
+    &.long {
+      font-size: clamp(56px, 7vw, 110px);
+    }
+  }
+
+  .noCut & {
+    padding-bottom: 8%;
+  }
+}
+
+.lcut,
+.lshd {
+  img {
+    position: absolute;
+    left: var(--cx, 0);
+    top: var(--cy, 0);
+    width: var(--cw, 100%);
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+  }
+}
+
+.lcut {
+  clip-path: inset(-30% -30% 12px -30%);
+
+  img {
+    filter: grayscale(0.2) contrast(1.12) saturate(1.2) drop-shadow(0 2px 0 rgb(0 0 0 / 0.25));
+  }
+}
+
+.lshd img {
+  opacity: 0.55;
+  filter: brightness(0) blur(14px);
+  transform: translate(16px, 22px);
+
+  @include reduced-fx {
+    filter: brightness(0) blur(6px);
+  }
+}
+
+.ldood {
+  pointer-events: none;
+
+  svg {
+    position: absolute;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--fom-acid);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s 0.55s var(--fom-ease);
+  }
+
+  .ready & path {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tape {
+  position: absolute;
+  z-index: 3;
+  width: 74px;
+  height: 22px;
+  background: rgb(236 230 212 / 0.78);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  clip-path: $tape-clip;
+}
+
+.ltape {
+  pointer-events: none;
+
+  .tape {
+    top: -12px;
+    left: 30%;
+    width: 96px;
+    height: 26px;
+    transform: rotate(-6deg);
+  }
+
+  .tapeB {
+    left: auto;
+    right: 12%;
+    top: auto;
+    bottom: -10px;
+    transform: rotate(8deg);
+  }
+}
+
+.lface,
+.ltag {
+  pointer-events: none;
+}
+
+.idp {
+  position: absolute;
+  right: -9%;
+  top: 7%;
+  width: 31%;
+  aspect-ratio: 1;
+  padding: 6px 6px 22px;
+  background: var(--fom-paper-2);
+  clip-path: var(--ic);
+  transform: rotate(6deg);
+  box-shadow: 0 14px 24px rgb(0 0 0 / 0.4);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(1.06) saturate(1.05);
+  }
+
+  .tape {
+    top: -6px;
+    left: 24%;
+    width: 56px;
+    height: 18px;
+    transform: rotate(-8deg);
+  }
+}
+
+.note {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: absolute;
+  z-index: 4;
+  left: -18px;
+  bottom: -22px;
+  padding: 9px 14px 9px 13px;
+  background: var(--fom-acid);
+  text-align: left;
+  transform: rotate(-4deg);
+  clip-path: var(--ntorn);
+  box-shadow: 0 8px 16px -8px rgb(0 0 0 / 0.35);
+
+  b {
+    display: block;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--fom-ink);
+    @include font(fom-brush);
+  }
+
+  s {
+    display: block;
+    margin-top: 4px;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--fom-mute);
+    @include fom.label(0.2em);
+  }
+}
+
+.flash {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--fom-acid);
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+// ── karta s údaji ────────────────────────────────────────────────────────
+.info {
+  position: relative;
+  color: var(--fom-light);
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s 0.25s,
+    transform 0.9s 0.25s var(--fom-out);
+
+  @include desk {
+    transform: translateX(30px);
+  }
+
+  .ready & {
+    opacity: 1;
+    transform: none;
+  }
+
+  > small {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--fom-dark-mute);
+    @include fom.label(0.26em);
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 24px;
+      height: 3px;
+      background: var(--fom-ball);
+    }
+  }
+
+  h3 {
+    margin: 12px 0 0;
+    @include fom.display(0.86);
+    @include font(fom-display-xl);
+
+    @include desk {
+      font-size: clamp(48px, 5.4vw, 88px);
+    }
+
+    @include phone-land {
+      font-size: 44px;
+    }
+  }
+}
+
+.dot {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  display: inline-block;
+  width: 0.16em;
+  height: 0.16em;
+  margin-left: 0.04em;
+  border-radius: 50%;
+  background: var(--fom-ball);
+}
+
+.full {
+  margin-top: 8px;
+  color: var(--fom-dark-mute);
+  @include fom.label(0.24em);
+}
+
+.role {
+  @include fom.fixed-palette;
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 12px 7px;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  font-family: var(--fom-font-display);
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+  clip-path: var(--subt);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 28px 0 0;
+  border-top: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.1);
+
+  @include desk {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  > div {
+    padding: 14px 12px 14px 0;
+    border-bottom: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.1);
+  }
+
+  > div + div {
+    padding-left: 14px;
+    border-left: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.1);
+  }
+
+  > div:nth-child(3) {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: 0;
+
+    @include desk {
+      grid-column: auto;
+      padding-left: 14px;
+      border-left: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.1);
+    }
+  }
+
+  dt {
+    color: var(--fom-dark-mute);
+    @include fom.label(0.22em);
+  }
+
+  dd {
+    margin: 6px 0 0;
+    font-family: var(--fom-font-display);
+    font-size: clamp(15px, 1.3vw, 19px);
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    color: var(--fom-acid);
+  }
+}
+
+.bars {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: clamp(96px, 9vw, 140px) minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 14px;
+
+  span {
+    color: rgb(var(--fom-dark-ink-rgb) / 0.85);
+    @include fom.label(0.2em);
+  }
+
+  i {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 4px;
+    height: 12px;
+  }
+
+  b {
+    background: rgb(var(--fom-dark-ink-rgb) / 0.09);
+    transform: skewX(-14deg);
+    transition: background-color 0.25s;
+  }
+
+  .ready & b.lit {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-acid);
+    transition-delay: var(--bd);
+  }
+
+  em {
+    font-family: var(--fom-font-display);
+    font-size: 15px;
+    font-style: normal;
+    text-align: right;
+    color: var(--fom-light);
+  }
+}
+
+.bio {
+  max-width: 52ch;
+  margin: 22px 0 0;
+  line-height: 1.6;
+  color: rgb(var(--fom-dark-ink-rgb) / 0.85);
+  @include font(fom-body);
+}
+
+.soc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 4px;
+
+  a {
+    display: inline-flex;
+    align-items: flex-end;
+    min-height: 44px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgb(var(--fom-acid-rgb) / 0.35);
+    color: var(--fom-acid);
+    text-decoration: none;
+    @include fom.label(0.2em);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--fom-acid);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-acid);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.mnav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+
+  button {
+    min-height: 44px;
+    padding: 11px 16px;
+    border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.16);
+    background: none;
+    color: var(--fom-light);
+    cursor: pointer;
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      border-color 0.3s;
+    @include fom.label(0.22em);
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-acid);
+      outline-offset: 3px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        @include fom.fixed-palette;
+        border-color: var(--fom-acid);
+        background: var(--fom-acid);
+        color: var(--fom-black);
+      }
+    }
+  }
+}
+
+.pos {
+  margin-left: auto;
+  font-family: var(--fom-font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--fom-mute);
+}
+
+// ── 3. 12. 2026: víc vzduchu, větší „staty", tlumené jméno v pozadí ─────
+// Obří obrys jména za oknem rušil čtení popisu: slabší obrys a za textem
+// měkký tmavý závoj. Údaje mají větší rozestupy, pruhy statů jsou vyšší
+// a čísla větší (jako tabule na hřišti).
+.bigname div {
+  -webkit-text-stroke-color: rgb(var(--fom-acid-rgb) / 0.05);
+}
+
+.mwrap {
+  @include desk {
+    width: min(1320px, 92vw);
+    gap: clamp(40px, 6vw, 112px);
+  }
+}
+
+.info {
+  @include desk {
+    isolation: isolate;
+    padding: clamp(28px, 4vh, 48px) clamp(24px, 2.6vw, 44px);
+
+    // závoj za textem — jméno v pozadí neprosvítá do popisu
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -12% -18% -12% -14%;
+      z-index: -1;
+      background: radial-gradient(closest-side, rgb(var(--fom-dark-bg-rgb) / 0.88), rgb(var(--fom-dark-bg-rgb) / 0.6) 60%, transparent);
+      pointer-events: none;
+    }
+  }
+
+  h3 {
+    margin-top: 18px;
+  }
+}
+
+.role {
+  margin-top: 20px;
+}
+
+.facts {
+  margin-top: 40px;
+
+  > div {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  dd {
+    margin-top: 10px;
+    font-size: clamp(17px, 1.5vw, 23px);
+  }
+}
+
+.bars {
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.bar {
+  grid-template-columns: clamp(110px, 10vw, 160px) minmax(0, 1fr) 40px;
+  gap: 20px;
+
+  span {
+    font-size: 12px;
+  }
+
+  i {
+    gap: 6px;
+    height: 18px;
+  }
+
+  em {
+    font-size: 24px;
+    line-height: 1;
+  }
+}
+
+.bio {
+  margin-top: 36px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgb(var(--fom-dark-ink-rgb) / 0.78);
+}
+
+.soc {
+  margin-top: 14px;
+}
+
+// 3D ulice za oknem (StreetScene, kamera popojede s každým členem).
+// Pod obsahem, nad tmavým podkladem; světlé čáry na tmě (ve světlém vzhledu
+// obrácené jako v patičce). Kliknutí jdou dál na .bg (zavřít).
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  filter: invert(1) hue-rotate(180deg);
+  transition: opacity 0.8s 0.2s var(--fom-ease);
+
+  :global(html[data-theme="dark"]) & {
+    filter: none;
+  }
+
+  .open & {
+    opacity: 1;
+  }
+
+  .fading & {
+    opacity: 0;
+  }
+}

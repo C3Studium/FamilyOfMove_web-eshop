@@ -1,0 +1,201 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Sdílené kousky košíku a stránek výsledku (prototyp 06-kosik-a-pokladna):
+// natržené okraje, tlačítko `.cta`, lístek `.note` s páskou, zvýrazňovač.
+// Prototyp okraje generuje náhodně (tornNote/tornRect); tady jsou pevné.
+
+$torn-hl: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 47%, 100% 94%, 86% 100%, 70% 93%, 55% 100%, 39% 95%, 24% 100%, 10% 94%, 0 100%, 1% 52%);
+$torn-note: polygon(0 3%, 6% 0, 14% 2%, 27% 0, 41% 2%, 55% 0, 70% 2%, 84% 0, 96% 2%, 100% 0, 99% 24%, 100% 52%, 99% 78%, 100% 97%, 91% 100%, 77% 98%, 63% 100%, 48% 98%, 33% 100%, 18% 98%, 5% 100%, 0 97%, 1% 70%, 0 44%, 1% 18%);
+$torn-thumb: polygon(0 2%, 12% 0, 30% 2%, 52% 0, 74% 2%, 90% 0, 100% 2%, 99% 30%, 100% 62%, 99% 100%, 78% 98%, 55% 100%, 32% 98%, 10% 100%, 0 98%, 1% 66%, 0 34%);
+$torn-chip: polygon(0 10%, 8% 0, 50% 6%, 92% 0, 100% 12%, 97% 50%, 100% 90%, 90% 100%, 50% 94%, 8% 100%, 0 88%, 3% 50%);
+$torn-track: polygon(0 20%, 10% 0, 30% 15%, 50% 0, 70% 12%, 90% 0, 100% 18%, 100% 80%, 88% 100%, 66% 86%, 44% 100%, 24% 88%, 8% 100%, 0 82%);
+
+/// Žluté zvýraznění za slovem (prototyp `b::before` s --hlEdge).
+@mixin hl($top: 0.45em) {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: relative;
+  z-index: 0;
+  font-weight: inherit;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -0.2em;
+    right: -0.25em;
+    top: $top;
+    bottom: 0;
+    z-index: -1;
+    background: var(--fom-acid);
+    clip-path: $torn-hl;
+    transform: skewX(-8deg);
+  }
+}
+
+/// Tlačítko `.cta`: obrys, popisek verzálkami, při najetí zajede žlutá.
+@mixin cta {
+  @include fom.fixed-palette;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 44px;
+  padding: 18px 26px;
+  border: 1.5px solid var(--fom-ink);
+  color: var(--fom-ink);
+  background: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s 0.08s, border-color 0.3s;
+
+  // Popisek hned za deklaracemi — font() nese media dotazy.
+  @include fom.label(0.34em);
+
+  & {
+    font-weight: 600;
+  }
+
+  // Tmavý motiv: obrys a popisek světlé. fixed-palette drží inkoust tmavý (kvůli
+  // žluté při najetí) — bez tohohle bylo tlačítko na tmavé stránce neviditelné.
+  :global(html[data-theme="dark"]) & {
+    border-color: rgb(var(--fom-paper-rgb));
+    color: rgb(var(--fom-paper-rgb));
+
+    &:focus-visible {
+      border-color: var(--fom-ball);
+      color: var(--fom-ink);
+    }
+
+    @include fine-pointer {
+      &:hover {
+        border-color: var(--fom-ball);
+        color: var(--fom-ink);
+      }
+    }
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px -14px -2px -2px;
+    transform: translateX(-112%) rotate(-0.6deg);
+    transition: transform 0.6s var(--fom-out);
+  }
+
+  &::before {
+    z-index: -1;
+    background: var(--fom-ball);
+    clip-path: polygon(0 0, 96% 0, 100% 22%, 97% 48%, 100% 76%, 95% 100%, 0 100%);
+  }
+
+  &::after {
+    z-index: -2;
+    background: var(--fom-card);
+    clip-path: polygon(0 0, 98% 0, 100% 40%, 98% 100%, 0 100%);
+    transition-duration: 0.66s;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+    border-color: var(--fom-ball);
+    color: var(--fom-ink);
+  }
+
+  &:focus-visible::before,
+  &:focus-visible::after {
+    transform: none;
+  }
+
+  svg {
+    width: 22px;
+    height: 12px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition: transform 0.4s var(--fom-out);
+  }
+
+  @include fine-pointer {
+    &:hover {
+      color: var(--fom-ink);
+      border-color: var(--fom-ball);
+    }
+
+    &:hover::before,
+    &:hover::after {
+      transform: none;
+    }
+
+    &:hover svg {
+      transform: translateX(5px);
+    }
+  }
+
+  @include reduced-motion {
+    &::before,
+    &::after,
+    svg {
+      transition: none;
+    }
+  }
+}
+
+/// Lístek na papíře (prototyp `.note.tape`).
+@mixin note($rotate: -2deg) {
+  position: relative;
+  padding: 14px 16px 12px;
+  background: var(--fom-card);
+  clip-path: $torn-note;
+  box-shadow: var(--fom-shadow-note);
+  transform: rotate($rotate);
+
+  // Páska přes horní hranu.
+  &::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 36%;
+    width: 58px;
+    height: 18px;
+    background: rgb(226 216 186 / 0.85);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+    clip-path: polygon(2% 10%, 6% 0, 96% 4%, 100% 22%, 97% 48%, 100% 76%, 95% 100%, 4% 96%, 0 70%, 3% 46%, 0 22%);
+    transform: rotate(-5deg);
+  }
+}
+
+/// Odkaz se žlutou linkou (prototyp `.link` / `.back`).
+@mixin link-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-bottom: 2px;
+  color: var(--fom-ink);
+  text-decoration: none;
+  background: linear-gradient(var(--fom-ball), var(--fom-ball)) 0 calc(100% - 10px) / 100% 2px no-repeat;
+  transition: color 0.25s;
+
+  @include fom.label(0.2em);
+
+  & {
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      color: var(--fom-mute);
+    }
+  }
+}

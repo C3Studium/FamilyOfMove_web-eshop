@@ -1,0 +1,39 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 7vw, 100px);
+  align-items: center;
+  padding: clamp(34px, 5vw, 66px);
+  background: var(--wf-surface);
+
+  @include v(md) {
+    grid-template-columns: minmax(260px, .75fr) minmax(0, 1fr);
+  }
+
+  @include h(xs) {
+    grid-template-columns: minmax(260px, .75fr) minmax(0, 1fr);
+  }
+}
+
+.title {
+  margin: 0;
+}
+
+.list {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contactHeader {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.link {
+  display: inline-block;
+}

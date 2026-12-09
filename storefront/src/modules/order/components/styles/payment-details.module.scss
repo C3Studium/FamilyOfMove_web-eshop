@@ -1,0 +1,70 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: grid;
+  gap: 26px;
+}
+
+.title {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: .7fr 1.3fr;
+  border-block: 1px solid var(--wf-line);
+}
+
+.colLeft,
+.colRight {
+  min-height: 142px;
+  padding: 24px;
+}
+
+.colLeft {
+  padding-left: 0;
+  border-right: 1px solid var(--wf-line);
+}
+
+.label {
+  margin: 0 0 18px;
+}
+
+.value {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.detailsRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.iconWrap {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+
+.divider {
+  display: none;
+}
+
+@include below-px(620px) {
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .colLeft,
+  .colRight {
+    min-height: 0;
+    padding: 22px 0;
+  }
+
+  .colLeft {
+    border-right: 0;
+    border-bottom: 1px solid var(--wf-line);
+  }
+}

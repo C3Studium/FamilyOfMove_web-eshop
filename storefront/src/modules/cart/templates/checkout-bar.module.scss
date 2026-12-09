@@ -1,0 +1,146 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+.breakdown,
+.breakdownHead,
+.breakdownEyebrow,
+.line {
+  display: none;
+}
+
+.root {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 1179.98px) {
+  .root {
+    position: fixed;
+    right: 12px;
+    bottom: calc(var(--nav-bottom-clearance, 68px) + 10px + 2.5vh);
+    left: 12px;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.125rem;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+  }
+
+  .total {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.125rem
+  }
+
+  .cta {
+    display: inline-flex;
+    min-height: 2.75rem;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 0 1.25rem;
+    background: var(--wf-surface);
+    white-space: nowrap
+  }
+  .ctaBlocked {
+    display: inline-flex;
+    min-height: 2.75rem;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 0 1.25rem;
+    border: 1px solid var(--wf-line);
+    white-space: nowrap
+  }
+}
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1179.98px) {
+  .root {
+    display: grid;
+    right: auto;
+    left: 50%;
+    align-items: end;
+    width: 90vw;
+    min-height: 0;
+    grid-template-columns: 1fr auto;
+    row-gap: clamp(0.75rem, 1.8vh, 1.15rem);
+    padding: clamp(0.9rem, 2vh, 1.4rem) clamp(1rem, 2vw, 1.5rem);
+    transform: translateX(-50%);
+  }
+  .breakdown {
+    display: flex;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-bottom: clamp(0.6rem, 1.4vh, 0.9rem);
+    border-bottom: 1px solid var(--wf-line);
+  }
+  .breakdownHead {
+    display: block;
+    margin-bottom: clamp(0.7rem, 1.6vh, 1.1rem);
+  }
+  .breakdownHead .breakdownEyebrow {
+    margin-bottom: clamp(0.45rem, 1vh, 0.7rem);
+  }
+
+  .breakdownHead > div {
+    width: 100%;
+    max-width: none;
+  }
+
+  .breakdownEyebrow {
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+
+  .line {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .total {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .cta,
+  .ctaBlocked {
+    grid-row: 2;
+    grid-column: 2;
+    margin-left: 1rem;
+    justify-self: end;
+  }
+}
+@media (orientation: portrait) and (max-width: 1179.98px) {
+  :global(body):has(.root) :global(.Mainfooter) {
+    padding-bottom: calc(var(--nav-bottom-clearance, 68px) + 10px + 2.5vh + 4.5rem) !important;
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .root .cta,
+  .root .ctaBlocked {
+    min-height: 0 !important;
+    padding-block: 2.5px !important;
+    margin-block: 0 !important;
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .root {
+    min-height: 4.75rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+  }
+
+  .root .total {
+    gap: 0.3rem;
+  }
+
+  .root .cta,
+  .root .ctaBlocked {
+    min-height: 3.25rem !important;
+    padding-inline: 1.5rem !important;
+  }
+
+  :global(body):has(.root) :global(.Mainfooter) {
+    padding-bottom: calc(var(--nav-bottom-clearance, 68px) + 10px + 2.5vh + 6rem) !important;
+  }
+}

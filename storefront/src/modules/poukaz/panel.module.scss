@@ -1,0 +1,128 @@
+@use "../../styles/system/_shortcuts.scss" as *;
+.page {
+
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1.5rem, 3.4vh, 2.5rem);
+  min-height: 100svh;
+  padding: clamp(6.875rem, 16vh, 11.875rem) clamp(1rem, calc(3 * var(--fvw)), 3rem)
+    clamp(5rem, 12vh, 8.75rem);
+  background: var(--wf-surface);
+}
+
+.panel {
+  width: min(40rem, 100%);
+  padding: clamp(1.75rem, 4vh, 3rem) clamp(1.25rem, calc(3 * var(--fvw)), 2.75rem);
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+
+  h1 {
+    margin: 0.875rem 0 0;
+
+    em {
+      display: block;
+    }
+  }
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.lede {
+  margin: clamp(0.875rem, 2vh, 1.375rem) 0 0
+}
+
+.facts {
+  margin: clamp(1.25rem, 3vh, 2rem) 0 0;
+  border-top: 1px solid var(--wf-line);
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(0.5rem, 1.1vh, 0.875rem) 0;
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  dt {
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  dd {
+    margin: 0;
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+.dedication {
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.25rem, 3vh, 1.875rem);
+}
+.button {
+  --web-button-label-size: 1.05rem;
+}
+
+.notice {
+  margin: clamp(0.875rem, 2vh, 1.25rem) 0 0;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--wf-line)
+}
+
+.error {
+  margin: 0.75rem 0 0;
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+}
+.pulse {
+  display: inline-flex;
+  gap: 0.3rem;
+  margin-right: 0.5rem;
+  vertical-align: middle;
+
+  i {
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--wf-surface)
+  }
+}
+.howToTitle {
+  margin: 0;
+}
+
+.howTo {
+  width: min(40rem, 100%);
+
+  ul {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0.875rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    padding-left: 1.25rem
+  }
+}
+
+@media print {
+  .howTo,
+  .notice {
+    display: none !important;
+  }
+}

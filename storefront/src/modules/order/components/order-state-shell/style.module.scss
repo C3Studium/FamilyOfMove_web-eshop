@@ -1,0 +1,215 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@mixin state-row {
+  grid-template-columns: repeat(3, 1fr);
+
+  span:nth-child(2) { text-align: center; }
+  span:last-child { text-align: right; }
+}
+
+.root {
+  --bar-safe: 5rem;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: clamp(6rem, 12vh, 9rem) 1rem calc(clamp(2rem, 5vh, 4rem) + var(--bar-safe));
+  overflow: hidden;
+  overflow: clip;
+
+  @include h(xs) {
+    --bar-safe: 0rem;
+    padding-inline: clamp(1.25rem, 5vw, 6rem);
+    padding-top: clamp(4.5rem, 12vh, 9rem);
+  }
+  @include h(phs) {
+    --bar-safe: 5rem;
+    padding:
+      5.25rem
+      clamp(1.5rem, 4vw, 3rem)
+      calc(clamp(1.5rem, 7.5vh, 1.75rem) + var(--bar-safe));
+  }
+
+  @include v(md) {
+    --bar-safe: 0rem;
+    padding-inline: clamp(1.25rem, 5vw, 6rem);
+  }
+}
+
+.header,
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: .8rem;
+  border-block: 1px solid var(--wf-line);
+  @include h(phs) { padding-block: .5rem; }
+  @include v(sm) { grid-template-columns: 1fr 1fr; }
+}
+
+.header span:last-child {
+  text-align: right;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  gap: 1.5rem;
+  flex: 1 0 auto;
+  width: min(78rem, 100%);
+  margin-inline: auto;
+  padding-block: clamp(1rem, 4vh, 3rem);
+  @include h(xs) {
+    grid-template-columns: minmax(12rem, .75fr) minmax(18rem, 1.25fr);
+    justify-items: stretch;
+    gap: clamp(3rem, 9vw, 11rem);
+    padding-block: 0;
+    &[data-panels="ano"] {
+      grid-template-columns: minmax(20rem, 1.15fr) minmax(16rem, .85fr);
+      align-items: start;
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+  @include h(phs) {
+    grid-template-columns: auto minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 1rem;
+    padding-block: 0;
+  }
+  @include h(phl) { gap: clamp(1.5rem, 4vw, 3.5rem); }
+  @include v(md) {
+    justify-items: stretch;
+    padding-block: 0;
+    gap: clamp(1.5rem, 3.6vh, 2.75rem);
+  }
+  @include v(lg) {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(3rem, 6.5vw, 9rem);
+  }
+}
+
+.mark {
+  --mark-size: clamp(5rem, min(calc(30vw * var(--ui-scale)), calc(16vh * var(--ui-scale))), 20rem);
+  position: relative;
+  width: var(--mark-size);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  @include h(xs) { --mark-size: clamp(9rem, min(21vw, 30vh), 20rem); }
+  @include h(phs) { --mark-size: clamp(6.5rem, 32vh, 9rem); }
+  @include v(md) { --mark-size: clamp(9rem, 24vw, 20rem); }
+}
+
+.mark span {
+  position: absolute;
+  inset: calc(var(--ring, 0) * 12%)
+}
+
+.mark span:nth-child(1) { --ring: 0; }
+.mark span:nth-child(2) { --ring: 1; }
+.mark span:nth-child(3) { --ring: 2; }
+
+.mark strong {
+  display: grid;
+  place-items: center;
+  width: 22%;
+  aspect-ratio: 1;
+  background: var(--wf-surface);
+}
+
+.copy {
+  max-width: 42rem;
+}
+.panels {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(1.25rem, 2.4vh, 2rem);
+}
+.content[data-panels="ano"] .panels {
+  margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  justify-self: stretch;
+}
+@include h(xs) {
+  .content[data-panels="ano"] .copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .content[data-panels="ano"] .panels {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
+  }
+}
+
+.kicker {
+  margin: 0 0 clamp(1rem, 2.5vh, 1.8rem);
+  @include h(phs) { margin-bottom: clamp(.3rem, 1.4vh, .5rem); }
+}
+
+.copy h1 {
+  margin: 0;
+  overflow-wrap: break-word
+}
+
+.copy h1 em {
+  display: block;
+  margin-left: clamp(1rem, 7vw, 6rem);
+}
+
+.description {
+  max-width: 32rem;
+  margin: clamp(1.6rem, 4vh, 3rem) 0 0;
+  overflow-wrap: break-word;
+  @include h(phs) { margin-top: clamp(.6rem, 2.4vh, 1rem); }
+  @include h(phl) { max-width: none; }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-top: clamp(1.25rem, 2.9vh, 2.6rem);
+  margin-bottom: clamp(1.5rem, 4vh, 3rem);
+  @include h(phs) { margin-top: clamp(.85rem, 2.9vh, 1.25rem); }
+}
+
+.primary,
+.secondary {
+  min-height: 3.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border: 1px solid var(--wf-line);
+  padding: .75rem 1.1rem .75rem 1.3rem;
+  @include touch { min-height: max(3.15rem, 44px); }
+}
+
+.primary {
+  background: var(--wf-surface);
+}
+
+.primary i {
+  width: 1.9rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: var(--wf-surface);
+}
+
+.footer {
+  grid-template-columns: 1fr;
+  row-gap: .25rem;
+
+  @include h(xs) { @include state-row; }
+  @include h(phs) { @include state-row; }
+
+  @include v(md) { @include state-row; }
+}

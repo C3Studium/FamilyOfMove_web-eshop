@@ -1,0 +1,403 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "../ui" as ui;
+
+// Prototyp 08, pohled #faq: `.faqw` (kategorie vlevo, seznam vpravo),
+// `.fcat`, `.fq` (akordeon), `.ok` (Pomohlo to?), lístek „Odpověď tu není?".
+// Do 900 px (prototyp) jsou kategorie vodorovná lišta nad seznamem.
+
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+
+  @include h(sm) {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 70px);
+  }
+
+  @include v(lg) {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  @include h(phs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* kategorie */
+.cats {
+  display: flex;
+  gap: 16px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 2px solid var(--fom-ink);
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 0;
+    border: 0;
+    background: none;
+    color: rgb(var(--fom-ink-rgb) / 0.78);
+    font-family: var(--fom-font-body);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+
+    em {
+      padding: 2px 6px;
+      background: rgb(var(--fom-ink-rgb) / 0.13);
+      color: var(--fom-ink);
+      font-size: 9.5px;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    &[aria-pressed="true"] {
+      color: var(--fom-ink);
+
+      span {
+        background: linear-gradient(var(--fom-acid), var(--fom-acid)) 0 88% / 100% 0.55em no-repeat;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        color: var(--fom-ink);
+      }
+    }
+  }
+
+  @include v(md) {
+    margin-inline: -28px;
+    padding-inline: 28px;
+  }
+
+  @include h(xs) {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  @include h(sm) {
+    position: sticky;
+    top: calc(var(--fom-nav) + 24px);
+    flex-direction: column;
+    gap: 0;
+    overflow: visible;
+    border-bottom: 0;
+
+    button {
+      border-bottom: 1px dashed var(--fom-line);
+      white-space: normal;
+    }
+  }
+
+  @include v(lg) {
+    position: sticky;
+    top: calc(var(--fom-nav) + 24px);
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border-bottom: 0;
+
+    button {
+      border-bottom: 1px dashed var(--fom-line);
+      white-space: normal;
+    }
+  }
+
+  @include h(phs) {
+    position: static;
+    flex-direction: row;
+    gap: 16px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    border-bottom: 2px solid var(--fom-ink);
+
+    button {
+      border-bottom: 0;
+      white-space: nowrap;
+    }
+  }
+}
+
+.main {
+  min-width: 0;
+}
+
+.search {
+  position: relative;
+  margin-bottom: 14px;
+
+  svg {
+    @include ui.search-icon;
+  }
+
+  input {
+    @include ui.search-input;
+  }
+}
+
+.count {
+  margin: 0 0 12px;
+  color: var(--fom-mute);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* akordeon */
+.list {
+  border-top: 2px solid var(--fom-ink);
+}
+
+.fq {
+  border-bottom: 1px dashed var(--fom-line);
+  scroll-margin-top: calc(var(--fom-nav) + 24px);
+
+  h3 {
+    margin: 0;
+    font: inherit;
+  }
+
+  h3 > button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30px;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 18px 0;
+    border: 0;
+    background: none;
+    color: var(--fom-ink);
+    font-family: var(--fom-font-body);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+
+    small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--fom-mute);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    i {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid var(--fom-ink);
+      border-radius: 50%;
+      font-size: 17px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 1;
+      transition: transform 0.45s var(--fom-out), background-color 0.3s;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+  }
+
+  mark {
+    @include fom.fixed-palette;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+  }
+
+  &[data-open] h3 > button i {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    transform: rotate(45deg);
+    background: var(--fom-acid);
+  }
+}
+
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--fom-out);
+
+  > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .fq[data-open] & {
+    grid-template-rows: 1fr;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.answerCopy {
+  padding: 0 0 14px;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+  font-size: 15px;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: 10px;
+  }
+
+  a {
+    color: var(--fom-ink);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--fom-ball);
+  }
+
+  @include h(xs) {
+    padding-right: 46px;
+  }
+}
+
+.placeholder {
+  background: none;
+  color: inherit;
+  border-bottom: 2px dashed var(--fom-ball);
+}
+
+.ok {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 0 0 18px;
+  color: var(--fom-mute);
+  font-size: 12px;
+
+  button {
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
+    background: none;
+    color: var(--fom-ink);
+    font-family: var(--fom-font-body);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    @include fine-pointer {
+      &:hover {
+        border-color: var(--fom-ink);
+      }
+    }
+
+    @include touch {
+      min-height: 44px;
+      min-width: 52px;
+    }
+  }
+}
+
+.lnk {
+  @include ui.link;
+}
+
+.none {
+  padding: 24px 0;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+  font-size: 14px;
+
+  b {
+    margin-right: 4px;
+    color: var(--fom-ink);
+    font-family: var(--fom-font-brush);
+    font-size: 16px;
+    font-weight: 400;
+  }
+}
+
+.note {
+  display: inline-block;
+  margin-top: 28px;
+  font-family: var(--fom-font-brush);
+  font-size: 18px;
+  line-height: 1.2;
+  @include ui.taped-note(-1.5deg);
+
+  .lnk {
+    margin-left: 6px;
+    font-family: var(--fom-font-body);
+  }
+}
+
+/* dotaz k výrobku (`?produkt=`) */
+.inquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: clamp(30px, 4vw, 56px);
+  padding-bottom: clamp(26px, 3vw, 40px);
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  scroll-margin-top: calc(var(--fom-nav) + 16px);
+
+  @include h(sm) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 4vw, 70px);
+    align-items: start;
+  }
+}
+
+.inquiryHead {
+  h2 {
+    margin: 0 0 10px;
+    @include fom.display(1);
+    @include font(fom-display-s);
+  }
+
+  p {
+    margin: 0;
+    color: rgb(var(--fom-ink-rgb) / 0.8);
+    @include font(fom-body);
+  }
+
+  b {
+    color: var(--fom-ink);
+  }
+}

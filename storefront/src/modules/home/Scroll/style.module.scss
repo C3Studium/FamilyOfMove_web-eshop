@@ -1,0 +1,269 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Úvodní stránka jako jeden celek — HomeStage, Chapter, scéna v pozadí.
+//
+// Všechno, co se tu hýbe, je transform a opacity. Rozměry a pozice pinu
+// počítá Chapter (výška sekce, lišta) a dává je do `--top` / `--track`;
+// `--hold` (podržení předávky) drží HomeStage.
+
+.stage {
+  position: relative;
+}
+
+// ── scéna: přilepená na okno, pod všemi kapitolami ──────────────────────
+.scene {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--fom-paper);
+  contain: strict;
+}
+
+// Soumrak pod čarami (tmavé kapitoly); průhlednost řídí HomeStage.
+.dusk {
+  position: absolute;
+  inset: 0;
+  background: var(--fom-dark-bg);
+  opacity: 0;
+}
+
+// Čáry scény (StreetScene). Vlastní vrstva, aby plátno (`z-index: -1`) leželo nad soumrakem.
+.street {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  will-change: transform;
+
+  // Tmavá kapitola: scéna kreslí tmavými tokeny sama, bez filtru (HomeStage).
+  &[data-tone="dark"] {
+    @include fom.dark-theme;
+  }
+
+  // Tmavý vzhled: čáry už jsou světlé, obracet se nemají.
+  :global(html[data-theme="dark"]) & {
+    filter: none !important;
+  }
+}
+
+// ── kapitola ─────────────────────────────────────────────────────────────
+.chapter {
+  position: relative;
+}
+
+.spacer {
+  height: 0;
+}
+
+.stage[data-pin] {
+  .chapter {
+    z-index: 1;
+    // Kapitoly se překrývají (záporné okraje, předsádka jízdy) — prázdný obal
+    // nesmí brát myš kapitole pod sebou (najetí na tým). Klikat jde jen na obsah.
+    pointer-events: none;
+
+    > .inner {
+      pointer-events: auto;
+    }
+  }
+
+  // Sekce se zastaví (sticky) a pod ní běží rozpěrka: vodorovný úsek + odchod.
+  .chapter[data-pin] {
+    > .inner {
+      position: sticky;
+      top: var(--top, 0px);
+      transform-origin: 50% 35%;
+    }
+
+    > .spacer {
+      height: calc(var(--track, 0px) + var(--hold, 0px));
+    }
+
+    // `exit="scroll"`: bez podržení — jen vlastní úsek, pak obyčejný scroll.
+    &[data-flow] > .spacer {
+      height: var(--track, 0px);
+    }
+  }
+
+  // Další kapitola vyjede přes odcházející — o `hold` výš, stránka se neprodlouží.
+  // (bez stínu: sekce jsou průhledné nad scénou — stín by kreslil prázdný
+  // obdélník; listy, které přes jiné opravdu jedou, mají stín vlastní)
+  .chapter[data-pin]:not([data-end], [data-flow]) + .chapter {
+    margin-top: calc(var(--hold, 0px) * -1);
+  }
+
+  // Vodorovná jízda (Pan.tsx): kapitoly jedou vedle sebe, ne přes sebe.
+  // `clip` (ne hidden) — neudělá z jeviště posuvný kontejner, sticky zůstane.
+  & {
+    overflow-x: clip;
+  }
+
+  .chapter[data-pan-in] > .inner {
+    transform-origin: 50% 50%;
+  }
+}
+
+.inner {
+  position: relative;
+
+  &[data-moving] {
+    will-change: transform, opacity;
+  }
+
+  &[data-gone] {
+    visibility: hidden;
+  }
+}
+
+// Kapitola mimo obraz / schovaná pod další: nekonečné CSS animace stojí.
+.chapter[data-fom-off] *,
+.chapter[data-fom-off] *::before,
+.chapter[data-fom-off] *::after {
+  animation-play-state: paused !important;
+}
+
+// ── clona (Chapter enter="gate", Gate.tsx) ───────────────────────────────
+// Kapitola s clonou nevrhá stín: během příjezdu stojí a ukazuje se štěrbinou.
+.stage[data-pin] .chapter[data-gate] > .inner {
+  box-shadow: none;
+}
+
+.gate {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 0;
+  pointer-events: none;
+}
+
+.gateLine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--fom-acid);
+  box-shadow: 0 0 18px rgb(var(--fom-acid-rgb) / 0.5);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+
+.slate {
+  position: absolute;
+  top: 0;
+  left: clamp(20px, 4vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--fom-light);
+  opacity: 0;
+  will-change: transform, opacity;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  code {
+    color: var(--fom-acid);
+    font: 600 11px/1 var(--fom-font-body);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.14em;
+  }
+}
+
+.rec {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fom-red);
+  animation: fom-rec 1s steps(2, jump-none) infinite;
+}
+
+@keyframes fom-rec {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+// ── utržení (Chapter enter="tear", Tear.tsx) ─────────────────────────────
+// Nová kapitola stojí nad starou a zakrývá ji dvěma zmrazenými kopiemi:
+// utržený díl (nad vším, se stínem) a zbytek (v panelu nové kapitoly, pod
+// jejími sekcemi). Kolem panelu prosvítá scéna — žádný papírový obdélník.
+.stage[data-pin] .chapter[data-tear] > .inner {
+  box-shadow: none;
+
+  > section {
+    background: transparent;
+  }
+}
+
+.tearLift {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  filter: drop-shadow(0 22px 26px rgb(0 0 0 / 0.42));
+  will-change: transform;
+}
+
+.tearCopy,
+.tearRest {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  margin: 0 !important;
+  pointer-events: none;
+
+  // Zmrazené: papír, ne živá stránka.
+  &,
+  * {
+    animation-play-state: paused !important;
+    transition: none !important;
+  }
+}
+
+.tearRest {
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+// Bílé jádro papíru na natržené hraně (uvnitř kopie, ořízne se s ní).
+.tearFiber {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  overflow: visible;
+  pointer-events: none;
+
+  polygon {
+    fill: color-mix(in srgb, var(--fom-paper), #fff 70%);
+    stroke: rgb(0 0 0 / 0.12);
+    stroke-width: 0.6;
+  }
+}
+
+// ── přetření štětcem (Chapter enter="paste", Paste.tsx) ───────────────────
+// Kapitola stojí přišpendlená nad předchozí už od začátku; masky obou
+// kapitol (tahy štětcem) píše Paste.tsx. Nová kapitola nemá vlastní podklad
+// ani stín — pod ní je scéna HomeStage.
+.stage[data-pin] .chapter[data-paste] > .inner {
+  box-shadow: none;
+
+  > section {
+    background: transparent;
+  }
+}
+
+.stage[data-pin] .chapter[data-paste="wait"] > .inner {
+  pointer-events: none;
+}

@@ -1,0 +1,280 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Nastavení cookies — okno ve vzhledu Family of Move (papír, inkoust, kyselá
+// žlutá). Tři tlačítka dole zůstávají stejně velká a stejně vypadající.
+
+.backdrop {
+  position: fixed;
+  z-index: 960;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: rgb(var(--fom-ink-rgb) / 0.53);
+
+  @include v(md) {
+    padding: 24px;
+  }
+
+  @include h(xs) {
+    padding: 24px;
+  }
+
+  @include h(phs) {
+    padding: 10px;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(40rem, 100%);
+  max-height: calc(100svh - 20px);
+  padding: 18px 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--fom-ink);
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  box-shadow: 8px 8px 0 var(--fom-acid);
+
+  @include v(md) {
+    gap: 16px;
+    max-height: min(86svh, 47.5rem);
+    padding: 26px 28px;
+  }
+
+  @include h(xs) {
+    gap: 16px;
+    max-height: min(86svh, 47.5rem);
+    padding: 26px 28px;
+  }
+
+  @include h(phs) {
+    gap: 10px;
+    max-height: calc(100svh - 20px);
+    padding: 14px 16px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--fom-mute);
+
+  @include fom.label(0.26em);
+}
+
+.title {
+  margin: 0;
+
+  @include fom.display(1);
+  @include font(fom-display-s);
+}
+
+.close {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--fom-ink);
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+
+  @include font(fom-lead);
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+    }
+  }
+}
+
+.lede {
+  margin: 0;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+
+  @include font(fom-body);
+
+  @include h(phs) {
+    display: none;
+  }
+}
+
+.link {
+  color: var(--fom-ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.categories {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--fom-ink);
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.category {
+  border-bottom: 1px dashed rgb(var(--fom-ink-rgb) / 0.2);
+}
+
+.categoryLabel {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 2px;
+  cursor: pointer;
+
+  &:has(.checkbox:disabled) {
+    cursor: default;
+  }
+
+  @include v(s) {
+    gap: 14px;
+  }
+
+  @include h(xxs) {
+    gap: 14px;
+  }
+}
+
+.checkbox {
+  @include fom.visually-hidden;
+}
+
+.switch {
+  --switch-w: 46px;
+  --switch-h: 26px;
+  --switch-pad: 3px;
+  --switch-knob: calc(var(--switch-h) - 3px - var(--switch-pad) * 2);
+  --switch-travel: calc(var(--switch-w) - var(--switch-h));
+
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  margin-top: 2px;
+  border: 1.5px solid var(--fom-ink);
+  background: var(--fom-card);
+  transition: background-color 0.25s var(--fom-out);
+}
+
+.switchKnob {
+  position: absolute;
+  top: var(--switch-pad);
+  left: var(--switch-pad);
+  display: block;
+  width: var(--switch-knob);
+  height: var(--switch-knob);
+  background: var(--fom-ink);
+  transition: transform 0.35s var(--fom-out);
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.checkbox:checked + .switch {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  background: var(--fom-acid);
+}
+
+.checkbox:checked + .switch .switchKnob {
+  transform: translateX(var(--switch-travel));
+}
+
+.checkbox:disabled + .switch {
+  opacity: 0.55;
+}
+
+.checkbox:focus-visible + .switch {
+  outline: 2px solid var(--fom-ball);
+  outline-offset: 2px;
+}
+
+.categoryText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  @include font(fom-body);
+}
+
+.categoryTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.categoryDescription {
+  color: rgb(var(--fom-ink-rgb) / 0.75);
+}
+
+.badge {
+  padding: 3px 8px;
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+
+  @include fom.label(0.14em);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+
+  @include v(md) {
+    flex-direction: row;
+  }
+
+  @include h(xxs) {
+    flex-direction: row;
+  }
+}
+
+.button {
+  @include fom.button(line);
+
+  & {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+}
+
+@media print {
+  .backdrop {
+    display: none !important;
+  }
+}

@@ -1,0 +1,46 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Stupně rozvržení hero — jedno místo pro oba stylopisy (style + rail).
+//
+// Základ (bez dotazu) = telefon na výšku: svislá lišta 64 px vpravo.
+// Pořadí v pravidle VŽDY: tab → bigtab → desk → short-laptop → land-phone → land-phone-l.
+// `h(xs)` (tablet na šířku) platí i nad 900 px, takže `desk` musí přepsat
+// všechno, co nastavil `tab`; telefon na šířku (≤520 px výšky) zase chytá
+// `h(xs)` i `h(sm)`, proto jde poslední a vrací svislou lištu.
+
+/// Tablet: na výšku od 600 px, na šířku 750–899 px (prototyp ≤1100 px).
+@mixin tab {
+  @include v(md) { @content; }
+  @include h(xs) { @content; }
+}
+
+/// Velký tablet na výšku (≥1000 px): písmo a výřez fotky jako desktop, lišta zůstává svislá.
+@mixin bigtab {
+  @include v(lg) { @content; }
+}
+
+/// Desktop rozvržení (lišta ve sloupci vpravo) — od 900 px na šířku.
+@mixin desk {
+  @include h(sm) { @content; }
+}
+
+/// Nízký notebook (1280×720, 1220×660, 1366×768).
+@mixin short-laptop {
+  @include h(lt) { @content; }
+}
+
+/// Telefon na šířku (568×320 a výš, max. 520 px výšky).
+@mixin land-phone {
+  @include h(phs) { @content; }
+}
+
+/// Větší telefon na šířku (≥800 px).
+@mixin land-phone-l {
+  @include h(phl) { @content; }
+}
+
+/// Zrno z prototypu (alfa .55 v matici — hustší než `fom.grain`).
+@mixin hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

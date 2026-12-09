@@ -1,0 +1,513 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Šuplík košíku — prototyp `shop-cart/CartDrawer` + `CartLine`
+// (fom-product-page = fom-checkout = fom-eshop-page): natržený list karty
+// zprava 10 px od kraje, hlavička Anton + štětec + podtržené „Zavřít",
+// řádky, patka se součty a černým „K pokladně". Na telefonu přes celou šířku.
+
+.drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--fom-card);
+  color: var(--fom-ink);
+  font-family: var(--fom-font-body);
+  transform: translateX(110%);
+  transition: transform 0.6s var(--fom-out);
+
+  [data-on] > & {
+    transform: none;
+  }
+
+  @include h(xs) {
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: min(440px, calc(100vw - 20px));
+    padding-bottom: 0;
+    clip-path: var(--edge);
+  }
+
+  @include v(md) {
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: min(440px, calc(100vw - 20px));
+    padding-bottom: 0;
+    clip-path: var(--edge);
+  }
+
+  @include reduced-motion {
+    transition-duration: 0.01s;
+  }
+}
+
+/* ── hlavička ─────────────────────────────────────────────── */
+
+.dh {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 4px;
+  padding: calc(20px + env(safe-area-inset-top)) 20px 16px;
+  border-bottom: 2px solid var(--fom-ink);
+
+  @include h(xs) {
+    padding: 28px 28px 18px;
+  }
+
+  @include v(md) {
+    padding: 28px 28px 18px;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--fom-font-display);
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  small {
+    margin-left: 8px;
+    color: var(--fom-mute);
+    font-family: var(--fom-font-brush);
+    font-size: 18px;
+    text-transform: none;
+  }
+}
+
+.x {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--fom-ball);
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fom.label(0.2em);
+
+  & {
+    font-weight: 600;
+  }
+}
+
+/* ── řádky ────────────────────────────────────────────────── */
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px;
+
+  @include h(xs) {
+    padding: 8px 28px;
+  }
+
+  @include v(md) {
+    padding: 8px 28px;
+  }
+}
+
+// Doprava zdarma — tenký žlutý ukazatel nad řádky.
+.free {
+  padding: 12px 0 10px;
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+  font-size: 13px;
+
+  b {
+    color: var(--fom-ink);
+  }
+
+  i {
+    display: block;
+    height: 5px;
+    margin-top: 8px;
+    background: rgb(var(--fom-ink-rgb) / 0.08);
+    overflow: hidden;
+  }
+
+  u {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    display: block;
+    height: 100%;
+    background: var(--fom-ball);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+    transition: transform 0.6s var(--fom-out);
+  }
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  transition: opacity 0.3s;
+
+  &[aria-busy] {
+    opacity: 0.6;
+  }
+}
+
+// Náhled na žlutém natrženém lístku, výřez sedí na spodní hraně.
+.th {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 72px;
+  overflow: hidden;
+  background: var(--fom-acid);
+  clip-path: var(--nc);
+
+  img {
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+}
+
+.info {
+  min-width: 0;
+
+  b {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-decoration-color: var(--fom-ball);
+        text-underline-offset: 3px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--fom-ball);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    color: var(--fom-mute);
+    font-size: 12px;
+  }
+}
+
+.q {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fom-ink);
+    cursor: pointer;
+    font-size: 14px;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: -2px;
+    }
+
+    // Na dotyku větší terč, vzhled stejný.
+    @include touch {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  output {
+    min-width: 22px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+.rt {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  text-align: right;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
+.rm {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fom-mute);
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--fom-ink);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fom.label(0.16em);
+
+  & {
+    font-size: 9px;
+    font-weight: 600;
+  }
+}
+
+.error {
+  display: block;
+  margin-top: 6px;
+  color: var(--fom-red);
+  font-size: 12px;
+}
+
+// Balné / doběrečné — jen název a cena.
+.fee {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  color: var(--fom-mute);
+  font-size: 13px;
+
+  em {
+    font-style: normal;
+    white-space: nowrap;
+  }
+}
+
+/* ── prázdný košík ────────────────────────────────────────── */
+
+.empty {
+  padding: 50px 0 20px;
+  text-align: center;
+}
+
+.note {
+  position: relative;
+  display: inline-block;
+  max-width: 300px;
+  padding: 20px 24px;
+  background: var(--fom-paper);
+  clip-path: var(--nc);
+  font-family: var(--fom-font-brush);
+  font-size: 20px;
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+
+.more {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 6px 0 2px;
+  border-bottom: 2px solid var(--fom-ball);
+  color: var(--fom-ink);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fom.label(0.2em);
+}
+
+/* ── patka: součty a pokladna ─────────────────────────────── */
+
+.df {
+  flex: none;
+  margin: 0 4px;
+  padding: 18px 20px 22px;
+  border-top: 2px solid var(--fom-ink);
+
+  @include h(xs) {
+    padding: 20px 28px 26px;
+  }
+
+  @include v(md) {
+    padding: 20px 28px 26px;
+  }
+
+  .more {
+    margin-top: 12px;
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+  color: rgb(var(--fom-ink-rgb) / 0.72);
+  font-size: 13px;
+
+  > span:last-child {
+    text-align: right;
+  }
+}
+
+.total {
+  align-items: baseline;
+  margin: 12px 0 18px;
+  color: var(--fom-ink);
+  font-weight: 700;
+
+  small {
+    color: var(--fom-mute);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+}
+
+// Černé „K pokladně →", žlutá výplň vjede zleva.
+.cta {
+  @include fom.fixed-palette;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 26px;
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.2s 0.08s;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2px -14px -2px -2px;
+    z-index: -1;
+    background: var(--fom-ball);
+    transform: translateX(-112%);
+    transition: transform 0.6s var(--fom-out);
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #111;
+    outline: none;
+
+    &::before {
+      transform: none;
+    }
+  }
+
+  svg {
+    flex: none;
+    width: 22px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  @include fom.label(0.34em);
+
+  & {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  @include reduced-motion {
+    &::before {
+      transition: none;
+    }
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: 12px;
+  color: var(--fom-mute);
+
+  span::before {
+    content: "✓ ";
+    color: #3d9a4f;
+  }
+
+  @include fom.label(0.14em);
+
+  & {
+    font-weight: 500;
+  }
+}

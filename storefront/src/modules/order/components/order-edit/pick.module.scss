@@ -1,0 +1,65 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  max-width: var(--shop-max, 100%);
+  margin: 0 auto clamp(1.25rem, 3vh, 2rem);
+  padding: 0.55rem 0.55rem 0.55rem 1rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface)
+}
+
+.label {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--wf-line);
+  white-space: nowrap;
+
+  @include touch { min-height: 44px; }
+}
+.bar[data-tone="light"] .link[data-primary] {
+  background: var(--wf-surface);
+}
+
+.bar[data-tone="dark"] .link[data-primary] {
+  background: var(--wf-surface);
+}
+
+@include fine-pointer {
+  .link:not([data-primary]):hover { opacity: 1; }
+}
+.productTop {
+  position: relative;
+  z-index: 2;
+  margin-bottom: calc(1.5rem - clamp(5.125rem, 8.5vh, 6.5625rem));
+  padding: calc(var(--nav-top-inset, 0.625rem) + var(--nav-height, 3.5rem) + 1rem)
+    clamp(1rem, 3vw, 2rem) 0;
+  background: var(--wf-surface);
+
+  .bar {
+    max-width: min(calc(94 * var(--fvw, 1vw)), 117.5rem);
+    margin-bottom: 0;
+  }
+}

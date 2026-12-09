@@ -1,0 +1,701 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: clamp(6rem, 11vh, 8.5rem) clamp(1rem, 3.5vw, 4.5rem) 4rem;
+  overflow: clip;
+}
+
+.ambient {
+  position: absolute;
+  z-index: -1;
+  top: clamp(12rem, 24vh, 18rem);
+  right: clamp(-5rem, 4vw, 5rem);
+  width: clamp(15rem, 24vw, 28rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.ambient span,
+.ambient i,
+.ambient b {
+  position: absolute;
+  border: 1px solid var(--wf-line);
+}
+
+.ambient span { inset: 0; }
+.ambient i { inset: 22%; }
+.ambient b {
+  inset: 46%;
+  border: 0;
+  background: var(--wf-surface);
+}
+.container {
+  width: min(90vw, 2200px);
+  margin-inline: auto;
+}
+
+.masthead,
+.footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-block: .85rem;
+  border-block: 1px solid var(--wf-line);
+}
+
+.confirmed {
+  justify-self: end;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .55fr);
+  align-items: end;
+  gap: clamp(3rem, 8vw, 10rem);
+  min-height: clamp(30rem, 62vh, 44rem);
+  padding: clamp(5rem, 11vh, 9rem) clamp(0rem, 5vw, 6rem) clamp(4rem, 8vh, 7rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.eyebrow,
+.sectionHead p,
+.detailHeading p,
+.support > div > p {
+  margin: 0 0 1.2rem;
+}
+
+.title {
+  max-width: 13ch;
+  margin: 0;
+}
+
+.title span,
+.title em { display: block; }
+
+.title em {
+  width: 10ch;
+  margin: .12em 0 0 clamp(1rem, 6vw, 6rem);
+}
+
+.heroAside {
+  max-width: 28rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--wf-line);
+}
+
+.heroAside p {
+  margin: 0 0 2.4rem;
+}
+.heroAside .heroTerms {
+  margin-top: -1.6rem;
+}
+
+.statusRail {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.statusRail article {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  min-height: 8.5rem;
+  gap: 1.1rem;
+  padding: 1.6rem clamp(1rem, 2vw, 2rem);
+  overflow: hidden;
+  border-right: 1px solid var(--wf-line);
+}
+
+.statusRail article:last-child { border-right: 0; }
+
+.statusRail article > * { position: relative; z-index: 1; }
+
+.statusRail strong {
+  display: block;
+  margin-bottom: .6rem;
+}
+
+.statusRail p {
+  max-width: 17rem;
+  margin: 0;
+}
+.commission {
+  margin: clamp(28px, 4vh, 46px) 0 0;
+}
+
+.orderMeta {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr .8fr;
+  margin: clamp(4rem, 8vh, 7rem) 0;
+  border-block: 1px solid var(--wf-line);
+}
+
+.orderMeta > div {
+  min-width: 0;
+  padding: 1.45rem clamp(1rem, 2vw, 2rem);
+  border-right: 1px solid var(--wf-line);
+}
+
+.orderMeta > div:first-child { padding-left: 0; }
+.orderMeta > div:last-child { padding-right: 0; border-right: 0; }
+
+.orderMeta span,
+.itemQuantity span,
+.itemTotal span,
+.detailGrid span,
+.paymentGrid span,
+.receiptStatus span {
+  display: block;
+  margin-bottom: .7rem;
+}
+
+.orderMeta strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.selfService {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  margin-top: clamp(1rem, 2.4vh, 1.75rem);
+}
+
+.selfServiceLead {
+  margin: 0;
+}
+
+.selfServiceActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem;
+  margin-left: auto;
+}
+
+.selfServiceBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: .7rem 1.25rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface)
+}
+
+.selfServiceBtnGhost {
+  background: transparent
+}
+.selfServiceNote {
+  flex: 1 1 100%;
+  margin: 0
+}
+
+@include below-px(560px) {
+  .selfServiceActions {
+    width: 100%;
+  }
+
+  .selfServiceBtn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+.purchaseGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(22rem, 27vw, 29rem);
+  align-items: start;
+  gap: clamp(3rem, 6vw, 7rem);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vh, 5rem);
+  min-width: 0;
+}
+.rail {
+  position: sticky;
+  top: clamp(6rem, 10vh, 8rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vh, 2.25rem);
+  min-width: 0;
+}
+
+.objects { min-width: 0; }
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.sectionHead p { margin-bottom: .8rem; }
+
+.sectionHead h2,
+.detailHeading h2,
+.support h2 {
+  margin: 0;
+}
+
+.sectionHead > span {
+  padding-bottom: .4rem;
+}
+
+.item {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 2.3rem 7.5rem minmax(12rem, 1fr) minmax(8rem, .55fr) minmax(7rem, .45fr);
+  align-items: center;
+  min-height: 9.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.item > * { position: relative; z-index: 1; }
+
+.itemIndex {
+  align-self: start;
+  padding-top: 1.6rem;
+}
+
+.thumbnail {
+  width: 6rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.thumbnail > div { width: 100%; height: 100%; }
+.thumbnail img {
+  object-fit: cover;
+}
+
+.itemCopy {
+  min-width: 0;
+  padding: 1.3rem 1.6rem;
+}
+
+.itemCopy > p {
+  margin: 0 0 .7rem;
+}
+
+.itemCopy h3 {
+  margin: 0 0 .55rem;
+}
+.paidMark {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  margin-top: .5rem;
+
+  svg { flex: none; }
+
+  &[data-state="deposit"] { outline: 2px solid var(--wf-ink); }
+}
+
+.itemQuantity,
+.itemTotal {
+  min-width: 0;
+  padding: 1.3rem 1rem;
+  border-left: 1px solid var(--wf-line);
+}
+.receipt {
+  position: relative;
+  background: var(--wf-surface);
+}
+
+.receiptInner { padding: clamp(2rem, 3.2vw, 3.2rem); }
+
+.receiptNote {
+  margin: 0 0 clamp(3rem, 6vh, 5rem);
+  padding-bottom: .9rem;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.receipt h2 {
+  max-width: 8ch;
+  margin: 1.2rem 0 2.25rem;
+}
+
+.totalRows {
+  padding-block: 1rem;
+  border-block: 1px solid var(--wf-line);
+}
+
+.totalRows > div,
+.grandTotal,
+.receiptStatus {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.totalRows > div {
+  padding: .38rem 0;
+}
+
+.grandTotal {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.receiptStatus { padding-top: 1.4rem; }
+.receiptStatus span { margin: 0; }
+.depositSplit {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--wf-line);
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+}
+.depositSplit > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.payBalanceBtn {
+  display: block;
+  margin-top: 1.2rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--wf-surface);
+  text-align: center;
+}
+.details {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vh, 3.25rem);
+}
+
+.detailCard {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.detailHeading {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 1rem;
+  margin-bottom: clamp(1.25rem, 2.5vh, 2rem);
+}
+
+.detailHeading > span {
+  padding-top: .35rem;
+}
+
+.detailHeading p { margin-bottom: .75rem; }
+.detailHeading h2 { max-width: 16ch; }
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr .9fr;
+  border-block: 1px solid var(--wf-line);
+}
+
+.detailGrid > div,
+.paymentGrid > div {
+  min-width: 0;
+  padding: 1.4rem;
+  border-right: 1px solid var(--wf-line);
+}
+
+.detailGrid > div:first-child,
+.paymentGrid > div:first-child { padding-left: 0; }
+.detailGrid > div:last-child,
+.paymentGrid > div:last-child { padding-right: 0; border-right: 0; }
+
+.detailGrid strong,
+.paymentGrid strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.detailGrid p {
+  margin: .5rem 0 0;
+}
+
+.paymentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-block: 1px solid var(--wf-line);
+}
+.documentList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--wf-line);
+}
+
+.documentList li { min-width: 0; border-bottom: 1px solid var(--wf-line); }
+.documentList li:nth-child(odd) { border-right: 1px solid var(--wf-line); }
+
+.documentLink {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .9rem;
+  min-height: 4.25rem;
+  padding: 1rem 1.25rem 1rem 0;
+}
+
+.documentList li:nth-child(even) .documentLink { padding-left: 1.25rem; }
+
+.documentIcon {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.9rem;
+  border: 1px solid var(--wf-line);
+}
+
+.documentText { min-width: 0; }
+
+.documentText strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.documentText small {
+  display: block;
+  margin-top: .2rem;
+}
+
+.documentHint {
+  margin: 1rem 0 0;
+}
+
+@media (max-width: 720px) {
+  .documentList { grid-template-columns: 1fr; }
+  .documentList li:nth-child(odd) { border-right: 0; }
+  .documentList li:nth-child(even) .documentLink { padding-left: 0; }
+}
+
+.support {
+  display: grid;
+  grid-template-columns: 1fr minmax(18rem, .75fr) auto;
+  align-items: end;
+  gap: clamp(2rem, 5vw, 6rem);
+  margin-top: clamp(6rem, 12vh, 10rem);
+  padding: clamp(3rem, 6vw, 6rem);
+}
+
+.support > p {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(5rem, 10vh, 8rem);
+}
+.footer span:nth-child(2) { text-align: center; }
+.footer span:last-child { text-align: right; }
+
+@include below-px(1120px) {
+  .purchaseGrid { grid-template-columns: 1fr; }
+  .rail {
+    position: static;
+    order: -1;
+    width: min(100%, 34rem);
+  }
+  .support { grid-template-columns: 1fr 1fr; }
+  .actions { grid-column: 1 / -1; }
+}
+
+@include below-px(820px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .title em { margin-left: 0; width: auto; max-width: 11ch; }
+  .statusRail { grid-template-columns: 1fr; }
+  .statusRail article { border-right: 0; border-bottom: 1px solid var(--wf-line); }
+  .statusRail article:last-child { border-bottom: 0; }
+  .orderMeta { grid-template-columns: 1fr 1fr; }
+  .orderMeta > div:nth-child(2) { border-right: 0; }
+  .orderMeta > div:first-child,
+  .orderMeta > div:nth-child(2) { border-bottom: 1px solid var(--wf-line); }
+  .item {
+    grid-template-columns: 2rem 6.5rem minmax(0, 1fr);
+    padding-block: 1rem;
+  }
+  .itemQuantity,
+  .itemTotal {
+    grid-column: 3;
+    padding: .5rem 1rem;
+    border-left: 0;
+  }
+  .detailGrid,
+  .paymentGrid { grid-template-columns: 1fr; }
+  .detailGrid > div,
+  .paymentGrid > div {
+    padding: 1.2rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--wf-line);
+  }
+  .detailGrid > div:last-child,
+  .paymentGrid > div:last-child { border-bottom: 0; }
+}
+
+@include below-px(620px) {
+  .root { padding: 5.4rem 1rem 2.5rem; }
+  .container { width: 100%; }
+  .masthead { grid-template-columns: 1fr; }
+  .confirmed { justify-self: start; }
+  .hero { padding-inline: 0; }
+  .orderMeta { grid-template-columns: 1fr; }
+  .orderMeta > div,
+  .orderMeta > div:first-child,
+  .orderMeta > div:nth-child(2) {
+    padding: 1.1rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--wf-line);
+  }
+  .orderMeta > div:last-child { border-bottom: 0; }
+  .sectionHead { align-items: flex-start; flex-direction: column; gap: .5rem; }
+  .item {
+    grid-template-columns: 4.8rem minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .itemIndex { display: none; }
+  .thumbnail { width: 4.2rem; }
+  .itemCopy { grid-column: 2 / -1; padding: .8rem 0 .8rem 1rem; }
+  .itemQuantity,
+  .itemTotal {
+    padding: .9rem 0 .9rem 1rem;
+  }
+  .itemQuantity { grid-column: 2; border-left: 0; }
+  .itemTotal { grid-column: 3; }
+  .rail { width: 100%; }
+  .receipt { width: calc(100% - 13px); }
+  .detailHeading { grid-template-columns: 1.6rem 1fr; }
+  .support { grid-template-columns: 1fr; padding: 2.4rem 1.5rem; }
+  .actions { grid-column: auto; align-items: flex-start; flex-direction: column; }
+  .footer { grid-template-columns: 1fr; gap: .6rem; }
+  .footer span,
+  .footer span:nth-child(2),
+  .footer span:last-child { text-align: left; }
+}
+@include below-px(1180px) {
+  @media (orientation: portrait) {
+    .commission {
+      margin-top: clamp(12px, 1.8vh, 20px);
+    }
+
+    .hero {
+      padding-top: clamp(1.25rem, 3.2vh, 2.5rem);
+      padding-bottom: clamp(1rem, 2.6vh, 2rem);
+    }
+
+    .orderMeta {
+      margin-block: clamp(1.25rem, 3vh, 2.25rem);
+    }
+  }
+}
+@include v(md) {
+  @include below-px(1180px) {
+    .item {
+      grid-template-columns: 2rem 6.5rem minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: clamp(0.75rem, 1.6vw, 1.25rem);
+    }
+
+    .itemCopy {
+      grid-row: 1 / span 2;
+      grid-column: 3;
+    }
+    .itemQuantity {
+      grid-row: 1;
+      grid-column: 4;
+      padding: 0;
+      text-align: right;
+    }
+
+    .itemTotal {
+      grid-row: 2;
+      grid-column: 4;
+      padding: 0;
+      text-align: right;
+    }
+
+    .itemIndex {
+      grid-row: 1 / span 2;
+      grid-column: 1;
+    }
+
+    .thumbnail {
+      grid-row: 1 / span 2;
+      grid-column: 2;
+    }
+    .rail {
+      width: 90vw;
+      max-width: none;
+      margin-inline: auto;
+    }
+  }
+}
+.firstScreen {
+  display: flex;
+  flex-direction: column;
+}
+
+@include from-px(821px) {
+  @media (orientation: landscape) {
+    .firstScreen {
+      min-height: calc(100svh - clamp(6rem, 11vh, 8.5rem) - 1.5rem);
+    }
+
+    .firstScreen .hero {
+      flex: 1 0 auto;
+      align-items: center;
+      min-height: 0;
+      padding: clamp(2rem, 5vh, 4rem) clamp(2rem, 9vw, 12rem);
+      gap: clamp(2.5rem, 6vw, 7rem);
+    }
+
+    .firstScreen .orderMeta {
+      margin-top: clamp(1.5rem, 3vh, 2.5rem);
+      margin-bottom: 0;
+    }
+
+    .firstScreen + * {
+      margin-top: clamp(3rem, 7vh, 6rem);
+    }
+  }
+}
+
+@include below-px(620px) {
+  .selfService {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .selfServiceActions {
+    flex-direction: column;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .selfServiceBtn {
+    justify-content: center;
+    width: 100%;
+    min-height: 2.75rem;
+  }
+
+  .heroAside {
+    max-width: none;
+  }
+}

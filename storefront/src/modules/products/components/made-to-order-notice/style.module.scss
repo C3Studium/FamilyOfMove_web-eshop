@@ -1,0 +1,40 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.badge {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  margin: clamp(.25rem, .56vh, .5rem) 0 0;
+  padding: .3em .75em;
+  border: 1px solid var(--wf-line);
+}
+
+.notice {
+  max-width: 52ch;
+  margin: clamp(.4rem, .9vh, .7rem) 0 0;
+}
+.steps {
+  margin: clamp(.9rem, 1.6vh, 1.25rem) 0 0;
+  padding: clamp(.875rem, 1.2vw, 1.125rem) clamp(1rem, 1.35vw, 1.25rem);
+  border: 1px solid var(--wf-line);
+}
+
+.stepsTitle {
+  margin: 0 0 clamp(.5rem, .9vh, .7rem);
+}
+
+.stepsList {
+  display: grid;
+  gap: clamp(.4rem, .8vh, .6rem);
+  margin: 0;
+  padding: 0 0 0 1.25em;
+
+  li {
+    padding-left: .2em;
+  }
+}
+
+.stepsTerms {
+  margin: clamp(.6rem, 1vh, .8rem) 0 0
+}

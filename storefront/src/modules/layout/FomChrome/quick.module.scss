@@ -1,0 +1,342 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fomp;
+
+// Rychlý vstup (Quick.tsx) — kroužky a tábory; řádek otevře okno aktivity (activity.module.scss). Telefon = spodní list přes celou šířku.
+// Od h(sm) lístek pod hlavičkou, bez ztmavení stránky: 900–1199 px pod pravou
+// částí lišty (žluté „Aktivity"), od h(md) pod odkazem „Aktivity" (`--qx`).
+
+$ease: cubic-bezier(0.76, 0, 0.24, 1);
+
+// Natržená horní hrana listu na telefonu.
+$torn: polygon(
+  0 10px, 8% 4px, 17% 9px, 27% 2px, 38% 8px, 50% 1px, 61% 9px, 72% 3px, 83% 8px, 92% 2px, 100% 7px,
+  100% 100%, 0 100%
+);
+
+@mixin drop {
+  @include h(sm) {
+    @content;
+  }
+}
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  pointer-events: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--fom-ink-rgb) / 0.55);
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 0.35s linear;
+
+  .layer[data-on] & {
+    opacity: 1;
+  }
+
+  // Lístek: průhledná plocha jen chytá klik mimo.
+  @include drop {
+    background: transparent;
+  }
+
+  // Okno aktivity: stránka ztmavne vždy (pevná barva — inkoust se v tmavém vzhledu obrací).
+  .layer[data-detail] & {
+    background: rgb(10 9 8 / 0.62);
+    transition: background 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: calc(100% - 48px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 16px calc(18px + env(safe-area-inset-bottom));
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  clip-path: $torn;
+  pointer-events: auto;
+  transform: translateY(102%);
+  transition: transform 0.45s $ease;
+
+  .layer[data-on] & {
+    transform: none;
+  }
+
+  @include drop {
+    top: calc(var(--fom-nav) + 8px);
+    right: 12px;
+    bottom: auto;
+    left: auto;
+    width: 420px;
+    max-height: calc(100% - var(--fom-nav) - 24px);
+    padding: 18px 18px 14px;
+    border: 1.5px solid var(--fom-ink);
+    box-shadow: var(--fom-shadow-hard);
+    clip-path: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transform-origin: top right;
+    transition:
+      opacity 0.25s linear,
+      transform 0.4s $ease;
+
+    .layer[data-on] & {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @include h(md) {
+    .layer[data-anchor] & {
+      left: clamp(12px, var(--qx, 12px), calc(100% - 432px));
+      right: auto;
+      transform-origin: top left;
+    }
+  }
+
+  @include h(phs) {
+    .layer[data-anchor] & {
+      left: 0;
+      right: 0;
+    }
+  }
+
+  // Okno aktivity přes něj: lístek ustoupí.
+  .layer[data-detail] & {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.2s linear,
+      transform 0.4s $ease;
+  }
+
+  @include reduced-motion {
+    transition: opacity 0.2s linear;
+    transform: none;
+  }
+}
+
+.grab {
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin: 0 auto 12px;
+  border-radius: 2px;
+  background: rgb(var(--fom-ink-rgb) / 0.2);
+
+  @include drop {
+    display: none;
+  }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  border-bottom: 2px solid var(--fom-ink);
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+}
+
+.title {
+  font-family: var(--fom-font-display);
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+
+  @include drop {
+    font-size: 26px;
+  }
+}
+
+.note {
+  font-family: var(--fom-font-brush);
+  font-size: 18px;
+  line-height: 1;
+  transform: rotate(-3deg);
+
+  @include drop {
+    font-size: 16px;
+  }
+}
+
+.x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--fom-ink);
+  background: none;
+  color: var(--fom-ink);
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+
+  &:hover {
+    background: var(--fom-ink);
+    color: var(--fom-paper);
+  }
+
+  @include drop {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    border-top: 1px dashed rgb(var(--fom-ink-rgb) / 0.22);
+  }
+}
+
+.row {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 20px;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 10px 6px 10px 0;
+  border: 0;
+  background: none;
+  color: var(--fom-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  // Žlutý pruh zleva při najetí.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 4px -8px;
+    z-index: -1;
+    background: var(--fom-acid);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s $ease;
+  }
+
+  &:hover::before,
+  &:focus-visible::before {
+    transform: scaleX(1);
+  }
+
+  // Na žluté vždy tmavý text (i v tmavém vzhledu).
+  &:hover,
+  &:focus-visible {
+    @include fomp.fixed-palette;
+    color: var(--fom-ink);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  @include drop {
+    grid-template-columns: 72px minmax(0, 1fr) 20px;
+    padding: 8px 6px 8px 0;
+  }
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--fom-ink);
+  clip-path: polygon(0 6%, 100% 0, 97% 100%, 3% 94%);
+
+  img {
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.05);
+    transition:
+      filter 0.4s,
+      transform 0.6s $ease;
+  }
+
+  .row:hover & img,
+  .row:focus-visible & img {
+    filter: none;
+    transform: scale(1.06);
+  }
+}
+
+.text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+
+  small {
+    overflow: hidden;
+    color: var(--fom-mute);
+    font: 400 13px/1.3 var(--fom-font-body);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--fom-font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+
+  i {
+    color: var(--fom-mute);
+    font-size: 12px;
+    font-style: normal;
+    letter-spacing: 0.08em;
+  }
+
+  @include drop {
+    font-size: 23px;
+  }
+}
+
+.arrow {
+  font-size: 18px;
+  opacity: 0.35;
+  transition:
+    opacity 0.3s,
+    transform 0.45s $ease;
+
+  .row:hover &,
+  .row:focus-visible & {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+}

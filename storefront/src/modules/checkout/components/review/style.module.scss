@@ -1,0 +1,275 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  position: relative;
+  padding: clamp(1.4rem, 3.15vh, 2.6rem) 0 clamp(.2rem, .37vh, .4rem) 3.625rem;
+  background: transparent;
+}
+
+.root::before {
+  content: "04";
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: clamp(1rem, 2.22vh, 1.85rem);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.content {
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.recap {
+  display: grid;
+  margin-bottom: clamp(1rem, 2.37vh, 2rem);
+  padding: clamp(1rem, 2.22vh, 1.85rem) 0;
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+  gap: clamp(1.1rem, 2.41vh, 2rem);
+}
+
+.recapBlock h3 {
+  margin: 0 0 clamp(.65rem, 1.11vh, .95rem);
+}
+
+.recapColumns {
+  display: grid;
+  gap: clamp(1.25rem, 1.8vw, 2rem);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  padding-top: clamp(.9rem, 1.8vh, 1.5rem);
+  border-top: 1px solid var(--wf-line);
+}
+
+.itemList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  max-height: min(26rem, 52svh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: .5rem;
+  gap: 0;
+  list-style: none
+}
+
+.itemList li {
+  display: grid;
+  align-items: center;
+  padding: clamp(.5rem, .93vh, .8rem) 0;
+  gap: .875rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.itemPrices {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .1rem;
+}
+
+.itemLine {
+  white-space: nowrap;
+}
+
+.itemPrices .itemTotal {
+  margin-top: .2rem;
+  padding-top: .2rem;
+  border-top: 1px solid var(--wf-line);
+}
+
+.itemList li:first-child {
+  padding-top: 0;
+}
+.itemList li:not(:last-child) {
+  border-bottom: 1px solid var(--wf-line);
+}
+.itemMain {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(.75rem, 1.1vw, 1.125rem);
+}
+
+.itemThumb { flex: none; }
+
+.itemText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .125rem;
+}
+.recapFooter {
+  display: flex;
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.recapFooter > * { width: 100%; }
+@container (min-width: 50rem) {
+  .recap {
+    grid-template-columns: minmax(0, 1.45fr) minmax(19rem, 1fr);
+    align-items: start;
+    column-gap: clamp(2rem, 3.4vw, 3.5rem);
+  }
+
+  .recapColumns {
+    grid-template-columns: 1fr;
+    gap: clamp(1.25rem, 2.4vh, 1.75rem);
+    padding-top: 0;
+    padding-left: clamp(2rem, 3.4vw, 3.5rem);
+    border-top: 0;
+    border-left: 1px solid var(--wf-line);
+  }
+
+  .recapColumns > section + section {
+    padding-top: clamp(1rem, 2vh, 1.5rem);
+    border-top: 1px solid var(--wf-line);
+  }
+}
+
+.itemThumb {
+  display: block;
+  width: clamp(3.5rem, 6vw, 4.75rem);
+  height: clamp(3.5rem, 6vw, 4.75rem);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+
+.itemTotal {
+  white-space: nowrap;
+}
+
+.recapText {
+  margin: 0;
+}
+
+.recapNote {
+  margin: clamp(.5rem, .93vh, .8rem) 0 0;
+}
+.pickupPoint {
+  display: grid;
+  margin: 0;
+  padding-top: clamp(.9rem, 1.8vh, 1.5rem);
+  border-top: 1px solid var(--wf-line);
+  gap: .25rem;
+}
+
+.totals {
+  display: grid;
+  margin: 0;
+  gap: clamp(.4rem, .74vh, .65rem);
+}
+
+.totals > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.125rem;
+}
+
+.totals dd {
+  margin: 0;
+}
+
+.totalRow {
+  margin-top: clamp(.3rem, .56vh, .5rem);
+  padding-top: clamp(.5rem, .93vh, .8rem);
+  border-top: 1px solid var(--wf-line);
+}
+@media (min-width: 1020px) {
+  .briefsMobile {
+    display: none;
+  }
+}
+.payPlan {
+  margin-top: clamp(.6rem, 1.1vh, .95rem);
+  padding-top: clamp(.6rem, 1.1vh, .95rem);
+  border-top: 1px solid var(--wf-line);
+}
+.paySub {
+  padding-left: clamp(.6rem, 1.1vw, 1rem);
+}
+.payLater {
+  margin-top: clamp(.35rem, .65vh, .55rem);
+  padding-top: clamp(.5rem, .93vh, .8rem);
+  border-top: 1px solid var(--wf-line);
+}
+.depositNote {
+  margin: clamp(.5rem, .93vh, .8rem) 0 0;
+}
+
+.vatNote,
+/* Poznámka pod rozpisem plateb — tatáž velikost a tón jako u DPH, vlastní
+   jméno proto, že s daní nesouvisí. */
+.sideNote {
+  margin: clamp(.5rem, .93vh, .8rem) 0 0;
+}
+.payButton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  cursor: pointer;
+}
+
+.payButton:disabled {
+  cursor: not-allowed;
+}
+
+.gateHint {
+  margin: clamp(.5rem, .93vh, .8rem) 0 0;
+}
+.payNote {
+  max-width: 62ch;
+  margin: clamp(.5rem, .93vh, .8rem) 0 0;
+}
+.commissionGate {
+  margin: 0 0 clamp(.7rem, 1.48vh, 1.1rem);
+  padding: clamp(.75rem, 1.3vh, 1.05rem) clamp(.9rem, 1.4vw, 1.2rem);
+  border: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+}
+.vacationNotice {
+  margin: 0 0 clamp(.7rem, 1.48vh, 1.1rem);
+  padding: clamp(.65rem, 1.11vh, .95rem) clamp(.9rem, 1.4vw, 1.2rem);
+  border: 1px solid var(--wf-line);
+}
+
+.error {
+  margin: 0 0 clamp(.7rem, 1.48vh, 1.25rem);
+  padding: clamp(.65rem, 1.11vh, .95rem) 1rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+@include below-px(640px) {
+  .root {
+    padding: 28px 0 4px 36px;
+  }
+
+  .recapColumns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .root {
+    padding-left: 2.125rem;
+    padding-bottom: 1.5rem
+  }
+}
+.root { padding-left: 0 !important; }
+.root .heading::before {
+  content: "04";
+}

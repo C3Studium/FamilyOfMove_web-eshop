@@ -1,0 +1,123 @@
+@use "../../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  padding: 0 0 clamp(.7rem, 1.8vh, 1.2rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.topline {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, .75fr) minmax(17.5rem, 1.45fr) auto;
+  align-items: center;
+  gap: clamp(.5rem, 1vw, 1rem);
+}
+
+.title {
+  span { display: block; margin-bottom: .2rem; }
+  p { margin: 0; }
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  min-height: clamp(2.75rem, 5.2vh, 3.4rem);
+  padding: 0 clamp(.75rem, 1.2vw, 1.25rem);
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+
+  &:focus-within { background: var(--wf-surface); }
+  svg { flex: 0 0 auto; width: clamp(.9rem, 1.2vw, 1.3rem); height: clamp(.9rem, 1.2vw, 1.3rem); }
+  input { width: 100%; padding: 0 clamp(.5rem, .75vw, .8rem); border: 0;  background: transparent; }
+}
+
+.sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, .5vw, .55rem);
+  min-height: clamp(2.75rem, 5.2vh, 3.4rem);
+  padding: 0 clamp(.6rem, .9vw, .95rem) 0 clamp(.7rem, 1.1vw, 1.2rem);
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  select { border: 0;  background: transparent; cursor: pointer; }
+}
+.sortLabel {
+  display: contents;
+
+  select { margin-left: auto; }
+}
+.sortInfo {
+  display: flex;
+  align-items: center;
+}
+
+.sortInfoButton {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer
+}
+
+.sortInfoPanel {
+  position: absolute;
+  top: calc(100% + .5rem);
+  right: 0;
+  z-index: 20;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: .85rem 1rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  text-align: left;
+
+  &[hidden] { display: none; }
+}
+
+.filterButton {
+  display: none;
+  align-items: center;
+  gap: clamp(.35rem, .5vw, .55rem);
+  min-height: clamp(2.75rem, 5.2vh, 3.4rem);
+  padding: 0 clamp(.8rem, 1.25vw, 1.35rem);
+  border: 0;
+  background: var(--wf-surface);
+  cursor: pointer;
+
+  b { display: grid; place-items: center; width: clamp(1rem, 1.32vw, 1.45rem); height: clamp(1rem, 1.32vw, 1.45rem); background: var(--wf-surface); }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(.35rem, .5vw, .55rem);
+  margin-top: clamp(.6rem, 1.3vh, .95rem);
+
+  button { display: flex; align-items: center; gap: clamp(.4rem, .55vw, .6rem); padding: clamp(.35rem, .8vh, .5rem) clamp(.5rem, .7vw, .7rem) clamp(.35rem, .8vh, .5rem) clamp(.6rem, .85vw, .8rem); border: 1px solid var(--wf-line); background: transparent; cursor: pointer; }
+}
+@include below(md) {
+  .topline { grid-template-columns: auto minmax(13.75rem, 1fr) auto auto; }
+  .filterButton { display: flex; }
+  .sort span { display: none; }
+}
+@include below-px(700px) {
+  .topline { grid-template-columns: 1fr auto; }
+  .title { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; }
+  .search { min-width: 0; }
+  .sort { grid-column: 1 / -1; justify-content: space-between; min-height: 42px; }
+  .sort span { display: inline; }
+}
+@include touch {
+  .sortInfoButton {
+    position: relative;
+    width: 1.75rem;
+    height: 1.75rem;
+    min-height: 0 !important
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .sort select { min-height: 3.5rem; }
+  .sortInfoButton { position: relative; }
+}

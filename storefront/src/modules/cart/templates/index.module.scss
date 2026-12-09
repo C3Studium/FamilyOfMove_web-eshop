@@ -1,0 +1,173 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100svh;
+  padding: clamp(4.5rem, 9vh, 7.75rem) 0 clamp(5rem, 13vh, 11.25rem);
+  overflow: clip;
+  background: var(--wf-surface);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  width: min(calc(96 * var(--fvw)), 123.75rem);
+  margin: 0 auto;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: clamp(1.5rem, 3vw, 4rem);
+  align-items: end;
+  min-height: clamp(9rem, 22vh, 14rem);
+  padding: clamp(.9rem, 2.2vh, 1.6rem) clamp(1.125rem, 1.8vw, 2.25rem) clamp(1.75rem, 4.2vh, 3rem);
+  border-bottom: 1px solid var(--wf-line);
+
+  h1 {
+    grid-column: 1;
+    margin: clamp(2.25rem, 6vh, 4.25rem) 0 0;
+  }
+}
+
+.eyebrow {
+  grid-column: 1 / -1;
+  align-self: start;
+  margin: 0;
+  padding-bottom: .625rem;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.introCopy {
+  grid-column: 2;
+  margin: 0;
+  max-width: 34ch;
+}
+.deliveryNote {
+  grid-column: 1 / -1;
+  margin: 0;
+  max-width: 72ch
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(22rem, 1fr);
+  align-items: start;
+  gap: clamp(3rem, 5vw, 6rem);
+  padding: clamp(3.5rem, 9vh, 6.5rem) clamp(1.125rem, 1.8vw, 2.25rem) 0;
+}
+
+.left {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(2rem, 4.4vh, 3.5rem);
+}
+
+.right {
+  min-width: 0;
+  align-self: stretch;
+}
+
+.sticky {
+  position: sticky;
+  top: clamp(4.5rem, 10vh, 7rem);
+}
+
+.summaryBox {
+  position: relative;
+  z-index: 1;
+  padding: clamp(1.5rem, 3vh, 2.6rem) clamp(1.5rem, 2.4vw, 2.875rem);
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+
+.secureNote {
+  margin: 0 0 clamp(1.4rem, 3.4vh, 3.25rem);
+  padding-bottom: .6875rem;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.emptyWrap {
+  min-height: 72svh;
+  border-top: 1px solid var(--wf-line);
+}
+
+@include below-px(1100px) {
+  .intro { grid-template-columns: 1fr 1fr; }
+  .introCopy { grid-column: 2; }
+  .grid { grid-template-columns: 1fr; }
+  .right { width: min(100%, 660px); margin-left: auto; }
+  .sticky { position: relative; top: 0; }
+}
+
+@include below-px(700px) {
+  .root { padding: 78px 0 90px; }
+  .container { width: calc(100% - 32px); }
+  .intro {
+    display: flex;
+    min-height: 220px;
+    padding: 18px 0 28px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .intro h1 { margin-top: 32px; }
+  .introCopy { max-width: 30ch; margin-top: auto; }
+  .grid { gap: 52px; padding: 42px 0 0; }
+  .summaryBox { padding: 28px 22px; }
+}
+@media (orientation: portrait) and (max-width: 1179.98px) {
+  .root {
+    padding-bottom: calc(var(--nav-bottom-clearance, 68px) + 5.5rem);
+  }
+  .summaryBox {
+    padding: 18px 16px;
+  }
+}
+@media (orientation: landscape) {
+  @include from-px(1180px) {
+    @include below(huge) {
+      .grid {
+        --cart-title-zoom: 0.8;
+        --cart-summary-zoom: 0.9;
+
+        grid-template-columns: minmax(0, 2fr) minmax(22rem, 1fr);
+      }
+    }
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .root { padding-top: 72px; }
+  .intro { min-height: 0; padding: 4px 0 18px; }
+  .intro h1 { margin-top: 6px; }
+  .introCopy { margin-top: 10px; }
+  .grid { gap: 36px; padding-top: 20px; }
+  .left { gap: 20px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .root { padding-top: 64px; }
+  .intro { min-height: 0; padding: 4px 0 12px; }
+  .grid { gap: 28px; padding-top: 16px; }
+  .left { gap: 16px; }
+}
+.intro {
+  min-height: 0;
+  padding-top: clamp(.5rem, 1.2vh, .9rem);
+  padding-bottom: clamp(.9rem, 2vh, 1.4rem);
+}
+.intro h1 {
+  margin-top: clamp(.75rem, 2vh, 1.25rem);
+}
+.grid { padding-top: clamp(1.5rem, 4vh, 2.75rem); }
+.left { gap: clamp(1rem, 2.4vh, 1.75rem); }
+
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .grid { padding-top: 20px; }
+  .left { gap: 20px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .grid { padding-top: 16px; }
+  .left { gap: 16px; }
+}

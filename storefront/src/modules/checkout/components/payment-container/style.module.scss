@@ -1,0 +1,157 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  position: relative;
+
+  .option {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(4.5rem, 11vh, 6.5rem);
+    padding: clamp(0.85rem, 1.9vh, 1.45rem) 0.8rem clamp(0.85rem, 1.9vh, 1.45rem) 0.2rem;
+    overflow: hidden;
+    border: 0;
+    border-top: 1px solid var(--wf-line);
+    background: transparent;
+    cursor: pointer;
+
+    &[data-disabled] {
+      cursor: not-allowed;
+    }
+  }
+
+  &:last-child .option {
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  .optionSurface {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .row {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .left {
+    display: grid;
+    grid-template-columns: 1.375rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .selectionMark {
+    display: grid;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 1.35rem;
+    place-items: center;
+    border: 1px solid var(--wf-line);
+
+    span {
+      width: 0.4375rem;
+      height: 0.4375rem;
+      background: var(--wf-surface);
+    }
+  }
+
+  .copy {
+    display: grid;
+    min-width: 0;
+    gap: 0.2rem;
+  }
+
+  .category {
+    margin: 0 0 0.28rem;
+  }
+
+  .titleText {
+    margin: 0;
+  }
+
+  .detail {
+    margin: 0;
+  }
+
+  .aside {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .iconRight {
+    display: grid;
+    width: 2.625rem;
+    height: 2.625rem;
+    place-items: center;
+    border: 1px solid var(--wf-line);
+
+    svg {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    .methodLogo {
+      display: block;
+      width: 1.875rem;
+      height: 1.875rem;
+      object-fit: contain;
+    }
+  }
+
+  .testNote {
+    width: fit-content;
+    margin-top: 0.45rem;
+  }
+
+  .cardBase {
+    display: block;
+    width: 100%;
+    height: clamp(2.25rem, 4.6vh, 2.9rem);
+    padding: clamp(0.6rem, 1.25vh, 0.85rem) 0 clamp(0.25rem, 0.5vh, 0.35rem);
+    border: 0;
+    border-bottom: 1px solid var(--wf-line);
+    background: transparent;
+    appearance: none;
+  }
+
+  @include below-px(640px) {
+    .option {
+      min-height: 84px;
+      padding: 1rem 0.1rem;
+    }
+
+    .row {
+      gap: 0.75rem;
+    }
+    .left {
+      gap: 0.7rem;
+    }
+    .selectionMark {
+      margin-top: 1.2rem;
+    }
+    .detail {
+      max-width: 230px;
+    }
+    .aside {
+      gap: 0.45rem;
+    }
+    .iconRight {
+      width: 36px;
+      height: 36px;
+    }
+    .direction {
+      display: none;
+    }
+  }
+}

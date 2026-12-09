@@ -1,0 +1,81 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.banner {
+  --close-inset: clamp(0.4rem, 0.71vw, 0.7rem);
+  --close-pad: clamp(0.25rem, 0.42vw, 0.45rem);
+  --close-glyph: clamp(0.8125rem, calc(1.1vw * var(--ui-scale)), 1.05rem);
+  --banner-gap: clamp(0.5rem, 0.85vw, 0.95rem);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--banner-gap);
+
+  padding-block: clamp(0.4rem, 0.95vh, 0.85rem);
+  padding-inline:
+    clamp(0.6rem, 1.1vw, 1.05rem)                  /* was 16px — live 873…1527 */
+    calc(var(--close-inset) * 2 + var(--close-pad) * 2 + var(--close-glyph));
+  position: fixed;
+  --banner-lift: 8px;
+  inset: auto var(--page-inset, 0px)
+    calc(
+      var(--nav-bottom-clearance, calc(-1 * var(--banner-lift))) +
+        var(--banner-lift)
+    );
+  z-index: 40;
+  background: var(--wf-surface);
+  text-align: center;
+}
+.viewport {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content
+}
+
+.line {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding-inline-end: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: .625rem;
+  white-space: nowrap;
+}
+.badge {
+  padding: .1875rem .5rem;
+  border: 1px solid var(--wf-line);
+}
+.item::after {
+  content: "———";
+}
+
+.close {
+  position: absolute;
+  right: var(--close-inset);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: var(--close-pad);
+}
+.close:hover { opacity: 1; }
+.banner .action {
+  --web-button-label-size: clamp(0.8125rem, calc(0.9vw * var(--ui-scale)), 1rem);
+  --web-button-label-padding: 0 clamp(0.9rem, 1.3vw, 1.6rem);
+  --web-button-min-width: clamp(5rem, 6vw, 6.5rem);
+
+  flex-shrink: 0;
+  height: clamp(2rem, 3.2vh, 2.4rem);
+  @include touch {
+    height: 2.75rem;
+  }
+}

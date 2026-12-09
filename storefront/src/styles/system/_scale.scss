@@ -1,0 +1,21 @@
+@use "sass:math";
+
+// ── up(): velikost od nízkého laptopu nahoru (klient 4. 12. 2026) ──────────
+// Hodnota navržená pro 1220×660 (h(lt)) roste s oknem o 10 % pomaleji než
+// okno — bere se menší z poměrů šířky a výšky — a nikdy neklesne pod hodnotu
+// z laptopu. Do ~11 % většího okna tedy zůstává, pak roste rychlostí 0,9×.
+// Větší obrazovka = stejné rozvržení, víc vzduchu, nic není natěsno.
+// Čisté CSS (vw/svh), bez JS: up(18px) → max(18px, min(1.3279vw, 2.4545svh)).
+//
+// Používat v pravidlech pro počítač (h(md), ≥1200 na šířku) — pod 1200 platí
+// vlastní příčky (tablet, telefon). Ve vlastní proměnné (`--x: …`) přes #{}.
+$up-base-w: 1220;
+$up-base-h: 660;
+$up-rate: 0.9;
+
+@function up($v) {
+  $n: math.div($v, 1px);
+  $vw: math.div(math.round(math.div($n * $up-rate * 100, $up-base-w) * 10000), 10000);
+  $vh: math.div(math.round(math.div($n * $up-rate * 100, $up-base-h) * 10000), 10000);
+  @return max(#{$v}, min(#{$vw}vw, #{$vh}svh));
+}

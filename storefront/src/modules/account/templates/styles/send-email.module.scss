@@ -1,0 +1,303 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.section {
+    margin-top: 5svh;
+	min-height: 70svh;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+    background: var(--wf-surface);
+    position: relative;
+    @include hb((
+        md: (margin-top: 20svh, min-height: 80svh),
+        sm: (margin-top: 10svh, min-height: 80svh),
+        xs: (margin-top: 10svh, min-height: 160svh),
+        xxs: (margin-top: 10svh, min-height: 160svh),
+    ));
+    @include vb((
+        lg: (margin-top: 20svh, min-height: 60svh),
+        md: (margin-top: 20svh, min-height: 80svh),
+        s: (margin-top: -5svh, min-height: 90svh),
+    ));
+
+    .ImageContainer{
+        position: absolute;
+        top: -20%;
+        left: -40%;
+        width: 120dvw;
+        height: 120svh;
+        overflow: hidden;
+        z-index: -1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .Image {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            .ImageOverlay{
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+            }
+
+            img{
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+            }
+        }
+
+        &:nth-of-type(2){
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+        }
+        @include hb((
+            lg: (top: -18%, left: -35%, width: 115dvw, height: 115svh),
+            mdt: (top: -26%, left: -30%, width: 120dvw, height: 120svh),
+            md: (top: -16%, left: -30%, width: 120dvw, height: 120svh),
+            sm: (top: -24%, left: -25%, width: 138dvw, height: 138svh),
+            xs: (top: -12%, left: -30%, width: 220dvw, height: 220svh),
+            xxs: (top: -20%, left: -20%, width: 225dvw, height: 225svh),
+        ));
+        @include vb((
+            lg: (top: -20%, left: -28%, width: 115dvw, height: 115svh),
+            md: (top: -16%, left: -18%, width: 115dvw, height: 115svh),
+            s: (top: -22%, left: -12%, width: 125dvw, height: 125svh),
+            sm: (top: -8%, left: -5%, width: 108dvw, height: 108svh),
+            xs: (top: -8%, left: -5%, width: 108dvw, height: 108svh),
+        ));
+    }
+
+	.container {
+		width: 100%;
+        margin-bottom: 10svh;
+		max-width: 30rem;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+        justify-content: center;
+		row-gap: 1rem;
+        z-index: 1;
+        @include hb((
+            huge: (max-width: 40rem, row-gap: 1.25rem),
+            xl: (max-width: 38rem),
+            lg: (max-width: 36rem),
+            md: (max-width: 34rem, margin-bottom: 8svh),
+            mdt: (max-width: 34rem),
+            xs: (max-width: 28rem),
+            xxs: (max-width: 24rem, row-gap: 0.75rem),
+        ));
+        @include vb((
+            lg: (max-width: 38rem),
+            md: (max-width: 34rem),
+            s: (max-width: 30rem),
+            sm: (max-width: 26rem),
+            xs: (max-width: 22rem),
+        ));
+
+		.title {
+			margin: 0;
+            @include hb((
+                huge: (font-size: 2rem, line-height: 1.5),
+                xl: (font-size: 2rem, line-height: 1.5),
+                lg: (font-size: 1.8rem),
+                md: (font-size: 1.8rem),
+                mdt: (font-size: 1.8rem),
+                sm: (font-size: 1.8rem),
+                xs: (font-size: 1.6rem),
+                xxs: (font-size: 1.6rem, line-height: 1.5),
+            ));
+            @include vb((
+                lg: (font-size: 2.4rem, line-height: 2.6rem),
+                md: (font-size: 2.1rem),
+                s: (font-size: 1.9rem),
+                sm: (font-size: 1.7rem),
+                xs: (font-size: 1.55rem, line-height: 2rem),
+            ));
+		}
+
+		.desc {
+			text-align: center;
+            @include hb((
+                huge: (font-size: 1.1rem, line-height: 1.5),
+                xl: (font-size: 1.1rem),
+                lg: (font-size: 1.1rem),
+                md: (font-size: 1rem),
+                sm: (font-size: 1rem),
+                xs: (font-size: 0.9rem),
+                xxs: (font-size: 0.8125rem, line-height: 1.4),
+            ));
+            @include vb((
+                lg: (font-size: 1.15rem),
+                md: (font-size: 1.05rem),
+                s: (font-size: 1rem),
+                sm: (font-size: 0.95rem),
+                xs: (font-size: 0.9rem, line-height: 1.35rem),
+            ));
+		}
+
+		.subtle {
+			text-align: center;
+			text-align: center;
+            @include hb((
+                huge: (font-size: 1.05rem),
+                xxs: (font-size: 0.9rem),
+            ));
+            @include vb((
+                xs: (font-size: 0.85rem),
+            ));
+		}
+
+    .ClickButton{
+            width: auto;
+            height: auto;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            .button{
+                position: relative;
+                width: 280px;
+                height: 40px;
+                cursor: pointer;
+                overflow: hidden;
+                border: none;
+                background: transparent;
+
+                @include vb((
+                    s: (width: 90px, height: 35px),
+                ));
+                @include hb((
+                    huge: (width: 320px, height: 48px, border-radius: 28px),
+                    xl: (width: 300px, height: 44px),
+                    md: (width: 280px, height: 42px),
+                    xs: (width: 240px, height: 40px),
+                    xxs: (width: 210px, height: 38px, border-radius: 22px),
+                ));
+                @include vb((
+                    lg: (width: 320px, height: 48px),
+                    s: (width: 260px, height: 42px),
+                    sm: (width: 220px, height: 38px),
+                    xs: (width: 200px, height: 36px, border-radius: 20px),
+                ));
+
+                .slider{
+                    position: relative;
+                    width: 100%;
+                    height: 100%;
+
+                    .el{
+                        width: 100%;
+                        height: 100%;
+                        p{
+                            margin: 0px
+                        }
+                        &:hover{
+                            .perspectiveText{
+                                p{
+                                    &:nth-of-type(1){
+                                        opacity: 0;
+                                    }
+                                    &:nth-of-type(2){
+                                        opacity: 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                
+            }
+        }
+
+    .perspectiveText{
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            p{
+                pointer-events: none;
+                &:nth-of-type(2){
+                    position: absolute;
+                    transform: rotateX(-90deg) translateY(9px);
+                    opacity: 0;
+                }
+                @include hb((
+                    huge: (font-size: 1.05rem),
+                    xl: (font-size: 1rem),
+                    md: (font-size: 0.95rem),
+                    sm: (font-size: 0.95rem),
+                    xxs: (font-size: 0.9rem),
+                ));
+                @include vb((
+                    lg: (font-size: 1.05rem),
+                    s: (font-size: 0.95rem),
+                    sm: (font-size: 0.9rem),
+                    xs: (font-size: 0.85rem),
+                ));
+            }
+        }
+	}
+}
+.container {
+  width: 100%;
+  max-width: 31rem;
+  margin: 0;
+  align-items: flex-start;
+  gap: 1rem;
+  text-align: left;
+}
+
+.eyebrow {
+  margin: 0 0 .25rem;
+}
+
+.title {
+  margin: 0 0 1rem;
+
+  em {
+    display: block;
+    margin-left: 12%;
+  }
+}
+
+.desc,
+.subtle {
+  max-width: 28rem;
+  text-align: left
+}
+
+.subtle {
+  padding-top: 1rem;
+  border-top: 1px solid var(--wf-line);
+}
+
+.container .ClickButton {
+  width: 100%;
+  justify-content: stretch;
+  margin-top: 1rem;
+
+  .button {
+    width: 100%;
+    height: 48px;
+    border: 1px solid var(--wf-line);
+  }
+}

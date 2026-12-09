@@ -1,0 +1,78 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  display: grid;
+  align-items: baseline;
+  gap: .25rem .9rem;
+  grid-template-columns: var(--voucher-cols, minmax(0, 1fr));
+}
+
+.controls,
+.hint,
+.error {
+  grid-column: var(--voucher-c2, 1);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .75rem;
+}
+
+.field {
+  display: inline-flex;
+  width: 7.5rem;
+  align-items: baseline;
+  border-bottom: 1px solid var(--wf-line);
+  gap: .35rem;
+}
+.input {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: .1rem 0;
+  border: 0;
+  background: transparent;
+  appearance: textfield;
+  -moz-appearance: textfield;
+
+  @include touch { min-height: 2.75rem; }
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.unit {
+  flex: none;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.preset {
+  min-height: 2rem;
+  padding: 0 .7rem;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+
+  @include touch { min-height: 2.25rem; }
+}
+
+.preset[aria-pressed="true"] {
+  outline: 2px solid var(--wf-ink);
+}
+
+.preset:disabled {
+  cursor: not-allowed;
+}
+
+.hint,
+.error {
+  max-width: 48ch;
+  margin: 0;
+}

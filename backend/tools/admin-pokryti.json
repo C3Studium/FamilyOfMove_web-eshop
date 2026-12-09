@@ -1,0 +1,2739 @@
+[
+ {
+  "method": "GET",
+  "route": "/admin/api-keys",
+  "path": "/admin/api-keys?limit=20&offset=0&type=publishable&fields=id%2Ctitle%2Credacted%2Ctoken%2Ctype%2Ccreated_at%2Cupdated_at%2Crevoked_at%2Clast_used_at%2Ccreated_by%2Crevoked_by",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/api-keys",
+  "path": "/admin/api-keys?limit=20&offset=0&type=secret&fields=id%2Ctitle%2Credacted%2Ctoken%2Ctype%2Ccreated_at%2Cupdated_at%2Crevoked_at%2Clast_used_at%2Ccreated_by%2Crevoked_by",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/api-keys",
+  "path": "/admin/api-keys?q=&limit=3&fields=id%2Ctitle%2Credacted&type=publishable",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/api-keys",
+  "path": "/admin/api-keys?q=&limit=3&fields=id%2Ctitle%2Credacted&type=secret",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/api-keys",
+  "path": "/admin/api-keys?type=publishable&limit=50&fields=id,revoked_at,*sales_channels",
+  "n": 6,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/api-keys/:id",
+  "path": "/admin/api-keys/apk_01M915GYK6HHYY24P94FEAB8JE",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/bundled-products",
+  "path": "/admin/bundled-products?limit=15&offset=0",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/campaigns",
+  "path": "/admin/campaigns?limit=20&offset=0",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/campaigns",
+  "path": "/admin/campaigns?q=&limit=3&fields=id%2Cname",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/campaigns/:id",
+  "path": "/admin/campaigns/procamp_01M91XTFPAECWGCK9PZ0VT6K1M?fields=*budget",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/campaigns/:id",
+  "path": "/admin/campaigns/procamp_01M91XTFPAECWGCK9PZ0VT6K1M?fields=%2Bpromotions.id",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/claims",
+  "path": "/admin/claims?order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R&fields=%2Aadditional_items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/claims",
+  "path": "/admin/claims?order_id=order_01M91XVFK3FQSQA14MGYA68XJC&fields=%2Aadditional_items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/claims",
+  "path": "/admin/claims?order_id=order_01M91XVHSE8DW8KV9VADGKAHQE&fields=%2Aadditional_items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/claims",
+  "path": "/admin/claims?order_id=order_01M91XVKSWF635JAJM30DQVCJ9&fields=%2Aadditional_items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/claims",
+  "path": "/admin/claims?order_id=order_01M91XVP01GY1ZVS434926XN77&fields=%2Aadditional_items",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/collections",
+  "path": "/admin/collections?limit=100&fields=id,title",
+  "n": 6,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/collections",
+  "path": "/admin/collections?limit=100&fields=id,title,handle,metadata",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/collections",
+  "path": "/admin/collections?limit=20&offset=0&fields=%2Bproducts.id",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/collections",
+  "path": "/admin/collections?q=&limit=3&fields=id%2Ctitle",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/collections/:id",
+  "path": "/admin/collections/pcol_01M915H1G4CS5KV864BWSQZ55Z",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/commission-inquiries",
+  "path": "/admin/commission-inquiries",
+  "n": 10,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/commission-inquiries/counts",
+  "path": "/admin/commission-inquiries/counts",
+  "n": 5,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/courses/cancellation-requests",
+  "path": "/admin/courses/cancellation-requests?stav=cekajici",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/courses/reservation-requests",
+  "path": "/admin/courses/reservation-requests?stav=cekajici",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/courses/terms",
+  "path": "/admin/courses/terms",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/courses/terms/:id",
+  "path": "/admin/courses/terms/01M915H1MGED51C75M3PF2W4PR",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/currencies",
+  "path": "/admin/currencies?code%5B0%5D=czk&code%5B1%5D=eur&limit=10&offset=0",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customer-groups",
+  "path": "/admin/customer-groups?limit=10&fields=id%2Cname%2Ccreated_at%2Cupdated_at%2Ccustomers.id",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customer-groups",
+  "path": "/admin/customer-groups?limit=10&offset=0&fields=%2Bcustomers.id&customers%5Bid%5D=cus_01M91XRW0KSV6MVQC7DVEGA1KN",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customer-groups",
+  "path": "/admin/customer-groups?limit=10&offset=0&fields=%2Bcustomers.id&customers%5Bid%5D=cus_01M91XRW99XG8J0G6Q25B32KPW",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customer-groups",
+  "path": "/admin/customer-groups?limit=1000",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customer-groups",
+  "path": "/admin/customer-groups?q=&limit=3&fields=id%2Cname",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customers",
+  "path": "/admin/customers?limit=1000&fields=id%2Cemail",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customers",
+  "path": "/admin/customers?limit=20&offset=0",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customers",
+  "path": "/admin/customers?q=&limit=3&fields=id%2Cemail%2Cfirst_name%2Clast_name",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customers/:id",
+  "path": "/admin/customers/cus_01M91XRW0KSV6MVQC7DVEGA1KN?fields=%2B%2Aaddresses",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/customers/:id",
+  "path": "/admin/customers/cus_01M91XRW99XG8J0G6Q25B32KPW?fields=%2B%2Aaddresses",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/dokumenty",
+  "path": "/admin/dokumenty",
+  "n": 9,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/draft-orders",
+  "path": "/admin/draft-orders?limit=20&offset=0&order=-created_at&fields=%2Bcustomer.%2A%2C%2Bsales_channel.%2A%2C%2Bemail%2C%2Bdisplay_id%2C%2Btotal%2C%2Bcurrency_code%2C%2Bshipping_total%2C%2Btax_total%2C%2Bdiscount_total%2C%2Bitems.%2A%2C%2Bitems.variant.%2A%2C%2Bitems.variant.product.%2A%2C%2Bitems.variant.product.shipping_profile.%2A%2C%2Bitems.variant.options.%2A%2C%2Bregion.%2A",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/email-texty",
+  "path": "/admin/email-texty",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/exchanges",
+  "path": "/admin/exchanges?order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R&fields=%2Aadditional_items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/exchanges",
+  "path": "/admin/exchanges?order_id=order_01M91XVFK3FQSQA14MGYA68XJC&fields=%2Aadditional_items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/exchanges",
+  "path": "/admin/exchanges?order_id=order_01M91XVHSE8DW8KV9VADGKAHQE&fields=%2Aadditional_items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/exchanges",
+  "path": "/admin/exchanges?order_id=order_01M91XVKSWF635JAJM30DQVCJ9&fields=%2Aadditional_items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/exchanges",
+  "path": "/admin/exchanges?order_id=order_01M91XVP01GY1ZVS434926XN77&fields=%2Aadditional_items",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/feature-flags",
+  "path": "/admin/feature-flags",
+  "n": 187,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/fulfillment-providers",
+  "path": "/admin/fulfillment-providers?stock_location_id=sloc_01M915GYVSKKV33F5ZWFVDE1N6&fields=id&is_enabled=true",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?order_id=order_01M91XVFK3FQSQA14MGYA68XJC",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?order_id=order_01M91XVHSE8DW8KV9VADGKAHQE",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?order_id=order_01M91XVKSWF635JAJM30DQVCJ9",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?order_id=order_01M91XVP01GY1ZVS434926XN77",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?used_in_order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?used_in_order_id=order_01M91XVFK3FQSQA14MGYA68XJC",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?used_in_order_id=order_01M91XVHSE8DW8KV9VADGKAHQE",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?used_in_order_id=order_01M91XVKSWF635JAJM30DQVCJ9",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers",
+  "path": "/admin/gift-vouchers?used_in_order_id=order_01M91XVP01GY1ZVS434926XN77",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/gift-vouchers/limits",
+  "path": "/admin/gift-vouchers/limits",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/idoklad/orders/:id",
+  "path": "/admin/idoklad/orders/order_01M91XVDC2T9BXP8W0D2BPWE8R",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/idoklad/orders/:id",
+  "path": "/admin/idoklad/orders/order_01M91XVFK3FQSQA14MGYA68XJC",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/idoklad/orders/:id",
+  "path": "/admin/idoklad/orders/order_01M91XVHSE8DW8KV9VADGKAHQE",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/idoklad/orders/:id",
+  "path": "/admin/idoklad/orders/order_01M91XVKSWF635JAJM30DQVCJ9",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/idoklad/orders/:id",
+  "path": "/admin/idoklad/orders/order_01M91XVP01GY1ZVS434926XN77",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/international-shipping",
+  "path": "/admin/international-shipping",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/international-shipping",
+  "path": "/admin/international-shipping?kg=3&sluzby=Standardn%C3%AD%20bal%C3%ADk%20do%20zahrani%C4%8D%C3%AD%20-%20prioritn%C3%AD%7CStandardn%C3%AD%20bal%C3%ADk%20do%20zahrani%C4%8D%C3%AD%20-%20ekonomick%C3%BD%7CObchodn%C3%AD%20bal%C3%ADk%20do%20zahrani%C4%8D%C3%AD%7CEMS%20do%20zahrani%C4%8D%C3%AD",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/international-shipping",
+  "path": "/admin/international-shipping?zeme=de&kg=2",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/international-shipping/cenik",
+  "path": "/admin/international-shipping/cenik",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/inventory-items",
+  "path": "/admin/inventory-items",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/inventory-items",
+  "path": "/admin/inventory-items?limit=20",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/inventory-items",
+  "path": "/admin/inventory-items?q=&limit=3&fields=id%2Ctitle%2Csku",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/inventory-items/:id",
+  "path": "/admin/inventory-items/iitem_01M915GZVA10806HC5MFK2AA8A",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/inventory-items/:id",
+  "path": "/admin/inventory-items/iitem_01M915GZVA10806HC5MFK2AA8A?fields=%2Avariants%2C%2Avariants.product%2C%2Avariants.options",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/inventory-items/:id",
+  "path": "/admin/inventory-items/iitem_01M915NGFTGHHXWGN2PJR24NMB?fields=%2Avariants%2C%2Avariants.product%2C%2Avariants.options",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/inventory-items/:id/location-levels",
+  "path": "/admin/inventory-items/iitem_01M915GZVA10806HC5MFK2AA8A/location-levels?limit=20&offset=0&fields=%2Bstock_locations.id%2C%2Bstock_locations.name",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/inventory-items/:id/location-levels",
+  "path": "/admin/inventory-items/iitem_01M915NGFTGHHXWGN2PJR24NMB/location-levels?limit=20&offset=0&fields=%2Bstock_locations.id%2C%2Bstock_locations.name",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/invites",
+  "path": "/admin/invites?limit=10&offset=0",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/api_key.details/configuration",
+  "path": "/admin/layouts/api_key.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/api_key.list/configuration",
+  "path": "/admin/layouts/api_key.list/configuration",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/campaign.details/configuration",
+  "path": "/admin/layouts/campaign.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/campaign.list/configuration",
+  "path": "/admin/layouts/campaign.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/configurations",
+  "path": "/admin/layouts/configurations?limit=1&fields=id",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/customer_group.list/configuration",
+  "path": "/admin/layouts/customer_group.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/customer.details/configuration",
+  "path": "/admin/layouts/customer.details/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/customer.list/configuration",
+  "path": "/admin/layouts/customer.list/configuration",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/draft_order.list/configuration",
+  "path": "/admin/layouts/draft_order.list/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/inventory_item.details/configuration",
+  "path": "/admin/layouts/inventory_item.details/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/inventory_item.list/configuration",
+  "path": "/admin/layouts/inventory_item.list/configuration",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/location.details/configuration",
+  "path": "/admin/layouts/location.details/configuration",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/location.list/configuration",
+  "path": "/admin/layouts/location.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/order.details/configuration",
+  "path": "/admin/layouts/order.details/configuration",
+  "n": 7,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/order.list/configuration",
+  "path": "/admin/layouts/order.list/configuration",
+  "n": 11,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/price_list.details/configuration",
+  "path": "/admin/layouts/price_list.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/price_list.list/configuration",
+  "path": "/admin/layouts/price_list.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product_category.details/configuration",
+  "path": "/admin/layouts/product_category.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product_category.list/configuration",
+  "path": "/admin/layouts/product_category.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product_collection.details/configuration",
+  "path": "/admin/layouts/product_collection.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product_collection.list/configuration",
+  "path": "/admin/layouts/product_collection.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product_tag.list/configuration",
+  "path": "/admin/layouts/product_tag.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product_type.list/configuration",
+  "path": "/admin/layouts/product_type.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product_variant.details/configuration",
+  "path": "/admin/layouts/product_variant.details/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product.details/configuration",
+  "path": "/admin/layouts/product.details/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/product.list/configuration",
+  "path": "/admin/layouts/product.list/configuration",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/profile.details/configuration",
+  "path": "/admin/layouts/profile.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/promotion.details/configuration",
+  "path": "/admin/layouts/promotion.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/promotion.list/configuration",
+  "path": "/admin/layouts/promotion.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/refund_reason.list/configuration",
+  "path": "/admin/layouts/refund_reason.list/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/region.details/configuration",
+  "path": "/admin/layouts/region.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/region.list/configuration",
+  "path": "/admin/layouts/region.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/reservation.details/configuration",
+  "path": "/admin/layouts/reservation.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/reservation.list/configuration",
+  "path": "/admin/layouts/reservation.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/return_reason.list/configuration",
+  "path": "/admin/layouts/return_reason.list/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/sales_channel.details/configuration",
+  "path": "/admin/layouts/sales_channel.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/sales_channel.list/configuration",
+  "path": "/admin/layouts/sales_channel.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/settings.sidebar/configuration",
+  "path": "/admin/layouts/settings.sidebar/configuration",
+  "n": 27,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/shipping_profile.list/configuration",
+  "path": "/admin/layouts/shipping_profile.list/configuration",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/sidebar/configuration",
+  "path": "/admin/layouts/sidebar/configuration",
+  "n": 157,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/store.details/configuration",
+  "path": "/admin/layouts/store.details/configuration",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/tax.details/configuration",
+  "path": "/admin/layouts/tax.details/configuration",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/tax.list/configuration",
+  "path": "/admin/layouts/tax.list/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/topbar/configuration",
+  "path": "/admin/layouts/topbar/configuration",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/user.details/configuration",
+  "path": "/admin/layouts/user.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/user.list/configuration",
+  "path": "/admin/layouts/user.list/configuration",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/workflow.details/configuration",
+  "path": "/admin/layouts/workflow.details/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/layouts/workflow.list/configuration",
+  "path": "/admin/layouts/workflow.list/configuration",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/orders/:id",
+  "path": "/admin/made-to-order/orders/order_01M91XVDC2T9BXP8W0D2BPWE8R",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/orders/:id",
+  "path": "/admin/made-to-order/orders/order_01M91XVFK3FQSQA14MGYA68XJC",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/orders/:id",
+  "path": "/admin/made-to-order/orders/order_01M91XVHSE8DW8KV9VADGKAHQE",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/orders/:id",
+  "path": "/admin/made-to-order/orders/order_01M91XVKSWF635JAJM30DQVCJ9",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/orders/:id",
+  "path": "/admin/made-to-order/orders/order_01M91XVP01GY1ZVS434926XN77",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/orders/:id/notes",
+  "path": "/admin/made-to-order/orders/order_01M91XVHSE8DW8KV9VADGKAHQE/notes",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/products",
+  "path": "/admin/made-to-order/products?limit=100",
+  "n": 6,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/products/:id",
+  "path": "/admin/made-to-order/products/prod_01M915PQ58H68FN93MYKQQK1FH",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/products/:id",
+  "path": "/admin/made-to-order/products/prod_01M915PQCPAGFS9FMESN5DNVQ7",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/products/:id",
+  "path": "/admin/made-to-order/products/prod_01M915PQJQVSFK01WW876YKQKM",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/made-to-order/shipping-options",
+  "path": "/admin/made-to-order/shipping-options?currency_code=czk",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-catalog/categories",
+  "path": "/admin/merchant-catalog/categories?limit=200",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-catalog/collections",
+  "path": "/admin/merchant-catalog/collections?limit=100",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-catalog/seasonal-selections",
+  "path": "/admin/merchant-catalog/seasonal-selections?limit=100",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders",
+  "path": "/admin/merchant-orders?stage=payment_problem&limit=50&offset=0",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders",
+  "path": "/admin/merchant-orders?stage=received&limit=50&offset=0",
+  "n": 24,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders",
+  "path": "/admin/merchant-orders?stage=shipped&limit=50&offset=0",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders",
+  "path": "/admin/merchant-orders?stage=shipping&limit=50&offset=0",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders",
+  "path": "/admin/merchant-orders?stage=working&limit=50&offset=0",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id",
+  "path": "/admin/merchant-orders/order_01M91XVDC2T9BXP8W0D2BPWE8R",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id",
+  "path": "/admin/merchant-orders/order_01M91XVFK3FQSQA14MGYA68XJC",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id",
+  "path": "/admin/merchant-orders/order_01M91XVHSE8DW8KV9VADGKAHQE",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id",
+  "path": "/admin/merchant-orders/order_01M91XVKSWF635JAJM30DQVCJ9",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id",
+  "path": "/admin/merchant-orders/order_01M91XVP01GY1ZVS434926XN77",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/label",
+  "path": "/admin/merchant-orders/order_01M91XVDC2T9BXP8W0D2BPWE8R/label",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/label",
+  "path": "/admin/merchant-orders/order_01M91XVP01GY1ZVS434926XN77/label",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/product-links",
+  "path": "/admin/merchant-orders/order_01M91XVDC2T9BXP8W0D2BPWE8R/product-links",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/product-links",
+  "path": "/admin/merchant-orders/order_01M91XVFK3FQSQA14MGYA68XJC/product-links",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/product-links",
+  "path": "/admin/merchant-orders/order_01M91XVHSE8DW8KV9VADGKAHQE/product-links",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/product-links",
+  "path": "/admin/merchant-orders/order_01M91XVKSWF635JAJM30DQVCJ9/product-links",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/product-links",
+  "path": "/admin/merchant-orders/order_01M91XVP01GY1ZVS434926XN77/product-links",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/tracking",
+  "path": "/admin/merchant-orders/order_01M91XVDC2T9BXP8W0D2BPWE8R/tracking",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/:id/tracking",
+  "path": "/admin/merchant-orders/order_01M91XVP01GY1ZVS434926XN77/tracking",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-orders/backfill",
+  "path": "/admin/merchant-orders/backfill",
+  "n": 16,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/merchant-settings",
+  "path": "/admin/merchant-settings",
+  "n": 29,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/navod/klipy",
+  "path": "/admin/navod/klipy",
+  "n": 64,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/newsletter/campaigns",
+  "path": "/admin/newsletter/campaigns",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/newsletter/drafts",
+  "path": "/admin/newsletter/drafts",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "POST",
+  "route": "/admin/newsletter/preview",
+  "path": "/admin/newsletter/preview",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/newsletter/subscribers",
+  "path": "/admin/newsletter/subscribers",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/notifications",
+  "path": "/admin/notifications?limit=1&offset=0&fields=created_at",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/catalog-health",
+  "path": "/admin/operations/catalog-health",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/discounts",
+  "path": "/admin/operations/discounts",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/emails",
+  "path": "/admin/operations/emails?order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R&status=all&limit=50",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/emails",
+  "path": "/admin/operations/emails?order_id=order_01M91XVFK3FQSQA14MGYA68XJC&status=all&limit=50",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/emails",
+  "path": "/admin/operations/emails?order_id=order_01M91XVHSE8DW8KV9VADGKAHQE&status=all&limit=50",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/emails",
+  "path": "/admin/operations/emails?order_id=order_01M91XVKSWF635JAJM30DQVCJ9&status=all&limit=50",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/emails",
+  "path": "/admin/operations/emails?order_id=order_01M91XVP01GY1ZVS434926XN77&status=all&limit=50",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/emails",
+  "path": "/admin/operations/emails?status=failure&limit=50",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/payments",
+  "path": "/admin/operations/payments?filter=problem&limit=50",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/products",
+  "path": "/admin/operations/products?kind=standard&q=&limit=5000",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/provoz",
+  "path": "/admin/operations/provoz?hodin=24",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/statistics",
+  "path": "/admin/operations/statistics?period=30d",
+  "n": 7,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/operations/summary",
+  "path": "/admin/operations/summary?next_up_sort=oldest&next_up_only=all",
+  "n": 5,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders",
+  "path": "/admin/orders?customer_id=cus_01M91XRW0KSV6MVQC7DVEGA1KN&fields=id%2Cstatus%2Cdisplay_id%2Ccreated_at%2Cemail%2Cfulfillment_status%2Cpayment_status%2Ctotal%2Ccurrency_code%2C%2Acustomer%2C%2Aitems%2C%2Asales_channel%2C%2Apayment_collections%2C%2Bshipping_address.country_code&limit=10&offset=0&order=-created_at",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders",
+  "path": "/admin/orders?customer_id=cus_01M91XRW99XG8J0G6Q25B32KPW&fields=id%2Cstatus%2Cdisplay_id%2Ccreated_at%2Cemail%2Cfulfillment_status%2Cpayment_status%2Ctotal%2Ccurrency_code%2C%2Acustomer%2C%2Aitems%2C%2Asales_channel%2C%2Apayment_collections%2C%2Bshipping_address.country_code&limit=10&offset=0&order=-created_at",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders",
+  "path": "/admin/orders?fields=id%2Cstatus%2Ccreated_at%2Cemail%2Cdisplay_id%2Ccustom_display_id%2Cpayment_status%2Cfulfillment_status%2Ctotal%2Ccurrency_code%2C%2Acustomer%2C%2Asales_channel%2C%2Apayment_collections&limit=20&offset=0&order=-created_at",
+  "n": 11,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders",
+  "path": "/admin/orders?q=&limit=3&fields=id%2Cdisplay_id%2Cemail",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id",
+  "path": "/admin/orders/order_01M91XVDC2T9BXP8W0D2BPWE8R?fields=id%2Cstatus%2Ccreated_at%2Ccanceled_at%2Cemail%2Cdisplay_id%2Ccustom_display_id%2Ccurrency_code%2Cmetadata%2Ctotal%2Ccredit_line_total%2Citem_subtotal%2Citem_total%2Citem_tax_total%2Coriginal_item_tax_total%2Citem_discount_total%2Cshipping_subtotal%2Coriginal_total%2Coriginal_tax_total%2Csubtotal%2Cdiscount_total%2Cdiscount_subtotal%2Cshipping_total%2Cshipping_tax_total%2Coriginal_shipping_tax_total%2Cshipping_discount_total%2Ctax_total%2Crefundable_total%2Corder_change%2C%2Acustomer%2C%2Aitems%2C%2Aitems.variant%2C%2Aitems.variant.product%2C%2Aitems.variant.options%2C%2Bitems.variant.manage_inventory%2C%2Aitems.variant.inventory_items.inventory%2C%2Bitems.variant.inventory_items.required_quantity%2C%2Bsummary%2C%2Ashipping_address%2C%2Abilling_address%2C%2Asales_channel%2C%2Apromotions%2C%2Ashipping_methods%2C%2Acredit_lines%2C%2Afulfillments%2C%2Bfulfillments.shipping_option.service_zone.fulfillment_set.type%2C%2Afulfillments.items%2C%2Afulfillments.labels%2C%2Afulfillments.labels%2C%2Apayment_collections%2C%2Apayment_collections.payment_sessions%2C%2Apayment_collections.payments%2C%2Apayment_collections.payments.refunds%2C%2Apayment_collections.payments.refunds.refund_reason%2Cregion.automatic_taxes",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id",
+  "path": "/admin/orders/order_01M91XVFK3FQSQA14MGYA68XJC?fields=id%2Cstatus%2Ccreated_at%2Ccanceled_at%2Cemail%2Cdisplay_id%2Ccustom_display_id%2Ccurrency_code%2Cmetadata%2Ctotal%2Ccredit_line_total%2Citem_subtotal%2Citem_total%2Citem_tax_total%2Coriginal_item_tax_total%2Citem_discount_total%2Cshipping_subtotal%2Coriginal_total%2Coriginal_tax_total%2Csubtotal%2Cdiscount_total%2Cdiscount_subtotal%2Cshipping_total%2Cshipping_tax_total%2Coriginal_shipping_tax_total%2Cshipping_discount_total%2Ctax_total%2Crefundable_total%2Corder_change%2C%2Acustomer%2C%2Aitems%2C%2Aitems.variant%2C%2Aitems.variant.product%2C%2Aitems.variant.options%2C%2Bitems.variant.manage_inventory%2C%2Aitems.variant.inventory_items.inventory%2C%2Bitems.variant.inventory_items.required_quantity%2C%2Bsummary%2C%2Ashipping_address%2C%2Abilling_address%2C%2Asales_channel%2C%2Apromotions%2C%2Ashipping_methods%2C%2Acredit_lines%2C%2Afulfillments%2C%2Bfulfillments.shipping_option.service_zone.fulfillment_set.type%2C%2Afulfillments.items%2C%2Afulfillments.labels%2C%2Afulfillments.labels%2C%2Apayment_collections%2C%2Apayment_collections.payment_sessions%2C%2Apayment_collections.payments%2C%2Apayment_collections.payments.refunds%2C%2Apayment_collections.payments.refunds.refund_reason%2Cregion.automatic_taxes",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id",
+  "path": "/admin/orders/order_01M91XVFK3FQSQA14MGYA68XJC?version=1&fields=created_at%2Ctotal%2Ccurrency_code",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id",
+  "path": "/admin/orders/order_01M91XVHSE8DW8KV9VADGKAHQE?fields=id%2Cstatus%2Ccreated_at%2Ccanceled_at%2Cemail%2Cdisplay_id%2Ccustom_display_id%2Ccurrency_code%2Cmetadata%2Ctotal%2Ccredit_line_total%2Citem_subtotal%2Citem_total%2Citem_tax_total%2Coriginal_item_tax_total%2Citem_discount_total%2Cshipping_subtotal%2Coriginal_total%2Coriginal_tax_total%2Csubtotal%2Cdiscount_total%2Cdiscount_subtotal%2Cshipping_total%2Cshipping_tax_total%2Coriginal_shipping_tax_total%2Cshipping_discount_total%2Ctax_total%2Crefundable_total%2Corder_change%2C%2Acustomer%2C%2Aitems%2C%2Aitems.variant%2C%2Aitems.variant.product%2C%2Aitems.variant.options%2C%2Bitems.variant.manage_inventory%2C%2Aitems.variant.inventory_items.inventory%2C%2Bitems.variant.inventory_items.required_quantity%2C%2Bsummary%2C%2Ashipping_address%2C%2Abilling_address%2C%2Asales_channel%2C%2Apromotions%2C%2Ashipping_methods%2C%2Acredit_lines%2C%2Afulfillments%2C%2Bfulfillments.shipping_option.service_zone.fulfillment_set.type%2C%2Afulfillments.items%2C%2Afulfillments.labels%2C%2Afulfillments.labels%2C%2Apayment_collections%2C%2Apayment_collections.payment_sessions%2C%2Apayment_collections.payments%2C%2Apayment_collections.payments.refunds%2C%2Apayment_collections.payments.refunds.refund_reason%2Cregion.automatic_taxes",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id",
+  "path": "/admin/orders/order_01M91XVKSWF635JAJM30DQVCJ9?fields=id%2Cstatus%2Ccreated_at%2Ccanceled_at%2Cemail%2Cdisplay_id%2Ccustom_display_id%2Ccurrency_code%2Cmetadata%2Ctotal%2Ccredit_line_total%2Citem_subtotal%2Citem_total%2Citem_tax_total%2Coriginal_item_tax_total%2Citem_discount_total%2Cshipping_subtotal%2Coriginal_total%2Coriginal_tax_total%2Csubtotal%2Cdiscount_total%2Cdiscount_subtotal%2Cshipping_total%2Cshipping_tax_total%2Coriginal_shipping_tax_total%2Cshipping_discount_total%2Ctax_total%2Crefundable_total%2Corder_change%2C%2Acustomer%2C%2Aitems%2C%2Aitems.variant%2C%2Aitems.variant.product%2C%2Aitems.variant.options%2C%2Bitems.variant.manage_inventory%2C%2Aitems.variant.inventory_items.inventory%2C%2Bitems.variant.inventory_items.required_quantity%2C%2Bsummary%2C%2Ashipping_address%2C%2Abilling_address%2C%2Asales_channel%2C%2Apromotions%2C%2Ashipping_methods%2C%2Acredit_lines%2C%2Afulfillments%2C%2Bfulfillments.shipping_option.service_zone.fulfillment_set.type%2C%2Afulfillments.items%2C%2Afulfillments.labels%2C%2Afulfillments.labels%2C%2Apayment_collections%2C%2Apayment_collections.payment_sessions%2C%2Apayment_collections.payments%2C%2Apayment_collections.payments.refunds%2C%2Apayment_collections.payments.refunds.refund_reason%2Cregion.automatic_taxes",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id",
+  "path": "/admin/orders/order_01M91XVP01GY1ZVS434926XN77?fields=id%2Cstatus%2Ccreated_at%2Ccanceled_at%2Cemail%2Cdisplay_id%2Ccustom_display_id%2Ccurrency_code%2Cmetadata%2Ctotal%2Ccredit_line_total%2Citem_subtotal%2Citem_total%2Citem_tax_total%2Coriginal_item_tax_total%2Citem_discount_total%2Cshipping_subtotal%2Coriginal_total%2Coriginal_tax_total%2Csubtotal%2Cdiscount_total%2Cdiscount_subtotal%2Cshipping_total%2Cshipping_tax_total%2Coriginal_shipping_tax_total%2Cshipping_discount_total%2Ctax_total%2Crefundable_total%2Corder_change%2C%2Acustomer%2C%2Aitems%2C%2Aitems.variant%2C%2Aitems.variant.product%2C%2Aitems.variant.options%2C%2Bitems.variant.manage_inventory%2C%2Aitems.variant.inventory_items.inventory%2C%2Bitems.variant.inventory_items.required_quantity%2C%2Bsummary%2C%2Ashipping_address%2C%2Abilling_address%2C%2Asales_channel%2C%2Apromotions%2C%2Ashipping_methods%2C%2Acredit_lines%2C%2Afulfillments%2C%2Bfulfillments.shipping_option.service_zone.fulfillment_set.type%2C%2Afulfillments.items%2C%2Afulfillments.labels%2C%2Afulfillments.labels%2C%2Apayment_collections%2C%2Apayment_collections.payment_sessions%2C%2Apayment_collections.payments%2C%2Apayment_collections.payments.refunds%2C%2Apayment_collections.payments.refunds.refund_reason%2Cregion.automatic_taxes",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/delay",
+  "path": "/admin/orders/order_01M91XVDC2T9BXP8W0D2BPWE8R/delay",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/delay",
+  "path": "/admin/orders/order_01M91XVFK3FQSQA14MGYA68XJC/delay",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/delay",
+  "path": "/admin/orders/order_01M91XVHSE8DW8KV9VADGKAHQE/delay",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/delay",
+  "path": "/admin/orders/order_01M91XVKSWF635JAJM30DQVCJ9/delay",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/delay",
+  "path": "/admin/orders/order_01M91XVP01GY1ZVS434926XN77/delay",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/changes",
+  "path": "/admin/orders/order_01M91XVDC2T9BXP8W0D2BPWE8R/changes?change_type%5B0%5D=edit&change_type%5B1%5D=claim&change_type%5B2%5D=exchange&change_type%5B3%5D=return&change_type%5B4%5D=transfer&change_type%5B5%5D=update_order",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/changes",
+  "path": "/admin/orders/order_01M91XVFK3FQSQA14MGYA68XJC/changes?change_type%5B0%5D=edit&change_type%5B1%5D=claim&change_type%5B2%5D=exchange&change_type%5B3%5D=return&change_type%5B4%5D=transfer&change_type%5B5%5D=update_order",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/changes",
+  "path": "/admin/orders/order_01M91XVHSE8DW8KV9VADGKAHQE/changes?change_type%5B0%5D=edit&change_type%5B1%5D=claim&change_type%5B2%5D=exchange&change_type%5B3%5D=return&change_type%5B4%5D=transfer&change_type%5B5%5D=update_order",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/changes",
+  "path": "/admin/orders/order_01M91XVKSWF635JAJM30DQVCJ9/changes?change_type%5B0%5D=edit&change_type%5B1%5D=claim&change_type%5B2%5D=exchange&change_type%5B3%5D=return&change_type%5B4%5D=transfer&change_type%5B5%5D=update_order",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/changes",
+  "path": "/admin/orders/order_01M91XVP01GY1ZVS434926XN77/changes?change_type%5B0%5D=edit&change_type%5B1%5D=claim&change_type%5B2%5D=exchange&change_type%5B3%5D=return&change_type%5B4%5D=transfer&change_type%5B5%5D=update_order",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/preview",
+  "path": "/admin/orders/order_01M91XVDC2T9BXP8W0D2BPWE8R/preview",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/preview",
+  "path": "/admin/orders/order_01M91XVFK3FQSQA14MGYA68XJC/preview",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/preview",
+  "path": "/admin/orders/order_01M91XVHSE8DW8KV9VADGKAHQE/preview",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/preview",
+  "path": "/admin/orders/order_01M91XVKSWF635JAJM30DQVCJ9/preview",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/orders/:id/preview",
+  "path": "/admin/orders/order_01M91XVP01GY1ZVS434926XN77/preview",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/osirele-ucty",
+  "path": "/admin/osirele-ucty",
+  "n": 5,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/payments/payment-providers",
+  "path": "/admin/payments/payment-providers?limit=10&offset=0&is_enabled=true",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/plugins",
+  "path": "/admin/plugins",
+  "n": 7,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists",
+  "path": "/admin/price-lists?limit=20&offset=0",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists",
+  "path": "/admin/price-lists?q=&limit=3&fields=id%2Ctitle",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists/:id",
+  "path": "/admin/price-lists/plist_01M915PR00J3X9B8RQ1MDK4NNX",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists/:id",
+  "path": "/admin/price-lists/plist_01M915PR00J3X9B8RQ1MDK4NNX?fields=*prices",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists/:id/prices",
+  "path": "/admin/price-lists/plist_01M915PR00J3X9B8RQ1MDK4NNX/prices?limit=1",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists/:id/prices",
+  "path": "/admin/price-lists/plist_01M915PR1W5K9R8910W83C39K7/prices?limit=1",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists/:id/prices",
+  "path": "/admin/price-lists/plist_01M915PR3H59MGRVH3Z5KBKZ78/prices?limit=1",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists/:id/prices",
+  "path": "/admin/price-lists/plist_01M915PR4YYAV67AQH58G7GA3J/prices?limit=1",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists/:id/prices",
+  "path": "/admin/price-lists/plist_01M915PR69T7HA98AG48PXND0R/prices?limit=1",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-lists/:id/prices",
+  "path": "/admin/price-lists/plist_01M915PR7GP0VEXNKAC6F31C32/prices?limit=1",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-preferences",
+  "path": "/admin/price-preferences",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-preferences",
+  "path": "/admin/price-preferences?attribute=currency_code&value%5B0%5D=czk&value%5B1%5D=eur",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/price-preferences",
+  "path": "/admin/price-preferences?attribute=region_id&value=reg_01M915GYQ25NQDJBXX3HH80YKR",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-categories",
+  "path": "/admin/product-categories?fields=id%2Cname%2Cparent_category_id%2Crank%2C%2Acategory_children&parent_category_id=null&include_descendants_tree=true&limit=9999",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-categories",
+  "path": "/admin/product-categories?include_descendants_tree=true&parent_category_id=null&fields=id%2Cname%2Ccategory_children%2Chandle%2Cis_internal%2Cis_active&limit=20&offset=0",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-categories",
+  "path": "/admin/product-categories?limit=100&fields=id,name,is_active,metadata",
+  "n": 6,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-categories",
+  "path": "/admin/product-categories?limit=100&fields=id,name,metadata,is_active",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-categories",
+  "path": "/admin/product-categories?limit=3&fields=id%2Cname",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-categories/:id",
+  "path": "/admin/product-categories/pcat_01M915GZHZNTV06CQRNF244V8M",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-categories/:id",
+  "path": "/admin/product-categories/pcat_01M915GZHZNTV06CQRNF244V8M?include_ancestors_tree=true&fields=id%2Cname%2C%2Aparent_category",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-categories/:id",
+  "path": "/admin/product-categories/pcat_01M915GZHZNTV06CQRNF244V8M?include_descendants_tree=true&fields=id%2Cname%2Ccategory_children",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-tags",
+  "path": "/admin/product-tags",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-tags",
+  "path": "/admin/product-tags?limit=1000&offset=0",
+  "n": 12,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-tags",
+  "path": "/admin/product-tags?q=&limit=3&fields=id%2Cvalue",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-types",
+  "path": "/admin/product-types?limit=1000&offset=0",
+  "n": 12,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-types",
+  "path": "/admin/product-types?limit=20&offset=0",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-types",
+  "path": "/admin/product-types?q=&limit=3&fields=id%2Cvalue",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/product-variants",
+  "path": "/admin/product-variants?q=&limit=3&fields=id%2Ctitle%2Csku%2Cproduct_id",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products",
+  "path": "/admin/products?limit=10&offset=0&category_id%5B0%5D=pcat_01M915GZHZNTV06CQRNF244V8M&fields=id%2Ctitle%2Chandle%2Cstatus%2C%2Acollection%2C%2Asales_channels%2Cvariants.id%2Cthumbnail%2C-type%2C-options%2C-tags%2C-images%2C-variants",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products",
+  "path": "/admin/products?limit=10&offset=0&collection_id%5B0%5D=pcol_01M915H1G4CS5KV864BWSQZ55Z&fields=id%2Ctitle%2Chandle%2Cstatus%2C%2Acollection%2C%2Asales_channels%2Cvariants.id%2Cthumbnail%2C-type%2C-options%2C-tags%2C-images%2C-variants",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products",
+  "path": "/admin/products?limit=10&offset=0&fields=id%2Ctitle%2Chandle%2Cstatus%2C%2Acollection%2C%2Asales_channels%2Cvariants.id%2Cthumbnail%2C-type%2C-options%2C-tags%2C-images%2C-variants&price_list_id%5B0%5D=plist_01M915PR00J3X9B8RQ1MDK4NNX",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products",
+  "path": "/admin/products?limit=10&offset=0&sales_channel_id%5B0%5D=sc_01M915GYG8E929YP6W9GFGXW3N&fields=id%2Ctitle%2Chandle%2Cstatus%2C%2Acollection%2C%2Asales_channels%2Cvariants.id%2Cthumbnail%2C-type%2C-options%2C-tags%2C-images%2C-variants",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products",
+  "path": "/admin/products?limit=20&offset=0&is_giftcard=false&fields=id%2Ctitle%2Chandle%2Cstatus%2C%2Acollection%2C%2Asales_channels%2Cvariants.id%2Cthumbnail%2C-type%2C-options%2C-tags%2C-images%2C-variants",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products",
+  "path": "/admin/products?limit=3&fields=id,variants.id&order=-updated_at",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products",
+  "path": "/admin/products?q=&limit=3&fields=id%2Ctitle%2Cthumbnail%2C-type%2C-collection%2C-options%2C-tags%2C-images%2C-variants%2C-sales_channels",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQ58H68FN93MYKQQK1FH?fields=%2Acategories%2C%2Ashipping_profile%2C-variants",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQ58H68FN93MYKQQK1FH?fields=id,*shipping_profile",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQ58H68FN93MYKQQK1FH?fields=id,title,status,metadata",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQ58H68FN93MYKQQK1FH?fields=id,title,subtitle,description,handle,status,thumbnail,weight,length,height,width,material,collection_id,metadata,created_at,updated_at,*collection,*images,*categories,*sales_channels,*options,*variants,*variants.prices,variants.metadata,*options.values,*variants.options",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQCPAGFS9FMESN5DNVQ7?fields=%2Acategories%2C%2Ashipping_profile%2C-variants",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQCPAGFS9FMESN5DNVQ7?fields=id,*shipping_profile",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQCPAGFS9FMESN5DNVQ7?fields=id,title,status,metadata",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQCPAGFS9FMESN5DNVQ7?fields=id,title,subtitle,description,handle,status,thumbnail,weight,length,height,width,material,collection_id,metadata,created_at,updated_at,*collection,*images,*categories,*sales_channels,*options,*variants,*variants.prices,variants.metadata,*options.values,*variants.options",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQJQVSFK01WW876YKQKM?fields=%2Acategories%2C%2Ashipping_profile%2C-variants",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQJQVSFK01WW876YKQKM?fields=id,*shipping_profile",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQJQVSFK01WW876YKQKM?fields=id,title,status,metadata",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id",
+  "path": "/admin/products/prod_01M915PQJQVSFK01WW876YKQKM?fields=id,title,subtitle,description,handle,status,thumbnail,weight,length,height,width,material,collection_id,metadata,created_at,updated_at,*collection,*images,*categories,*sales_channels,*options,*variants,*variants.prices,variants.metadata,*options.values,*variants.options",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/variants",
+  "path": "/admin/products/prod_01M915PQ58H68FN93MYKQQK1FH/variants?order=variant_rank&limit=10&fields=title%2Csku%2Cthumbnail%2C%2Aoptions%2Ccreated_at%2C%2Ainventory_items.inventory.location_levels%2Cinventory_quantity%2Cmanage_inventory",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/variants",
+  "path": "/admin/products/prod_01M915PQCPAGFS9FMESN5DNVQ7/variants?order=variant_rank&limit=10&fields=title%2Csku%2Cthumbnail%2C%2Aoptions%2Ccreated_at%2C%2Ainventory_items.inventory.location_levels%2Cinventory_quantity%2Cmanage_inventory",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/variants",
+  "path": "/admin/products/prod_01M915PQJQVSFK01WW876YKQKM/variants?order=variant_rank&limit=10&fields=title%2Csku%2Cthumbnail%2C%2Aoptions%2Ccreated_at%2C%2Ainventory_items.inventory.location_levels%2Cinventory_quantity%2Cmanage_inventory",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/variants/:id",
+  "path": "/admin/products/prod_01M915PQ58H68FN93MYKQQK1FH/variants/variant_01M915PQ6NBWCYNC3EBYJR8VG8?fields=%2Ainventory_items%2C%2Ainventory_items.inventory%2C%2Ainventory_items.inventory.location_levels%2C%2Aoptions%2C%2Aoptions.option%2C%2Aprices%2C%2Aprices.price_rules%2C%2Bimages.id%2C%2Bimages.url%2C%2Bimages.variants.id",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/variants/:id",
+  "path": "/admin/products/prod_01M915PQCPAGFS9FMESN5DNVQ7/variants/variant_01M915PQE00DGS2J3RHJSDD2RG?fields=%2Ainventory_items%2C%2Ainventory_items.inventory%2C%2Ainventory_items.inventory.location_levels%2C%2Aoptions%2C%2Aoptions.option%2C%2Aprices%2C%2Aprices.price_rules%2C%2Bimages.id%2C%2Bimages.url%2C%2Bimages.variants.id",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/variants/:id",
+  "path": "/admin/products/prod_01M915PQJQVSFK01WW876YKQKM/variants/variant_01M915PQKT2VAHE2STNE5KJ8FJ?fields=%2Ainventory_items%2C%2Ainventory_items.inventory%2C%2Ainventory_items.inventory.location_levels%2C%2Aoptions%2C%2Aoptions.option%2C%2Aprices%2C%2Aprices.price_rules%2C%2Bimages.id%2C%2Bimages.url%2C%2Bimages.variants.id",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/wishlist",
+  "path": "/admin/products/prod_01M915PQ58H68FN93MYKQQK1FH/wishlist",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/wishlist",
+  "path": "/admin/products/prod_01M915PQCPAGFS9FMESN5DNVQ7/wishlist",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/products/:id/wishlist",
+  "path": "/admin/products/prod_01M915PQJQVSFK01WW876YKQKM/wishlist",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/promotions",
+  "path": "/admin/promotions?limit=10&offset=0&campaign_id=procamp_01M91XTFPAECWGCK9PZ0VT6K1M",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/promotions",
+  "path": "/admin/promotions?limit=20&offset=0",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/promotions",
+  "path": "/admin/promotions?q=&limit=3&fields=id%2Ccode%2Cstatus",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/promotions/:id",
+  "path": "/admin/promotions/promo_01M91XTFP82EKB6Z4YCX62VG83",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/promotions/:id",
+  "path": "/admin/promotions/promo_01M91XTFP82EKB6Z4YCX62VG83?fields=*application_method,*rules",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/promotions/:id/buy-rules",
+  "path": "/admin/promotions/promo_01M91XTFP82EKB6Z4YCX62VG83/buy-rules",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/promotions/:id/rules",
+  "path": "/admin/promotions/promo_01M91XTFP82EKB6Z4YCX62VG83/rules",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/promotions/:id/target-rules",
+  "path": "/admin/promotions/promo_01M91XTFP82EKB6Z4YCX62VG83/target-rules",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/refund-reasons",
+  "path": "/admin/refund-reasons",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/refund-reasons",
+  "path": "/admin/refund-reasons?limit=20&offset=0",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/regions",
+  "path": "/admin/regions?fields=id%2Cname%2Ccurrency_code&limit=999",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/regions",
+  "path": "/admin/regions?limit=1000&fields=id%2Cname",
+  "n": 16,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/regions",
+  "path": "/admin/regions?limit=20&offset=0&fields=%2Apayment_providers",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/regions",
+  "path": "/admin/regions?q=&limit=3&fields=id%2Cname",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/regions/:id",
+  "path": "/admin/regions/reg_01M915GYQ25NQDJBXX3HH80YKR?fields=%2Apayment_providers%2C%2Acountries%2C%2Bautomatic_taxes",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations",
+  "path": "/admin/reservations?limit=20&inventory_item_id%5B0%5D=iitem_01M915GZVA10806HC5MFK2AA8A",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations",
+  "path": "/admin/reservations?limit=20&inventory_item_id%5B0%5D=iitem_01M915NGFTGHHXWGN2PJR24NMB",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations",
+  "path": "/admin/reservations?limit=20&order=-created_at",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations",
+  "path": "/admin/reservations?line_item_id%5B0%5D=ordli_01M91XVDC2AN9WPZS3DS0FGXV4&line_item_id%5B1%5D=ordli_01M91XVDC2J7H4QZMK9KHKD9EW&line_item_id%5B2%5D=ordli_01M91XVDC2BNJQK9H12GGVPG9Q&line_item_id%5B3%5D=ordli_01M91XVDC2GN6NA257DDMHC08G&line_item_id%5B4%5D=ordli_01M91XVDC2CHF70M30M9XYNN1D&limit=5",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations",
+  "path": "/admin/reservations?line_item_id%5B0%5D=ordli_01M91XVFK3AH8GP6532JJCWCFG&line_item_id%5B1%5D=ordli_01M91XVFK3SEQZHZQWH0P7AADK&limit=2",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations",
+  "path": "/admin/reservations?line_item_id%5B0%5D=ordli_01M91XVHSEFFSTW9KZYRZK72JM&line_item_id%5B1%5D=ordli_01M91XVHSE7N38CJW2K3WHTHF3&limit=2",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations",
+  "path": "/admin/reservations?line_item_id%5B0%5D=ordli_01M91XVKSX3TP5VWCG4HPPMVV1&line_item_id%5B1%5D=ordli_01M91XVKSWM98QFQQ3T7D6QES9&limit=2",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations",
+  "path": "/admin/reservations?line_item_id%5B0%5D=ordli_01M91XVP017ZRAJC8KAD7DX7HG&line_item_id%5B1%5D=ordli_01M91XVP02PFTY8AZV5XK7FZQQ&line_item_id%5B2%5D=ordli_01M91XVP0237T4QX617PPJQMC5&line_item_id%5B3%5D=ordli_01M91XVP02FYKYFW78ZYETVKRT&line_item_id%5B4%5D=ordli_01M91XVP02WAZHZPJCXT9WCHEM&limit=5",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reservations/:id",
+  "path": "/admin/reservations/resitem_01M91XVDDQM05D492P1SAWMEHB",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-reasons",
+  "path": "/admin/return-reasons",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-reasons",
+  "path": "/admin/return-reasons?limit=20&offset=0",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-reasons",
+  "path": "/admin/return-reasons?q=&limit=3&fields=id%2Clabel%2Cvalue",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-requests",
+  "path": "/admin/return-requests?order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R&status=all&limit=20",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-requests",
+  "path": "/admin/return-requests?order_id=order_01M91XVFK3FQSQA14MGYA68XJC&status=all&limit=20",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-requests",
+  "path": "/admin/return-requests?order_id=order_01M91XVHSE8DW8KV9VADGKAHQE&status=all&limit=20",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-requests",
+  "path": "/admin/return-requests?order_id=order_01M91XVKSWF635JAJM30DQVCJ9&status=all&limit=20",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-requests",
+  "path": "/admin/return-requests?order_id=order_01M91XVP01GY1ZVS434926XN77&status=all&limit=20",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-requests",
+  "path": "/admin/return-requests?status=open&limit=10",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-requests",
+  "path": "/admin/return-requests?status=pending&limit=25&offset=0",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/return-requests/counts",
+  "path": "/admin/return-requests/counts",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R&fields=%2Aitems%2C%2Aitems.reason",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R&fields=%2Breceived_at%2C%2Aitems",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVFK3FQSQA14MGYA68XJC&fields=%2Aitems%2C%2Aitems.reason",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVFK3FQSQA14MGYA68XJC&fields=%2Breceived_at%2C%2Aitems",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVHSE8DW8KV9VADGKAHQE&fields=%2Aitems%2C%2Aitems.reason",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVHSE8DW8KV9VADGKAHQE&fields=%2Breceived_at%2C%2Aitems",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVKSWF635JAJM30DQVCJ9&fields=%2Aitems%2C%2Aitems.reason",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVKSWF635JAJM30DQVCJ9&fields=%2Breceived_at%2C%2Aitems",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVP01GY1ZVS434926XN77&fields=%2Aitems%2C%2Aitems.reason",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?order_id=order_01M91XVP01GY1ZVS434926XN77&fields=%2Breceived_at%2C%2Aitems",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?status=requested&order_id=order_01M91XVDC2T9BXP8W0D2BPWE8R&fields=%2Breceived_at",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?status=requested&order_id=order_01M91XVFK3FQSQA14MGYA68XJC&fields=%2Breceived_at",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?status=requested&order_id=order_01M91XVHSE8DW8KV9VADGKAHQE&fields=%2Breceived_at",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?status=requested&order_id=order_01M91XVKSWF635JAJM30DQVCJ9&fields=%2Breceived_at",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/returns",
+  "path": "/admin/returns?status=requested&order_id=order_01M91XVP01GY1ZVS434926XN77&fields=%2Breceived_at",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reviews",
+  "path": "/admin/reviews?customer_id=cus_01M91XRW0KSV6MVQC7DVEGA1KN&limit=1",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reviews",
+  "path": "/admin/reviews?customer_id=cus_01M91XRW99XG8J0G6Q25B32KPW&limit=1",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reviews",
+  "path": "/admin/reviews?limit=1000",
+  "n": 3,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reviews",
+  "path": "/admin/reviews?status=%C4%8Dek%C3%A1%20na%20schv%C3%A1len%C3%AD&limit=1",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/reviews",
+  "path": "/admin/reviews?status=%C4%8Dek%C3%A1%20na%20schv%C3%A1len%C3%AD&limit=50&order=-created_at&fields=%2Bverified_purchase",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/sales-channels",
+  "path": "/admin/sales-channels",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/sales-channels",
+  "path": "/admin/sales-channels?limit=1&fields=id",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/sales-channels",
+  "path": "/admin/sales-channels?limit=10&offset=0&publishable_key_id=apk_01M915GYK6HHYY24P94FEAB8JE",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/sales-channels",
+  "path": "/admin/sales-channels?limit=1000&fields=id%2Cname",
+  "n": 26,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/sales-channels",
+  "path": "/admin/sales-channels?limit=20&offset=0",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/sales-channels",
+  "path": "/admin/sales-channels?limit=50&fields=id,name,is_disabled",
+  "n": 6,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/sales-channels",
+  "path": "/admin/sales-channels?q=&limit=3&fields=id%2Cname",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/sales-channels/:id",
+  "path": "/admin/sales-channels/sc_01M915GYG8E929YP6W9GFGXW3N",
+  "n": 6,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/shipping-labels",
+  "path": "/admin/shipping-labels",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/shipping-options",
+  "path": "/admin/shipping-options?fields=id,name,price_type,data,*prices,*prices.price_rules&limit=50",
+  "n": 4,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/shipping-options",
+  "path": "/admin/shipping-options?limit=1000&fields=id,name,shipping_profile_id",
+  "n": 6,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/shipping-profiles",
+  "path": "/admin/shipping-profiles?limit=100",
+  "n": 6,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/shipping-profiles",
+  "path": "/admin/shipping-profiles?limit=20&offset=0",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/shipping-profiles",
+  "path": "/admin/shipping-profiles?q=&limit=3&fields=id%2Cname",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/shipping-rates",
+  "path": "/admin/shipping-rates",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stock-locations",
+  "path": "/admin/stock-locations",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stock-locations",
+  "path": "/admin/stock-locations?fields=name%2C%2Asales_channels%2C%2Aaddress%2C%2Afulfillment_sets%2C%2Afulfillment_sets.service_zones%2C%2Afulfillment_sets.service_zones.shipping_options%2C%2Afulfillment_sets.service_zones.shipping_options.shipping_profile&limit=20&offset=0",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stock-locations",
+  "path": "/admin/stock-locations?id%5B0%5D=sloc_01M915GYVSKKV33F5ZWFVDE1N6&id%5B1%5D=sloc_01M915GYVSKKV33F5ZWFVDE1N6",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stock-locations",
+  "path": "/admin/stock-locations?limit=1000",
+  "n": 7,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stock-locations",
+  "path": "/admin/stock-locations?limit=9999&fields=id%2Cname",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stock-locations",
+  "path": "/admin/stock-locations?q=&limit=3&fields=id%2Cname",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stock-locations/:id",
+  "path": "/admin/stock-locations/sloc_01M915GYVSKKV33F5ZWFVDE1N6",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stock-locations/:id",
+  "path": "/admin/stock-locations/sloc_01M915GYVSKKV33F5ZWFVDE1N6?fields=name%2Cmetadata%2C%2Asales_channels%2C%2Aaddress%2Cfulfillment_sets.type%2Cfulfillment_sets.name%2C%2Afulfillment_sets.service_zones.geo_zones%2C%2Afulfillment_sets.service_zones%2C%2Afulfillment_sets.service_zones.shipping_options%2C%2Afulfillment_sets.service_zones.shipping_options.rules%2C%2Afulfillment_sets.service_zones.shipping_options.shipping_profile%2C%2Afulfillment_providers",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/stores",
+  "path": "/admin/stores",
+  "n": 165,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/tax-providers",
+  "path": "/admin/tax-providers?limit=10&offset=0",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/tax-rates",
+  "path": "/admin/tax-rates?limit=10&offset=0&tax_region_id=txreg_01M915GYTHW1BQCZNER0PANF9M&is_default=false",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/tax-regions",
+  "path": "/admin/tax-regions?limit=10&offset=0&parent_id=txreg_01M915GYTHW1BQCZNER0PANF9M",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/tax-regions",
+  "path": "/admin/tax-regions?limit=20&offset=0&order=country_code&parent_id=null",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/tax-regions",
+  "path": "/admin/tax-regions?q=&limit=3&fields=id%2Ccountry_code%2Cprovince_code",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/tax-regions/:id",
+  "path": "/admin/tax-regions/txreg_01M915GYTHW1BQCZNER0PANF9M",
+  "n": 1,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/texty",
+  "path": "/admin/texty",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/translations/settings",
+  "path": "/admin/translations/settings?is_active=true",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/users",
+  "path": "/admin/users?offset=0&limit=20",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/users",
+  "path": "/admin/users?q=&limit=3&fields=id%2Cemail%2Cfirst_name%2Clast_name",
+  "n": 183,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/users/:id",
+  "path": "/admin/users/user_01M915HZ1QCYFE33FKYJY9PEKX",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/users/me",
+  "path": "/admin/users/me",
+  "n": 185,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/cms-config",
+  "path": "/admin/workbench/cms-config",
+  "n": 16,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/customers",
+  "path": "/admin/workbench/customers?skupina=registrovani",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/customers/:id",
+  "path": "/admin/workbench/customers/cus_01M91XRW0KSV6MVQC7DVEGA1KN",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/customers/:id",
+  "path": "/admin/workbench/customers/cus_01M91XRW99XG8J0G6Q25B32KPW",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/customers/:id/emails",
+  "path": "/admin/workbench/customers/cus_01M91XRW0KSV6MVQC7DVEGA1KN/emails",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/customers/:id/emails",
+  "path": "/admin/workbench/customers/cus_01M91XRW99XG8J0G6Q25B32KPW/emails",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/customers/statistics",
+  "path": "/admin/workbench/customers/statistics",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/discounts",
+  "path": "/admin/workbench/discounts",
+  "n": 4,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/inventory",
+  "path": "/admin/workbench/inventory",
+  "n": 8,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/inventory/statistics",
+  "path": "/admin/workbench/inventory/statistics",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/materials",
+  "path": "/admin/workbench/materials",
+  "n": 6,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/orders",
+  "path": "/admin/workbench/orders?kind=commission&limit=50",
+  "n": 6,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/orders",
+  "path": "/admin/workbench/orders?limit=1",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/orders",
+  "path": "/admin/workbench/orders?limit=50",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/orders/statistics",
+  "path": "/admin/workbench/orders/statistics",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/product-sales",
+  "path": "/admin/workbench/product-sales",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products",
+  "path": "/admin/workbench/products?limit=5000",
+  "n": 1,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products",
+  "path": "/admin/workbench/products?limit=5000&kind=bezne",
+  "n": 10,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id",
+  "path": "/admin/workbench/products/prod_01M915PQ58H68FN93MYKQQK1FH",
+  "n": 5,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id",
+  "path": "/admin/workbench/products/prod_01M915PQCPAGFS9FMESN5DNVQ7",
+  "n": 5,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id",
+  "path": "/admin/workbench/products/prod_01M915PQJQVSFK01WW876YKQKM",
+  "n": 5,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id/sale",
+  "path": "/admin/workbench/products/prod_01M915PQ58H68FN93MYKQQK1FH/sale",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id/sale",
+  "path": "/admin/workbench/products/prod_01M915PQCPAGFS9FMESN5DNVQ7/sale",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id/sale",
+  "path": "/admin/workbench/products/prod_01M915PQJQVSFK01WW876YKQKM/sale",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id/vyprodej",
+  "path": "/admin/workbench/products/prod_01M915PQ58H68FN93MYKQQK1FH/vyprodej",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id/vyprodej",
+  "path": "/admin/workbench/products/prod_01M915PQCPAGFS9FMESN5DNVQ7/vyprodej",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/:id/vyprodej",
+  "path": "/admin/workbench/products/prod_01M915PQJQVSFK01WW876YKQKM/vyprodej",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/products/statistics",
+  "path": "/admin/workbench/products/statistics",
+  "n": 2,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/storefront-check",
+  "path": "/admin/workbench/storefront-check",
+  "n": 5,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/test-mode",
+  "path": "/admin/workbench/test-mode",
+  "n": 20,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workbench/vyprodeje",
+  "path": "/admin/workbench/vyprodeje",
+  "n": 16,
+  "custom": true
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workflows-executions",
+  "path": "/admin/workflows-executions?limit=20&offset=0&order=-created_at",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/admin/workflows-executions/:id",
+  "path": "/admin/workflows-executions/wf_exec_01M91XVNXQQ5ZT3WYB1E7T6AEP",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "GET",
+  "route": "/auth/mfa/factors",
+  "path": "/auth/mfa/factors",
+  "n": 2,
+  "custom": false
+ },
+ {
+  "method": "POST",
+  "route": "/auth/session",
+  "path": "/auth/session",
+  "n": 3,
+  "custom": false
+ },
+ {
+  "method": "POST",
+  "route": "/auth/user/emailpass",
+  "path": "/auth/user/emailpass",
+  "n": 3,
+  "custom": false
+ }
+]

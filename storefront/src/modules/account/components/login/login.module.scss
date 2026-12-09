@@ -1,0 +1,67 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  display: flex;
+  width: 100%;
+  max-width: 31rem;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.title {
+  margin: 0 0 .65rem;
+}
+
+.desc {
+  max-width: 23rem;
+  margin-bottom: clamp(1.5rem, 3vh, 2.25rem);
+  text-align: left;
+}
+
+.form {
+  width: 100%;
+}
+
+.fields {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  row-gap: clamp(.7rem, 1.8vh, 1.1rem);
+}
+
+.fields :global(input) {
+  height: clamp(2.6rem, 6.5vh, 3.4rem) !important;
+  padding: clamp(1.05rem, 2.6vh, 1.35rem) 2.8rem clamp(.2rem, .6vh, .35rem) .875rem !important;
+  border: 1px solid var(--wf-line) !important;
+}
+
+.fields :global(label) {
+  transform: none !important;
+  left: .875rem !important;
+  top: .5rem !important;
+  margin-left: 0 !important;
+}
+
+.submit {
+  width: 100%;
+  margin-top: clamp(.9rem, 2.6vh, 1.5rem);
+  --premium-button-surface: transparent;
+}
+
+.submit > button {
+  width: 100%;
+  min-width: 0;
+}
+
+.note {
+  margin-top: clamp(.7rem, 2vh, 1.15rem);
+  text-align: left;
+}
+
+.forgotWrap {
+  margin-top: clamp(.45rem, 1.2vh, .75rem);
+  text-align: left;
+}
+.underline {
+  position: relative;
+}

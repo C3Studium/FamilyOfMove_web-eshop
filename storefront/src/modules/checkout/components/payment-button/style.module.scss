@@ -1,0 +1,64 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  display: block;
+  .button {
+    min-width: 12rem;
+  }
+  .errorWrap {
+    margin-top: 0.5rem;
+  }
+  .note {
+    max-width: 62ch;
+    margin: clamp(.5rem, .93vh, .8rem) 0 0;
+  }
+  .comgate {
+    min-height: 1px;
+  }
+}
+
+.ClickButton{
+  width: auto;
+  height: auto;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .button{
+    position: relative;
+    display: grid;
+    width: auto;
+    min-width: clamp(12rem, 16vw, 15.5rem);
+    max-width: 100%;
+    height: clamp(2.75rem, 6vh, 3.125rem);
+    padding: 0 clamp(1.25rem, 1.8vw, 1.75rem);
+
+    place-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+    @include vb((
+        s: (width: 100%),
+    ));
+
+  }
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--wf-surface);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}

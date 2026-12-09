@@ -1,0 +1,863 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fomp;
+
+// Okno aktivity (ActivityDialog.tsx). Telefon: celá obrazovka, vyjede zdola.
+// Od h(sm): okno uprostřed, fotka vlevo, popis vpravo, pod tím rozvrh.
+// Pohyb: jediný nástup — okno se odkryje shora dolů (0,9 s, `--fom-out`),
+// fotka se k tomu pomalu usadí ze zvětšení. Nic dalšího se nehýbe.
+
+$out: cubic-bezier(0.16, 1, 0.3, 1);
+$torn-r: polygon(0 0, 100% 0, 97% 12%, 100% 26%, 98% 41%, 100% 58%, 97% 73%, 100% 88%, 98% 100%, 0 100%);
+
+@mixin desk {
+  @include h(sm) {
+    @content;
+  }
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  pointer-events: auto;
+  transform: translateY(100%);
+  transition: transform 0.7s $out;
+
+  &[data-on] {
+    transform: none;
+  }
+
+  @include desk {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: min(1120px, calc(100% - 48px));
+    max-height: calc(100% - 48px);
+    border: 1.5px solid var(--fom-ink);
+    box-shadow: 8px 8px 0 rgb(var(--fom-ink-rgb) / 0.9);
+    clip-path: inset(0 0 100% 0);
+    transform: translate(-50%, calc(-50% + 28px));
+    transition:
+      clip-path 0.9s $out,
+      transform 0.9s $out;
+
+    &[data-on] {
+      clip-path: inset(0 -20px -20px 0);
+      transform: translate(-50%, -50%);
+    }
+
+    // Tmavý vzhled: stín by se obrátil na světlý pruh — žlutý nádech místo něj.
+    :global(html[data-theme="dark"]) & {
+      box-shadow: 8px 8px 0 rgb(var(--fom-acid-rgb) / 0.22);
+    }
+  }
+
+  @include h(phs) {
+    inset: 0;
+    width: auto;
+    max-height: none;
+    border: 0;
+    box-shadow: none;
+    clip-path: none;
+    transform: translateY(100%);
+
+    &[data-on] {
+      clip-path: none;
+      transform: none;
+    }
+  }
+
+  @include reduced-motion {
+    transition: opacity 0.2s linear;
+    opacity: 0;
+
+    &,
+    &[data-on] {
+      clip-path: none;
+    }
+
+    &[data-on] {
+      opacity: 1;
+    }
+  }
+}
+
+.scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-bottom: env(safe-area-inset-bottom);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--fom-ink-rgb) / 0.35) transparent;
+}
+
+/* ── lišta: zpět + zavřít, plave nad obsahem ───────────────── */
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  height: 0;
+  padding: 0 12px;
+  pointer-events: none;
+
+  button {
+    margin-top: calc(12px + env(safe-area-inset-top));
+    pointer-events: auto;
+    border: 1.5px solid var(--fom-ink);
+    background: var(--fom-paper);
+    color: var(--fom-ink);
+    cursor: pointer;
+    transition:
+      background 0.25s,
+      color 0.25s;
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        background: var(--fom-ink);
+        color: var(--fom-paper);
+      }
+    }
+  }
+
+  @include desk {
+    padding: 0 14px;
+
+    button {
+      margin-top: 14px;
+    }
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+
+  @include fomp.label(0.2em);
+}
+
+.x {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+}
+
+/* ── horní půlka: fotka · popis ─────────────────────────────── */
+
+.top {
+  display: grid;
+
+  @include desk {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    min-height: 480px;
+  }
+
+  @include h(phs) {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    min-height: 0;
+  }
+}
+
+.pic {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #111;
+
+  img {
+    object-fit: cover;
+    transform: scale(1.08);
+    transition: transform 1.4s $out;
+
+    .sheet[data-on] & {
+      transform: none;
+    }
+  }
+
+  // Ztmavení dole, aby číslo četlo na každé fotce.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent);
+    pointer-events: none;
+  }
+
+  @include desk {
+    aspect-ratio: auto;
+    clip-path: $torn-r;
+  }
+
+  @include h(phs) {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  @include reduced-motion {
+    img {
+      transform: none;
+    }
+  }
+}
+
+.no {
+  position: absolute;
+  left: 18px;
+  bottom: 10px;
+  z-index: 1;
+  color: var(--fom-light);
+  font-family: var(--fom-font-display);
+  font-size: clamp(64px, 12vw, 120px);
+  line-height: 0.85;
+  opacity: 0.9;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 18px 26px;
+
+  @include desk {
+    padding: 70px 40px 34px 36px;
+  }
+
+  @include h(phs) {
+    padding: 64px 22px 22px;
+  }
+}
+
+.kicker {
+  margin: 0 0 6px;
+  font-family: var(--fom-font-brush);
+  font-size: 20px;
+  line-height: 1;
+  transform: rotate(-3deg);
+  transform-origin: left;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--fom-font-display);
+  font-size: clamp(56px, 15vw, 104px);
+  font-weight: 400;
+  line-height: 0.88;
+  text-transform: uppercase;
+
+  @include desk {
+    font-size: clamp(64px, 6.4vw, 104px);
+  }
+}
+
+.lead {
+  margin: 14px 0 0;
+  font: 600 18px/1.35 var(--fom-font-body);
+}
+
+.desc {
+  margin: 10px 0 0;
+  max-width: 52ch;
+  color: rgb(var(--fom-ink-rgb) / 0.78);
+  font: 400 15px/1.55 var(--fom-font-body);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 20px 0 0;
+  border-top: 1.5px solid var(--fom-ink);
+
+  div {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px dashed rgb(var(--fom-ink-rgb) / 0.25);
+  }
+
+  dt {
+    color: var(--fom-mute);
+
+    @include fomp.label(0.22em);
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font: 700 15px/1.3 var(--fom-font-body);
+  }
+}
+
+// Velké „Přihlásit se": žlutá deska s tvrdým stínem, přes celou šířku sloupce.
+.cta {
+  @include fomp.fixed-palette;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  min-height: 68px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--fom-black);
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  box-shadow: 6px 6px 0 var(--fom-black);
+  font-family: var(--fom-font-display);
+  font-size: clamp(26px, 7vw, 34px);
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    transform 0.25s $out,
+    box-shadow 0.25s $out;
+
+  span:last-child {
+    transition: transform 0.5s $out;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 4px;
+  }
+
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 var(--fom-black);
+  }
+
+  @include fine-pointer {
+    &:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--fom-black);
+    }
+
+    &:hover span:last-child {
+      transform: translateX(6px);
+    }
+  }
+
+  :global(html[data-theme="dark"]) & {
+    box-shadow: 6px 6px 0 rgb(var(--fom-acid-rgb) / 0.35);
+  }
+}
+
+.perk {
+  margin: 14px 0 0;
+  font-family: var(--fom-font-brush);
+  font-size: 18px;
+  line-height: 1.1;
+  transform: rotate(-2deg);
+  transform-origin: left;
+}
+
+/* ── rozvrh ─────────────────────────────────────────────────── */
+
+.sched {
+  padding: 22px 18px 28px;
+  border-top: 2px solid var(--fom-ink);
+
+  @include desk {
+    padding: 26px 36px 34px;
+  }
+}
+
+.schedHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  h3 {
+    margin: 0;
+    font-family: var(--fom-font-display);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+}
+
+.tabs {
+  display: inline-flex;
+  border: 1.5px solid var(--fom-ink);
+}
+
+.tab {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+
+  @include fomp.label(0.18em);
+
+  & + & {
+    border-left: 1.5px solid var(--fom-ink);
+  }
+
+  &[aria-selected="true"] {
+    background: var(--fom-ink);
+    color: var(--fom-paper);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+}
+
+// Seznam: jeden řádek = skupina / turnus. Telefon: karta o dvou řádcích.
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--fom-ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name go"
+    "when go"
+    "place price"
+    "free free";
+  gap: 2px 14px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px dashed rgb(var(--fom-ink-rgb) / 0.25);
+  font: 500 14px/1.35 var(--fom-font-body);
+
+  @include desk {
+    grid-template-columns: minmax(150px, 1.1fr) minmax(130px, 1fr) minmax(150px, 1.2fr) 110px 130px auto;
+    grid-template-areas: "name when place price free go";
+    gap: 14px;
+  }
+}
+
+.rowName {
+  grid-area: name;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  small {
+    color: var(--fom-mute);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+}
+
+.rowWhen {
+  grid-area: when;
+  font-weight: 700;
+}
+
+.rowPlace {
+  grid-area: place;
+  color: rgb(var(--fom-ink-rgb) / 0.78);
+}
+
+.rowPrice {
+  grid-area: price;
+  font-family: var(--fom-font-display);
+  font-size: 18px;
+  line-height: 1;
+  text-align: right;
+
+  @include desk {
+    text-align: left;
+  }
+}
+
+.rowFree {
+  grid-area: free;
+  color: var(--fom-mute);
+  font-size: 12.5px;
+  font-weight: 700;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #3a9a4f;
+  }
+
+  &[data-full]::before {
+    background: var(--fom-red);
+  }
+}
+
+.rowGo {
+  grid-area: go;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--fom-ink);
+  color: var(--fom-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s;
+
+  @include fomp.label(0.16em);
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      background: var(--fom-ink);
+      color: var(--fom-paper);
+    }
+  }
+}
+
+// Kalendář kroužků: týden Po–Ne. Telefon: dny pod sebou.
+.week {
+  display: grid;
+  border-top: 1.5px solid var(--fom-ink);
+
+  @include desk {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    border-left: 1px dashed rgb(var(--fom-ink-rgb) / 0.25);
+  }
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgb(var(--fom-ink-rgb) / 0.25);
+
+  &[data-empty] {
+    color: var(--fom-mute);
+  }
+
+  @include desk {
+    grid-template-columns: none;
+    grid-template-rows: auto 1fr;
+    align-content: start;
+    min-height: 200px;
+    padding: 10px 8px;
+    border-right: 1px dashed rgb(var(--fom-ink-rgb) / 0.25);
+  }
+}
+
+.dayName {
+  font-family: var(--fom-font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.daySlots {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.slot {
+  @include fomp.fixed-palette;
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  text-decoration: none;
+  transition: transform 0.25s $out;
+
+  time {
+    font: 700 12px/1.2 var(--fom-font-body);
+  }
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  small {
+    font: 500 11.5px/1.3 var(--fom-font-body);
+  }
+
+  &[data-full] {
+    background: var(--fom-card);
+    color: var(--fom-mute);
+    outline: 1px dashed rgb(var(--fom-ink-rgb) / 0.35);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      transform: translate(-2px, -2px);
+    }
+  }
+}
+
+// Kalendář táborů: dva měsíce vedle sebe, turnusy jako pruhy přes dny.
+.months {
+  display: grid;
+  gap: 22px;
+
+  @include desk {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+.monthName {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--fom-font-display);
+  font-size: 22px;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 4px;
+  border-top: 1.5px solid var(--fom-ink);
+  padding-top: 6px;
+}
+
+.wd {
+  padding-bottom: 4px;
+  color: var(--fom-mute);
+  text-align: center;
+
+  @include fomp.label(0.12em);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 40px;
+  font: 600 13px/1 var(--fom-font-body);
+
+  &[data-term] {
+    @include fomp.fixed-palette;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+  }
+
+  &[data-term][data-full] {
+    background: rgb(var(--fom-ink-rgb) / 0.14);
+    color: var(--fom-mute);
+  }
+
+  &[data-start] {
+    margin-left: 3px;
+  }
+
+  &[data-end] {
+    margin-right: 3px;
+  }
+}
+
+.cellTag {
+  position: absolute;
+  top: -7px;
+  left: -3px;
+  z-index: 1;
+  padding: 2px 5px;
+  background: var(--fom-black);
+  color: #fff;
+  font: 700 10px/1.2 var(--fom-font-body);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transform: rotate(-4deg);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+}
+
+.legend {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px dashed rgb(var(--fom-ink-rgb) / 0.25);
+  list-style: none;
+  font: 500 13px/1.35 var(--fom-font-body);
+
+  b {
+    @include fomp.fixed-palette;
+    display: inline-block;
+    min-width: 26px;
+    margin-right: 6px;
+    padding: 1px 4px;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+    font-size: 11px;
+    text-align: center;
+  }
+
+  li[data-full] {
+    color: var(--fom-mute);
+
+    b {
+      background: rgb(var(--fom-ink-rgb) / 0.14);
+      color: var(--fom-mute);
+    }
+  }
+
+  @include desk {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+.rowFree:empty {
+  display: none;
+}
+
+.rowFree[data-open]::before {
+  background: var(--fom-acid);
+  box-shadow: inset 0 0 0 1.5px rgb(var(--fom-ink-rgb) / 0.5);
+}
+
+/* ── ostatní aktivity: tichý řádek na konci ─────────────────── */
+
+.others {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+  padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
+  border-top: 1px dashed rgb(var(--fom-ink-rgb) / 0.25);
+
+  @include desk {
+    padding: 20px 36px 26px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--fom-ink);
+    font-family: var(--fom-font-display);
+    font-size: 20px;
+    line-height: 1.2;
+    text-decoration: none;
+    text-transform: uppercase;
+    background: linear-gradient(var(--fom-acid), var(--fom-acid)) 0 88% / 0 38% no-repeat;
+    transition: background-size 0.5s $out;
+
+    i {
+      color: var(--fom-mute);
+      font: 700 10px/1 var(--fom-font-body);
+      font-style: normal;
+      letter-spacing: 0.12em;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 3px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        background-size: 100% 38%;
+        transition-duration: 0.25s;
+      }
+    }
+  }
+}
+
+.othersLabel {
+  color: var(--fom-mute);
+
+  @include fomp.label(0.2em);
+}
+
+/* ── samostatná vrstva (odkazy `data-activity` mimo rychlý vstup) ── */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  pointer-events: none;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+// Pevná barva — inkoust se v tmavém vzhledu obrací.
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgb(10 9 8 / 0.62);
+  opacity: 0;
+  pointer-events: auto;
+  transition: opacity 0.45s linear;
+
+  .layer[data-on] & {
+    opacity: 1;
+  }
+}

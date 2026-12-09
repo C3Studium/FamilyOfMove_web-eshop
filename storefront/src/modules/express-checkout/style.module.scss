@@ -1,0 +1,641 @@
+@use "../../styles/system/_shortcuts.scss" as *;
+$step: min(100%, 31.25rem);
+$radio: clamp(1rem, 1.333vw, 1.167rem);
+$mini: clamp(3rem, 4.4vw, 3.625rem);
+$dot: .375rem;
+$dot-inset: clamp(.44rem, 3vw, .75rem);
+$consent: clamp(1.15rem, 1.5vw, 1.3rem);
+$consent-slack: calc((2.75rem - #{$consent}) / 2);
+$consent-pull: calc((#{$consent} - 2.75rem) / 2);
+
+.intro {
+  padding: .25rem 0 clamp(1rem, 3vh, 1.875rem);
+}
+
+.introLine {
+  display: flex;
+  align-items: center;
+  gap: clamp(.55rem, .95vw, .75rem);
+}
+.intro h1 {
+  display: flex;
+  max-width: none;
+  margin: clamp(.85rem, 2vh, 1.375rem) 0 clamp(.5rem, 1.1vh, .75rem);
+  gap: .18em;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.intro h1 em {
+  display: inline;
+  margin: 0;
+}
+
+.intro p {
+  max-width: 39ch;
+  margin: 0;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 clamp(1rem, 3vh, 1.625rem);
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.progressStep {
+  --x-step-pad-y: clamp(.6rem, 1.35vh, .875rem);
+
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .25rem;
+  align-items: flex-start;
+  padding: var(--x-step-pad-y) clamp(.35rem, .65vw, .5rem);
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.progressStep:disabled {
+  cursor: default;
+}
+
+.progressStep + .progressStep {
+  border-left: 1px solid var(--wf-line);
+}
+
+.progressLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(.28rem, .48vw, .375rem);
+  padding-right: calc(#{$dot-inset} + #{$dot});
+}
+
+.progressStep[data-active="true"] .progressLabel,
+.progressStep[data-done="true"] .progressLabel {
+  outline: 2px solid var(--wf-ink);
+}
+
+.progressDone {
+  width: clamp(.75rem, 1vw, .875rem);
+  height: clamp(.75rem, 1vw, .875rem);
+}
+
+.progressSummary {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progressIndicator {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--wf-ink);
+}
+
+.stage {
+  position: relative;
+  overflow: hidden;
+  padding: .375rem 0 .25rem;
+}
+.stage[data-busy="true"] {
+  pointer-events: none;
+}
+
+.stepPanel {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+.stepBack {
+  display: inline-flex;
+  width: fit-content;
+  align-self: flex-start;
+  margin: 0 0 clamp(.6rem, 1.6vh, 1.1rem) calc((100% - #{$step}) / 2);
+  padding: .2rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.productStep,
+.deliveryStep,
+.paymentStep {
+  display: flex;
+  box-sizing: border-box;
+  width: $step;
+  margin-inline: auto;
+  flex-direction: column;
+}
+
+.productStep {
+  gap: clamp(.85rem, 2.4vh, 1.375rem);
+}
+.productPortrait {
+  position: relative;
+  aspect-ratio: 1.55;
+  max-height: clamp(8rem, 34vh, 20rem);
+  overflow: hidden;
+  background: var(--wf-surface);
+}
+
+.productPortrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.productPortrait > span {
+  position: absolute;
+  z-index: 1;
+  left: clamp(.65rem, 1.15vw, .875rem);
+  bottom: clamp(.5rem, 1.1vh, .75rem);
+}
+
+.productIdentity {
+  display: flex;
+  gap: clamp(.75rem, 1.4vw, 1.125rem);
+  align-items: end;
+  justify-content: space-between;
+}
+
+.productIdentity h2,
+.bundleItem h3 {
+  margin: .4375rem 0 0;
+}
+
+.productIdentity strong {
+  flex: 0 0 auto;
+}
+.deliveryNote {
+  margin: 0
+}
+
+.optionGroups {
+  display: flex;
+  flex-direction: column;
+}
+.optionGroups fieldset {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(.6rem, 1.1vw, .875rem);
+  align-items: start;
+  padding: clamp(.6rem, 1.4vh, .9375rem) 0;
+  border: 0;
+  border-top: 1px solid var(--wf-line);
+
+  @include v(sm) {
+    grid-template-columns: minmax(4.5rem, .35fr) 1fr;
+  }
+
+  @include h(xxs) {
+    grid-template-columns: minmax(4.5rem, .35fr) 1fr;
+  }
+}
+.optionGroups legend {
+  float: left;
+  padding: clamp(.45rem, 1vh, .6875rem) 0 0;
+}
+
+.optionGroups fieldset > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(.3rem, .55vw, .4375rem);
+}
+
+.optionGroups button {
+  position: relative;
+  min-width: 3.375rem;
+  min-height: 2.5rem;
+  padding: 0 clamp(.75rem, 1.3vw, 1rem);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.optionGroups button span {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--wf-surface);
+  transform: scaleX(0);
+}
+
+.optionGroups button[data-active="true"] {
+  outline: 2px solid var(--wf-ink);
+}
+
+.optionGroups button[data-active="true"] span {
+  transform: scaleX(1);
+}
+.purchaseBar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(.55rem, .95vw, .75rem);
+  align-items: end;
+  padding-top: .125rem;
+
+  @include v(md) {
+    grid-template-columns: auto 1fr;
+  }
+
+  @include h(xxs) {
+    grid-template-columns: auto 1fr;
+  }
+}
+.quantity {
+  display: flex;
+  flex-direction: row;
+  gap: clamp(.3rem, .55vw, .4375rem);
+  align-items: center;
+  justify-content: space-between;
+
+  @include v(md) {
+    flex-direction: column;
+  }
+
+  @include h(xxs) {
+    flex-direction: column;
+  }
+}
+
+.quantity > div {
+  display: grid;
+  width: 7.375rem;
+  height: clamp(2.75rem, 6.6vh, 3.125rem);
+  grid-template-columns: 2.5rem 1fr 2.5rem;
+  align-items: center;
+  border: 1px solid var(--wf-line);
+  @include touch {
+    width: 7.875rem;
+    grid-template-columns: 2.75rem 1fr 2.75rem;
+  }
+}
+
+.quantity button {
+  height: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.quantity output {
+  text-align: center;
+}
+
+.primaryAction {
+  width: 100%;
+  --premium-button-surface: transparent;
+}
+
+.primaryAction button {
+  min-width: 0;
+}
+
+.bundleConfigurator {
+  border-top: 1px solid var(--wf-line);
+}
+
+.bundleTabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.35rem, .65vw, .5rem);
+  padding: clamp(.5rem, 1.1vh, .75rem) 0;
+}
+
+.bundleTabs button {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  cursor: pointer;
+}
+
+.bundleTabs button[data-active="true"] {
+  outline: 2px solid var(--wf-ink);
+}
+
+.bundleTabs img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.bundleTabs span {
+  position: absolute;
+  right: clamp(.2rem, .4vw, .3125rem);
+  bottom: clamp(.2rem, .4vw, .3125rem);
+  display: grid;
+  width: clamp(1.15rem, 1.5vw, 1.3rem);
+  height: clamp(1.15rem, 1.5vw, 1.3rem);
+  place-items: center;
+  background: var(--wf-surface);
+}
+
+.bundleItem {
+  padding-top: clamp(.35rem, .78vh, .5rem);
+}
+
+.error {
+  margin: 0;
+}
+
+.deliveryStep,
+.paymentStep {
+  gap: clamp(.9rem, 2.6vh, 1.5rem);
+}
+
+.sectionIntro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(.5rem, 1.4vh, 1rem);
+  align-items: start;
+
+  @include v(sm) {
+    grid-template-columns: .5fr 1fr;
+  }
+
+  @include h(xxs) {
+    grid-template-columns: .5fr 1fr;
+  }
+}
+
+.sectionIntro p {
+  margin: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+}
+.field {
+  position: relative;
+  display: flex;
+  min-height: clamp(3.4rem, 6.2vh, 4.06rem);
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(.5rem, 1.05vh, .7rem) clamp(.55rem, .95vw, .75rem) clamp(.35rem, .78vh, .5rem);
+  border-right: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.fieldWide {
+  grid-column: 1 / -1;
+}
+
+.field input {
+  width: 100%;
+  height: clamp(1.5rem, 3.4vh, 1.875rem);
+  padding: .1875rem 0 0;
+  border: 0;
+  background: transparent !important;
+}
+
+.field:focus-within {
+  background: var(--wf-surface);
+}
+
+.countryField {
+  grid-column: 1 / -1;
+  gap: .3125rem;
+}
+
+.methodSection {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.42rem, .95vh, .625rem);
+}
+.methodHeading {
+  display: flex;
+  gap: clamp(.4rem, 2vw, 1rem);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.restrictionNote {
+  margin: 0;
+  padding: clamp(.55rem, 1.2vh, .8rem) clamp(.7rem, 1.4vw, 1rem);
+  border-left: 1px solid var(--wf-line);
+}
+
+.methodList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.3rem, .68vh, .4375rem);
+}
+.method {
+  position: relative;
+  display: grid;
+  min-height: clamp(3.5rem, 6.4vh, 4.25rem);
+  grid-template-columns: $radio 1fr auto;
+  gap: clamp(.55rem, .95vw, .75rem);
+  align-items: center;
+  padding: clamp(.42rem, .95vh, .625rem) clamp(.65rem, 1.15vw, .875rem);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.methodFill {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: var(--wf-surface);
+  transform: scaleX(0);
+}
+
+.method[data-selected="true"] .methodFill {
+  transform: scaleX(1);
+}
+
+.radioMark,
+.methodCopy,
+.methodPrice {
+  position: relative;
+  z-index: 1;
+}
+
+.radioMark {
+  display: grid;
+  width: $radio;
+  height: $radio;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+
+.radioMark span {
+  width: clamp(.38rem, .5vw, .44rem);
+  height: clamp(.38rem, .5vw, .44rem);
+  background: var(--wf-surface);
+  opacity: 0;
+  transform: scale(.4);
+}
+
+.method[data-selected="true"] .radioMark span {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.methodCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.packetaEdit {
+  align-self: flex-start;
+  padding: clamp(.35rem, .78vh, .5rem) 0;
+  border: 0;
+  border-bottom: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.fullAction {
+  width: 100%;
+}
+
+.fullAction button {
+  min-width: 0;
+}
+
+.orderMiniature {
+  border: 1px solid var(--wf-line);
+}
+
+.orderMiniatureHeader {
+  display: flex;
+  justify-content: space-between;
+  padding: clamp(.55rem, 1.25vh, .8125rem) clamp(.6rem, 1.05vw, .8125rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.miniItem {
+  display: grid;
+  grid-template-columns: $mini 1fr auto;
+  gap: clamp(.55rem, .95vw, .75rem);
+  align-items: center;
+  padding: clamp(.5rem, 1.1vh, .75rem) clamp(.55rem, .95vw, .75rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.miniItem img {
+  width: $mini;
+  height: $mini;
+  object-fit: cover;
+}
+
+.miniItem > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.miniItem strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.totalRows {
+  display: flex;
+  padding: clamp(.3rem, .68vh, .4375rem) clamp(.55rem, .95vw, .75rem) clamp(.5rem, 1.1vh, .75rem);
+  flex-direction: column;
+}
+
+.totalRows > span {
+  display: flex;
+  justify-content: space-between;
+  padding: clamp(.25rem, .58vh, .375rem) 0;
+}
+
+.grandTotal {
+  margin-top: .3125rem;
+  padding-top: clamp(.5rem, 1.1vh, .75rem) !important;
+  border-top: 1px solid var(--wf-line);
+}
+
+.paymentConsent {
+  display: flex;
+  gap: clamp(.42rem, .78vw, .625rem);
+  align-items: flex-start;
+  margin: 0 0 clamp(.5rem, 1.1vh, .75rem);
+  cursor: pointer;
+}
+.paymentConsent input {
+  width: $consent;
+  height: $consent;
+  margin-top: .125rem;
+  flex-shrink: 0;
+}
+@include touch {
+  .paymentConsent {
+    margin-top: $consent-pull;
+    margin-left: $consent-pull;
+    padding-top: $consent-slack;
+    padding-left: $consent-slack;
+  }
+}
+
+.payFooter {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.6rem, 1.3vh, .875rem);
+}
+
+.payFooter p {
+  margin: 0;
+}
+
+.paymentUnavailable {
+  margin: 0;
+  padding: clamp(.7rem, 1.5vh, 1rem) clamp(.75rem, 1.3vw, 1rem);
+  border: 1px solid var(--wf-line);
+}
+
+.trust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(1rem, 3vh, 1.625rem);
+  border-top: 1px solid var(--wf-line);
+}
+
+.trust span {
+  min-width: 0;
+  padding: clamp(.55rem, 1.25vh, .8125rem) clamp(.2rem, .4vw, .3125rem);
+  text-align: center;
+}
+
+.trust span + span {
+  border-left: 1px solid var(--wf-line);
+}
+.optionGroups button,
+.bundleTabs button {
+  isolation: isolate;
+}
+.optionGroups button span,
+.bundleTabs button span {
+  transform: none !important;
+  opacity: 0;
+}
+.optionGroups button[data-active="true"] span,
+.bundleTabs button[data-active="true"] span {
+  opacity: 1;
+}

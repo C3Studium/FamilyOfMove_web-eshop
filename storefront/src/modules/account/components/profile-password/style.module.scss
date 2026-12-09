@@ -1,0 +1,11 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  width: 100%;
+
+  .gridTwo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: clamp(.7rem, 1.6vh, 1.1rem) clamp(.85rem, 1.4vw, 1.4rem);
+  }
+}

@@ -1,0 +1,141 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.searchControl {
+    --search-control-size: var(--nav-control-height);
+
+    position: relative;
+    width: var(--search-control-size);
+    height: var(--search-control-size);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid var(--wf-line);
+
+    &.active {
+        outline: 2px solid var(--wf-ink);
+    }
+
+    @include vb((
+        s: (height: 35px),
+        sm: (height: 35px),
+        xs: (height: 35px),
+    ));
+    @include touch {
+        height: 44px;
+    }
+}
+@mixin phone-search-control {
+    .searchControl {
+        height: 100%;
+        background: transparent;
+
+        &.active {
+            background: var(--wf-surface);
+            outline: 2px solid var(--wf-ink);
+        }
+    }
+    .button {
+        flex: 1 1 auto;
+        width: 100%;
+        height: 100%;
+    }
+    .searchControl.active .button {
+        flex: 0 0 44px;
+        width: 44px;
+    }
+}
+@include phone-search-control;
+
+@mixin search-control-framed {
+    .searchControl {
+        height: var(--search-control-size);
+    }
+
+    .button {
+        flex: 0 0 var(--search-control-size);
+        width: var(--search-control-size);
+    }
+}
+
+@include v(md) {
+    @include search-control-framed;
+}
+
+@include h(xs) {
+    @include search-control-framed;
+}
+
+@include phs-h {
+    @include phone-search-control;
+}
+
+.button{
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 var(--search-control-size);
+    width: var(--search-control-size);
+    height: var(--search-control-size);
+    cursor: pointer;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    padding: 0;
+
+    .searchControl.active & {
+        background: transparent
+    }
+
+    @include vb((
+        s: (width: 36px, height: 35px),
+        sm: (width: 36px, height: 35px),
+        xs: (width: 36px, height: 35px),
+    ));
+}
+
+.searchIcon {
+    display: block;
+    width: 1.1875rem;
+    height: 1.1875rem;
+}
+
+.input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0 1.25rem 0 0.625rem;
+    border: 0;
+    background: transparent
+}
+@include v(md) {
+    @include below-px(1180px) {
+        @include phone-search-control;
+        .searchIcon {
+            width: calc(1.1875rem * var(--nav-phone-scale, 1));
+            height: calc(1.1875rem * var(--nav-phone-scale, 1));
+        }
+
+        .searchControl.active .button {
+            flex: 0 0 calc(44px * var(--nav-phone-scale, 1));
+            width: calc(44px * var(--nav-phone-scale, 1));
+        }
+    }
+}
+.searchControl { position: relative; }
+.searchGo {
+    position: absolute;
+    top: 50%;
+    right: .375rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    height: calc(100% - .5rem);
+    min-height: 0 !important;
+    padding: 0 .75rem;
+    border: 0;
+    background: var(--wf-surface);
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+.searchControl.active .input { padding-right: 5rem; }

@@ -1,0 +1,107 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+
+// Kostra pokladny při načítání — stejné rozvržení jako `FomCheckout`
+// (`.cx`, `.grid2`), jen tiché plochy.
+
+$block: rgb(var(--fom-ink-rgb) / 0.07);
+
+@mixin wide {
+  @include v(lg) {
+    @content;
+  }
+  @include h(sm) {
+    @content;
+  }
+}
+
+.root {
+  width: 100%;
+  max-width: min(1640px, 100%);
+  margin: 0 auto;
+  padding: 24px 16px 110px;
+
+  @include v(md) {
+    padding: 36px 32px 120px;
+  }
+  @include h(sm) {
+    padding: clamp(28px, 3.4vw, 56px) clamp(24px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
+  }
+  @include h(phs) {
+    padding: 18px 20px 96px;
+  }
+  @include h(phl) {
+    padding: 18px 20px 96px;
+  }
+}
+
+.steps {
+  height: 44px;
+  margin-bottom: 28px;
+  border-bottom: 2px solid var(--fom-ink);
+  background: linear-gradient(90deg, $block 0 60%, transparent 60%) 0 50% / 100% 14px no-repeat;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+
+  @include wide {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    gap: clamp(30px, 4.6vw, 100px);
+  }
+  @include h(phs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @include h(phl) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.col,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.head {
+  width: 55%;
+  height: 34px;
+  background: $block;
+}
+
+.line {
+  width: 80%;
+  height: 14px;
+  background: $block;
+}
+
+.box {
+  height: 120px;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.13);
+  background: rgb(var(--fom-card-rgb) / 0.4);
+}
+
+.go {
+  height: 62px;
+  background: rgb(var(--fom-ink-rgb) / 0.85);
+}
+
+.head,
+.line,
+.box {
+  animation: pulse 1.4s ease-in-out infinite alternate;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.55;
+  }
+}

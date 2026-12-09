@@ -1,0 +1,18 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+.root,
+.scroll {
+  padding-left: 1px;
+  width: 100%;
+
+  :global(table),
+  :global(tbody) {
+    background: transparent;
+  }
+}
+.root,
+.scroll {
+  max-height: clamp(11rem, 32vh, 22rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain
+}

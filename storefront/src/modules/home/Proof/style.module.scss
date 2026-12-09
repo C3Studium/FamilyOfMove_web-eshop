@@ -1,0 +1,867 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "./proof" as p;
+
+// Sekce „Čísla, zmínky a recenze" — tmavý betonový panel (prototyp: `.s-proof .proof`).
+// Části 02 a 03 mají vlastní stylopisy (press, reviews); režimy koláž/sloupec v _proof.scss.
+
+@include p.doodles;
+
+.root {
+  position: relative;
+  color: var(--fom-ink);
+  background: var(--fom-paper);
+  overflow-x: clip;
+
+  // Úvodní stránka s předávkami: průhledné — pod sekcí běží 3D scéna (HomeStage).
+  :global([data-fom-page="home"][data-pin]) & {
+    background: none;
+  }
+}
+
+/* ═════════ panel ═════════ */
+.panel {
+  // Inkoust zdi (nadpisy, čáry, praskliny): podle vzhledu — světle tmavý
+  // na papíře, tmavě světlý na tmavém papíře. Karty a zdi s čísly mají
+  // vlastní pevnou paletu.
+  --wall-ink-rgb: var(--fom-ink-rgb);
+  --wall-ink: rgb(var(--wall-ink-rgb));
+  position: relative;
+  z-index: 1;
+  display: grid;
+  color: var(--wall-ink);
+  background: var(--fom-paper);
+  clip-path: var(--edge);
+
+  :global([data-fom-page="home"][data-pin]) & {
+    background: none;
+    clip-path: none;
+  }
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      --proof-mode: desk;
+      height: 80svh;
+      min-height: 640px;
+      max-height: 940px;
+      grid-template-columns: 64px minmax(0, 2.15fr) minmax(0, 1fr);
+      // 67 / 33: papír „Psali o nás" nese i dvě řady sponzorů (dřív 62 / 38).
+      grid-template-rows: minmax(0, 67fr) minmax(0, 33fr);
+      column-gap: clamp(30px, 3.4vw, 56px);
+      row-gap: 0;
+      padding: clamp(56px, 9svh, 96px) clamp(28px, 3.4vw, 56px) clamp(30px, 5svh, 50px) 0;
+      overflow: visible;
+
+      // Nízký notebook (1220×660: panel 530 px): nahoře pod řádkem REC,
+      // dole až k liště FAQ (řada kapitol se tu nekreslí); zdem stačí 31 %.
+      @include h(lt) {
+        padding-top: 44px;
+        padding-bottom: 16px;
+        grid-template-rows: minmax(0, 69fr) minmax(0, 31fr);
+      }
+    } @else {
+      --proof-mode: stack;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      column-gap: 0;
+      row-gap: 26px;
+      padding: 44px clamp(16px, 4vw, 40px) 48px;
+      overflow: hidden;
+    }
+  }
+}
+
+/* textura, zrno, praskliny, ulice — vrstvy pod obsahem */
+.tex {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/fom/concrete.jpg") 0 0 / 420px;
+  opacity: 0.09;
+  mix-blend-mode: screen;
+
+  :global([data-fom-page="home"][data-pin]) & {
+    display: none;
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  @include reduced-fx {
+    display: none;
+  }
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--wall-ink);
+    stroke-width: 0.8;
+    opacity: 0.22;
+  }
+
+  .cross {
+    stroke: var(--wall-ink);
+    stroke-width: 1;
+    opacity: 0.32;
+  }
+
+  .crossYellow {
+    stroke: var(--fom-acid);
+    opacity: 0.6;
+  }
+
+  .dash {
+    stroke: var(--wall-ink);
+    stroke-width: 1;
+    stroke-dasharray: 3 6;
+    opacity: 0.14;
+  }
+}
+
+.street {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  .chalk {
+    fill: none;
+    stroke: var(--wall-ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    opacity: 0.13;
+  }
+
+  .spray {
+    font-family: var(--fom-font-brush);
+    fill: var(--wall-ink);
+    opacity: 0.08;
+  }
+
+  .stencil {
+    font-family: var(--fom-font-stencil);
+    letter-spacing: 0.08em;
+    fill: var(--wall-ink);
+    opacity: 0.09;
+  }
+
+  .swipe {
+    fill: none;
+    stroke: var(--fom-acid);
+    stroke-width: 5;
+    stroke-linecap: round;
+    opacity: 0.16;
+  }
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      display: block;
+    } @else {
+      display: none;
+    }
+  }
+}
+
+/* čmáranice přes celý panel (hvězdičky, skok z papíru na zeď) */
+.scrib {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  .jumpLine {
+    fill: none;
+    stroke: var(--wall-ink);
+    stroke-width: 1.6;
+    stroke-dasharray: 5 7;
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+
+  .jumpX {
+    fill: none;
+    stroke: var(--fom-acid);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      display: block;
+    } @else {
+      display: none;
+    }
+  }
+}
+
+/* ═════════ lístky na zdi (dekorace) ═════════ */
+.note {
+  position: absolute;
+  z-index: 6;
+  padding: 12px 14px;
+  color: var(--fom-ink);
+  font-family: var(--fom-font-brush);
+  // Drobné ručně psané lístky — o řád menší než token fom-brush (viz hlášení).
+  font-size: clamp(13px, 1.05vw, 16px);
+  line-height: 1.15;
+  white-space: pre-line;
+  pointer-events: none;
+  transform: rotate(var(--r));
+  box-shadow: 0 6px 12px rgb(var(--fom-ink-rgb) / 0.45);
+
+  &::before {
+    @include p.torn-tape;
+    content: "";
+    top: -10px;
+    left: 50%;
+    margin-left: -27px;
+    transform: rotate(var(--tr, -4deg));
+  }
+
+  small {
+    display: block;
+    margin-bottom: 5px;
+    color: rgb(var(--fom-ink-rgb) / 0.6);
+    white-space: normal;
+    @include fom.label(0.16em);
+
+    & {
+      font-weight: 600;
+    }
+  }
+
+  s {
+    text-decoration-thickness: 2px;
+  }
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      display: block;
+    } @else {
+      display: none;
+    }
+  }
+}
+
+.check {
+  color: color-mix(in srgb, var(--fom-ball) 78%, var(--fom-ink));
+}
+
+.noteYellow {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  background: var(--fom-acid);
+
+  &::before {
+    background: rgb(var(--fom-card-rgb) / 0.55);
+  }
+}
+
+.noteWhite {
+  background: var(--fom-paper);
+  clip-path: var(--nt);
+}
+
+.noteTraining {
+  --r: -5deg;
+  top: 1.6%;
+  right: 12%;
+  width: 150px;
+}
+
+.noteGoal {
+  --r: 3deg;
+  top: 2.5%;
+  left: 31%;
+  width: 140px;
+}
+
+.noteRead {
+  --r: -4deg;
+  top: 57.5%;
+  left: calc(64px + 11%);
+  width: 158px;
+  padding: 0;
+  font-size: 0.93em;
+  background: none;
+  box-shadow: none;
+
+  &::before {
+    display: none;
+  }
+
+  // Vysoké obrazovky: pod papírem je místo — lísteček visí z dolního okraje
+  // a nezakrývá řady sponzorů. Na nižších by dolů spadl do nadpisu „Pohyb".
+  @media (min-height: 1000px) {
+    top: 64%;
+  }
+
+  // Nízký notebook: pod papírem není místo — menší lísteček visí přes spodní
+  // řadu sponzorů (jako na velké obrazovce), nad nadpisem „Pohyb v číslech".
+  @include h(lt) {
+    // na natržené spodní hraně papíru, pod řádkem sponzorů (ne přes nadpis)
+    top: 55%;
+    left: calc(64px + 13%);
+    width: 140px;
+    font-size: 11.5px;
+
+    small {
+      margin-bottom: 3px;
+      font-size: 8.5px;
+    }
+  }
+}
+
+.noteReadIn {
+  position: relative;
+  display: block;
+  padding: 12px 14px;
+  background: var(--fom-paper);
+  box-shadow: 0 6px 12px rgb(var(--fom-ink-rgb) / 0.45);
+  clip-path: var(--nt);
+
+  // Nízký notebook: menší lístek — víc papíru kolem textu, ať ho natržený
+  // okraj (clip-path) neusekne.
+  @include h(lt) {
+    padding: 11px 14px 10px;
+  }
+}
+
+.noteReadTape {
+  @include p.torn-tape;
+  top: -9px;
+  left: 50%;
+  margin-left: -27px;
+  transform: rotate(5deg);
+}
+
+.noteArrow {
+  position: absolute;
+  top: -46px;
+  left: 46%;
+  width: 60px;
+  height: 50px;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--wall-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.75;
+  }
+}
+
+.notePs {
+  --r: 6deg;
+  right: 0.6%;
+  bottom: 3%;
+  width: 112px;
+  padding: 9px 11px;
+  font-size: 0.8em;
+}
+
+/* ═════════ 01 · čísla: řada betonových zdí ═════════ */
+.walls {
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      order: 0;
+      grid-column: 2 / 4;
+      grid-row: 2;
+      padding-top: 0;
+    } @else {
+      order: 2;
+      grid-column: 1;
+      grid-row: auto;
+      // Vzduch nad zdmi: míček tu skáče oblouky.
+      padding-top: 72px;
+    }
+  }
+}
+
+.bigword {
+  position: absolute;
+  z-index: 0;
+  right: 0;
+  bottom: -6px;
+  left: var(--wl, clamp(330px, 33%, 500px));
+  overflow: hidden;
+  color: var(--wall-ink);
+  font-family: var(--fom-font-display);
+  font-size: clamp(110px, min(15vw, 22svh), 260px);
+  line-height: 0.8;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.045;
+  pointer-events: none;
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      display: block;
+    } @else {
+      display: none;
+    }
+  }
+}
+
+.loop {
+  position: absolute;
+  z-index: 3;
+  overflow: visible;
+  pointer-events: none;
+  transform: rotate(-6deg);
+}
+
+.wrow {
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: var(--wl, clamp(330px, 33%, 500px));
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      gap: 0;
+    } @else {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 34px 12px;
+    }
+  }
+
+  // Nízký laptop: zdi sahají skoro k liště FAQ — poslední nesmí pod timecode
+  // rámečku kazety vpravo dole.
+  @include h(lt) {
+    right: 112px;
+  }
+}
+
+// Beton je beton: stejný ve světlém i tmavém režimu (jako žlutá zeď).
+.wall {
+  @include fom.fixed-palette;
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--rise, 40px) + 18px) 14px 14px;
+  color: var(--fom-ink);
+  background: var(--fom-dark-mute) url("/fom/concrete.jpg") var(--bx, 0) var(--by, 0) / 360px;
+  clip-path: var(--top);
+  box-shadow: inset 0 -40px 60px -30px rgb(var(--fom-ink-rgb) / 0.35);
+
+  // Nízký notebook: nižší zdi (řádek zdí má 136 px).
+  @include h(lt) {
+    padding: calc(var(--rise, 40px) * 0.6 + 14px) 12px 12px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgb(var(--fom-card-rgb) / 0.12),
+      transparent 30%,
+      transparent 70%,
+      rgb(var(--fom-ink-rgb) / 0.22)
+    );
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 10px;
+    pointer-events: none;
+    background: linear-gradient(rgb(var(--fom-card-rgb) / 0.28), transparent);
+  }
+}
+
+.wallYellow {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  background: var(--fom-acid);
+}
+
+.wallCracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--fom-ink);
+    stroke-width: 0.9;
+    opacity: 0.45;
+  }
+}
+
+// Velké číslo na zdi — dekorativní obr bez tokenu (výška z okna, jako v prototypu).
+.num {
+  position: relative;
+  color: var(--fom-ink);
+  font-family: var(--fom-font-display);
+  font-size: clamp(38px, min(3.6vw, 6.4svh), 66px);
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+
+  @include h(lt) {
+    font-size: clamp(34px, min(3.1vw, 5.6svh), 44px);
+  }
+
+  sub {
+    position: relative;
+    top: 0.2em;
+    margin-left: 0.08em;
+    font-size: 0.36em;
+    vertical-align: top;
+  }
+}
+
+.label {
+  position: relative;
+  max-width: var(--lw);
+  // nejdelší slovo („PŘÍMĚSTSKÝCH") se nikdy neořízne — zeď se rozšíří
+  min-width: min-content;
+  margin-top: 7px;
+  color: var(--fom-ink);
+  mix-blend-mode: multiply;
+  @include fom.label(0.16em);
+
+  & {
+    line-height: 1.3;
+  }
+}
+
+.wallYellow .num,
+.wallYellow .label {
+  mix-blend-mode: normal;
+}
+
+.order {
+  position: absolute;
+  right: 9px;
+  bottom: 8px;
+  color: rgb(var(--fom-ink-rgb) / 0.18);
+  font-family: var(--fom-font-stencil);
+  font-size: 15px;
+}
+
+.floor {
+  position: absolute;
+  right: -10px;
+  bottom: 0;
+  left: -64px;
+  height: 1px;
+  background: rgb(var(--fom-paper-rgb) / 0.2);
+}
+
+/* ═════════ míček ═════════ */
+.fly {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.trail {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--fom-ball);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 7;
+    stroke-linecap: round;
+  }
+}
+
+.ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+  will-change: transform;
+
+  // vrstvy míčku (motion/ball): svisle, vzhled
+  i {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  i i {
+    box-sizing: border-box;
+    border: 3.5px solid var(--fom-ball);
+    border-radius: 50%;
+  }
+}
+
+.trick {
+  position: absolute;
+  z-index: 6;
+  color: var(--fom-acid);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  animation: trick 1.3s var(--fom-out) forwards;
+  @include fom.label(0.18em);
+
+  & {
+    font-family: var(--fom-font-display);
+    font-weight: 400;
+  }
+}
+
+@keyframes trick {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+
+.puff {
+  position: absolute;
+  z-index: 4;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--fom-paper);
+  pointer-events: none;
+}
+
+.chalkMark {
+  position: absolute;
+  z-index: 2;
+  height: 3px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background: var(--fom-paper);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ═════════ nadpis „Pohyb v číslech" (štětec, vlevo dole) ═════════ */
+.head {
+  position: relative;
+  z-index: 4;
+  padding-bottom: 4px;
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      order: 0;
+      grid-column: 2;
+      grid-row: 2;
+      align-self: end;
+      justify-self: start;
+      max-width: clamp(250px, 28vw, 420px);
+    } @else {
+      order: 1;
+      grid-column: 1;
+      grid-row: auto;
+      align-self: auto;
+      justify-self: stretch;
+      max-width: none;
+    }
+  }
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  color: rgb(var(--wall-ink-rgb) / 0.63);
+  @include fom.label(0.3em);
+
+  & {
+    font-weight: 600;
+  }
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 3px;
+    background: var(--fom-ball);
+  }
+}
+
+.title {
+  position: relative;
+  margin: 0;
+  color: var(--wall-ink);
+  text-transform: uppercase;
+  transform: rotate(-6deg) skewX(-3deg);
+  transform-origin: left bottom;
+  @include fom.display(0.8);
+  @include font(fom-display);
+
+  & {
+    font-family: var(--fom-font-brush);
+  }
+}
+
+.dot {
+  @include p.dot(0.18em);
+
+  & {
+    margin-left: 0;
+  }
+}
+
+.crown {
+  top: -1.08em;
+  left: -0.32em;
+  width: 1.05em;
+  height: 0.78em;
+}
+
+.brush {
+  display: block;
+  width: min(300px, 86%);
+  height: 30px;
+  margin: -6px 0 0 -6px;
+  overflow: visible;
+  transform: rotate(-6deg);
+  transform-origin: left;
+
+  path {
+    fill: none;
+    stroke: var(--fom-acid);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* ═════════ desktop s předávkami (Scroll/Paste, useProofBeats) ═════════ */
+
+/* Přes celé okno pod lištou až k pruhu „Máš otázku?" (58 px, jako hero). Pod
+   zdí je živá scéna HomeStage: vlastní podklad, beton, praskliny a velké
+   slovo zeď nemá — zůstanou čmáranice, lístky, šipky a míček. */
+:global([data-paste-in][data-pin]) {
+  .root {
+    background: transparent;
+  }
+
+  .panel {
+    height: calc(100svh - var(--fom-nav) - 58px);
+    min-height: 0;
+    max-height: none;
+    background: transparent;
+    clip-path: none;
+  }
+
+  .tex,
+  .grain,
+  .cracks,
+  .street,
+  .bigword {
+    display: none;
+  }
+
+  // Hloubka: tři bloky v různé vzdálenosti, myš je natočí (`--mx`, `--my`).
+  .walls {
+    transform: perspective(1500px) rotateX(calc(var(--my, 0) * 2.5deg)) rotateY(calc(var(--mx, 0) * -3.5deg))
+      translate3d(calc(var(--mx, 0) * -6px), calc(var(--my, 0) * -4px), 0);
+    transition: transform 1s var(--fom-out);
+  }
+
+  .head {
+    transform: perspective(1500px) translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -6px), 30px);
+    transition: transform 1s var(--fom-out);
+  }
+}
+
+.panel[data-beats] {
+  /* Ještě nenapsané nadpisy, neplácnuté části. */
+  [data-write]:not([data-on]),
+  [data-beat]:not([data-on]) {
+    visibility: hidden;
+  }
+
+  /* Doodly se kreslí až s tím, na čem jsou (kus, nadpis). */
+  :is([data-beat], [data-write-group]):not([data-on]) .doo path,
+  .doo[data-beat]:not([data-on]) path {
+    stroke-dashoffset: 1 !important;
+    transition: none !important;
+  }
+}

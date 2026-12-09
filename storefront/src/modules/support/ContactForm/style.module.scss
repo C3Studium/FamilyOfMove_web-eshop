@@ -1,0 +1,347 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "../ui" as ui;
+
+// Prototyp 08: `.cform` (karta formuláře), `.fs` / `.fd` (pole), `.chk`
+// (zaškrtávátko), `.cta.k.w` (černé tlačítko přes celou šířku), `.sent`.
+
+@mixin card {
+  border: 1.5px solid var(--fom-ink);
+  background: var(--fom-card);
+  padding: 18px;
+
+  @include h(xs) {
+    padding: clamp(18px, 2vw, 28px);
+  }
+
+  @include v(md) {
+    padding: 24px;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  @include card;
+}
+
+.subject {
+  @include fom.fixed-palette;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  clip-path: ui.$torn-chip;
+  font-size: 14px;
+  font-weight: 600;
+
+  small {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  button {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -10px -8px -10px 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px 16px;
+
+  @include v(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h(xs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+
+  label {
+    @include ui.field-label;
+
+    em {
+      margin-left: 4px;
+      color: var(--fom-mute);
+      font-style: normal;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: none;
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    @include ui.field-input;
+  }
+
+  select {
+    appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23111' stroke-width='1.6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 8px;
+    cursor: pointer;
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+}
+
+.wide {
+  @include v(md) {
+    grid-column: 1 / -1;
+  }
+
+  @include h(xs) {
+    grid-column: 1 / -1;
+  }
+}
+
+.error {
+  color: var(--fom-red);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* zaškrtávátko (prototyp `.chk`) */
+.check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 6px 0;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    opacity: 0;
+  }
+
+  i {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-top: 1px;
+    border: 1.5px solid var(--fom-ink);
+    transition: background-color 0.2s;
+
+    &::after {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border: solid var(--fom-ink);
+      border-width: 0 0 2px 2px;
+      transform: rotate(-45deg) translate(1px, -1px) scale(0);
+      transition: transform 0.25s var(--fom-out);
+    }
+  }
+
+  input:checked + i {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-acid);
+
+    &::after {
+      transform: rotate(-45deg) translate(1px, -1px) scale(1);
+    }
+  }
+
+  input:focus-visible + i {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  a {
+    color: var(--fom-ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--fom-ball);
+  }
+
+  &[data-invalid] i {
+    border-color: var(--fom-red);
+    animation: shake 0.4s;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+.failed {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 3px solid var(--fom-red);
+  background: rgb(var(--fom-red-rgb) / 0.08);
+  font-size: 14px;
+  line-height: 1.45;
+
+  a {
+    color: var(--fom-ink);
+    font-weight: 700;
+    border-bottom: 2px solid var(--fom-ball);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* tlačítko (prototyp `.cta.k.w`): černé, míček se zprava vysune při najetí */
+.cta {
+  @include fom.fixed-palette;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  width: 100%;
+  min-height: 56px;
+  padding: 16px 22px;
+  overflow: hidden;
+  border: 1.5px solid var(--fom-ink);
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  font-family: var(--fom-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s 0.08s, border-color 0.3s;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px -14px -2px -2px;
+    transform: translateX(-112%) rotate(-0.6deg);
+    transition: transform 0.6s var(--fom-out);
+  }
+
+  &::before {
+    z-index: -1;
+    background: var(--fom-ball);
+    clip-path: polygon(0 0, calc(100% - 6px) 0, calc(100% - 11px) 12%, calc(100% - 4px) 24%, calc(100% - 9px) 37%, calc(100% - 3px) 50%, calc(100% - 10px) 63%, calc(100% - 5px) 76%, calc(100% - 12px) 89%, calc(100% - 6px) 100%, 0 100%);
+  }
+
+  &::after {
+    z-index: -2;
+    background: var(--fom-card);
+    transition-duration: 0.66s;
+  }
+
+  svg {
+    width: 22px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition: transform 0.4s var(--fom-out);
+  }
+
+  &:focus-visible {
+    color: var(--fom-ink);
+    border-color: var(--fom-ball);
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+
+    &::before,
+    &::after {
+      transform: none;
+    }
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  @include fine-pointer {
+    &:hover:not(:disabled) {
+      color: var(--fom-ink);
+      border-color: var(--fom-ball);
+
+      &::before,
+      &::after {
+        transform: none;
+      }
+
+      svg {
+        transform: translateX(5px);
+      }
+    }
+  }
+}
+
+/* odesláno */
+.sent {
+  @include card;
+}
+
+.sentNote {
+  display: inline-block;
+  max-width: 420px;
+  line-height: 1.2;
+  @include ui.taped-note(-2deg);
+  @include font(fom-brush);
+
+  small {
+    @include ui.note-kicker;
+  }
+}
+
+.sentCopy {
+  margin: 16px 0 0;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,186 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+
+// Detaily v pozadí výpisu — port `.bgw` z prototypu 04-eshop.
+
+.bgw {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+
+  &[data-ready] { opacity: 1; }
+}
+
+.it {
+  position: absolute;
+  margin: 0;
+  transform: rotate(var(--r, 0deg)) translate(var(--px, 0), var(--py, 0));
+  transition: transform 1.2s var(--fom-out);
+
+  &[data-g] { animation: itGlitch 0.4s steps(1, end) 1; }
+
+  @include reduced-motion {
+    transition: none;
+
+    &[data-g] { animation: none; }
+  }
+}
+
+@keyframes itGlitch {
+  0% { clip-path: inset(0 0 58% 0); translate: -4px 0; }
+  25% { clip-path: inset(42% 0 18% 0); translate: 5px 0; }
+  50% { clip-path: inset(18% 0 46% 0); translate: -2px 0; }
+  75% { clip-path: inset(68% 0 0 0); translate: 3px 0; }
+  100% { clip-path: none; translate: 0 0; }
+}
+
+/* Obří slova. */
+.wd {
+  color: var(--fom-ink);
+  font-family: var(--fom-font-display);
+  font-size: var(--s, 120px);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0.03;
+}
+
+/* Poznámky fixou se zvýrazněním. */
+.hl {
+  color: var(--fom-ink);
+  font-family: var(--fom-font-brush);
+  font-size: var(--s, 15px);
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0.55;
+
+  b {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    position: relative;
+    z-index: 0;
+    font-weight: 400;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0.42em -0.3em 0.02em -0.25em;
+      z-index: -1;
+      background: var(--fom-acid);
+      opacity: 0.75;
+      transform: skewX(-8deg) rotate(-1deg);
+      clip-path: var(--hlEdge);
+    }
+  }
+
+  small {
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--fom-font-body);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+}
+
+/* Popisky. */
+.lab {
+  color: var(--fom-ink);
+  font-family: var(--fom-font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.32;
+
+  i {
+    display: inline-block;
+    width: 26px;
+    height: 1px;
+    margin-right: 8px;
+    background: currentColor;
+    vertical-align: 3px;
+  }
+}
+
+/* Tiskové značky. */
+.g {
+  overflow: visible;
+  height: auto;
+  fill: none;
+  stroke: var(--fom-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: var(--o, 0.22);
+}
+
+.y {
+  stroke: color-mix(in srgb, var(--fom-ball) 80%, var(--fom-ink));
+  opacity: 0.5;
+}
+
+.f {
+  fill: var(--fom-ink);
+  stroke: none;
+}
+
+.mk {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.bcText {
+  fill: var(--fom-ink);
+  stroke: none;
+  font-family: var(--fom-font-body);
+  font-size: 7px;
+  letter-spacing: 2px;
+}
+
+/* Míčky a pásky. */
+.ball {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  width: var(--s, 14px);
+  height: var(--s, 14px);
+  border-radius: 50%;
+  background: var(--fom-ball);
+  box-shadow: inset -3px -3px 0 rgb(var(--fom-ink-rgb) / 0.12);
+  opacity: 0.55;
+}
+
+.tp {
+  width: var(--s, 70px);
+  height: 20px;
+  background: rgb(226 216 186 / 0.7);
+  clip-path: polygon(2% 10%, 6% 0, 96% 4%, 100% 22%, 97% 48%, 100% 76%, 95% 100%, 4% 96%, 0 70%, 3% 46%, 0 22%);
+}
+
+/* Zaměřovací křížky. */
+.cross {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  opacity: 0.35;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    background: var(--fom-ink);
+  }
+
+  &::before { left: 0; right: 0; top: 50%; height: 1px; }
+  &::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+}

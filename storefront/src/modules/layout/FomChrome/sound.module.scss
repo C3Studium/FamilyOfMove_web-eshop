@@ -1,0 +1,128 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+// Přepínač zvuků: reproduktor + čtyři čárky. Vypnuto = přeškrtnutí,
+// zapnuto v klidu = nízké žluté tečky, hraje (`data-live`) = čárky podle
+// skutečné hlasitosti pásem (`--lv` 0…1 ze SoundSwitch). Čeká na klik =
+// tečky pomalu pulzují. Vzhled jako vzhled (.btn v theme.module.scss).
+
+.btn {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.27);
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+  transition: border-color 0.3s;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: var(--fom-ink);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  &[data-on] {
+    border-color: var(--fom-ink);
+  }
+
+  @include h(sm) {
+    display: flex;
+  }
+
+  // Počítač: míry z nízkého laptopu, výš přes up() (header.module.scss, h(md)).
+  @include h(md) {
+    height: up(28px);
+    padding: 0 up(7px);
+
+    svg {
+      width: up(14px);
+      height: up(14px);
+    }
+  }
+
+  @include h(phs) {
+    display: none;
+  }
+}
+
+.bars {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  width: 15px;
+  height: 14px;
+
+  i {
+    width: 2px;
+    height: 2px;
+    background: currentColor;
+    transition: height 0.3s var(--fom-out);
+  }
+
+  // vypnuto: šikmé přeškrtnutí
+  &::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 50%;
+    width: 19px;
+    height: 1.5px;
+    background: currentColor;
+    transform: rotate(-38deg);
+    transition: transform 0.3s var(--fom-out);
+  }
+
+  .btn[data-on] & {
+    &::after {
+      transform: rotate(-38deg) scaleX(0);
+    }
+
+    // klid: tečky
+    i {
+      height: 12px;
+      background: var(--fom-ball);
+      transform: scaleY(0.2);
+      transform-origin: 50% 50%;
+      transition: transform 0.12s linear;
+    }
+  }
+
+  // hraje: výška = hlasitost pásma (rychle nahoru, měkce dolů)
+  .btn[data-on][data-live] & i {
+    transform: scaleY(calc(0.2 + 0.8 * var(--lv, 0)));
+    transition: transform 0.06s linear;
+  }
+
+  // čeká na gesto: čárky stojí nízko a pomalu pulzují
+  .btn[data-wait] & i {
+    animation: wait 1.2s ease-in-out infinite;
+
+    @include reduced-motion {
+      animation: none;
+      opacity: 0.5;
+    }
+  }
+}
+
+@keyframes wait {
+  50% {
+    opacity: 0.35;
+  }
+}

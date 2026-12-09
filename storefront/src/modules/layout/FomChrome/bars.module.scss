@@ -1,0 +1,379 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Spodek chromu: lišta FAQ s „Rychlým vstupem" (`.ch-faqbar`) a spodní
+// lišta telefonu (`.ch-dock`, prototyp „PHONE: thumb dock").
+//
+// Telefon = základ (na výšku) a h(phs) (naležato): lišta dole, FAQ na konci
+// stránky. Tablet a počítač = v(md) a h(xxs)+:
+// lišta FAQ pevně dole.
+
+@mixin tablet-up {
+  @include v(md) {
+    @content;
+  }
+
+  @include h(xxs) {
+    @content;
+  }
+}
+
+/* ── Lišta FAQ ──────────────────────────────────────────── */
+// Prototyp fom-aktuality `.fq-bar`: vlevo „Máš otázku?" + podtitul, vpravo
+// „Rychlý vstup" (jen tablet a počítač — telefon ho má v liště pod palcem)
+// a žluté „FAQ ↑", které panel otevře i zavře.
+
+.faqbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  padding: 12px 12px 12px 18px;
+  background: var(--fom-dark-bg);
+  color: var(--fom-dark-ink);
+
+  @include tablet-up {
+    position: fixed;
+    z-index: 57;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(58px + env(safe-area-inset-bottom));
+    padding: 0 12px env(safe-area-inset-bottom) 22px;
+    transition: translate 0.5s var(--fom-out);
+
+    &[data-lock] {
+      visibility: hidden;
+    }
+
+    // Patička přijela (Footer.tsx → html[data-foot-in]): lišta odjede dolů,
+    // spodní řádek patičky sedí u spodku okna.
+    :global(html[data-foot-in]) & {
+      translate: 0 110%;
+    }
+  }
+
+  @include h(phs) {
+    position: relative;
+    z-index: 1;
+    height: auto;
+    padding: 12px 12px 12px 18px;
+
+    &[data-lock] {
+      visibility: visible;
+    }
+
+    :global(html[data-foot-in]) & {
+      translate: none;
+    }
+  }
+}
+
+.faqText {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  span {
+    display: none;
+    overflow: hidden;
+    color: var(--fom-dark-mute);
+    font: 400 13px/1.2 var(--fom-font-body);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include h(xs) {
+      display: block;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 2px;
+  }
+}
+
+.faqActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+// Společný základ dvou tlačítek vpravo: výplň, která při najetí přejede zleva.
+@mixin barButton($fill) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 20px;
+  cursor: pointer;
+  font: 600 13px/1 var(--fom-font-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: $fill;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  &:hover::before {
+    transform: scaleX(1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 2px;
+  }
+}
+
+.quick {
+  @include barButton(var(--fom-acid));
+
+  & {
+    display: none;
+    border: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.3);
+    background: transparent;
+    color: var(--fom-dark-ink);
+    transition: color 0.3s;
+  }
+
+  i {
+    display: inline-flex;
+    color: var(--fom-acid);
+    transition: color 0.3s;
+
+    svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+  }
+
+  &:hover,
+  &:hover i {
+    color: var(--fom-ink);
+  }
+
+  // Jen tablet na výšku — na šířku (h(sm)+) je „Rychlý vstup" v hlavičce
+  // vedle „Účet", telefon ho má v liště pod palcem.
+  @include tablet-up {
+    display: inline-flex;
+  }
+
+  @include h(sm) {
+    display: none;
+  }
+
+  @include h(phs) {
+    display: none;
+  }
+}
+
+.faqBtn {
+  @include barButton(var(--fom-ball));
+
+  & {
+    @include fom.fixed-palette;
+    border: 0;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+  }
+
+  em {
+    display: inline-block;
+    font-style: normal;
+    transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  &[aria-expanded="true"]::before {
+    transform: scaleX(1);
+  }
+
+  &[aria-expanded="true"] em {
+    transform: rotate(180deg);
+  }
+}
+
+// Konec stránky dorovnaný o výšku pevné lišty dole (zveřejňuje BottomBars).
+.spacer {
+  height: var(--nav-bottom-clearance, 0px);
+
+  // lišta dotazů odjela (patička je vidět): místo pod ní netřeba
+  @include tablet-up {
+    transition: height 0.5s var(--fom-out);
+
+    :global(html[data-foot-in]) & {
+      height: 0;
+    }
+  }
+
+  @include h(phs) {
+    :global(html[data-foot-in]) & {
+      height: var(--nav-bottom-clearance, 0px);
+    }
+  }
+}
+
+/* ── Spodní lišta telefonu ──────────────────────────────── */
+
+.dock {
+  position: fixed;
+  z-index: 58;
+  left: 0;
+  right: 0;
+  bottom: var(--shop-ios-bottom, 0px);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  height: calc(var(--fom-dock) + env(safe-area-inset-bottom));
+  padding: 0 6px env(safe-area-inset-bottom);
+  background: var(--fom-ink);
+  clip-path: polygon(0 7px, 7% 3px, 15% 6px, 26% 1px, 38% 5px, 50% 0, 62% 6px, 73% 2px, 84% 6px, 93% 1px, 100% 5px, 100% 100%, 0 100%);
+  transition: transform 0.45s var(--fom-out);
+
+  &[data-lock] {
+    transform: translateY(110%);
+  }
+
+  button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    height: 60px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fom-paper);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:active svg {
+      transform: scale(0.88);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-acid);
+      outline-offset: -4px;
+    }
+
+    &[aria-pressed="true"] span,
+    &[aria-expanded="true"] span {
+      color: var(--fom-acid);
+      opacity: 1;
+    }
+  }
+
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.2s;
+  }
+
+  span {
+    max-width: 100%;
+    overflow: hidden;
+    opacity: 0.7;
+    white-space: nowrap;
+
+    @include fom.label(0.14em);
+  }
+
+  b {
+    @include fom.fixed-palette;
+    position: absolute;
+    top: 8px;
+    left: calc(50% + 6px);
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+    text-align: center;
+
+    @include fom.label(0);
+
+    & {
+      font-weight: 800;
+      line-height: 17px;
+    }
+  }
+
+  @include tablet-up {
+    display: none;
+  }
+
+  @include h(phs) {
+    display: grid;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.mid {
+  i {
+    @include fom.fixed-palette;
+    display: grid;
+    width: 46px;
+    height: 40px;
+    place-items: center;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+    clip-path: polygon(3% 6%, 97% 0, 100% 94%, 0 100%);
+    transform: rotate(-3deg);
+  }
+
+  .dock & svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--fom-ink);
+    stroke: none;
+  }
+
+  .dock & span {
+    color: var(--fom-acid);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,254 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(4.375rem, 10vw, 11.25rem);
+  width: 100%;
+  min-height: 54vh;
+  padding: clamp(4.875rem, 11vh, 8.125rem) max(1rem, calc(4 * var(--fvw)));
+  border-top: 1px solid var(--wf-line);
+  @include v(lg) {
+    grid-template-columns: minmax(0, 11fr) minmax(22.5rem, 9fr);
+  }
+
+  @include h(sm) {
+    grid-template-columns: minmax(0, 11fr) minmax(22.5rem, 9fr);
+  }
+}
+.container.containerFormOnly {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+
+  > * {
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+}
+
+.reviews {
+  min-width: 0;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.625rem, 6vh, 4.375rem);
+  padding-bottom: 0.9375rem;
+  border-bottom: 1px solid var(--wf-line);
+  @include v(md) {
+    grid-template-columns: 1fr auto;
+  }
+
+  @include h(xxs) {
+    grid-template-columns: 1fr auto;
+  }
+}
+.policy {
+  grid-column: 1 / -1;
+  max-width: 72ch;
+  margin: 0;
+}
+
+.headerCopy > span {
+  display: block;
+  margin-bottom: 0.9375rem;
+}
+
+.title {
+  margin: 0;
+}
+
+.starsAndCount {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.25rem;
+}
+
+.stars,
+.reviewStars {
+  display: flex;
+  gap: 0.1875rem;
+}
+
+.stars svg,
+.reviewStars svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+}
+
+.reviewsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5.4vh, 4rem) clamp(1.5rem, 3vw, 3.125rem);
+
+  @include h(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include v(xs) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
+  }
+  @include h(phl) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review {
+  display: flex;
+  min-height: clamp(13rem, 25vh, 18.75rem);
+  flex-direction: column;
+  padding: clamp(0.75rem, 1.6vh, 1rem) 0 clamp(1rem, 2.2vh, 1.375rem);
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.reviewMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.125rem;
+  margin-bottom: clamp(1.75rem, 4vh, 2.75rem);
+}
+
+.reviewHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6875rem;
+  margin-bottom: 1.125rem;
+}
+
+.reviewHeader strong {
+  max-width: 18ch;
+}
+
+.reviewContent {
+  max-width: 43ch;
+  margin: 0;
+}
+
+.reviewFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.8125rem;
+  margin-top: auto;
+  padding-top: 1.125rem;
+}
+
+.reviewFooter i {
+  width: 1.75rem;
+  height: 1px;
+  background: var(--wf-ink);
+}
+
+.error {
+  grid-column: 1 / -1;
+}
+
+.reviewPagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(3.125rem, 7vh, 4.875rem) 0 0.5rem;
+}
+
+.reviewProgress {
+  width: min(17.5rem, 70%);
+  height: 1px;
+  overflow: hidden;
+}
+
+.reviewProgress i {
+  display: block;
+  height: 100%;
+  background: var(--wf-surface);
+}
+
+.reviewPagination > p {
+  margin: 0.625rem 0 1.1875rem;
+}
+
+.reviewPagination > button {
+  display: flex;
+  align-items: center;
+  gap: 1.375rem;
+  padding: 0.5625rem 0.625rem 0.5625rem 1.1875rem;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.reviewPagination > button span {
+  display: grid;
+  width: 1.8125rem;
+  height: 1.8125rem;
+  place-items: center;
+  background: var(--wf-surface);
+}
+
+.reviewPagination > button:disabled {
+  cursor: wait;
+}
+.reportLink {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.reportDone {
+  margin: 0.5rem 0 0;
+}
+
+.reportForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  input,
+  textarea {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+  }
+
+  p[role="alert"] {
+    margin: 0;
+  }
+}
+
+.reportActions {
+  display: flex;
+  gap: 0.5rem;
+
+  button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 1px solid var(--wf-line);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  button[type="submit"] {
+    background: var(--wf-surface);
+  }
+}
+
+.reportTrap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

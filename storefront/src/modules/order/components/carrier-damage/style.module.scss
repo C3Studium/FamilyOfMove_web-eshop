@@ -1,0 +1,128 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1rem, 2.2vh, 1.6rem) clamp(1.125rem, 1.6vw, 1.625rem);
+  border: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+}
+
+.eyebrow {
+  margin: 0;
+}
+
+.heading {
+  margin: 0;
+}
+
+.lede {
+  margin: 0;
+}
+
+.steps {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem
+}
+
+.document {
+  margin-top: 0.35rem;
+  padding: clamp(0.6rem, 1.3vh, 0.9rem) clamp(0.75rem, 1vw, 1.05rem);
+  border: 1px solid var(--wf-line);
+}
+
+.documentLabel {
+  margin: 0 0 0.2rem;
+}
+
+.documentNote {
+  margin: 0;
+}
+
+.more {
+  margin: 0
+}
+@include v(md) {
+  .root {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    column-gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+
+  .eyebrow,
+  .heading,
+  .lede {
+    grid-column: 1 / -1;
+  }
+
+  .steps {
+    grid-row: span 2;
+  }
+
+  .lede,
+  .steps,
+  .documentNote,
+  .more {
+    max-width: 48ch;
+  }
+  .document,
+  .more {
+    grid-column: -2 / -1;
+  }
+
+  .document {
+    align-self: start;
+  }
+
+  .more {
+    align-self: end;
+  }
+}
+@include touch {
+  .steps a,
+  .more a {
+    position: relative;
+    padding-block: 14.5px;
+  }
+}
+.summary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.summaryCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.eyebrow,
+.heading { display: block; }
+.chevron {
+  display: grid;
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+.bodyWrap { overflow: hidden; }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.35rem;
+}

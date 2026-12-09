@@ -1,0 +1,7 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: inline-block;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

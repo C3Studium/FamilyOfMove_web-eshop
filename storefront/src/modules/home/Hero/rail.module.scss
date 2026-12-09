@@ -1,0 +1,875 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "./bp" as *;
+
+// HERO — pravá lišta rychlého vstupu (5 dlaždic).
+//
+// Základ = svislá lišta telefonu/tabletu (prototyp ≤1100 px: názvy svisle,
+// tmavé dlaždice, E-shop žlutý). `desk` = sloupec vpravo s vodorovnými
+// dlaždicemi a stavem „vytržené" dlaždice (`[data-on]`, jen myš/klávesnice).
+// Telefon na šířku chytá i `desk`, proto si svislou podobu vrací znovu.
+
+@property --hero-ma {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 38%;
+}
+
+@property --hero-mb {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 62%;
+}
+
+/* ───────── lišta ───────── */
+
+.rail {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 4px 10px 2px;
+  border-left: 1px solid var(--fom-ink);
+  background: var(--fom-paper);
+  font-family: var(--fom-font-body);
+
+  @include tab {
+    padding: 0 6px 10px 4px;
+  }
+  @include desk {
+    padding: 0;
+  }
+  @include land-phone {
+    padding: 0 6px 8px 4px;
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  @include hero-grain;
+}
+
+.head {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 4px;
+  border-bottom: 0;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+
+  @include tab {
+    height: 46px;
+  }
+  @include desk {
+    justify-content: space-between;
+    height: 50px;
+    padding: 0 18px;
+    border-bottom: 1px solid var(--fom-ink);
+  }
+  @include short-laptop {
+    height: 42px;
+  }
+  @include land-phone {
+    justify-content: center;
+    height: 34px;
+    padding: 0 4px;
+    border-bottom: 0;
+  }
+}
+
+.spray {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  width: 56px;
+  height: 14px;
+  overflow: visible;
+  pointer-events: none;
+
+  @include tab {
+    bottom: 6px;
+    width: 110px;
+  }
+  @include desk {
+    left: 12px;
+    width: 120px;
+  }
+  @include land-phone {
+    bottom: 5px;
+    left: 4px;
+    width: 110px;
+  }
+}
+
+// Šablonové písmo s rozpitým okrajem (sprej). Malá jednorázová velikost.
+.title {
+  position: relative;
+  color: var(--fom-ink);
+  font-family: var(--fom-font-stencil);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0.86;
+  text-shadow:
+    0 0 1px rgb(var(--fom-dark-bg-rgb) / 0.55),
+    0 0 5px rgb(var(--fom-dark-bg-rgb) / 0.28),
+    0 0 11px rgb(var(--fom-dark-bg-rgb) / 0.12);
+
+  @include tab {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  @include desk {
+    font-size: 16px;
+    letter-spacing: 0.06em;
+  }
+  @include land-phone {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+}
+
+// Telefon na výšku: lišta má 64 px, vejde se jen poslední slovo („vstup").
+.titleLong {
+  display: none;
+
+  @include tab {
+    display: inline;
+  }
+  @include land-phone {
+    display: inline;
+  }
+}
+
+.titleShort {
+  display: inline;
+
+  @include tab {
+    display: none;
+  }
+  @include land-phone {
+    display: none;
+  }
+}
+
+.keys {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.5;
+
+  kbd {
+    padding: 2px 5px;
+    border: 1px solid rgb(var(--fom-ink-rgb) / 0.33);
+    font-family: var(--fom-font-body);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  @include desk {
+    display: flex;
+  }
+  @include land-phone {
+    display: none;
+  }
+}
+
+.tiles {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+
+  @include tab {
+    gap: 6px;
+  }
+  @include desk {
+    gap: 0;
+  }
+  @include land-phone {
+    gap: 5px;
+  }
+}
+
+/* ───────── dlaždice ───────── */
+
+// Svislá lišta (telefon, tablet, telefon na šířku). Musí nastavit každou
+// vlastnost, kterou mění `tab` nebo `desk` — telefon na šířku ji zahrnuje znovu.
+@mixin tile-vertical {
+  --rot: 0deg;
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+  z-index: auto;
+  transform: rotate(var(--rot));
+  filter: drop-shadow(0 1px 1px rgb(var(--fom-ink-rgb) / 0.3)) drop-shadow(0 8px 10px rgb(var(--fom-ink-rgb) / 0.18));
+  transition: transform 0.5s var(--fom-out), opacity 0.5s;
+  container: fom-hero-tile / size;
+
+  &:nth-child(odd) {
+    --rot: -0.8deg;
+  }
+  &:nth-child(even) {
+    --rot: 0.7deg;
+  }
+  &:active {
+    transform: rotate(0) scale(0.97);
+  }
+
+  .bg {
+    background: var(--fom-ink);
+    box-shadow: none;
+    clip-path: var(--tt);
+  }
+  .ph {
+    clip-path: var(--tt);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .zz {
+    transform: scale(1.04);
+    filter: none;
+  }
+  .img {
+    object-position: 50% 40%;
+    filter: grayscale(0.55) contrast(1.15) brightness(0.62);
+    mix-blend-mode: normal;
+    opacity: 1;
+  }
+  &[data-k="eshop"] .bg {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-acid);
+  }
+  &[data-k="eshop"] .img {
+    filter: grayscale(1) contrast(1.3) brightness(1.05);
+    mix-blend-mode: multiply;
+    opacity: 0.55;
+  }
+  .txt {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 9px 0 12px;
+  }
+  .no {
+    color: var(--fom-acid);
+    font-size: 12px;
+    opacity: 1;
+    text-shadow: none;
+  }
+  .ti {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 0.22em;
+    color: var(--fom-card);
+    font-size: clamp(16px, calc((100cqh - 40px) / 3.7), 24px);
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+  &[data-k="eshop"] .ti,
+  &[data-k="eshop"] .no {
+    color: var(--fom-ink);
+  }
+  .st,
+  .last,
+  .key,
+  .pin,
+  .go {
+    display: none;
+  }
+}
+
+.tile {
+  position: relative;
+  display: block;
+  outline: none;
+  opacity: 1;
+  will-change: transform;
+  @include tile-vertical;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: -2px;
+  }
+
+  /* ── tablet: větší písmo, kulaté „→" dole ── */
+  @include tab {
+    .txt {
+      gap: 6px;
+      padding: 12px 0 50px;
+    }
+    .no {
+      font-size: 14px;
+    }
+    .ti {
+      font-size: clamp(17px, calc((100cqh - 84px) / 3.7), 34px);
+    }
+    .go {
+      display: grid;
+      right: auto;
+      bottom: 12px;
+      left: 50%;
+      width: 28px;
+      height: 28px;
+      border-color: var(--fom-card);
+      background: var(--fom-card);
+      transform: translateX(-50%);
+    }
+    .go svg {
+      stroke: var(--fom-ink);
+    }
+    .goV {
+      transform: scaleY(0);
+    }
+    .goA {
+      opacity: 1;
+      transform: none;
+    }
+    &[data-k="eshop"] .go {
+      border-color: var(--fom-ink);
+      background: var(--fom-ink);
+    }
+    &[data-k="eshop"] .go svg {
+      stroke: var(--fom-acid);
+    }
+
+    // Nízká dlaždice: bez kolečka, název větší.
+    @container fom-hero-tile (max-height: 190px) {
+      .go {
+        display: none;
+      }
+      .txt {
+        padding-bottom: 12px;
+      }
+      .ti {
+        font-size: clamp(17px, calc((100cqh - 44px) / 3.7), 34px);
+      }
+    }
+  }
+
+  /* ── desktop: vodorovné dlaždice, fotka zprava ── */
+  @include desk {
+    flex: 1;
+    z-index: auto;
+    filter: none;
+    transform: none;
+    transition: transform 0.55s var(--fom-out), opacity 0.5s;
+    container-type: normal;
+
+    &:active {
+      transform: none;
+    }
+
+    .bg {
+      background: var(--fom-paper);
+      box-shadow: inset 0 -1px 0 var(--fom-ink);
+      clip-path: var(--tr);
+    }
+    &:last-child .bg {
+      box-shadow: none;
+    }
+    .ph {
+      --hero-ma: 30%;
+      --hero-mb: 64%;
+      clip-path: var(--tr);
+      -webkit-mask-image: linear-gradient(90deg, transparent var(--hero-ma), var(--fom-ink) var(--hero-mb));
+      mask-image: linear-gradient(90deg, transparent var(--hero-ma), var(--fom-ink) var(--hero-mb));
+    }
+    .zz {
+      filter: brightness(0.95);
+    }
+    .img,
+    &[data-k="eshop"] .img {
+      object-position: 70% 50%;
+      filter: grayscale(0.6) saturate(1.15) contrast(1.18) brightness(1.04);
+      mix-blend-mode: normal;
+      opacity: 1;
+    }
+    &[data-k="eshop"] .bg {
+      background: var(--fom-paper);
+    }
+    // Tmavý vzhled: podklad e-shopu má pevnou (světlou) paletu kvůli žluté
+    // dlaždici v liště — tady má být tmavý jako ostatní řádky, fotka (bílá
+    // zeď) ztlumená, ať světlý text nezmizí.
+    :global(html[data-theme="dark"]) &[data-k="eshop"]:not([data-on]) .bg {
+      background: color-mix(in srgb, var(--fom-dark-bg), var(--fom-dark-card));
+    }
+    :global(html[data-theme="dark"]) &[data-k="eshop"]:not([data-on]) .img {
+      filter: grayscale(0.6) saturate(1.1) contrast(1.15) brightness(0.55);
+    }
+    .txt {
+      position: relative;
+      inset: auto;
+      height: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 18px 0 20px;
+    }
+    .no,
+    &[data-k="eshop"] .no {
+      color: var(--fom-ink);
+      font-size: 22px;
+      opacity: 0.84;
+      text-shadow:
+        0 0 1px rgb(var(--fom-dark-bg-rgb) / 0.6),
+        0 0 5px rgb(var(--fom-dark-bg-rgb) / 0.3),
+        0 0 12px rgb(var(--fom-dark-bg-rgb) / 0.14);
+    }
+    .ti,
+    &[data-k="eshop"] .ti {
+      flex: none;
+      display: block;
+      padding: 0;
+      color: var(--fom-ink);
+      font-size: clamp(26px, 2.4vw, 36px);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      white-space: normal;
+      writing-mode: horizontal-tb;
+      transform: none;
+    }
+    .st,
+    .last,
+    .key {
+      display: block;
+    }
+    .go,
+    &[data-k="eshop"] .go {
+      display: grid;
+      right: 14px;
+      bottom: 12px;
+      left: auto;
+      width: 30px;
+      height: 30px;
+      border-color: rgb(var(--fom-light-rgb) / 0.85);
+      background: rgb(var(--fom-dark-bg-rgb) / 0.35);
+      transform: none;
+    }
+    .go svg,
+    &[data-k="eshop"] .go svg {
+      stroke: var(--fom-light);
+    }
+    .scrim {
+      display: block;
+    }
+    .goV {
+      transform: none;
+    }
+    .goA {
+      opacity: 0;
+      transform: translateX(-4px);
+    }
+
+    /* vytržená dlaždice (najetí, fokus, klávesa 1–5): okraje se natrhnou
+       (clip-path z rovné do zubaté podoby) a po obvodu zůstane světlý
+       vláknitý lem trhaného papíru (tape.ts jen cukne a zašustí); pod ní
+       fotka v plných barvách. Stejné v obou vzhledech. */
+    &[data-on] {
+      z-index: 5;
+      filter: drop-shadow(1.6px 0 0 rgb(246 242 232)) drop-shadow(-1.6px 0 0 rgb(246 242 232))
+        drop-shadow(0 1.6px 0 rgb(246 242 232)) drop-shadow(0 -1.6px 0 rgb(246 242 232))
+        drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)) drop-shadow(0 14px 18px rgb(0 0 0 / 0.24));
+      transform: translateX(-16px) rotate(-1deg);
+    }
+    &[data-on] .bg,
+    &[data-on][data-k="eshop"] .bg {
+      background: var(--fom-dark-bg);
+      clip-path: var(--tt);
+    }
+    &[data-on] .ph {
+      --hero-ma: -60%;
+      --hero-mb: -1%;
+      clip-path: var(--tt);
+    }
+    &[data-on] .zz {
+      filter: none;
+      transform: scale(1.08);
+    }
+    &[data-on] .img,
+    &[data-on][data-k="eshop"] .img {
+      filter: saturate(1.18) contrast(1.06);
+    }
+    &[data-on] .scrim {
+      opacity: 1;
+    }
+    &[data-on] .no,
+    &[data-on] .ti,
+    &[data-on][data-k="eshop"] .no,
+    &[data-on][data-k="eshop"] .ti {
+      color: var(--fom-light);
+    }
+    &[data-on] .no {
+      opacity: 1;
+      text-shadow: 0 1px 10px rgb(0 0 0 / 0.5);
+    }
+    &[data-on] .ti {
+      letter-spacing: 0.035em;
+      text-shadow: 0 2px 18px rgb(0 0 0 / 0.45);
+    }
+    &[data-on] .st {
+      color: rgb(var(--fom-light-rgb) / 0.82);
+    }
+    &[data-on] .pin {
+      border-color: var(--fom-ball);
+    }
+    &[data-on] .go,
+    &[data-on][data-k="eshop"] .go {
+      border-color: var(--fom-light);
+      background: var(--fom-light);
+    }
+    &[data-on] .go svg,
+    &[data-on][data-k="eshop"] .go svg {
+      stroke: var(--fom-black);
+    }
+    &[data-on] .goV {
+      transform: scaleY(0);
+    }
+    &[data-on] .goA {
+      opacity: 1;
+      transform: none;
+    }
+    &[data-on] .key {
+      border-color: rgb(var(--fom-light-rgb) / 0.33);
+      background: var(--fom-dark-bg);
+      color: var(--fom-light);
+      opacity: 1;
+    }
+  }
+
+  /* ── nízký notebook: pět dlaždic po ~87 px (1220×660) — menší písmo ── */
+  @include short-laptop {
+    .txt {
+      gap: 3px;
+      padding: 0 16px 0 18px;
+    }
+    .no,
+    &[data-k="eshop"] .no {
+      font-size: 17px;
+    }
+    .ti,
+    &[data-k="eshop"] .ti {
+      font-size: clamp(24px, 2.2vw, 30px);
+    }
+    .st {
+      font-size: 10.5px;
+    }
+    .go,
+    &[data-k="eshop"] .go {
+      right: 12px;
+      bottom: 10px;
+      width: 26px;
+      height: 26px;
+    }
+    .last {
+      top: 7px;
+    }
+  }
+
+  /* ── telefon na šířku: svislá lišta, názvy vodorovně ── */
+  @include land-phone {
+    @include tile-vertical;
+
+    .txt {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      padding: 0 10px;
+    }
+    .ti {
+      justify-content: flex-start;
+      padding: 0;
+      font-size: clamp(14px, 42cqh, 20px);
+      line-height: 1;
+      writing-mode: horizontal-tb;
+      transform: none;
+    }
+  }
+}
+
+/* společné vrstvy dlaždice */
+.bg {
+  position: absolute;
+  inset: 0;
+  transition: background-color 0.35s, clip-path 0.5s var(--fom-out);
+}
+
+.ph {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transition: --hero-ma 0.8s var(--fom-out), --hero-mb 0.8s var(--fom-out), clip-path 0.5s var(--fom-out);
+}
+
+.zz {
+  position: absolute;
+  inset: 0;
+  transition: transform 1.2s var(--fom-out), filter 0.5s;
+}
+
+.img {
+  display: block;
+  object-fit: cover;
+  transition: filter 0.8s var(--fom-out);
+}
+
+// Tmavý závoj zleva pod textem (jen vytržená dlaždice) — písmo čitelné přes barevnou fotku.
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+  clip-path: var(--tt);
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--fom-dark-bg-rgb) / 0.86),
+    rgb(var(--fom-dark-bg-rgb) / 0.55) 40%,
+    rgb(var(--fom-dark-bg-rgb) / 0) 74%
+  );
+  transition: opacity 0.45s var(--fom-out);
+}
+
+// Lepicí páska (krepová, průsvitná) — tvar a poloha z tape.ts. Barva pásky
+// je stejná ve světlém i tmavém vzhledu (je to věc, ne plocha stránky).
+.tape {
+  position: absolute;
+  inset: 9px 0;
+  z-index: 3;
+  display: none;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.28), transparent 26%, transparent 72%, rgb(0 0 0 / 0.1)),
+    repeating-linear-gradient(90deg, rgb(110 92 50 / 0.06) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 2px, transparent 2px 7px),
+    rgb(226 215 184 / 0.88);
+  transform-origin: 0 50%;
+}
+
+// Ohyb pásky při trhání: rub pásky (lesklejší) se stínem na fotku.
+.lip {
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 0;
+  z-index: 3;
+  display: none;
+  width: 0;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 0 10px 10px 0 / 0 50% 50% 0;
+  background: linear-gradient(
+    90deg,
+    rgb(150 134 96 / 0.95),
+    rgb(232 223 196) 45%,
+    rgb(252 248 236) 70%,
+    rgb(196 182 146) 100%
+  );
+  box-shadow:
+    5px 0 9px -3px rgb(0 0 0 / 0.45),
+    inset -1px 0 0 rgb(255 255 255 / 0.6);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.txt {
+  position: relative;
+  z-index: 2;
+  display: flex;
+}
+
+.no {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--fom-font-stencil);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.pin {
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--fom-ink);
+  border-radius: 50%;
+}
+
+.ti {
+  font-family: var(--fom-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.no,
+.ti,
+.st {
+  transition: color 0.25s 0.15s, letter-spacing 0.5s var(--fom-out);
+}
+
+.st {
+  max-width: 62%;
+  color: rgb(var(--fom-ink-rgb) / 0.87);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.last {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  right: 12px;
+  padding: 4px 7px;
+  background: var(--fom-ink);
+  color: var(--fom-ball);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity 0.35s var(--fom-out), transform 0.35s var(--fom-out);
+
+  .rail[data-ret] .tile[data-was] & {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.key {
+  position: absolute;
+  z-index: 4;
+  right: 52px;
+  bottom: 18px;
+  padding: 2px 5px;
+  border: 1px solid rgb(var(--fom-ink-rgb) / 0.27);
+  background: var(--fom-paper);
+  font-size: 9px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.go {
+  position: absolute;
+  z-index: 4;
+  place-items: center;
+  border: 1.3px solid var(--fom-paper);
+  border-radius: 50%;
+  transition: background-color 0.35s, border-color 0.35s, transform 0.5s var(--fom-out);
+
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: var(--fom-paper);
+    stroke-width: 1.6;
+  }
+}
+
+.goH,
+.goV,
+.goA {
+  transform-box: view-box;
+  transform-origin: 6px 6px;
+  transition: transform 0.45s var(--fom-out), opacity 0.3s;
+}
+
+.goA {
+  opacity: 0;
+  transform: translateX(-4px);
+}
+
+/* ───────── vstup: první návštěva — lišta najede, vracející se ji má hned ───────── */
+
+.rail[data-intro] .tile {
+  opacity: 0;
+
+  @include desk {
+    transform: translateX(40px);
+  }
+  @include land-phone {
+    transform: rotate(var(--rot));
+  }
+}
+
+.rail[data-intro][data-ready] .tile {
+  opacity: 1;
+  transition: opacity 0.5s, transform 0.8s var(--fom-out);
+
+  &:nth-child(1) { transition-delay: 0.35s; }
+  &:nth-child(2) { transition-delay: 0.42s; }
+  &:nth-child(3) { transition-delay: 0.49s; }
+  &:nth-child(4) { transition-delay: 0.56s; }
+  &:nth-child(5) { transition-delay: 0.63s; }
+
+  @include desk {
+    transform: none;
+  }
+  @include land-phone {
+    transform: rotate(var(--rot));
+  }
+}
+
+/* ───────── omezený pohyb ───────── */
+
+.rail {
+  @include reduced-motion {
+    .tile,
+    .bg,
+    .scrim,
+    .ph,
+    .zz,
+    .img,
+    .no,
+    .ti,
+    .st,
+    .last,
+    .key,
+    .go,
+    .goH,
+    .goV,
+    .goA {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+  }
+}

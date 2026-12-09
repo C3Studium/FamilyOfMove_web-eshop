@@ -1,0 +1,75 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+.root { min-height: 100vh; overflow: clip; background: var(--wf-surface); padding: clamp(.625rem, .8vw, 1rem); }
+
+.catalogue {
+  --shop-max: min(116rem, 100%);
+  --rail-top: calc(
+    var(--nav-top-inset) + var(--nav-height) + clamp(.75rem, 1.6vh, 1.25rem)
+  );
+
+  scroll-margin-top: var(--rail-top);
+  padding-block: clamp(3.4rem, 9vh, 8rem) clamp(3.2rem, 8vh, 7.5rem);
+  padding-inline: clamp(1rem, 2vw, 2rem);
+}
+
+.introduction {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr 1fr;
+  align-items: end;
+  gap: clamp(1.25rem, 2vw, 2.25rem);
+  max-width: var(--shop-max);
+  margin: 0 auto clamp(2.4rem, 6vh, 5.5rem);
+  > p { align-self: start; margin: .625rem 0 0; }
+  .filterScope { display: block; margin-top: .75rem; }
+  h2 { margin: 0; }
+  > span { max-width: clamp(20rem, 25.5vw, 26rem); }
+}
+
+.layout {
+  --rail: clamp(15rem, 22vw, 24rem);
+
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.75rem, 3.4vw, 4.5rem);
+  max-width: var(--shop-max);
+  margin: 0 auto;
+}
+
+.results { min-width: 0; }
+.results > :last-child { margin-top: clamp(1rem, 2vh, 2rem); }
+@include below(md) {
+  .introduction { grid-template-columns: 1fr 2fr; }
+  .introduction > span { grid-column: 2; }
+  .layout { display: block; }
+}
+@include below-px(700px) {
+  .catalogue { padding-inline: 10px; }
+  .introduction { display: block; margin-bottom: 55px; }
+  .introduction > p { margin-bottom: 18px; }
+  .introduction > span { display: block; margin-top: 25px; }
+}
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1179.98px) {
+  .introduction {
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .introduction > p {
+    display: flex;
+    align-items: baseline;
+    margin: 0 0 clamp(.75rem, 1.8vh, 1.25rem);
+    gap: clamp(.75rem, 2vw, 1.25rem);
+  }
+
+  .introduction .filterScope {
+    margin-top: 0;
+  }
+
+  .introduction > span {
+    max-width: 48ch;
+    margin-top: clamp(1rem, 2.4vh, 1.75rem);
+    grid-column: auto;
+  }
+}

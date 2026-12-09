@@ -1,0 +1,300 @@
+@use "sass:map";
+@use "./breakpoints" as bp;
+
+$layer-h: (
+  xxs: bp-xxs,
+  xs: bp-xs,
+  sm: bp-sm,
+  smt: bp-smt,
+  md: bp-md,
+  mdt: bp-mdt,
+  lg: bp-lg,
+  xl: bp-xl,
+  huge: bp-huge,
+  xxl: bp-xxl,
+  qhd: bp-qhd,
+
+  // Device-qualified stops. Last in the cascade so they win over the width-only stop they
+  // overlap — a phone in landscape matches `sm` on width alone.
+  phs: bp-phs,
+  phl: bp-phl,
+  lt: bp-lt
+);
+
+$layer-v: (
+  xs: vp-xs,
+  sm: vp-sm,
+  s:  vp-s,
+  md: vp-md,
+  lg: vp-lg
+);
+
+// These used to wrap every breakpoint in `@layer bp-*` / `@layer vp-*`. That silently disabled
+// the whole system: unlayered CSS always beats layered CSS regardless of specificity or source
+// order, so a plain `width: 100%` in a component always won over the `@include v(s)` beneath it.
+// Measured on the homepage, 85 of 101 layered declarations never applied. (The `@layer` order in
+// _layers.scss was never even imported, so the layers were not ordered either.) That is also why
+// 93 files reached for raw `@media` — it was the only form that worked.
+//
+// The mixins now emit a plain nested media query. Because `@include` sits after the base
+// declaration inside the same rule, it wins on source order at equal specificity — the ordinary
+// mobile-first cascade. The $layer-* maps above are kept only as the canonical key list.
+@mixin h-layer($key) {
+  @include h($key) { @content; }
+}
+
+@mixin v-layer($key) {
+  @include v($key) { @content; }
+}
+
+// Legacy aliases kept for compatibility with existing styles.
+@mixin respond-to-h($key) {
+  @include h-layer($key) { @content; }
+}
+
+@mixin respond-to-v($key) {
+  @include v-layer($key) { @content; }
+}
+
+// Set a single property across multiple horizontal breakpoints with layer order baked in.
+// Usage: @include h-prop(height, (xs: 4vh, smt: 5vh, md: 6vh, lg: 6vh));
+@mixin h-prop($prop, $map) {
+  @each $bp, $val in $map {
+    @include h-layer($bp) { #{$prop}: $val; }
+  }
+}
+
+// Set a single property across multiple vertical breakpoints.
+@mixin v-prop($prop, $map) {
+  @each $bp, $val in $map {
+    @include v-layer($bp) { #{$prop}: $val; }
+  }
+}
+
+// Set multiple properties per horizontal breakpoint.
+// Usage:
+// @include h-block((
+//   xxs: (height: 6vh, flex-direction: column),
+//   smt: (height: 5vh, flex-direction: column),
+//   lg:  (height: 6vh)
+// ));
+@mixin h-block($map) {
+  @each $bp, $rules in $map {
+    @include h-layer($bp) {
+      @each $prop, $val in $rules {
+        #{$prop}: $val;
+      }
+    }
+  }
+}
+
+// Set multiple properties per vertical breakpoint.
+@mixin v-block($map) {
+  @each $bp, $rules in $map {
+    @include v-layer($bp) {
+      @each $prop, $val in $rules {
+        #{$prop}: $val;
+      }
+    }
+  }
+}
+
+// The query text for a horizontal stop, as a string.
+//
+// Constraints are composed from whatever the stop declares rather than being hardcoded, so a
+// stop may specify any subset of them. The previous version always emitted both max-width and
+// min-height, which produced `(max-width: null)` for a stop that only constrains height.
+//
+// A function rather than the body of h() because below-with-phone() has to place this exact
+// text beside another condition in one comma-separated media list, and a device-qualified stop
+// retyped by hand is precisely the drift this table exists to prevent.
+@function h-query($key) {
+  $min: map.get(bp.$h, $key);
+  $constraints: map.get(bp.$h-constraints, $key);
+  $query: "(min-width: #{$min})";
+
+  @if $constraints {
+    @each $feature in (max-width, min-height, max-height, min-aspect-ratio) {
+      $value: map.get($constraints, $feature);
+
+      @if $value != null {
+        $query: "#{$query} and (#{$feature}: #{$value})";
+      }
+    }
+  }
+
+  @return "#{$query} and (orientation: landscape)";
+}
+
+// Low-level landscape query. Layer ownership stays in h-layer().
+@mixin h($key) {
+  @if map.get(bp.$h, $key) == null {
+    @warn "Unknown horizontal breakpoint: #{$key}";
+  } @else {
+    @media #{h-query($key)} {
+      @content;
+    }
+  }
+}
+
+// The other direction, off the same stops.
+//
+// The site's existing responsive rules were written as `@media (max-width: N)` — "below this
+// width" — because that is how the design was conceived. Re-deriving every one of them as a
+// mobile-first base plus upward overrides means recomputing which value is the default for
+// several hundred declarations, and each one is a chance to change the desktop rendering by
+// accident. `below()` expresses the same intent against the same breakpoint table, so those
+// rules move into the system exactly as written and stay orientation-agnostic, like the raw
+// queries they replace.
+//
+// Prefer h()/v() when writing new responsive design — they are orientation-aware and that is
+// what the device work needs. Use below() to bring an existing max-width rule into the system.
+@mixin below($key) {
+  $w: map.get(bp.$h, $key);
+
+  @if $w == null {
+    $w: map.get(bp.$h-max, $key);
+  }
+
+  @if $w == null {
+    $w: map.get(bp.$v, $key);
+  }
+
+  @if $w == null {
+    @warn "Unknown breakpoint for below(): #{$key}";
+  } @else {
+    @media (max-width: #{$w - 0.02px}) {
+      @content;
+    }
+  }
+}
+
+/// below() for an explicit pixel width — the ad-hoc values the codebase already uses
+/// (620, 760, 980 …) that do not sit on a named stop.
+///
+/// Unlike below(), this is inclusive of $w, because it exists to carry an existing
+/// `@media (max-width: N)` across unchanged. below(sm) means "narrower than the sm stop";
+/// below-px(900) means "900px or narrower", exactly as the original rule read.
+@mixin below-px($w) {
+  @media (max-width: #{$w}) {
+    @content;
+  }
+}
+
+/// below(), plus the phone that is too wide for it.
+///
+/// This is the one query a chrome-heavy surface actually wants, and no single width expresses
+/// it. A phone in landscape is 932px across — wider than `sm`, wider than every tablet stop in
+/// the table — so `below(sm)` gives it the desktop layout and `below(md)` would take the phone
+/// layout away from a real 1024px tablet. The header of _breakpoints.scss names this exact
+/// case; `phs` is the stop that answers it, and it is taken from the table here rather than
+/// retyped, so the height bound stays in one place.
+///
+/// Emitted as one comma-separated list, not two blocks, so the two halves cannot be separated
+/// by a later rule landing between them.
+@mixin below-with-phone($key) {
+  @media (max-width: #{width-of($key) - 0.02px}), #{h-query(phs)} {
+    @content;
+  }
+}
+
+/// The width a named stop stands at, wherever it is declared.
+@function width-of($key) {
+  $w: map.get(bp.$h, $key);
+
+  @if $w == null {
+    $w: map.get(bp.$h-max, $key);
+  }
+
+  @if $w == null {
+    $w: map.get(bp.$v, $key);
+  }
+
+  @if $w == null {
+    @error "Unknown breakpoint: #{$key}";
+  }
+
+  @return $w;
+}
+
+/// Orientation-agnostic min-width, for existing rules whose width does not sit on a stop.
+@mixin from-px($w) {
+  @media (min-width: #{$w}) {
+    @content;
+  }
+}
+
+/// A closed width range.
+@mixin between-px($from, $to) {
+  @media (min-width: #{$from}) and (max-width: #{$to}) {
+    @content;
+  }
+}
+
+// Device capability queries. These are not breakpoints: a 1024px-wide viewport can be a touch
+// tablet or a desktop with a mouse, and only these can tell them apart. Unlayered, like the
+// breakpoints — place them after any size rule they need to beat.
+
+/// Touch devices — no hover, coarse pointer. Where mouse-driven animation must not run, and
+/// where a :hover style would otherwise stick after a tap.
+@mixin touch {
+  @media (hover: none) and (pointer: coarse) {
+    @content;
+  }
+}
+
+/// Mouse or trackpad. The only place hover affordances are safe to rely on.
+@mixin fine-pointer {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+/// The OS-level motion preference.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
+
+/// The effect budget: this machine cannot afford expensive paint.
+///
+/// Not the same question as `reduced-motion`, which asks what the person
+/// prefers. This one asks what the hardware can carry — touch devices, weak
+/// GPUs, machines measured as slow — and `lib/hooks/use-shaders-enabled.ts`
+/// answers it by stamping `data-fx="full" | "reduced"` on `<html>`. The
+/// shaders read that verdict in JavaScript; this mixin is how a stylesheet
+/// reads the same one, for the expensive work CSS owns by itself:
+/// `backdrop-filter`, large `filter: blur()`, infinite keyframes.
+///
+/// Nested inside a rule, always — the content lands on the current selector:
+///
+///   .bar { backdrop-filter: blur(14px); @include reduced-fx { backdrop-filter: none; } }
+@mixin reduced-fx {
+  :root[data-fx="reduced"] & {
+    @content;
+  }
+}
+
+// Everything below the high device tier (motion/tier: phones, thin laptops, weak or demoted
+// machines). For supporting layers — grain, blend modes, ambient loops — that should go
+// quiet so the things people actually watch (ball, cursor, reveals) stay smooth.
+@mixin lite-fx {
+  :root[data-tier="mid"] &,
+  :root[data-tier="low"] & {
+    @content;
+  }
+}
+
+// Low-level portrait query. Layer ownership stays in v-layer().
+@mixin v($key) {
+  $min: map.get(bp.$v, $key);
+
+  @if $min == null {
+    @warn "Unknown vertical breakpoint: #{$key}";
+  } @else {
+    @media (min-width: #{$min}) and (orientation: portrait) {
+      @content;
+    }
+  }
+}

@@ -1,0 +1,151 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Lišta souhlasu — vzhled Family of Move (prototyp `.ch-cookie`): papírový lístek
+// s páskou nad spodní lištou webu (`--nav-bottom-clearance` zveřejňuje chrome;
+// mimo něj, např. v pokladně, je to 0). Tři odpovědi zůstávají stejně velké
+// a stejně vypadající — viz komponentu (LEGAL_AUDIT § 8).
+
+.root {
+  position: fixed;
+  z-index: 950;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--nav-bottom-clearance, 0px) + 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 420px;
+  max-height: calc(100svh - var(--nav-bottom-clearance, 0px) - 24px);
+  padding: 18px 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--fom-card);
+  color: var(--fom-ink);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.13), 0 18px 30px -14px rgb(0 0 0 / 0.44);
+  // `rotate`, ne `transform`: posun při vjezdu si píše framer-motion do `transform`.
+  rotate: -0.8deg;
+
+  // Páska.
+  &::before {
+    content: "";
+    top: 0;
+    left: 42%;
+
+    @include fom.tape(3deg);
+  }
+
+  @include v(md) {
+    right: auto;
+    width: 420px;
+  }
+
+  @include h(xxs) {
+    right: auto;
+    width: 420px;
+  }
+
+  @include h(phs) {
+    gap: 6px;
+    max-width: 560px;
+    width: auto;
+    right: 12px;
+    padding: 12px 14px;
+  }
+}
+
+.marker {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: var(--fom-mute);
+  transform: rotate(6deg);
+  pointer-events: none;
+
+  @include font(fom-brush);
+}
+
+.title {
+  margin: 0;
+
+  @include fom.display(1);
+  @include font(fom-display-s);
+
+  @include h(phs) {
+    display: none;
+  }
+}
+
+.text {
+  margin: 0;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+
+  @include font(fom-body);
+
+  & {
+    line-height: 1.45;
+  }
+}
+
+.link {
+  color: var(--fom-ink);
+  font-weight: 700;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+}
+
+// Doplněk věty — na úzkém telefonu a naležato vynechaný.
+.detail {
+  display: none;
+
+  @include v(s) {
+    display: inline;
+  }
+
+  @include h(xs) {
+    display: inline;
+  }
+
+  @include h(phs) {
+    display: none;
+  }
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  @include v(md) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  @include h(xxs) {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+.button {
+  @include fom.button(line);
+
+  & {
+    padding-inline: 14px;
+  }
+}
+
+// Na telefonu „Nastavení" přes celou šířku nahoře, pod ním odmítnutí a souhlas.
+.settings {
+  grid-column: 1 / -1;
+}
+
+@media print {
+  .root {
+    display: none !important;
+  }
+}

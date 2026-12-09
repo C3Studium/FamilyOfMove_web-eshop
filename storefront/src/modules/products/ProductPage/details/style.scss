@@ -1,0 +1,128 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.detailsProduct {
+  width: 100%;
+  height: fit-content;
+  margin: 0;
+  background: transparent;
+}
+
+.details__content{
+  width: 100%;
+}
+
+.details__title {
+  width: 100%;
+  padding-bottom: clamp(0.3125rem, 1.111vh, 0.625rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.details__title h2 {
+  margin: 0;
+}
+
+.details__content__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.details__content__list__item {
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.details__content__list__item__main {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  min-height: max(2.75rem, 44px);
+  padding: clamp(0.3125rem, 1.111vh, 0.625rem) 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.details__content__list__item__main h3 {
+  margin: 0;
+}
+
+.details__content__list__item__main__button {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+
+.details__content__list__item__main__button i {
+  position: absolute;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--wf-ink);
+}
+
+.details__content__list__item__main__button i:last-child {
+  transform: rotate(90deg);
+}
+
+.details__content__list__item__inner {
+  overflow: hidden;
+}
+
+.details__content__list__item__inner .info,
+.details__content__list__item__inner .details__desc,
+.details__content__list__item__inner .shipment {
+  padding: clamp(0.25rem, 0.889vh, 0.5rem) 0 clamp(0.5625rem, 2vh, 1.125rem);
+}
+
+.details__content__list__item__inner ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(0.3125rem, 1.111vh, 0.625rem) clamp(0.3125rem, 0.667vw, 0.625rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.details__content__list__item__inner li {
+  padding: clamp(0.25rem, 0.889vh, 0.5rem) 0;
+  border: 0;
+}
+.details__content__list__item__inner .shipment__item + .shipment__item {
+  padding-top: clamp(0.5625rem, 2vh, 1.125rem);
+}
+.productDetailsBand {
+  width: 100%;
+  padding: clamp(2.5rem, 7vh, 5rem) max(1rem, calc(4 * var(--fvw)));
+  background: var(--wf-surface);
+  border-top: 1px solid var(--wf-line);
+}
+
+.productDetailsBand .detailsProduct {
+  max-width: 62rem;
+  margin-inline: auto;
+}
+.details__content__list__item__inner .info__images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: .75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info__image {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--wf-line);
+  cursor: zoom-in;
+}
+
+.info__image img {
+  object-fit: cover;
+}

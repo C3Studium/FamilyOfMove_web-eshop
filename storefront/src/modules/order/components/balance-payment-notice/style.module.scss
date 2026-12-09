@@ -1,0 +1,23 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.notice {
+  width: min(96vw, 1740px);
+  margin: clamp(6rem, 11vh, 8.5rem) auto 0;
+  padding: clamp(0.75rem, 1.6vh, 1.1rem) clamp(0.9rem, 1.3vw, 1.35rem);
+  @include below-px(620px) {
+    width: calc(100% - 2rem);
+    margin-top: 5.4rem;
+  }
+}
+.ok {
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+.warn {
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+.inline {
+  width: 100%;
+  margin: clamp(.9rem, 2.6vh, 1.9rem) 0 0;
+}

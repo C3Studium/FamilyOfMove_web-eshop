@@ -1,0 +1,393 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Krok 04 Platba — dlaždice způsobů platby (`.pay`, `.pc`), výběr banky
+// a řádek s pomocí. Prototyp: 06-kosik-a-pokladna. Telefon na výšku jeden
+// sloupec, od většího telefonu dva.
+
+$line-2: rgb(var(--fom-ink-rgb) / 0.13);
+$line-3: rgb(var(--fom-ink-rgb) / 0.2);
+$text-2: rgb(var(--fom-ink-rgb) / 0.8);
+$box-bg: rgb(var(--fom-card-rgb) / 0.4);
+
+@keyframes shake {
+  25% {
+    translate: -5px 0;
+  }
+  50% {
+    translate: 4px 0;
+  }
+  75% {
+    translate: -2px 0;
+  }
+}
+
+.pay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1.5px solid $line-3;
+  background: $box-bg;
+
+  @include v(s) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  @include h(xxs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.err {
+  border-color: rgb(var(--fom-red-rgb) / 0.45);
+  animation: shake 0.4s;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.pc {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 -1.5px;
+  padding: 16px 18px 18px;
+  border: 0;
+  border-bottom: 1.5px solid $line-3;
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+  font-family: var(--fom-font-body);
+  text-align: left;
+  transition: background 0.3s, color 0.3s;
+
+  b {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--fom-font-display);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  small {
+    display: block;
+    margin-top: 6px;
+    color: var(--fom-mute);
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: -4px;
+  }
+
+  &:disabled {
+    cursor: wait;
+  }
+
+  @include v(s) {
+    padding: 18px 20px 20px;
+
+    &:nth-child(odd) {
+      border-right: 1.5px solid $line-3;
+    }
+
+    // Lichý počet dlaždic: poslední přes celou šířku.
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      border-right: 0;
+    }
+
+    b {
+      font-size: 26px;
+    }
+  }
+  @include h(xxs) {
+    padding: 18px 20px 20px;
+
+    &:nth-child(odd) {
+      border-right: 1.5px solid $line-3;
+    }
+
+    &:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      border-right: 0;
+    }
+
+    b {
+      font-size: 26px;
+    }
+  }
+  @include fine-pointer {
+    &:not(.on):hover {
+      background: var(--fom-card);
+
+      .chips i {
+        transform: rotate(90deg);
+      }
+    }
+  }
+}
+
+.tp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.n {
+  color: var(--fom-mute);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+
+  em {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 24px;
+    padding: 0 7px;
+    border: 1px solid $line-3;
+    background: var(--fom-card);
+    color: var(--fom-ink);
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+
+    img {
+      display: block;
+      max-width: 40px;
+      max-height: 16px;
+    }
+  }
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid var(--fom-ink);
+    border-radius: 50%;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1;
+    transition: transform 0.4s var(--fom-out), background 0.3s;
+  }
+}
+
+.on {
+  @include fom.fixed-palette;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+
+  .n,
+  small {
+    color: $text-2;
+  }
+
+  .chips {
+    em {
+      border-color: $line-3;
+      background: rgb(var(--fom-paper-rgb) / 0.55);
+    }
+
+    i {
+      border-color: var(--fom-ink);
+      background: var(--fom-ink);
+      color: var(--fom-acid);
+      transform: none;
+
+      &::before {
+        content: "✓";
+      }
+
+      span {
+        display: none;
+      }
+    }
+  }
+}
+
+// Rozbalená skupina s výběrem (banky) — křížek otočený.
+.open:not(.on) .chips i {
+  transform: rotate(45deg);
+}
+
+/* ── výběr banky / metody ────────────────────────────────────────────── */
+
+.picker {
+  margin-top: 12px;
+  border: 1.5px solid var(--fom-ink);
+  background: var(--fom-card);
+}
+
+.pickerHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid $line-2;
+
+  span {
+    @include fom.label(0.2em);
+  }
+
+  small {
+    color: var(--fom-mute);
+    font-family: var(--fom-font-body);
+    font-size: 12px;
+  }
+}
+
+.search {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid $line-2;
+  border-radius: 0;
+  outline: none;
+  background: none;
+  color: var(--fom-ink);
+  font-family: var(--fom-font-body);
+  font-size: 16px;
+  appearance: none;
+
+  &:focus-visible {
+    box-shadow: inset 0 -3px 0 var(--fom-acid);
+  }
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  max-height: 340px;
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  button {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 0;
+    border-bottom: 1px dashed $line-3;
+    background: none;
+    color: var(--fom-ink);
+    cursor: pointer;
+    font-family: var(--fom-font-body);
+    font-size: 14px;
+    text-align: left;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &[aria-pressed="true"] {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: -3px;
+    }
+
+    small {
+      display: block;
+      color: var(--fom-mute);
+      font-size: 12px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        @include fom.fixed-palette;
+        color: var(--fom-ink);
+        background: var(--fom-acid);
+      }
+    }
+  }
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 24px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 800;
+
+  img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.none {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--fom-mute);
+  font-family: var(--fom-font-body);
+  font-size: 13px;
+}
+
+.chosen,
+.status {
+  margin: 12px 0 0;
+  color: $text-2;
+  font-family: var(--fom-font-body);
+  font-size: 13px;
+
+  b {
+    color: var(--fom-ink);
+  }
+}
+
+.production {
+  margin-bottom: 18px;
+  font-family: var(--fom-font-body);
+}
+
+.help {
+  margin: 16px 0 0;
+  color: $text-2;
+  font-family: var(--fom-font-body);
+  font-size: 13px;
+  line-height: 1.5;
+
+  button,
+  a {
+    display: inline;
+    padding: 0;
+    border: 0;
+    border-bottom: 2px solid var(--fom-ball);
+    background: none;
+    color: var(--fom-ink);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}

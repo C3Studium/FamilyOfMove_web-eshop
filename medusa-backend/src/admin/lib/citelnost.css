@@ -1,0 +1,200 @@
+/*
+ * Čitelnost administrace (14. 11. 2026).
+ *
+ * Administraci používá majitelka nad padesát, mezi pecí a balením. Změřeno na
+ * MacBooku 16": text 12–13 px, řádky menu 28 px, modré odkazy u řádků
+ * („Rozbalit · Deník · Detail") kontrast 3,7 : 1 — pod hranicí 4,5 : 1.
+ *
+ * Medusa skládá skoro všechno v rem (písmo i odsazení), takže jeden řádek
+ * zvětší celou administraci stejným dílem — vlastní stránky i ty Medusiny
+ * (detail objednávky). Nic se nepřesouvá, jen je to o kus větší:
+ * 13 → 14 px, 12 → 13 px, menu 28 → 30 px.
+ *
+ * Barvy jen tmavší o stupeň (Tailwind blue-600 / zinc-600), ve světlém
+ * režimu; tmavý režim má vlastní a nechává se.
+ */
+html {
+  font-size: 107.5%;
+}
+
+/* Na šířku na menších displejích (17. 11. 2026, vývojář: „zmenšit nadpisy
+   pro menší landscape"). Tablet na šířku a malý notebook mají jeden sloupec
+   a málo výšky — zpátky na výchozí velikost Medusy. Telefon na šířku má
+   výšky jen kolem 390 px: tam o stupeň menší, jinak se vešly dva řádky. */
+@media (orientation: landscape) and (max-width: 1279px) {
+  html {
+    font-size: 100%;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  html {
+    font-size: 87.5%;
+  }
+}
+
+html:not(.dark) {
+  /* blue-500 → blue-600: odkazy 3,7 : 1 → 5,2 : 1 */
+  --fg-interactive: rgba(37, 99, 235, 1);
+  --fg-interactive-hover: rgba(29, 78, 216, 1);
+  /* zinc-500 → zinc-600: šedé popisky (data, „3 položky") 4,8 : 1 → 7,6 : 1 */
+  --fg-muted: rgba(82, 82, 91, 1);
+}
+
+/* Postranní menu z 220 na 240 px: s větším písmem se název obchodu
+   („Demo Shop") a „Reklamace a vrácení" usekávaly třemi tečkami. */
+div.h-screen.w-\[220px\] {
+  width: 240px;
+}
+
+/* Karty „Metadata" a „JSON" na detailech (objednávka, výrobek, zákazník):
+   data pro vývojáře. Bez expertního režimu je majitelka nevidí; značky
+   nastavují lib/admin-cestina.ts a lib/expert-mode.tsx. */
+html:not([data-shop-expert="1"]) [data-shop-tech="1"] {
+  display: none;
+}
+
+/* Expertní režim vždy na stejném místě: horní lišta vpravo, vlevo od ikon
+   Medusy (lib/expert-mode.tsx). Když stránka vloží přepínač víckrát, vidět
+   je jen první. */
+#shop-expert-slot {
+  display: flex;
+  align-items: center;
+}
+/* Záloha, když horní lišta není (17. 11. 2026: jinak sedí přímo v liště). */
+#shop-expert-slot[data-place="floating"] {
+  position: fixed;
+  top: 0;
+  right: 104px;
+  z-index: 40;
+  height: 3.5rem;
+}
+/* Telefon: lišta je úzká, popisek by vytlačil ikony — zůstane jen přepínač. */
+@media (max-width: 639px) {
+  #shop-expert-slot[data-place="topbar"] span,
+  #shop-expert-slot[data-place="topbar"] p {
+    display: none;
+  }
+}
+#shop-expert-slot > *:not(:first-child) {
+  display: none;
+}
+
+/* Menu bez dvojic (17. 11. 2026): Medusiny Objednávky, Produkty, Sklad,
+   Zákazníci, Propagace a Ceníky mají každá naši jednodušší obdobu níž
+   v menu (Objednávky, Produkty, Sklad, Zákazníci, Slevy). Majitelka viděla
+   všechno dvakrát. V expertním režimu jsou zpátky. Detail objednávky
+   i výrobku dál běží na adresách Medusy — skrývá se jen položka menu. */
+html:not([data-shop-expert="1"]) nav div:has(> div.w-full > a:is(
+  [href="/app/orders"],
+  [href="/app/products"],
+  [href="/app/inventory"],
+  [href="/app/customers"],
+  [href="/app/promotions"],
+  [href="/app/price-lists"]
+)) {
+  display: none;
+}
+
+/*
+ * Karta s číslem objednávky (nativní, `data-shop-card="cislo"` z lib/native-cards).
+ * Na úzkém sloupci tlačily štítky „Částečně zaplaceno · Nesplněno" datum
+ * do proužku a lámalo se po slovech („14. 11. / 2026 / 20:09 z / e-shopu").
+ * Teď se štítky celé zalomí pod číslo a datum (17. 11. 2026).
+ */
+[data-shop-card="cislo"] {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+[data-shop-card="cislo"] > :first-child {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
+/*
+ * Grid se na telefonu nesmí roztáhnout přes šířku (17. 11. 2026).
+ * `grid` bez `grid-cols-*` (na telefonu jeden sloupec) má implicitní
+ * stopu `auto` a buňka s `min-width: auto` ji natáhne podle nejdelšího
+ * nezalomitelného textu (název produktu, „Tržby — 12 měsíců…") — hlavní
+ * plocha adminu se pak posouvala do strany (Přehled 584 px, Statistiky
+ * 507 px, Kolekce 450 px na 390px telefonu). S `min-width: 0` se buňka
+ * vejde do sloupce a dlouhý text se zalomí nebo zkrátí (`truncate`).
+ */
+main .grid > * {
+  min-width: 0;
+}
+
+/*
+ * Nativní Souhrn objednávky na telefonu (17. 11. 2026). Řádek položky je
+ * mřížka „produkt | cena · počet · celkem" a na 390 px se sloupce slévaly
+ * („1x2 400,00 Kč", přes ně „Přiděleno"). Na úzkém displeji jdou čísla
+ * na vlastní řádek pod název, zarovnaná doprava; když se nevejdou, zalomí se.
+ */
+@media (max-width: 639px) {
+  [data-shop-card="souhrn"] .grid.grid-cols-2.px-6 {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+  [data-shop-card="souhrn"] .grid.grid-cols-2.px-6 > .grid.grid-cols-3 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem 1rem;
+  }
+}
+
+/*
+ * Tabulka na telefonu jako řádky (17. 11. 2026) — obal s `shop-stack`.
+ * Reklamace měly osm sloupců (946 px) a na telefonu se posouvaly do
+ * strany. Na úzkém displeji zmizí hlavička a buňky jednoho řádku jdou za
+ * sebou a zalamují se; první buňka (číslo) je tučně, poslední (šipka)
+ * vpravo. Klik na řádek funguje dál.
+ */
+@media (max-width: 639px) {
+  .shop-stack thead {
+    display: none;
+  }
+  .shop-stack table,
+  .shop-stack tbody {
+    display: block;
+    width: 100%;
+  }
+  .shop-stack tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 1.5rem;
+    height: auto;
+  }
+  .shop-stack tbody td {
+    display: block;
+    height: auto;
+    /* !important: Medusa dává krajním buňkám pl-6/pr-6 přes
+       [&:first-child], a to má vyšší specifičnost. */
+    padding: 0 !important;
+    border: 0;
+  }
+  .shop-stack tbody td:last-child {
+    margin-left: auto;
+  }
+}
+
+/*
+ * Výrobek v Souhrnu objednávky = odkaz do e-shopu (24. 11. 2026, lib/use-souhrn-odkazy).
+ * Celý řádek klikací, název se při najetí podtrhne; vedle tlačítko „Upravit výrobek".
+ */
+[data-shop-card="souhrn"] [data-shop-odkaz="obchod"] {
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 120ms ease;
+}
+[data-shop-card="souhrn"] [data-shop-odkaz="obchod"]:hover,
+[data-shop-card="souhrn"] [data-shop-odkaz="obchod"]:focus-visible {
+  background-color: var(--bg-base-hover, rgba(0, 0, 0, 0.03));
+  outline: none;
+}
+[data-shop-card="souhrn"] [data-shop-odkaz="obchod"]:hover .text-ui-fg-base,
+[data-shop-card="souhrn"] [data-shop-odkaz="obchod"]:focus-visible .text-ui-fg-base {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

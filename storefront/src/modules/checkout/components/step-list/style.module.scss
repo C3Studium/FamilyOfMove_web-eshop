@@ -1,0 +1,46 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: grid;
+  margin: clamp(1.25rem, 2.6vh, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--wf-line);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: .75rem;
+  padding: clamp(.7rem, 1.5vh, 1rem) 0;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.item[data-state="done"] { outline: 2px solid var(--wf-ink); }
+.item[data-state="current"] { outline: 2px solid var(--wf-ink); }
+
+.index {
+  padding-top: .2rem;
+}
+
+.item[data-state="current"] .index { outline: 2px solid var(--wf-ink); }
+
+.body { min-width: 0; }
+
+.title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.titleButton {
+  cursor: pointer
+}
+
+.desc {
+  margin: .2rem 0 0;
+}
+@include below-px(1021px) {
+  .root { display: none; }
+}

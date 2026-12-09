@@ -1,0 +1,274 @@
+@use "../../../../../styles/system/_shortcuts.scss" as *;
+.root { min-width: 0; }
+
+.link { display: block; }
+
+.visual {
+  --card-inset: clamp(.65rem, .9vw, 1.05rem);
+
+  position: relative;
+  aspect-ratio: 4 / 4.75;
+  overflow: hidden;
+  background: var(--wf-surface);
+  isolation: isolate;
+  img { object-fit: cover; }
+}
+
+.primary,
+.secondary { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+
+.primary { opacity: 1; }
+
+.secondary {
+  z-index: 1;
+  opacity: 0;
+}
+.badges { position: absolute; top: var(--card-inset); right: var(--card-inset); left: var(--card-inset); z-index: 3; display: flex; flex-wrap: wrap; gap: clamp(.25rem, .35vw, .35rem); }
+.badges span { padding: clamp(.4rem, .7vh, .55rem) clamp(.55rem, .75vw, .8rem); background: var(--wf-surface); white-space: nowrap; }
+
+.discover {
+  --discover-w: clamp(10.25rem, 11vw, 11rem);
+  --discover-h: clamp(2.5rem, 4.6vh, 3.1rem);
+  --discover-inset: clamp(.3rem, .7vh, .45rem);
+  --discover-icon: calc(var(--discover-h) - 2 * var(--discover-inset));
+  --discover-gap: clamp(.6rem, .8vw, .9rem);
+  --discover-clip-k: 1;
+
+  position: absolute;
+  right: var(--card-inset);
+  bottom: var(--card-inset);
+  z-index: 3;
+  display: block;
+  box-sizing: border-box;
+  width: var(--discover-w);
+  height: var(--discover-h);
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+
+  i {
+    position: absolute;
+    top: var(--discover-inset);
+    right: var(--discover-inset);
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--discover-icon);
+    height: var(--discover-icon);
+    background: var(--wf-surface);
+  }
+}
+
+.discoverBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+
+.discoverLabel {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--discover-icon) + var(--discover-inset) + var(--discover-gap));
+  z-index: 1;
+  display: inline-flex;
+  overflow: hidden;
+  white-space: nowrap;
+  transform: translateY(-50%);
+
+  > span { display: inline-block; }
+}
+.meta { padding: clamp(.7rem, 1.8vh, 1.1rem) clamp(.2rem, .4vw, .35rem) 0; }
+.heading { display: flex; justify-content: space-between; gap: clamp(.6rem, .95vw, 1rem); padding-bottom: clamp(.6rem, 1.3vh, .95rem); border-bottom: 1px solid var(--wf-line); }
+.heading p { margin: 0 0 clamp(.3rem, .6vh, .45rem); }
+.heading h3 {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: calc(var(--card-title-leading) * 2em);
+}
+.index {
+  --index-size: clamp(1.5rem, 1.95vw, 2.1rem);
+
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--index-size);
+  height: var(--index-size);
+  border: 1px solid var(--wf-line);
+}
+.description { display: -webkit-box; margin: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.price { display: flex; flex-direction: column; align-items: end; white-space: nowrap; }
+.priceNote { max-width: 13.5rem; margin-top: .15rem; text-align: right; white-space: normal; }
+.priceNote span { white-space: nowrap; }
+.badgeSold,
+.badgeMade {
+  background: var(--wf-surface) !important;
+}
+
+.badgeLast {
+  background: var(--wf-surface) !important;
+}
+.badges .badgeNote {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
+  background: none;
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(.6rem, 1vw, 1rem);
+  padding: clamp(.55rem, 1.2vh, .85rem) clamp(.2rem, .4vw, .35rem)
+    clamp(1.4rem, 3.6vh, 2.4rem);
+}
+
+.actionIcons {
+  display: flex;
+  align-items: center;
+  gap: clamp(.35rem, .6vw, .5rem);
+}
+.iconSlot,
+.quickAdd {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: var(--wf-surface);
+}
+
+.quickAdd {
+  padding: 0;
+  cursor: pointer;
+  svg {
+    width: 55%;
+    height: 55%;
+  }
+  &[data-state="added"] {
+    background: var(--wf-surface);
+    outline: 2px solid var(--wf-ink);
+  }
+
+  &[data-state="error"] {
+    background: var(--wf-surface);
+    outline: 2px solid var(--wf-ink);
+  }
+
+  &[disabled] {
+    cursor: default;
+  }
+}
+@include fine-pointer {
+  .iconSlot,
+  .quickAdd {
+    background: var(--wf-surface);
+  }
+
+  .root[data-interacting] .iconSlot,
+  .root[data-interacting] .quickAdd:not([data-state="added"]):not([data-state="error"]) {
+    background: var(--wf-surface);
+    outline: 2px solid var(--wf-ink);
+  }
+}
+@include touch {
+  .iconSlot,
+  .quickAdd {
+    width: max(2.75rem, 40px);
+    height: max(2.75rem, 40px);
+  }
+
+  .quickAdd {
+    min-height: 0 !important;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+
+  .secondary {
+    display: none !important;
+  }
+}
+@supports not (aspect-ratio: 1 / 1) {
+  .visual {
+    height: 0;
+    padding-bottom: 118.75%;
+  }
+}
+.badges span.badgeSale {
+  background: var(--wf-surface);
+}
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+.root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.description { min-height: calc(var(--card-desc-leading) * 2em); }
+.actions { margin-top: auto; }
+.badges span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.root[data-compact] {
+  --card-inset: .5rem;
+  overflow: hidden;
+}
+.root[data-compact] .link {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+}
+.root[data-compact] .visual {
+  flex: 1 1 auto;
+  min-height: 4.5rem;
+  aspect-ratio: auto;
+  height: auto;
+  padding-bottom: 0;
+}
+.root[data-compact] .meta { padding-top: .5rem; }
+.root[data-compact] .heading { padding-bottom: .4rem; gap: .5rem; }
+.root[data-compact] .heading p { margin-bottom: .2rem; }
+.root[data-compact] .index { --index-size: 1.5rem; }
+.root[data-compact] .description {
+  -webkit-line-clamp: 1;
+  min-height: calc(var(--card-desc-leading) * 1em);
+}
+.root[data-compact] .actions { padding: .4rem .2rem .25rem; }
+.root[data-compact] .iconSlot,
+.root[data-compact] .quickAdd { width: 2.25rem; height: 2.25rem; }
+.root[data-compact] .badges { gap: .25rem; }
+.root[data-compact] .badges span { padding: .3rem .55rem; }
+@include touch {
+  .root[data-compact] .iconSlot,
+  .root[data-compact] .quickAdd { width: 40px; height: 40px; }
+}
+@media (max-width: 599.98px) {
+  .root[data-compact] .heading p,
+  .root[data-compact] .description,
+  .root[data-compact] .index { display: none; }
+  .root[data-compact] .heading { border-bottom: 0; padding-bottom: 0; }
+  .root[data-compact] .meta { padding-top: .375rem; }
+}
+.root[data-compact] .price { min-width: 0; white-space: normal; text-align: right; }
+.root[data-compact] .price strong { overflow-wrap: anywhere; }

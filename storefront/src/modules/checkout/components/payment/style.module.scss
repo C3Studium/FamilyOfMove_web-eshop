@@ -1,0 +1,184 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+$summary-col-gap: clamp(1rem, 1.6vw, 1.75rem);
+
+.root {
+  position: relative;
+  padding: clamp(1.25rem, 4.4vh, 2.6rem) 0 clamp(1.75rem, 5.4vh, 3.25rem) 3.625rem;
+  background: transparent;
+
+  .headerRow {
+    flex-wrap: wrap;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(0.5rem, 1vw, 1rem);
+    margin-bottom: clamp(1rem, 2.4vh, 1.75rem);
+  }
+
+  .heading {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: baseline;
+
+    &.inactive {
+      pointer-events: none;
+      user-select: none;
+    }
+  }
+
+  .headingDisabled {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .editBtn {
+    width: auto;
+    height: auto;
+  }
+
+  .open {
+    display: block;
+
+    .buttonRow{
+      display: flex;
+      justify-content: flex-start;
+      margin-top: clamp(1.25rem, 3vh, 2.25rem);
+    }
+  }
+
+  .closed {
+    display: none;
+  }
+  .productionPayment {
+    margin-top: clamp(.25rem, 1vh, .75rem);
+  }
+
+  .methodIntro {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: .8rem;
+    padding-bottom: .9rem;
+
+    p {
+      max-width: clamp(16rem, 24vw, 22rem);
+      margin: 0;
+      text-align: right;
+    }
+  }
+
+  .methodList {
+    width: 100%;
+  }
+
+  .paymentStatus {
+    margin: 1rem 0 0;
+  }
+
+  .colThird {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sectionTitle {
+    margin: 0 0 .85rem;
+  }
+
+  .sectionText {
+    margin: 0;
+  }
+
+  .summaryRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    border-top: 1px solid var(--wf-line);
+    border-bottom: 1px solid var(--wf-line);
+
+    .colThird {
+      min-height: clamp(5rem, 13vh, 8rem);
+      padding: clamp(0.85rem, 1.9vh, 1.5rem) $summary-col-gap clamp(0.85rem, 1.9vh, 1.5rem) 0;
+      border-right: 1px solid var(--wf-line);
+
+      & + .colThird {
+        padding-right: 0;
+        padding-left: $summary-col-gap;
+        border-right: 0;
+      }
+    }
+  }
+
+  .detailsRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .iconBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(1.85rem, 2.4vw, 2.25rem);
+    height: clamp(1.85rem, 2.4vw, 2.25rem);
+    padding: 0;
+    border: 1px solid var(--wf-line);
+    background: transparent;
+  }
+
+  .submitBtn {
+    margin-top: clamp(1rem, 2.4vh, 1.75rem);
+  }
+
+  .divider {
+    margin-top: clamp(1.25rem, 3vh, 2.25rem);
+  }
+
+  #comgate-container {
+    min-height: 1px;
+  }
+}
+
+.root::before {
+  content: "03";
+}
+
+@include below-px(640px) {
+  .root { padding: 28px 0 32px 36px; }
+  .root .methodIntro {
+    display: grid;
+    gap: .55rem;
+
+    p { text-align: left; }
+  }
+
+  .root .summaryRow {
+    grid-template-columns: 1fr;
+
+    .colThird {
+      min-height: auto;
+      padding: 1rem 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--wf-line);
+
+      & + .colThird {
+        padding: 1rem 0;
+        border-bottom: 0;
+      }
+    }
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .root {
+    padding-left: 2.125rem;
+    padding-bottom: 1.5rem
+  }
+}
+.root { padding-left: 0 !important; }
+.root .heading::before {
+  content: "03";
+}

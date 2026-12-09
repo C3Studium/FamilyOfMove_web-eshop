@@ -1,0 +1,178 @@
+@use "../../styles/system/_shortcuts.scss" as *;
+@use "../account/FomAccount/kit" as *;
+
+// Stránky aktivit na webu (přihláška, zkušební trénink, poptávka) — vzhled účtu.
+
+.page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 64px) 18px clamp(70px, 8vw, 120px);
+  color: $ink;
+  font-family: $fb;
+}
+
+.head {
+  margin-bottom: 28px;
+
+  h1 {
+    margin: 6px 0 10px;
+    font-family: $fa;
+    font-size: clamp(40px, 7vw, 84px);
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+}
+
+.kicker {
+  margin: 0;
+  color: $mute;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 0;
+  color: $t2;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 14px 0 0;
+  font-size: 13.5px;
+
+  b {
+    font-weight: 700;
+  }
+}
+
+.box,
+.form,
+.done {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(18px, 3vw, 32px);
+  @include paper-panel;
+}
+
+.sec {
+  padding: 4px 0 18px;
+  border-bottom: 1px dashed $l3;
+
+  & + .sec {
+    padding-top: 18px;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    font-family: $fa;
+    font-size: 26px;
+    text-transform: uppercase;
+  }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 20px;
+
+  div {
+    display: grid;
+  }
+
+  small {
+    color: $mute;
+    font-size: 12px;
+  }
+
+  b {
+    font-family: $fa;
+    font-size: 34px;
+    line-height: 1;
+  }
+}
+
+.p {
+  max-width: 62ch;
+  margin: 8px 0 18px;
+  color: $t2;
+  line-height: 1.6;
+}
+
+.hint {
+  margin: 10px 0 0;
+  color: $mute;
+  font-size: 13px;
+}
+
+.done h2,
+.box h2 {
+  margin: 6px 0 4px;
+  font-family: $fa;
+  font-size: clamp(30px, 5vw, 48px);
+  text-transform: uppercase;
+}
+
+.charges {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed $l3;
+  }
+
+  small {
+    grid-column: 1 / -1;
+    color: $mute;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 14px 0;
+    border-bottom: 1px dashed $l3;
+  }
+
+  small {
+    display: block;
+    color: $mute;
+  }
+}
+
+// Past na roboty (skryté pole).
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

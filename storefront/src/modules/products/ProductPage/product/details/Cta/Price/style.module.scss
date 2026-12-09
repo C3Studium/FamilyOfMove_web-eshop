@@ -1,0 +1,13 @@
+@use "../../../../../../../styles/system/_shortcuts.scss" as *;
+.line {
+  flex-basis: 100%;
+  text-align: right;
+}
+.amount {
+  white-space: nowrap;
+}
+
+.note {
+  display: block;
+  margin-top: 0.15rem;
+}

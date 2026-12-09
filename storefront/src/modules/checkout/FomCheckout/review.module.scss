@@ -1,0 +1,386 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Krok 05 Souhrn — rekapitulace (`.rev`, `.rb`), rozpis zálohy, poznámka,
+// předsmluvní informace, pás s objednávkou a překryv „platíme".
+// Prototyp: 06-kosik-a-pokladna. Rekapitulace: telefon jeden sloupec,
+// od tabletu tři.
+
+$line-2: rgb(var(--fom-ink-rgb) / 0.13);
+$line-3: rgb(var(--fom-ink-rgb) / 0.2);
+$text-2: rgb(var(--fom-ink-rgb) / 0.8);
+$box-bg: rgb(var(--fom-card-rgb) / 0.4);
+$chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
+
+.rev {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1.5px solid $line-3;
+  background: $box-bg;
+  font-family: var(--fom-font-body);
+
+  @include v(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @include h(xs) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @include h(phs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @include h(phl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rb {
+  min-width: 0;
+  padding: 14px 16px 16px;
+  border-bottom: 1.5px solid $line-3;
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--fom-mute);
+    @include fom.label(0.22em);
+
+    i {
+      @include fom.fixed-palette;
+      padding: 2px 5px 1px;
+      background: var(--fom-acid);
+      color: var(--fom-black);
+      font-family: var(--fom-font-display);
+      font-size: 13px;
+      font-style: normal;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      clip-path: $chip-edge;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin: -14px 0 -14px auto;
+      // Podtržení ballem jako v prototypu; cíl dotyku 44 px bez posunu řádku.
+      background: linear-gradient(var(--fom-ball), var(--fom-ball)) 0 calc(50% + 9px) / 100% 2px no-repeat;
+      color: var(--fom-ink);
+      text-decoration: none;
+    }
+  }
+
+  b {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    display: block;
+    margin-top: 3px;
+    color: var(--fom-mute);
+    font-size: 12.5px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  span {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  @include v(md) {
+    padding: 16px 18px 18px;
+
+    &:not(.items) {
+      border-right: 1.5px solid $line-3;
+    }
+
+    &:nth-child(3) {
+      border-right: 0;
+    }
+  }
+  @include h(xs) {
+    padding: 16px 18px 18px;
+
+    &:not(.items) {
+      border-right: 1.5px solid $line-3;
+    }
+
+    &:nth-child(3) {
+      border-right: 0;
+    }
+  }
+  @include h(phs) {
+    &:not(.items) {
+      border-right: 0;
+    }
+  }
+  @include h(phl) {
+    &:not(.items) {
+      border-right: 1.5px solid $line-3;
+    }
+
+    &:nth-child(3) {
+      border-right: 0;
+    }
+  }
+}
+
+.items {
+  grid-column: 1 / -1;
+  border-bottom: 0;
+
+  p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 6px 0;
+    border-bottom: 1px dashed $line-3;
+    font-size: 14px;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    span {
+      margin: 0;
+      min-width: 0;
+    }
+
+    small {
+      display: inline;
+      margin-left: 6px;
+    }
+
+    b {
+      flex: none;
+      font-family: var(--fom-font-display);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+  }
+}
+
+/* ── záloha (`.plan`) ────────────────────────────────────────────────── */
+
+.plan {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  border: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.27);
+  font-family: var(--fom-font-body);
+  font-size: 14px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+  }
+
+  dt span {
+    color: var(--fom-mute);
+    font-size: 12px;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+.planNow {
+  padding-bottom: 8px;
+  border-bottom: 1px solid $line-2;
+
+  dt {
+    font-weight: 700;
+  }
+
+  dd {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    padding: 0 4px;
+    background: var(--fom-acid);
+  }
+}
+
+.sideNote {
+  margin: 8px 0 0;
+  color: var(--fom-mute);
+  font-family: var(--fom-font-body);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* ── poznámka k objednávce ──────────────────────────────────────────── */
+
+.note {
+  margin-top: 22px;
+}
+
+.noteMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--fom-mute);
+  font-family: var(--fom-font-body);
+  font-size: 12px;
+}
+
+/* ── předsmluvní informace ──────────────────────────────────────────── */
+
+.legal {
+  margin-top: 22px;
+  color: $text-2;
+  font-family: var(--fom-font-body);
+  font-size: 13.5px;
+  line-height: 1.5;
+
+  a {
+    color: var(--fom-ink);
+  }
+}
+
+/* ── pás s tlačítkem objednávky ─────────────────────────────────────── */
+
+.order {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+  scroll-margin-top: 24px;
+  scroll-margin-bottom: 120px;
+  font-family: var(--fom-font-body);
+
+  > p {
+    margin: 0;
+  }
+}
+
+.gateHint {
+  color: var(--fom-red);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payNote {
+  color: $text-2;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+// Chybí předchozí krok — odkaz zpátky.
+.missing {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 1.5px solid var(--fom-ink);
+  color: var(--fom-ink);
+  text-decoration: none;
+  @include fom.label(0.2em);
+
+  svg {
+    width: 22px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+    }
+  }
+}
+
+/* ── překryv „platíme" (`.paying`) ──────────────────────────────────── */
+
+.paying {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(var(--fom-ink-rgb) / 0.6);
+  animation: fadeIn 0.3s both;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.payingNote {
+  @include fom.note(-2deg);
+  min-width: min(300px, 100%);
+  padding: 26px 30px;
+  font-family: var(--fom-font-brush);
+  font-size: 24px;
+  line-height: 1.15;
+  text-align: center;
+
+  small {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--fom-mute);
+    font-family: var(--fom-font-body);
+    @include fom.label(0.22em);
+  }
+}
+
+.bar {
+  height: 6px;
+  margin-top: 16px;
+  overflow: hidden;
+  background: $line-2;
+
+  i {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: var(--fom-ball);
+    animation: load 1s var(--fom-ease) infinite;
+
+    @include reduced-motion {
+      animation: none;
+      width: 100%;
+    }
+  }
+}
+
+@keyframes load {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}

@@ -1,0 +1,697 @@
+// STYLE-SYSTEM ENTRY START
+// Global CSS emitters live here once; the shortcut API remains side-effect-free.
+@use "./system/layers";
+@use "./system/helpers";
+@use "./generated-styles";
+// STYLE-SYSTEM ENTRY END
+// Outside the managed block above, which sync-styles.js regenerates on every build.
+@use "./system/shortcuts" as *;
+@use "tailwindcss/base" as *;
+@use "tailwindcss/components" as *;
+@use "tailwindcss/utilities" as *;
+// Barvy: system/_colors.scss · písma: system/_typography.scss · vzhled: SCSS u komponent.
+// Drátěný model (smazat při návrhu): wireframe.scss
+@use "./system/colors.scss" as *;
+
+/* ── Family of Move: písma ─────────────────────────────────────────────
+   Soubory v public/fonts/fom (fom-styly/fonts), latin + latin-ext = čeština.
+   Rodiny a velikosti používají tokeny `font(fom-…)` v system/_typography.scss. */
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/fom/anton-latin-ext-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/fom/anton-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/fom/dm-sans-latin-ext-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 1000;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/fom/dm-sans-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 1000;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("/fonts/fom/permanent-marker-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Saira Stencil One";
+  src: url("/fonts/fom/saira-stencil-one-latin-ext-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Saira Stencil One";
+  src: url("/fonts/fom/saira-stencil-one-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/fom/playfair-display-latin-ext-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/fom/playfair-display-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/fom/playfair-display-latin-ext-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0100-02AF, U+1E00-1E9F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/fonts/fom/playfair-display-latin-900-normal.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC;
+}
+
+/* ── Family of Move: základ ────────────────────────────────────────────
+   Papír, inkoust, DM Sans. Výška hlavičky 60 px, od tabletu na šířku 76 px. */
+:root {
+  --fom-font-display: "Anton", Impact, sans-serif;
+  --fom-font-body: "DM Sans", system-ui, sans-serif;
+  --fom-font-brush: "Permanent Marker", cursive;
+  --fom-font-stencil: "Saira Stencil One", var(--fom-font-display);
+  --fom-font-press: "Playfair Display", Georgia, serif;
+
+  @include sm-h {
+    --fom-nav: 95px; /* +25 % (dřív 76 px) */
+  }
+  /* Počítač (≥1200 na šířku): 72 px navržených pro nízký notebook 1220×660
+     (95 px by snědlo 14 % výšky okna), na větším okně roste přes up() o 10 %
+     pomaleji než okno. Výšku čte všechno přes token. */
+  @include md-h {
+    --fom-nav: #{up(72px)};
+  }
+}
+
+body {
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  font-family: var(--fom-font-body);
+}
+
+/* ── Tmavý vzhled (přepínač „Světlý / Tmavý / Systém" v hlavičce) ───────
+   Barvy prototypu (`[data-theme=dark]` ve fom-product-page). Mění se jen
+   základní složky — `--fom-paper`, `--fom-ink`… se z nich na :root skládají
+   samy. Tmavé sekce (`--fom-dark-*`) zůstávají tmavé. Viz lib/util/theme. */
+html[data-theme="dark"] {
+  --fom-paper-rgb: 20 19 17;
+  --fom-paper-2-rgb: 27 25 22;
+  --fom-card-rgb: 31 29 26;
+  --fom-ink-rgb: 236 231 222;
+  --fom-mute-rgb: 154 148 136;
+  --fom-dark-bg-rgb: 12 11 10;
+  --fom-dark-card-rgb: 26 24 21;
+  color-scheme: dark;
+}
+
+/* Černé logo na tmavém papíře obrátit (prototyp: `[data-logo]`). */
+html[data-theme="dark"] [data-fom-logo] {
+  filter: invert(1) hue-rotate(180deg) brightness(1.05);
+}
+
+/* Při přepnutí vzhledu se barvy půl vteřiny prolínají. */
+html.fom-theme-flip,
+html.fom-theme-flip *,
+html.fom-theme-flip *::before,
+html.fom-theme-flip *::after {
+  transition:
+    background-color 0.45s,
+    color 0.45s,
+    border-color 0.45s,
+    fill 0.45s,
+    stroke 0.45s !important;
+}
+
+.select {
+  @apply appearance-none border-none bg-no-repeat pr-4;
+  background-image: url('data:image/svg+xml,<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.6666 10L7.99994 13.3333L11.3333 10" stroke="%239CA3AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6666 5.99993L7.99994 2.6666L11.3333 5.99993" stroke="%239CA3AF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  background-size: 16px;
+  background-position: right top 50%;
+  background-color: transparent;
+}
+
+
+@layer utilities {
+  /* Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  input:focus ~ label,
+  input:not(:placeholder-shown) ~ label {
+    @apply -translate-y-2 text-xsmall-regular;
+  }
+
+  input:focus ~ label {
+    @apply left-0;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    background-color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: currentColor;
+    caret-color: currentColor;
+    -webkit-box-shadow: 0 0 0 1000px transparent inset;
+    transition: background-color 9999s ease-out 0s;
+  }
+
+  input[type="search"]::-webkit-search-decoration,
+  input[type="search"]::-webkit-search-cancel-button,
+  input[type="search"]::-webkit-search-results-button,
+  input[type="search"]::-webkit-search-results-decoration {
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  .content-container {
+    @apply max-w-[1440px] w-full mx-auto px-6;
+  }
+
+  .contrast-btn {
+    @apply px-4 py-2 border border-black rounded-full hover:bg-black hover:text-white transition-colors duration-200 ease-in;
+  }
+
+  .text-xsmall-regular {
+    @apply text-[10px] leading-4 font-normal;
+  }
+
+  .text-small-regular {
+    @apply text-xs leading-5 font-normal;
+  }
+
+  .text-small-semi {
+    @apply text-xs leading-5 font-semibold;
+  }
+
+  .text-base-regular {
+    @apply text-sm leading-6 font-normal;
+  }
+
+  .text-base-semi {
+    @apply text-sm leading-6 font-semibold;
+  }
+
+  .text-large-regular {
+    @apply text-base leading-6 font-normal;
+  }
+
+  .text-large-semi {
+    @apply text-base leading-6 font-semibold;
+  }
+
+  .text-xl-regular {
+    @apply text-2xl leading-[36px] font-normal;
+  }
+
+  .text-xl-semi {
+    @apply text-2xl leading-[36px] font-semibold;
+  }
+
+  .text-2xl-regular {
+    @apply text-[30px] leading-[48px] font-normal;
+  }
+
+  .text-2xl-semi {
+    @apply text-[30px] leading-[48px] font-semibold;
+  }
+
+  .text-3xl-regular {
+    @apply text-[32px] leading-[44px] font-normal;
+  }
+
+  .text-3xl-semi {
+    @apply text-[32px] leading-[44px] font-semibold;
+  }
+}
+
+
+:root {
+  --type-eyebrow: 0.75rem;
+  --type-caption: 0.8125rem;
+  --type-ui: 0.9375rem;
+  --type-body: 1rem;
+  --type-body-editorial: 1.125rem;
+  --type-tracking-eyebrow: 0;
+  --type-leading-tight: 1.4;
+  --type-leading-body: 1.55;
+  --focus-ring: var(--wf-ink, #111);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+}
+
+/* Jediné pravidlo fokusu na webu — klávesnice ho vidí vždy. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+body {
+  width: 100%;
+  position: relative;
+  max-width: 100%;
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Jen na `html`: na `body` by přestaly držet všechny `position: sticky`. */
+html {
+  overflow-x: hidden;
+}
+
+/*
+ * Plynulý scroll (Lenis, `motion/SmoothScroll`) — styly z `lenis/dist/lenis.css`.
+ * Třídy razí Lenis na <html>, jen když běží (myš / touchpad, ne dotyk).
+ * Zastavený Lenis (opona, zámek posunu) = stránka nejde posunout.
+ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/*
+ * Klávesnice na telefonu otevřená (`ViewportGuard` razí `shop-klavesnice`):
+ * spodní lišta a pruh „K pokladně" by visely nad klávesnicí přes pole, do
+ * kterého se píše. Schovají se a po zavření klávesnice se vrátí — ne ale
+ * ten, ve kterém se zrovna píše (slevový kód v pruhu na tabletu).
+ */
+html.shop-klavesnice .navbar__bottomBar:not(:focus-within),
+html.shop-klavesnice [data-shop-nad-klavesnici="skryt"]:not(:focus-within) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Studio je aplikace na celou výšku, ne stránka — atribut razí `SiteChrome`. */
+html[data-app="studio"],
+html[data-app="studio"] body {
+  height: 100%;
+  max-width: none;
+  scrollbar-width: auto;
+}
+
+/*
+ * Rám stránky a geometrie navigace — čtou je komponenty (navigace, hledání,
+ * lišta cookies, panely). Při návrhu je upravte, nemažte.
+ */
+:root {
+  --page-max-w: 100vw;
+  --page-inset: 0px;
+  --fvw: calc(var(--page-max-w) / 100);
+  --nav-height: 3.5rem;
+  --nav-control-height: 2.75rem;
+  --nav-top-inset: 0.75rem;
+  --nav-side-inset: 1rem;
+  /* Měřítko písma a ovládání; --read a --text-min jen pro pokladnu, košík a účet. */
+  --ui-scale: 1;
+  --read: 1;
+  --text-min: 13px;
+}
+
+.pageFrame {
+  max-width: var(--page-max-w);
+  margin-inline: auto;
+}
+
+/* iPhone přiblíží stránku při psaní do pole s písmem pod 16px. */
+@supports (-webkit-touch-callout: none) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
+[data-scroll-section] {
+  scroll-margin-top: clamp(72px, 9vh, 112px);
+}
+
+
+/* Dotyk: nejmenší cíl 44 px. */
+@include touch {
+  button,
+  [role="button"],
+  input[type="submit"],
+  input[type="button"] {
+    min-height: 44px !important;
+  }
+}
+
+/*
+ * Anotovaný prvek musí jít trefit kurzorem, jinak ho překryv pro editaci nechytí.
+ *
+ * Sekce, které leží přes fotku, si obal obsahu vypínají `pointer-events: none`, aby
+ * nepřekážel — a výjimku dávají jen odkazům a tlačítkům. Texty (a u tlačítek i obal, na
+ * kterém anotace sedí) tak zůstaly neklikatelné a ve Studiu se tvářily jako natvrdo psané.
+ *
+ * `data-cms-field` vzniká VÝHRADNĚ v režimu editace — mimo něj `editable()` vrací prázdno,
+ * takže tohle pravidlo na veřejném webu nemá na co platit a nic nemění. Proto smí být
+ * globální: opravuje to jednou pro všechny sekce, ne v každé zvlášť.
+ */
+[data-cms-field] {
+  pointer-events: auto;
+}
+
+/* Edge kreslí do pole s heslem vlastní oko vedle našeho — na webu jen naše. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/*
+ * Nový řádek v textu z administrace (Texty obchodu, Právní údaje, Emaily,
+ * popis výrobku, odpověď ve Studiu…) zůstane na webu novým řádkem
+ *. Mezery se slučují dál jako dřív.
+ */
+p {
+  white-space: pre-line;
+}
+
+/*
+ * Nápověda „?" s GIFem — modules/common/components/navod-tip.
+ * Otazník bere barvu textu kolem sebe; okénko je vždy krémové s tmavým
+ * textem, ať se čte na tmavé pokladně i na světlých stránkách.
+ */
+.navod-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.375rem 0;
+  flex-shrink: 0;
+  border-radius: 0;
+  color: inherit;
+  opacity: 0.62;
+  cursor: help;
+  vertical-align: middle;
+  transition: opacity 0.15s ease;
+}
+.navod-tip > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1.5px solid currentColor;
+  border-radius: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.navod-tip:hover,
+.navod-tip[data-otevreno] {
+  opacity: 1;
+}
+.navod-tip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .navod-tip {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.75rem -0.375rem;
+  }
+}
+
+.navod-okno {
+  z-index: 2147482000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow-y: auto;
+  padding: 0.875rem;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  border: 1px solid rgb(0 0 0 / 0.12);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+}
+.navod-okno[data-druh="panel"] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 86svh;
+  border-radius: 0;
+  padding: 1rem max(1rem, env(safe-area-inset-right, 0px)) calc(1rem + env(safe-area-inset-bottom, 0px)) max(1rem, env(safe-area-inset-left, 0px));
+}
+.navod-zaclona {
+  position: fixed;
+  inset: 0;
+  z-index: 2147481999;
+  background: rgb(0 0 0 / 0.45);
+}
+.navod-okno__hlava {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.navod-okno__nazev {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.navod-okno__zavrit {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -0.4rem -0.4rem 0 0;
+  flex-shrink: 0;
+  border-radius: 0;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: rgb(0 0 0 / 0.6);
+}
+.navod-okno__zavrit:hover {
+  color: #111;
+  background: rgb(0 0 0 / 0.06);
+}
+.navod-okno__zalozky {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 0;
+  background: rgb(0 0 0 / 0.06);
+}
+.navod-okno__zalozky button {
+  flex: 1;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(0 0 0 / 0.62);
+}
+.navod-okno__zalozky button[aria-selected="true"] {
+  background: #fff;
+  color: #111;
+}
+.navod-okno__gif {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0;
+  border: 1px solid rgb(0 0 0 / 0.1);
+  background: #fff;
+  cursor: zoom-in;
+}
+.navod-okno__gif img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.navod-okno__gif span {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0;
+  background: rgb(0 0 0 / 0.62);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.navod-okno__proc {
+  margin: 0;
+  color: rgb(0 0 0 / 0.78);
+}
+.navod-okno__kroky {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.navod-okno__kroky li {
+  display: flex;
+  gap: 0.6rem;
+}
+.navod-okno__kroky li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+  border-radius: 0;
+  background: #c2662f;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.navod-velky {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgb(0 0 0 / 0.82);
+  cursor: zoom-out;
+}
+.navod-velky img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 0;
+}
+.navod-velky span {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 13px;
+}
+
+// ── Kurzor FoM (motion/cursor) ──────────────────────────────────────────────
+// Systémový kurzor pryč jen tam, kde běží náš (html[data-fom-cursor] staví JS
+// jen pro myš s hover). Pole pro psaní si textový kurzor nechávají.
+html[data-fom-cursor] {
+  &,
+  & * {
+    cursor: none !important;
+  }
+
+  & :is(input, textarea, [contenteditable=""], [contenteditable="true"]) {
+    cursor: text !important;
+  }
+
+  & :is(input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"], input[type="file"]) {
+    cursor: none !important;
+  }
+
+  // Cizí okna (mapa výdejních míst, platební brána) kurzor neznají.
+  & iframe {
+    cursor: auto !important;
+  }
+
+  // Posuvník stránky kreslí kurzor sám (pruh pásky s lístkem).
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+}
+
+// Tažení lístku posuvníku: nevybírat text pod ukazatelem.
+html[data-fom-bar-drag],
+html[data-fom-bar-drag] * {
+  user-select: none;
+}
+
+/* Okno „O nás" (modules/about): stránka pod ním „odjede" — nahoru, menší,
+   rozostřená — a zůstane prázdný podklad s 3D ulicí. Globálně, protože
+   [data-fom-content] je obal z FomChrome, ne prvek okna. */
+html[data-about-open] [data-fom-content] {
+  opacity: 0;
+  translate: 0 -3vh;
+  scale: 0.97;
+  /* Bez rozostření: blur přes celou stránku se přepočítával i neviditelný.
+     Po odjezdu se stránka schová úplně (nekreslí se nic pod oknem). */
+  visibility: hidden;
+  transition:
+    opacity 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+    translate 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    scale 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 0s linear 0.6s;
+}

@@ -1,0 +1,722 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Pokladna Family of Move — rozvržení, hlavičky kroků, souhrn a spodní lišta.
+// Prototyp: 06-kosik-a-pokladna (`.cx`, `.grid2`, `.sh`, `.stepnav`, `.sumbox`,
+// `.mbar2`). Mobile-first: základ = telefon na výšku (jeden sloupec, souhrn
+// pod formulářem, lišta dole); dva sloupce od velkého tabletu na výšku
+// (`v(lg)`) a od tabletu na šířku (`h(sm)`); telefon na šířku zase jeden.
+
+// Natržené okraje (prototyp: tornNote / chipEdge / cbEdge).
+$chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
+$bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100%, 49% 95%, 24% 100%, 1% 97%);
+
+// Dva sloupce: tablet na šířku, velký tablet na výšku a víc — ne telefon na šířku.
+@mixin wide {
+  @include v(lg) {
+    @content;
+  }
+  @include h(sm) {
+    @content;
+  }
+}
+@mixin phone-landscape {
+  @include h(phs) {
+    @content;
+  }
+  @include h(phl) {
+    @content;
+  }
+}
+
+/* ── stránka ───────────────────────────────────────────────────────────── */
+
+.cx {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: min(1640px, 100%);
+  margin: 0 auto;
+  // Místo pro spodní lištu telefonu.
+  padding: 24px 16px calc(110px + env(safe-area-inset-bottom));
+  color: var(--fom-ink);
+
+  @include v(md) {
+    padding: 36px 32px calc(120px + env(safe-area-inset-bottom));
+  }
+  @include v(lg) {
+    padding: 44px 40px 90px;
+  }
+  @include h(xs) {
+    padding: 28px 28px calc(110px + env(safe-area-inset-bottom));
+  }
+  @include h(sm) {
+    padding: clamp(28px, 3.4vw, 56px) clamp(24px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
+  }
+  @include phone-landscape {
+    padding: 18px max(20px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+  }
+}
+
+.vacation {
+  @include fom.note(-0.6deg);
+  margin: -8px 0 24px;
+  padding: 12px 16px;
+  max-width: 720px;
+  font-family: var(--fom-font-body);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+
+  @include wide {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    gap: clamp(30px, 4.6vw, 100px);
+  }
+  @include h(md) {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
+  }
+  @include phone-landscape {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+.col {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+// Nájezd kroku (`.view.on` / `#co .step.on` prototypu).
+.stepIn {
+  animation: stepIn 0.6s var(--fom-out) both;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes stepIn {
+  0% {
+    opacity: 0;
+    translate: 0 18px;
+    clip-path: inset(0 0 12% 0);
+  }
+  30% {
+    clip-path: inset(4% 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-20px -20px -20px -20px);
+  }
+}
+
+.step {
+  padding-bottom: 32px;
+
+  @include h(sm) {
+    padding-bottom: clamp(34px, 3.6vw, 52px);
+  }
+}
+
+/* ── hlavička kroku (`.sh`, `.sub2`) ─────────────────────────────────── */
+
+.sh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  margin-bottom: 8px;
+
+  i {
+    @include fom.fixed-palette;
+    padding: 4px 7px 3px;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+    font-family: var(--fom-font-display);
+    font-size: 15px;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    clip-path: $chip-edge;
+    transform: rotate(-3deg);
+  }
+
+  h2 {
+    margin: 0;
+    @include fom.display(1);
+    @include font(fom-display-s);
+  }
+}
+
+.shAside {
+  margin-left: auto;
+
+  a,
+  button {
+    padding: 0 0 1px;
+    border: 0;
+    border-bottom: 2px solid var(--fom-ball);
+    background: none;
+    color: var(--fom-ink);
+    cursor: pointer;
+    text-decoration: none;
+    @include fom.label(0.2em);
+  }
+}
+
+.sub2 {
+  margin: 0 0 18px;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+  font-family: var(--fom-font-body);
+  font-size: 14px;
+  line-height: 1.45;
+
+  b {
+    margin-right: 4px;
+    color: var(--fom-ink);
+    font-family: var(--fom-font-brush);
+    font-size: 15px;
+    font-weight: 400;
+  }
+}
+
+/* ── navigace kroků pod formulářem (`.stepnav`) ──────────────────────── */
+
+.stepnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 20px;
+  padding-top: 20px;
+  border-top: 2px solid var(--fom-ink);
+
+  @include h(sm) {
+    padding-top: 24px;
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fom-ink);
+  text-decoration: none;
+  @include fom.label(0.2em);
+
+  @include fine-pointer {
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: var(--fom-ball);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+// Hlavní tlačítko pod formulářem: na telefonu ho zastoupí lišta a souhrn —
+// kromě Souhrnu, kde je to tlačítko „Objednávka zavazující k platbě" u souhlasů.
+.navGo {
+  display: none;
+
+  [data-step="review"] & {
+    display: flex;
+    width: 100%;
+  }
+
+  @include wide {
+    display: flex;
+    width: auto;
+    min-width: 320px;
+  }
+  @include phone-landscape {
+    display: none;
+
+    [data-step="review"] & {
+      display: flex;
+      width: 100%;
+    }
+  }
+}
+
+/* ── tlačítko akce (`.cta.go`) ───────────────────────────────────────── */
+
+.go {
+  @include fom.fixed-palette;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 62px;
+  padding: 0 22px;
+  overflow: hidden;
+  border: 1.5px solid var(--fom-ink);
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s 0.08s, border-color 0.3s;
+  font-family: var(--fom-font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2px -14px -2px -2px;
+    z-index: -1;
+    background: var(--fom-ball);
+    transform: translateX(-112%) rotate(-0.6deg);
+    transition: transform 0.6s var(--fom-out);
+  }
+
+  svg {
+    flex: none;
+    width: 22px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition: transform 0.4s var(--fom-out);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  &[aria-busy="true"] {
+    cursor: wait;
+  }
+
+  @include fine-pointer {
+    &:not(:disabled):hover {
+      border-color: var(--fom-ball);
+      color: var(--fom-ink);
+
+      &::before {
+        transform: none;
+      }
+
+      svg {
+        transform: translateX(4px);
+      }
+    }
+  }
+
+  @include h(sm) {
+    padding: 0 24px;
+    letter-spacing: 0.34em;
+  }
+
+  @include reduced-motion {
+    &::before,
+    svg {
+      transition: none;
+    }
+  }
+}
+
+/* ── souhrn vpravo (`.sumbox`) ───────────────────────────────────────── */
+
+.side {
+  position: relative;
+  min-width: 0;
+
+  @include wide {
+    position: sticky;
+    top: 24px;
+  }
+  @include phone-landscape {
+    position: relative;
+    top: auto;
+  }
+}
+
+.sumbox {
+  position: relative;
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--fom-ink);
+    @include fom.display(0.9);
+    @include font(fom-display);
+
+    a {
+      padding-bottom: 1px;
+      border-bottom: 2px solid var(--fom-ball);
+      color: var(--fom-ink);
+      text-decoration: none;
+      @include fom.label(0.2em);
+    }
+  }
+}
+
+.mini {
+  max-height: 290px;
+  margin: 0;
+  padding: 8px 0;
+  overflow: auto;
+  list-style: none;
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  scrollbar-width: thin;
+
+  li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+  }
+
+  b {
+    display: block;
+    font-family: var(--fom-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    color: var(--fom-mute);
+    font-family: var(--fom-font-body);
+    font-size: 11.5px;
+  }
+
+  li > span:last-child {
+    font-family: var(--fom-font-display);
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+}
+
+.th {
+  position: relative;
+  width: 44px;
+  height: 50px;
+  overflow: hidden;
+  background: var(--fom-card);
+  clip-path: var(--nc);
+
+  img {
+    object-fit: contain;
+    object-position: 50% 100%;
+  }
+
+  i {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 1;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--fom-ink);
+    color: var(--fom-paper);
+    font-family: var(--fom-font-body);
+    font-size: 9.5px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+}
+
+.rows {
+  padding: 14px 0 6px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    color: rgb(var(--fom-ink-rgb) / 0.8);
+    font-family: var(--fom-font-body);
+    font-size: 13px;
+
+    b {
+      color: var(--fom-ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    a {
+      color: var(--fom-ink);
+    }
+  }
+
+  .sub {
+    padding: 2px 0 2px 12px;
+    font-size: 12px;
+
+    b {
+      font-weight: 500;
+    }
+  }
+
+  .dc b {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    padding: 0 4px;
+    background: var(--fom-acid);
+  }
+
+  .mt b {
+    color: var(--fom-mute);
+    font-weight: 500;
+  }
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 14px 0 18px;
+  border-top: 2px solid var(--fom-ink);
+
+  > span {
+    @include fom.label(0.24em);
+  }
+
+  small {
+    display: block;
+    margin-top: 4px;
+    color: var(--fom-mute);
+    font-family: var(--fom-font-body);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  b {
+    white-space: nowrap;
+    @include fom.display(1);
+    @include font(fom-display);
+  }
+}
+
+.deposit {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.27);
+  font-family: var(--fom-font-body);
+  font-size: 13px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 3px 0;
+  }
+
+  p {
+    margin: 6px 0 0;
+    color: var(--fom-mute);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+.small {
+  margin: 0 0 14px;
+  color: var(--fom-mute);
+  font-family: var(--fom-font-body);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+// Souhrn na telefonu stojí POD formulářem — na kroku Souhrn by tlačítko
+// objednávky stálo dvakrát za sebou; tam ho nese jen pás pod souhlasy.
+.goLast {
+  display: none;
+
+  @include wide {
+    display: flex;
+  }
+  @include phone-landscape {
+    display: none;
+  }
+}
+
+.secure {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  color: var(--fom-mute);
+  font-family: var(--fom-font-body);
+  font-size: 11px;
+  font-weight: 500;
+
+  svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+}
+
+.discount {
+  margin-top: 18px;
+  font-family: var(--fom-font-body);
+  font-size: 13px;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 18px;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+  font-family: var(--fom-font-body);
+  font-size: 12px;
+  font-weight: 500;
+
+  > *::before {
+    content: "✓";
+    margin-right: 8px;
+    color: var(--fom-ink);
+    font-weight: 700;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--fom-ball);
+    text-underline-offset: 3px;
+  }
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  color: var(--fom-mute);
+  @include fom.label(0.16em);
+
+  a {
+    border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.2);
+    color: inherit;
+    text-decoration: none;
+
+    @include fine-pointer {
+      &:hover {
+        border-color: var(--fom-ball);
+        color: var(--fom-ink);
+      }
+    }
+  }
+}
+
+/* ── spodní lišta telefonu (`.mbar2`) ────────────────────────────────── */
+
+.mbar {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  left: max(10px, env(safe-area-inset-left));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px 10px 16px;
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  clip-path: $bar-edge;
+  animation: barIn 0.5s var(--fom-out) both;
+
+  > div {
+    min-width: 0;
+  }
+
+  small {
+    display: block;
+    opacity: 0.7;
+    @include fom.label(0.14em);
+  }
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  @include wide {
+    display: none;
+  }
+  @include phone-landscape {
+    display: flex;
+  }
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes barIn {
+  from {
+    transform: translateY(130%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.mGo {
+  @include fom.fixed-palette;
+  flex: none;
+  min-height: 48px;
+  margin-left: auto;
+  padding: 0 18px;
+  border: 0;
+  background: var(--fom-ball);
+  color: var(--fom-black);
+  cursor: pointer;
+  @include fom.label(0.2em);
+
+  &:disabled {
+    opacity: 0.6;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-paper);
+    outline-offset: 2px;
+  }
+}

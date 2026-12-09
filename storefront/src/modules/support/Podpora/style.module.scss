@@ -1,0 +1,464 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "../ui" as ui;
+
+// Prototyp 08, pohled #podpora: `.hub-h` (nadpis + hledání), `.blk` / `.sh`
+// (sekce s číslem), `.topics` / `.tp` (dlaždice), `.contact` / `.cways`.
+// Desktop prototypu (>1100) = h(md); tablet na šířku h(sm) už má dvě
+// kolony hlavičky (prototyp láme na 900 px).
+
+/* ── hlavička + hledání ── */
+
+.hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 34px;
+
+  @include h(sm) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 80px);
+    margin-bottom: clamp(30px, 4vw, 60px);
+  }
+
+  @include v(lg) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  @include h(phs) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+}
+
+.h1 {
+  margin: 0;
+  @include fom.display(0.82);
+  @include font(fom-display-xl);
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.16em;
+  margin-top: -0.1em;
+
+  > span {
+    display: inline-block;
+    animation: rise 1s var(--fom-out) both;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.marker {
+  margin: 12px 0 0;
+  @include ui.marker;
+}
+
+.hl {
+  @include ui.hl;
+}
+
+.search {
+  position: relative;
+
+  > label {
+    display: block;
+    margin-bottom: 8px;
+    @include ui.field-label;
+  }
+}
+
+.sbox {
+  position: relative;
+
+  > svg {
+    @include ui.search-icon;
+  }
+
+  input {
+    @include ui.search-input;
+  }
+
+  input::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+}
+
+.results {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 20;
+  max-height: min(360px, 60svh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1.5px solid var(--fom-ink);
+  background: var(--fom-card);
+  box-shadow: var(--fom-shadow-note);
+
+  &[hidden] {
+    display: none;
+  }
+
+  a {
+    display: block;
+    padding: 12px 16px;
+    border-bottom: 1px dashed var(--fom-line);
+    color: var(--fom-ink);
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none;
+    outline: none;
+
+    &:hover,
+    &:focus-visible {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+    }
+
+    small {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--fom-mute);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+  }
+
+  p {
+    margin: 0;
+    padding: 14px 16px;
+    color: var(--fom-mute);
+    font-size: 14px;
+  }
+}
+
+.lnkBtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  @include ui.link;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+
+  button {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
+    background: none;
+    color: var(--fom-ink);
+    font-family: var(--fom-font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.25s, background-color 0.25s;
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        border-color: var(--fom-ink);
+        background: var(--fom-card);
+      }
+    }
+
+    @include h(md) {
+      min-height: 34px;
+    }
+  }
+}
+
+/* ── sekce ── */
+
+.blk {
+  padding-bottom: clamp(30px, 3.4vw, 48px);
+
+  & + & {
+    padding-top: clamp(26px, 3vw, 40px);
+    border-top: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  }
+
+  &[id] {
+    scroll-margin-top: calc(var(--fom-nav) + 16px);
+  }
+}
+
+.sh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  margin-bottom: 18px;
+
+  i {
+    @include ui.chip;
+  }
+
+  h2 {
+    margin: 0;
+    @include fom.display(1);
+    @include font(fom-display-s);
+  }
+
+  small {
+    color: var(--fom-mute);
+    font-size: 13px;
+  }
+}
+
+/* ── dlaždice témat ── */
+
+.topics {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include v(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  @include h(xxs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h(md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  li {
+    display: flex;
+  }
+}
+
+.topic {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 18px 18px 16px;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
+  background: rgb(var(--fom-card-rgb) / 0.4);
+  color: var(--fom-ink);
+  text-decoration: none;
+  transition: border-color 0.3s, transform 0.45s var(--fom-out), background-color 0.3s;
+
+  svg {
+    width: 34px;
+    height: 34px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    :global(.y) {
+      stroke: var(--fom-ball);
+      stroke-width: 2.2;
+    }
+  }
+
+  b {
+    font-weight: 400;
+    @include fom.display(0.95);
+    @include font(fom-display-s);
+  }
+
+  p {
+    margin: 0;
+    color: rgb(var(--fom-ink-rgb) / 0.8);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  &[data-yellow] {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    border-color: var(--fom-ink);
+    background: var(--fom-acid);
+
+    p,
+    .n {
+      color: rgb(var(--fom-ink-rgb) / 0.72);
+    }
+
+    .lnk {
+      border-color: var(--fom-ink);
+    }
+
+    svg :global(.y) {
+      stroke: var(--fom-ink);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: var(--fom-ink);
+      background: var(--fom-card);
+      transform: translateY(-4px) rotate(-0.4deg);
+    }
+
+    &[data-yellow]:hover {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+    }
+  }
+
+  @include h(md) {
+    min-height: 210px;
+    padding: 20px 20px 18px;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.n {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: rgb(var(--fom-ink-rgb) / 0.27);
+  font-family: var(--fom-font-display);
+  font-size: 15px;
+
+  @include h(md) {
+    position: static;
+  }
+}
+
+.lnk {
+  margin-top: auto;
+  align-self: flex-start;
+  @include ui.link;
+}
+
+/* ── kontakt ── */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+
+  @include h(sm) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(24px, 4vw, 70px);
+  }
+
+  @include v(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 40px;
+  }
+}
+
+.ways {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+
+  > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px 14px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px dashed var(--fom-line);
+
+    @include h(md) {
+      grid-template-columns: 120px minmax(0, 1fr) auto;
+    }
+
+    @include v(md) {
+      grid-template-columns: 120px minmax(0, 1fr) auto;
+    }
+  }
+
+  dt {
+    color: var(--fom-mute);
+    @include fom.label(0.2em);
+  }
+
+  dd {
+    margin: 0;
+    min-width: 0;
+  }
+}
+
+.big {
+  color: var(--fom-ink);
+  font-family: var(--fom-font-display);
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  @include fine-pointer {
+    &:is(a):hover {
+      color: var(--fom-mute);
+    }
+  }
+}
+
+.when {
+  color: var(--fom-mute);
+  font-size: 12px;
+}
+
+.org {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.tip {
+  display: inline-block;
+  max-width: 340px;
+  margin: 24px 0 0;
+  font-family: var(--fom-font-brush);
+  font-size: 18px;
+  line-height: 1.2;
+  @include ui.taped-note(-2deg);
+
+  small {
+    @include ui.note-kicker;
+  }
+}

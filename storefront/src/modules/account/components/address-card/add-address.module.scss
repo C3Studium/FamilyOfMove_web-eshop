@@ -1,0 +1,67 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "./address-modal-shared.module" as shared;
+
+.addButtonContainer {
+  display: grid;
+  gap: 1.125rem;
+  width: 100%;
+}
+
+.addButton {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.addressText {
+  margin: 0;
+}
+
+.cardButton,
+.cancelBtn,
+.saveBtn {
+  --premium-button-surface: transparent;
+}
+
+.modalTitleContent {
+  @include shared.modal-title-content;
+}
+
+.modalTitle {
+  @include shared.modal-title;
+}
+
+.form {
+  @include shared.form-grid;
+}
+
+.rowTwo,
+.rowPostal {
+  @include shared.form-row;
+}
+
+.rowPostal {
+  @include shared.form-row-postal;
+}
+
+.error {
+  @include shared.form-error;
+}
+
+.actions {
+  @include shared.button-row-end;
+}
+
+@include below-px(560px) {
+  .addButton,
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rowTwo,
+  .rowPostal {
+    @include shared.form-row-stacked;
+  }
+}

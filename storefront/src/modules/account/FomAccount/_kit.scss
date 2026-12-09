@@ -1,0 +1,334 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+// Sdílené kousky účtu (prototyp fom-account › shared/styles/_tokens.scss):
+// barvy, písma, papírový lístek s páskou, tlačítko `.cta` se žlutou výplní,
+// zvýrazňovač, papírový podklad sloupce. Barvy jsou FoM proměnné, takže
+// sedí s košíkem a pokladnou (FomCart/_kit.scss).
+
+$paper: var(--fom-paper);
+$card: var(--fom-card);
+$ink: var(--fom-ink);
+$mute: var(--fom-mute);
+// Prototyp: --l2 #1112, --l3 #1113, --l4 #1114, --t2 #3b3934, --t3 #8b867c
+$l2: rgb(var(--fom-ink-rgb) / 0.13);
+$l3: rgb(var(--fom-ink-rgb) / 0.2);
+$l4: rgb(var(--fom-ink-rgb) / 0.27);
+$t2: rgb(var(--fom-ink-rgb) / 0.8);
+$t3: rgb(var(--fom-ink-rgb) / 0.55);
+$boxbg: rgb(var(--fom-card-rgb) / 0.4);
+$ball: var(--fom-ball);
+$acid: var(--fom-acid);
+$red: #b8312f;
+$green: #3d9a4f;
+$out: var(--fom-out);
+$ease: var(--fom-ease);
+$fa: var(--fom-font-display);
+$fb: var(--fom-font-body);
+$fm: var(--fom-font-brush);
+
+// Pevné natržené okraje (stejné jako v košíku).
+$torn-track: polygon(0 20%, 10% 0, 30% 15%, 50% 0, 70% 12%, 90% 0, 100% 18%, 100% 80%, 88% 100%, 66% 86%, 44% 100%, 24% 88%, 8% 100%, 0 82%);
+$tape-shape: polygon(2% 10%, 6% 0, 96% 4%, 100% 22%, 97% 48%, 100% 76%, 95% 100%, 4% 96%, 0 70%, 3% 46%, 0 22%);
+
+/// Páska přes horní hranu (na ::before / ::after).
+@mixin tape($w: 58px, $h: 18px, $left: 40%) {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: $left;
+  width: $w;
+  height: $h;
+  transform: rotate(-5deg);
+  background: rgb(226 216 186 / 0.85);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  clip-path: $tape-shape;
+}
+
+/// Natržený lístek (tvar dodá `--nc` z `tornNote`).
+@mixin note {
+  position: relative;
+  background: $card;
+  padding: 14px 16px 12px;
+  clip-path: var(--nc);
+  transform: rotate(var(--r, 0deg));
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.18), 0 10px 16px -10px rgb(0 0 0 / 0.4);
+}
+
+/// Velké tlačítko s obrysem a žlutou natrženou výplní (`--ctaT` / `--ctaR`).
+@mixin cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 44px;
+  padding: 18px 26px;
+  border: 1.5px solid $ink;
+  cursor: pointer;
+  text-decoration: none;
+  font: 600 12px $fb;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  transition: color 0.2s 0.08s, border-color 0.3s;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px -14px -2px -2px;
+    transform: translateX(-112%) rotate(-0.6deg);
+    transition: transform 0.6s $out;
+  }
+
+  &::before {
+    z-index: -1;
+    background: $ball;
+    clip-path: var(--ctaT);
+  }
+
+  &::after {
+    z-index: -2;
+    background: #fbf8f1;
+    clip-path: var(--ctaR);
+    transition-duration: 0.66s;
+  }
+
+  &:focus-visible {
+    color: #111;
+    border-color: $ball;
+    outline: none;
+  }
+
+  &:focus-visible::before,
+  &:focus-visible::after {
+    transform: none;
+  }
+
+  svg {
+    width: 22px;
+    height: 12px;
+    flex: none;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    transition: transform 0.4s $out;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      color: #111;
+      border-color: $ball;
+    }
+
+    &:hover::before,
+    &:hover::after {
+      transform: none;
+    }
+
+    &:hover svg {
+      transform: translateX(5px);
+    }
+  }
+
+  @include reduced-motion {
+    &::before,
+    &::after,
+    svg {
+      transition: none;
+    }
+  }
+}
+
+/// Průsvitný papír za sloupcem textu, aby se pouliční scéna nepřela s textem.
+@mixin paper-panel {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -46px -56px -60px;
+    z-index: -1;
+    pointer-events: none;
+    background: color-mix(in srgb, $paper 64%, transparent);
+
+    // Tmavý vzhled: scéna má světlé čáry — podklad hustší, ať text nesoupeří.
+    :global(html[data-theme="dark"]) & {
+      background: color-mix(in srgb, $paper 84%, transparent);
+    }
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent),
+      linear-gradient(transparent, #000 46px, #000 calc(100% - 60px), transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent),
+      linear-gradient(transparent, #000 46px, #000 calc(100% - 60px), transparent);
+    mask-composite: intersect;
+  }
+}
+
+/// Zatřesení chybou, dá se přehrát znovu: prvek dostane data-s={nonce % 2}.
+@mixin err-shake {
+  &[data-s="0"] {
+    animation: shA 0.4s;
+  }
+
+  &[data-s="1"] {
+    animation: shB 0.4s;
+  }
+
+  @include reduced-motion {
+    &[data-s="0"],
+    &[data-s="1"] {
+      animation: none;
+    }
+  }
+}
+
+/// Žluté zvýraznění za slovem (tvar `--hl`).
+@mixin marker-hl {
+  position: relative;
+  z-index: 0;
+  font-weight: 400;
+  // Na žluté vždy tmavé písmo; zvýrazňovač přes celou výšku písmen (dřív jen
+  // spodní půlka — v tmavém vzhledu byla horní půlka světlá na žluté a tmavá
+  // na tmavém, obojí nečitelné).
+  color: #111;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -0.2em;
+    right: -0.25em;
+    top: 0.02em;
+    bottom: -0.04em;
+    z-index: -1;
+    background: $acid;
+    clip-path: var(--hl);
+    transform: skewX(-8deg);
+  }
+}
+
+/// Animace účtu — klíčové snímky jsou v CSS modulech lokální, každý modul si je vloží.
+@mixin frames {
+  @keyframes vin {
+    0% {
+      opacity: 0;
+      translate: 0 18px;
+      clip-path: inset(0 0 12% 0);
+    }
+
+    30% {
+      clip-path: inset(4% 0 0 0);
+    }
+
+    100% {
+      opacity: 1;
+      translate: 0 0;
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes gxh {
+    0% {
+      clip-path: inset(0 0 6% 0);
+      translate: -1.5px 0;
+    }
+
+    25% {
+      clip-path: inset(4% 0 0 0);
+      translate: 1.5px 0;
+    }
+
+    50% {
+      clip-path: inset(0 0 3% 0);
+      translate: -0.8px 0;
+    }
+
+    100% {
+      clip-path: inset(0 0 0 0);
+      translate: 0 0;
+    }
+  }
+
+  @keyframes pulse {
+    70% {
+      box-shadow: 0 0 0 10px rgb(61 154 79 / 0);
+    }
+
+    100% {
+      box-shadow: 0 0 0 0 rgb(61 154 79 / 0);
+    }
+  }
+
+  @keyframes shA {
+    25% {
+      translate: -5px 0;
+    }
+
+    50% {
+      translate: 4px 0;
+    }
+
+    75% {
+      translate: -2px 0;
+    }
+  }
+
+  @keyframes shB {
+    25% {
+      translate: -5px 0;
+    }
+
+    50% {
+      translate: 4px 0;
+    }
+
+    75% {
+      translate: -2px 0;
+    }
+  }
+
+  @keyframes load {
+    from {
+      translate: -100% 0;
+    }
+
+    to {
+      translate: 260% 0;
+    }
+  }
+}
+
+// ── Zlomy ──
+// Prototyp píše `max-width: 900px` (jeden sloupec) a `max-width: 600px`
+// (telefon). Tady naopak od telefonu nahoru: `mid` = od 600 na výšku / 750
+// na šířku, `wide` = od 900 na šířku / 1000 na výšku (velký tablet),
+// `desk` = od 1200 na šířku.
+@mixin mid {
+  @include h(xs) {
+    @content;
+  }
+
+  @include v(md) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @include h(sm) {
+    @content;
+  }
+
+  @include v(lg) {
+    @content;
+  }
+}
+
+@mixin desk {
+  @include h(md) {
+    @content;
+  }
+}

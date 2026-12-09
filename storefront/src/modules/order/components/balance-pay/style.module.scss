@@ -1,0 +1,38 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: clamp(1rem, 2.2vh, 1.5rem) clamp(1.1rem, 1.6vw, 1.6rem);
+  border: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+}
+
+.eyebrow {
+  margin: 0;
+}
+.title {
+  margin: 0;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem
+}
+
+.payBtn {
+  display: block;
+  margin-top: 0.3rem;
+  padding: 0.75rem 1.15rem;
+  background: var(--wf-surface);
+  text-align: center;
+}

@@ -1,0 +1,321 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Rámeček videokazety (TapeFrame.tsx): pevně přes okno mezi hlavičkou
+// a lištou FAQ (58 px). Tenké rohy, popisky jako na hledáčku kamery.
+// Barva podle tónu kapitoly v záběru (`data-look`): na papíře inkoust se
+// světlým lemem, na tmavých kapitolách světlé písmo s tmavým lemem (jako OSD
+// videorekordéru). Nebere kliknutí.
+
+.frame {
+  --fc: var(--fom-ink);
+  --fs: var(--fom-paper);
+  --in: 14px;
+
+  position: fixed;
+  z-index: 30;
+  top: calc(var(--fom-nav) + 12px);
+  right: var(--in);
+  bottom: calc(58px + 12px);
+  left: var(--in);
+  color: var(--fc);
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 0.45s var(--fom-out),
+    color 0.35s;
+
+  &[data-look="dark"] {
+    --fc: var(--fom-light);
+    --fs: rgb(0 0 0 / 0.75);
+  }
+
+  &[data-on] {
+    opacity: 1;
+  }
+
+  // Nízký laptop: rámeček kamery víc do stran (klient 4. 12. 2026).
+  @include h(lt) {
+    --in: 6px;
+  }
+
+  p {
+    position: absolute;
+    text-shadow:
+      0 0 2px var(--fs),
+      0 0 6px var(--fs);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font: 500 9.5px/1 var(--fom-font-body);
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    opacity: 0.92;
+    white-space: nowrap;
+  }
+}
+
+// rohové značky — při nástupu „dojedou" z větší vzdálenosti
+.c {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 0 solid currentColor;
+  opacity: 0.8;
+  transition: translate 0.6s var(--fom-out);
+
+  &[data-c="tl"] {
+    top: 0;
+    left: 0;
+    border-width: 1.5px 0 0 1.5px;
+    translate: -10px -10px;
+  }
+
+  &[data-c="tr"] {
+    top: 0;
+    right: 0;
+    border-width: 1.5px 1.5px 0 0;
+    translate: 10px -10px;
+  }
+
+  &[data-c="bl"] {
+    bottom: 0;
+    left: 0;
+    border-width: 0 0 1.5px 1.5px;
+    translate: -10px 10px;
+  }
+
+  &[data-c="br"] {
+    right: 0;
+    bottom: 0;
+    border-width: 0 1.5px 1.5px 0;
+    translate: 10px 10px;
+  }
+
+  .frame[data-on] & {
+    translate: 0 0;
+  }
+}
+
+.tl {
+  top: 6px;
+  left: 38px;
+}
+
+.tr {
+  top: 6px;
+  right: 38px;
+}
+
+.br {
+  right: 38px;
+  bottom: 6px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em !important;
+}
+
+.rec {
+  @include fom.fixed-palette;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fom-red);
+  animation: rec 1.2s steps(2) infinite;
+}
+
+.sep {
+  opacity: 0.5;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.mode {
+  min-width: 7.5em;
+
+  &[data-m="rew"] {
+    color: var(--fom-ball);
+  }
+}
+
+// pruh „trackingu" při změně záběru
+.band {
+  position: fixed;
+  z-index: 30;
+  pointer-events: none;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7vh;
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.16) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, transparent, rgb(255 255 255 / 0.09) 40%, rgb(0 0 0 / 0.08) 60%, transparent);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  backdrop-filter: blur(0.6px) saturate(1.4);
+
+  @include lite-fx {
+    backdrop-filter: none;
+    mix-blend-mode: normal;
+  }
+}
+
+@keyframes rec {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.frame {
+  @include reduced-motion {
+    .rec {
+      animation: none;
+    }
+
+    .c {
+      transition: none;
+    }
+  }
+}
+
+// ── řada kapitol (ChapterRail.tsx): „kde jsem" ve spodní liště kazety ──
+// Vodorovně vlevo od timecodu (u pravého kraje překrývala karty aktivit):
+// čísla kapitol, aktuální svítí s názvem a žlutou linkou, ostatní ukážou
+// název při najetí. Barva podle tónu kapitoly (jako rámeček kazety).
+.rail {
+  --rc: var(--fom-ink);
+  --rs: var(--fom-paper);
+
+  position: fixed;
+  z-index: 31;
+  right: calc(14px + 38px + 118px);
+  bottom: calc(58px + 12px + 1px);
+  color: var(--rc);
+  opacity: 0;
+  translate: 0 8px;
+  pointer-events: none;
+  transition:
+    opacity 0.4s var(--fom-out),
+    translate 0.5s var(--fom-out),
+    color 0.35s;
+
+  &[data-look="dark"] {
+    --rc: var(--fom-light);
+    --rs: rgb(0 0 0 / 0.75);
+  }
+
+  &[data-on] {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+  }
+
+  // Nízký laptop: bez řady kapitol — obsah sedí až k liště FAQ
+  // (klient 4. 12. 2026). Kapitoly dál ukazuje rámeček kazety nahoře.
+  @include h(lt) {
+    display: none;
+  }
+
+  ol {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 28px;
+    padding: 0 7px;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    text-shadow:
+      0 0 2px var(--rs),
+      0 0 8px var(--rs);
+
+    @include fom.label(0.2em);
+
+    & {
+      font-size: 11px;
+    }
+
+    // linka pod aktuální kapitolou
+    i {
+      position: absolute;
+      left: 7px;
+      right: 7px;
+      bottom: 2px;
+      height: 2px;
+      background: var(--fom-acid);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--fom-out);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-acid);
+      outline-offset: 1px;
+    }
+  }
+
+  .railNo {
+    opacity: 0.5;
+    font-variant-numeric: tabular-nums;
+    transition: opacity 0.25s;
+  }
+
+  // název: sbalený, rozbalí se u aktuální kapitoly / při najetí
+  .railName {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transition:
+      max-width 0.45s var(--fom-out),
+      opacity 0.25s;
+  }
+
+  button[aria-current],
+  button:focus-visible {
+    .railNo {
+      opacity: 1;
+    }
+
+    .railName {
+      max-width: 10em;
+      opacity: 1;
+    }
+  }
+
+  button[aria-current] i {
+    transform: scaleX(1);
+  }
+
+  @include fine-pointer {
+    button:hover {
+      .railNo {
+        opacity: 1;
+      }
+
+      .railName {
+        max-width: 10em;
+        opacity: 0.85;
+      }
+    }
+  }
+
+  @include reduced-motion {
+    transition: opacity 0.2s;
+    translate: 0 0;
+  }
+}

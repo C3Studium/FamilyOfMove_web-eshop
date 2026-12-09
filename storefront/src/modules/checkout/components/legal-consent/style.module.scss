@@ -1,0 +1,87 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+$consent-pad: 10px;
+
+.review {
+
+  display: grid;
+  margin-bottom: clamp(.8rem, 1.78vh, 1.5rem);
+  gap: clamp(.15rem, .37vh, .35rem);
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.consentBoxWrap {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: $consent-pad 0;
+}
+.consentBox {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+  display: grid;
+  place-content: center;
+}
+
+.consentBox:checked {
+  background: var(--wf-surface);
+  outline: 2px solid var(--wf-ink);
+}
+.consentLabel {
+  max-width: 62ch;
+  padding: $consent-pad 0;
+  cursor: pointer;
+}
+
+.privacy {
+  max-width: 62ch;
+  margin: clamp(.2rem, .46vh, .4rem) 0 0;
+  padding-left: calc(24px + 1.5rem);
+}
+
+.express {
+  display: grid;
+}
+
+.privacyCompact {
+  margin: 0 0 clamp(.5rem, 1.1vh, .75rem);
+}
+
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .consent {
+    gap: 1rem;
+  }
+
+  .privacy {
+    padding-left: calc(24px + 1rem);
+  }
+}
+.consentBoxWrap {
+  align-items: flex-start;
+  gap: .75rem;
+  padding-block: .5rem;
+}
+.consentBox {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: .1em;
+}
+.consent { gap: .75rem; }
+.consentLabel {
+  padding-block: .375rem;
+}
+.consentBoxWrap {
+  padding-block: .375rem;
+}
+.privacy { padding-left: calc(18px + .75rem); }

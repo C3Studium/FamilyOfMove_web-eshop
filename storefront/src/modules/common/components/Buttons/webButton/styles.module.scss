@@ -1,0 +1,192 @@
+@use "../../../../../styles/system/_shortcuts.scss" as *;
+
+.button{
+    --web-button-label-size: 1.5rem;
+    --web-button-min-width: clamp(5rem, 6.6vw, 7.5rem);
+    --web-button-label-padding: clamp(0.2rem, 0.4vh, 0.5rem) clamp(0.9rem, 1.3vw, 1.6rem);
+
+    position: relative;
+    width: fit-content;
+    height: clamp(2.75rem, 4.7vh, 3.5rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    cursor: pointer;
+    overflow: hidden;
+    pointer-events: all;
+    padding: 0;
+    border: 1px solid var(--wf-line);
+    background: transparent;
+    isolation: isolate;
+
+    @include vb((
+        s: (height: 45px),
+        sm: (height: 45px),
+        xs: (height: 45px),
+    ));
+    @media (orientation: portrait) and (max-width: 599.98px) {
+        --web-button-phone-k: 0.82;
+    }
+
+    .slider{
+        position: relative;
+        width: 100%;
+        min-width: var(--web-button-min-width);
+        height: 100%;   
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(0.125rem, 0.24vh, 0.2rem) 0;
+        pointer-events: all;
+        cursor: pointer;
+
+        .solidSurface,
+        .solidFill {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .solidSurface {
+            background: var(--wf-surface);
+        }
+
+        .solidFill {
+            background: var(--wf-surface);
+        }
+
+        .el{
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            p{
+                padding: var(--web-button-label-padding);
+                margin: 0px;
+            }
+        }
+    }
+
+}
+
+.buttonIcon{
+
+    position: relative;
+    max-width: clamp(6rem, 7.9vw, 9rem);
+    height: clamp(2.25rem, 3.75vh, 2.75rem);
+    display: inline-flex;
+    cursor: pointer;
+    overflow: hidden;
+    pointer-events: all;
+    padding: 0;
+    border: 1px solid var(--wf-line);
+    background: transparent;
+    isolation: isolate;
+
+    @include vb((
+        s: (width: 90px, height: 35px),
+        sm: (width: 90px, height: 35px),
+        xs: (width: 90px, height: 35px),
+    ));
+
+    .slider{
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: clamp(0.125rem, 0.24vh, 0.2rem) clamp(0.5rem, 0.66vw, 0.75rem);
+        pointer-events: all;
+        cursor: pointer;
+
+        .solidSurface,
+        .solidFill {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .solidSurface {
+            background: var(--wf-surface);
+        }
+
+        .solidFill {
+            background: var(--wf-surface);
+        }
+
+        .el{
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            p{
+                margin: 0px;
+            }
+        }
+    }
+    
+}
+
+.perspectiveText{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: fit-content;
+    p{
+        pointer-events: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        white-space: nowrap;
+        margin: 0;
+        gap: clamp(0.5rem, 0.66vw, 0.75rem);
+    }
+}
+
+.arrow{
+    display: inline-flex;
+    width: clamp(0.85rem, 1.05vw, 1.25rem);
+    min-width: clamp(0.85rem, 1.05vw, 1.25rem);
+    margin-left: clamp(0.3rem, 0.4vw, 0.45rem);
+    align-items: center;
+    justify-content: flex-start;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.arrowInner{
+    width: clamp(0.85rem, 1.05vw, 1.25rem);
+    min-width: clamp(0.85rem, 1.05vw, 1.25rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    svg{
+        width: 100%;
+        height: auto;
+    }
+}
+
+.PerspectiveIcon{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    .image__wrapper{
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+    }
+}

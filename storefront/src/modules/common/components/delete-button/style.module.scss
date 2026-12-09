@@ -1,0 +1,53 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: inline-flex;
+}
+
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: clamp(2.25rem, 3.7vh, 2.5rem);
+  align-items: center;
+  gap: clamp(0.375rem, 0.5vw, 0.5rem);
+  padding: 0 clamp(0.5625rem, 0.8vw, 0.75rem);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.button:disabled { cursor: wait; }
+
+.fill {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+
+.icon,
+.icon > span {
+  display: grid;
+  width: clamp(0.875rem, 1.07vw, 1rem);
+  height: clamp(0.875rem, 1.07vw, 1rem);
+  place-items: center;
+}
+
+.icon svg {
+  width: clamp(0.875rem, 1.07vw, 1rem);
+  height: clamp(0.875rem, 1.07vw, 1rem);
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .root { margin-block: 0 !important; }
+  .button {
+    min-height: 0 !important;
+    height: auto !important;
+    padding-block: 2.5px !important;
+  }
+}

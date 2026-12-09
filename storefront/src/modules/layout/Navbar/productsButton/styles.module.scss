@@ -1,0 +1,438 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.button {
+  position: relative;
+  width: var(--nav-cta-width, 6.875rem);
+  height: var(--nav-control-height);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  cursor: pointer;
+  z-index: 1;
+
+  @include vb((
+    s: (width: 90px, height: 35px),
+    sm: (width: 90px, height: 35px),
+    xs: (width: 90px, height: 35px),
+  ));
+}
+
+.buttonBackdrop {
+  position: absolute;
+  inset: 2px;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+
+  img { object-fit: cover; }
+
+  > span {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.buttonLabel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  width: 100%;
+  height: 100%;
+
+  > span { display: inline-flex; }
+}
+
+.collectionList {
+  position: fixed;
+  inset: 0 var(--page-inset, 0px);
+  width: var(--page-max-w, 100vw);
+  z-index: -1;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  cursor: default;
+}
+
+.menuPanel {
+  --panel-inset: 8px;
+  --panel-pad-x: 12px;
+  --panel-pad-top: clamp(calc(var(--nav-height) + 1.5rem), 9.8vh, 6.625rem);
+  --panel-pad-bottom: clamp(0.375rem, 0.85vh, 0.5625rem);
+  --panel-bar-h: 1.875rem;
+  --panel-bar-top: calc(var(--nav-height) + 0.4375rem);
+  --store-row-gap: clamp(0.5rem, 1.25vh, 0.875rem);
+  --store-row-h: clamp(2.75rem, 4.8vh, 3.25rem);
+  --footer-pad-top: clamp(0.3125rem, 0.65vh, 0.4375rem);
+  --footer-links-h: clamp(2.75rem, 6.111vh, 3.209rem);
+  --footer-meta-h: 1.47rem;
+
+  --below-cards: calc(
+    var(--store-row-gap) + var(--store-row-h) +
+    var(--footer-pad-top) + var(--footer-links-h) + var(--footer-meta-h)
+  );
+  --panel-frame: calc(var(--panel-inset) + var(--panel-pad-top) + var(--panel-pad-bottom) + 2px);
+  --rail-w: calc(var(--page-max-w, 100vw) - (var(--panel-inset) + var(--panel-pad-x) + 1px) * 2);
+
+  position: relative;
+  z-index: 2;
+  width: calc(var(--page-max-w, 100vw) - var(--panel-inset) * 2);
+  margin: var(--panel-inset) auto 0;
+  padding: var(--panel-pad-top) var(--panel-pad-x) var(--panel-pad-bottom);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+
+.collectionTabs {
+  position: absolute;
+  top: var(--panel-bar-top);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  transform: translateX(-50%);
+
+  button {
+    min-width: 78px;
+    height: var(--panel-bar-h);
+    padding: 0 16px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .collectionTabActive {
+    background: var(--wf-surface);
+    outline: 2px solid var(--wf-ink);
+  }
+}
+
+.contextBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  top: var(--panel-bar-top);
+  left: 14px;
+  z-index: 3;
+  min-height: var(--panel-bar-h);
+  padding: 0 10px;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  p { margin: 0 0 0 12px; }
+  p span { margin-right: 8px; }
+}
+
+.collectionCards {
+  --card-gap: 8px;
+  --rail-tracks: calc(var(--card-gap) * 6 + 2px * 7);
+  --expanded-card-width: calc((var(--rail-w) - var(--rail-tracks)) * 0.4 + 2px);
+  display: flex;
+  gap: var(--card-gap);
+  width: 100%;
+  height: min(
+    calc(82vh - var(--below-cards)),
+    calc(100dvh - var(--panel-frame) - var(--below-cards))
+  );
+  @include phs-h {
+    height: calc(100dvh - 96px - var(--below-cards));
+    min-height: 0;
+  }
+}
+
+.collectionCard {
+  position: relative;
+  flex-basis: 0;
+  min-width: 76px;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  isolation: isolate;
+  contain: paint;
+  transform: translateZ(0);
+}
+
+.cardImage,
+.imageShade,
+.cardHitArea {
+  position: absolute;
+  inset: 0;
+}
+
+.cardImage {
+  top: -2px;
+  right: auto;
+  bottom: -2px;
+  left: 50%;
+  z-index: -2;
+  width: var(--expanded-card-width);
+  height: auto;
+  transform: translate3d(-50%, 0, 0);
+  pointer-events: none;
+
+  img {
+    object-fit: cover;
+    transform: translateZ(0) scale(1.012);
+  }
+}
+
+.cardImageActive img { transform: translateZ(0) scale(1); }
+.imageShade {
+  z-index: 1;
+}
+
+.imageShadeActive { outline: 2px solid var(--wf-ink); }
+.cardHitArea { z-index: 2; }
+
+.verticalTitle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  z-index: 2;
+  margin: 0;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: translate(-50%, -50%) rotate(180deg);
+  pointer-events: none;
+}
+
+.expandedContent {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  bottom: clamp(2.5rem, 4.8vh, 3.25rem);
+  padding: clamp(1rem, 2.6vh, 2.125rem) clamp(1.25rem, 2.5 * var(--fvw), 2.125rem);
+  pointer-events: none;
+
+  h3 {
+    max-width: 42.5rem;
+    margin: 6px 0 4px;
+  }
+}
+
+.categoryLinks {
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  max-width: 45rem;
+  pointer-events: auto;
+}
+
+.openLabel {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  pointer-events: none;
+}
+.storeRow {
+  display: flex;
+  align-items: center;
+  min-height: var(--store-row-h);
+  margin-top: var(--store-row-gap);
+  border-top: 1px solid var(--wf-line);
+}
+.storeRow .storeLink {
+  @include cta-pill(calc(var(--store-row-h) - 0.25rem));
+  min-width: 0;
+
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface)
+}
+
+.menuFooter {
+  padding-top: var(--footer-pad-top);
+}
+
+.footerLinks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  min-height: var(--footer-links-h);
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+
+  .footerLink {
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+    height: calc(1.15em + 3px)
+  }
+}
+
+.footerMeta {
+  display: flex;
+  justify-content: space-between;
+  min-height: var(--footer-meta-h);
+  padding: 0.25rem 6px 0;
+}
+
+@include below-px(900px) {
+  .collectionCards {
+    height: min(
+      calc(80vh - var(--below-cards)),
+      calc(100dvh - var(--panel-frame) - 67px - var(--below-cards))
+    );
+    min-height: 480px;
+    overflow-x: auto;
+  }
+
+  .collectionCard { min-width: 54px; }
+
+  .footerLinks {
+    display: flex;
+    overflow-x: auto;
+
+    .footerLink { flex: 0 0 auto; }
+  }
+}
+@mixin collection-accordion {
+  .menuPanel {
+    padding: 84px 10px 9px;
+  }
+
+  .collectionCards {
+    display: block;
+    height: auto;
+    max-height: calc(100dvh - 226px);
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .collectionCard {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+    transform: none;
+
+    & + & {
+      margin-top: 6px;
+    }
+  }
+  .cardImage img,
+  .cardImageActive img {
+    transform: none;
+  }
+  .cardImage {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+  }
+  .verticalTitle {
+    position: static;
+    padding: 13px 52px 14px 16px;
+    white-space: normal;
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+  .expandedContent {
+    position: relative;
+    z-index: 3;
+    inset: auto;
+    bottom: auto;
+    padding: 12px 16px 14px;
+
+    h3 {
+      margin: 2px 0 6px;
+    }
+  }
+  .categoryLinks {
+
+    width: 100%;
+    gap: 0;
+    a {
+      display: flex;
+      width: 100%;
+      padding-block: 4px;
+    }
+  }
+  .cardHitArea {
+    top: 0;
+    bottom: 0;
+    height: auto;
+  }
+
+  .categoryLinks {
+    pointer-events: none;
+  }
+
+  .categoryLinks a {
+    pointer-events: auto;
+  }
+  .openLabel {
+    top: 13px;
+    right: 12px;
+    bottom: auto;
+  }
+}
+
+@include below-px(600px) {
+  @include collection-accordion;
+}
+@include phs-h {
+  @include collection-accordion;
+}
+@include v(md) {
+    @include below-px(1180px) {
+        @include collection-accordion;
+        .menuPanel {
+            padding-top: calc(84px * var(--nav-phone-scale, 1));
+        }
+
+        .collectionCards {
+            max-height: calc(100dvh - 226px * var(--nav-phone-scale, 1));
+        }
+        .collectionCard {
+            min-height: 78px;
+        }
+
+        .openLabel {
+            top: 26px;
+        }
+        .verticalTitle {
+            display: flex;
+            align-items: center;
+            min-height: 78px;
+            padding-block: 10px;
+        }
+        .expandedContent {
+            display: flex;
+            min-height: clamp(260px, 30dvh, 420px);
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+    }
+}

@@ -1,0 +1,531 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "./proof" as p;
+
+// 03 · Recenze jako karta blogu (olivová karta se sešívačkou a razítkem) + okno s celou recenzí.
+
+@include p.doodles;
+
+// Olivová karta je stejná v obou režimech — světlé písmo na ní taky.
+.reviews {
+  @include fom.fixed-palette;
+  position: relative;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.45));
+
+  @include p.layout using ($m) {
+    @if $m == desk {
+      order: 0;
+      grid-column: 3;
+      grid-row: 1;
+      // karta sedí dole v buňce — kousek nad zdmi čísel (pod žlutým pruhem)
+      justify-content: flex-end;
+      margin: 0 clamp(0px, 1vw, 16px) 0 0;
+      padding: clamp(14px, 2.4svh, 26px) 0 0;
+      transform: none;
+    } @else {
+      order: 4;
+      grid-column: 1;
+      grid-row: auto;
+      justify-content: flex-start;
+      margin: 0;
+      padding: 0;
+      transform: none;
+    }
+  }
+}
+
+// Karta je vysoká podle obsahu (dřív se natáhla do řádku mřížky a uprostřed
+// zela prázdná plocha); dole jedna řada: razítko · šipky · celá recenze.
+.card {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-height: 0;
+  padding: clamp(20px, 3.2svh, 32px) clamp(22px, 2.2vw, 34px) 0;
+  overflow: hidden;
+  color: var(--fom-card);
+  background:
+    linear-gradient(90deg, var(--fom-acid) 0 46px, transparent 46px) top left / 100% 3px no-repeat,
+    p.$olive;
+  box-shadow: 0 18px 40px -14px rgb(var(--fom-ink-rgb) / 0.6);
+
+  // Nízký notebook: karta se musí vejít do horního řádku koláže (~300 px).
+  @include h(lt) {
+    padding-top: 16px;
+  }
+}
+
+.staple {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 50%;
+  width: 26px;
+  height: 4px;
+  margin-left: -13px;
+  border: 2px solid var(--fom-dark-mute);
+  border-bottom: 0;
+  border-radius: 1px;
+  box-shadow: 0 2px 2px rgb(var(--fom-ink-rgb) / 0.4);
+  transform: rotate(-3deg);
+}
+
+.crown {
+  top: -30px;
+  right: -18px;
+  width: 58px;
+  height: 42px;
+  transform: rotate(12deg);
+}
+
+// Nadpis části a nadpis recenze: v koláži o stupeň menší než fom-display-s
+// (úzký sloupec, výška z okna) — viz hlášení, token `fom-display-xs`.
+@mixin card-heading($desk-size) {
+  @include font(fom-display-s);
+
+  @include p.desk {
+    font-size: $desk-size;
+  }
+
+  @include h(lt) {
+    font-size: calc(#{$desk-size} * 0.86);
+  }
+
+  @include h(phs) {
+    font-size: 22px;
+  }
+}
+
+.heading {
+  grid-column: 1;
+  margin: 0 0 clamp(14px, 2.4svh, 24px);
+  color: var(--fom-card);
+  @include fom.display(0.9);
+  @include card-heading(clamp(20px, min(1.9vw, 3.4svh), 30px));
+
+  @include h(lt) {
+    margin-bottom: 10px;
+  }
+}
+
+.dot {
+  @include p.dot;
+}
+
+.meta {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  color: rgb(var(--fom-light-rgb) / 0.8);
+  @include fom.label(0.1em);
+
+  & {
+    font-weight: 500;
+  }
+}
+
+.chip {
+  @include fom.fixed-palette;
+  padding: 4px 7px 3px;
+  color: var(--fom-black);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: var(--fom-acid);
+}
+
+// Značka Facebooku: modrá je jeho, ne naše — proto v datovém SVG, ne v paletě.
+.fb {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231877F2'/%3E%3Cpath fill='%23fff' d='M10.9 16v-5.8h1.95l.3-2.27H10.9V6.5c0-.66.18-1.1 1.12-1.1h1.2V3.37a16 16 0 0 0-1.75-.09c-1.73 0-2.92 1.06-2.92 3v1.66H6.6v2.27h1.95V16z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.demo {
+  padding: 2px 5px;
+  border: 1px solid rgb(var(--fom-card-rgb) / 0.33);
+  letter-spacing: 0.16em;
+}
+
+.quote {
+  position: relative;
+  grid-column: 1;
+  margin: 18px 0 8px;
+  isolation: isolate;
+  color: var(--fom-card);
+  @include fom.display(1.06);
+  @include card-heading(clamp(18px, min(1.6vw, 3svh), 26px));
+
+  @include h(lt) {
+    margin: 10px 0 6px;
+  }
+
+  mark {
+    color: var(--fom-acid);
+    background: none;
+  }
+}
+
+// Velké uvozovky za citací (dekorace).
+.qm {
+  position: absolute;
+  z-index: -1;
+  top: -0.62em;
+  left: -0.12em;
+  color: rgb(var(--fom-acid-rgb) / 0.16);
+  font-family: var(--fom-font-display);
+  font-size: 4.2em;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.excerpt {
+  grid-column: 1;
+  display: -webkit-box;
+  max-height: 6em;
+  margin: 0 0 14px;
+  overflow: hidden;
+  color: rgb(var(--fom-light-rgb) / 0.75);
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  @include font(fom-body);
+
+  & {
+    line-height: 1.5;
+  }
+
+  // Nízký notebook: dva řádky ukázky, zbytek otevře „Celá recenze".
+  @include h(lt) {
+    max-height: 3em;
+    margin-bottom: 10px;
+    font-size: 14px;
+    -webkit-line-clamp: 2;
+  }
+}
+
+.side {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 4px calc(-1 * clamp(22px, 2.2vw, 34px)) 0;
+  padding: 0 clamp(22px, 2.2vw, 34px) 0 0;
+  border-top: 1px solid rgb(var(--fom-card-rgb) / 0.1);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.count {
+  margin-right: 6px;
+  color: rgb(var(--fom-light-rgb) / 0.6);
+  font-variant-numeric: tabular-nums;
+  @include fom.label(0.18em);
+
+  & {
+    font-weight: 500;
+  }
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(var(--fom-card-rgb) / 0.2);
+  color: var(--fom-card);
+  background: none;
+  cursor: pointer;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    width: 30px;
+    height: 30px;
+
+    &:hover {
+      @include fom.fixed-palette;
+      border-color: var(--fom-acid);
+      color: var(--fom-black);
+      background: var(--fom-acid);
+    }
+  }
+}
+
+.cta {
+  @include fom.fixed-palette;
+  position: relative;
+  justify-self: start;
+  margin: 0 0 18px;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 13px;
+  overflow: hidden;
+  border: 0;
+  color: var(--fom-black);
+  white-space: nowrap;
+  background: var(--fom-acid);
+  cursor: pointer;
+  @include font(fom-body);
+
+  & {
+    font-weight: 500;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fom-ball);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--fom-ease);
+  }
+
+  em {
+    font-style: normal;
+    transition: transform 0.45s var(--fom-ease);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include h(lt) {
+    margin-bottom: 12px;
+  }
+
+  @include fine-pointer {
+    min-height: 0;
+
+    &:hover::before {
+      transform: scaleX(1);
+    }
+
+    &:hover em {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.stamp {
+  align-self: stretch;
+  padding: 12px 14px 10px clamp(22px, 2.2vw, 34px);
+  color: var(--fom-acid);
+  font-family: var(--fom-font-display);
+  line-height: 0.86;
+  background: var(--fom-dark-bg);
+
+  @include h(lt) {
+    padding-top: 8px;
+    padding-bottom: 7px;
+  }
+
+  b {
+    display: block;
+    font-weight: 400;
+    @include font(fom-display-s);
+
+    & {
+      font-family: var(--fom-font-display);
+      line-height: 0.86;
+    }
+
+    @include h(lt) {
+      font-size: 26px;
+    }
+  }
+
+  small {
+    display: block;
+    margin-top: 5px;
+    color: rgb(var(--fom-light-rgb) / 0.8);
+    @include fom.label(0.14em);
+
+    & {
+      font-weight: 600;
+    }
+  }
+}
+
+// Odpočet do další recenze: tenká linka dole, pod myší stojí.
+.timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--fom-acid);
+  transform-origin: left;
+  animation: reviewTimer linear both;
+
+  .card[data-paused] & {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes reviewTimer {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* přepnutí recenze: text se odkryje zleva */
+.wipe {
+  animation: wipe 0.6s var(--fom-ease);
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-6px);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ═════════ okno s celou recenzí ═════════ */
+.dialog {
+  max-width: min(680px, calc(100% - 32px));
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  color: var(--fom-card);
+  background: transparent;
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    // ::backdrop v starších prohlížečích nedědí proměnné z :root — proto záloha.
+    background: rgb(var(--fom-dark-bg-rgb, 20 19 17) / 0.78);
+  }
+}
+
+.dialogCard {
+  position: relative;
+  padding: 28px 22px 24px;
+  background: p.$olive;
+
+  .dialog[open] & {
+    animation: dialogIn 0.5s var(--fom-out);
+  }
+
+  @include v(md) {
+    padding: 40px 40px 32px;
+  }
+
+  @include h(xs) {
+    padding: 40px 40px 32px;
+  }
+
+  @include h(phs) {
+    padding: 24px 28px 22px;
+  }
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.dialogQuote {
+  margin: 12px 90px 16px 0;
+  @include fom.display(1.05);
+  @include font(fom-display-s);
+
+  mark {
+    color: var(--fom-acid);
+    background: none;
+  }
+}
+
+.dialogText {
+  margin: 0 0 20px;
+  color: rgb(var(--fom-light-rgb) / 0.85);
+  @include font(fom-lead);
+
+  & {
+    line-height: 1.65;
+  }
+}
+
+.who {
+  color: rgb(var(--fom-light-rgb) / 0.8);
+  @include fom.label(0.14em);
+
+  & {
+    font-weight: 600;
+  }
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  color: rgb(var(--fom-light-rgb) / 0.75);
+  background: none;
+  cursor: pointer;
+  @include fom.label(0.14em);
+
+  & {
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      color: var(--fom-acid);
+    }
+  }
+}
+
+/* Desktop s předávkami: nejblíž k oku, myš ji natočí nejvíc (`--mx`, `--my` na panelu). */
+:global([data-paste-in][data-pin]) .reviews {
+  transform: perspective(1500px) rotateX(calc(var(--my, 0) * -4deg)) rotateY(calc(var(--mx, 0) * 5deg))
+    translate3d(calc(var(--mx, 0) * -20px), calc(var(--my, 0) * -12px), 80px);
+  transition: transform 1s var(--fom-out);
+}

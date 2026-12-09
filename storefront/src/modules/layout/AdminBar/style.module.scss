@@ -1,0 +1,84 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+.bar {
+  position: fixed;
+  bottom: 16px;
+  left: calc(var(--page-inset, 0px) + 16px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--wf-surface);
+  max-width: calc(var(--page-max-w, 100vw) - 32px);
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--wf-surface);
+  flex: none;
+}
+
+.who {
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--wf-surface);
+  white-space: nowrap
+}
+
+.ghost {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  cursor: pointer;
+  white-space: nowrap
+}
+.pill {
+  position: fixed;
+  bottom: 16px;
+  left: calc(var(--page-inset, 0px) + 16px);
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 0;
+  background: var(--wf-surface);
+  cursor: pointer;
+}
+@include below-px(600px) {
+  .bar {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    justify-content: space-between;
+  }
+
+  .who {
+    display: none;
+  }
+}
+
+@media print {
+  .bar,
+  .pill {
+    display: none;
+  }
+}

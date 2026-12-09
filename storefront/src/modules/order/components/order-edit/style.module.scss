@@ -1,0 +1,631 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  container: order-edit / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding: 0.8rem 1rem;
+  border-left: 1px solid var(--wf-line)
+}
+
+.statusText {
+  flex: 1 1 14rem;
+  margin: 0;
+}
+
+.statusMeta {
+  white-space: nowrap;
+}
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface)
+}
+
+.noticeTitle {
+  margin: 0;
+}
+
+.noticeText {
+  margin: 0;
+}
+.section,
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.sectionTitle,
+.title {
+  margin: 0;
+}
+
+.sectionLead,
+.note {
+  margin: 0;
+  overflow-wrap: anywhere
+}
+.hint {
+  margin: 0;
+}
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tableHead {
+  display: none;
+  grid-template-columns: 3.25rem minmax(0, 1fr) 8.5rem 6rem 7rem;
+  gap: 0 0.75rem;
+  padding: 0 calc(0.75rem + 1px);
+
+  span:first-child { grid-column: 1 / 3; }
+  span:nth-child(2) { text-align: center; }
+  span:nth-child(3) { text-align: right; }
+}
+.row {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  grid-template-areas:
+    "thumb info"
+    "thumb price"
+    "controls controls";
+  align-items: start;
+  gap: 0.6rem 0.75rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--wf-line);
+
+  &[data-state="changed"],
+  &[data-state="added"] {
+    outline: 2px solid var(--wf-ink);
+  }
+
+  &[data-state="removed"] {
+    background: transparent
+  }
+  &[data-state="locked"] {
+
+    outline: 2px solid var(--wf-ink)
+  }
+}
+
+.thumb {
+  grid-area: thumb;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  max-width: 100%;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  max-width: 100%;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--wf-line);
+  overflow-wrap: anywhere
+}
+
+.textButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.info > .textButton {
+  @include touch { min-height: 44px; }
+}
+
+.controls {
+  grid-area: controls;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+}
+
+.qtyStatic {
+  white-space: nowrap;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.price {
+  grid-area: price;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.5rem;
+  white-space: nowrap
+}
+
+@container order-edit (min-width: 36rem) {
+  .section,
+  .box { padding: 1.1rem 1.25rem; }
+
+  .tableHead { display: grid; }
+
+  .row {
+    grid-template-columns: 3.25rem minmax(0, 1fr) 8.5rem 6rem 7rem;
+    grid-template-areas: "thumb info qty price actions";
+    align-items: center;
+  }
+
+  .row .controls { display: contents; }
+  .row .qty {
+    grid-area: qty;
+    justify-content: center;
+  }
+
+  .row .actions {
+    grid-area: actions;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+  .row .price {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+
+  button {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    place-items: center;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    @include touch {
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  output {
+    min-width: 2rem;
+    text-align: center;
+  }
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  @include touch { min-height: 44px; }
+}
+.addLink {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0 0.45rem 0 1.25rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+
+  i {
+    display: grid;
+    width: 2rem;
+    aspect-ratio: 1;
+    place-items: center;
+    background: var(--wf-surface);
+  }
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+
+  &[data-active] {
+    position: sticky;
+    bottom: calc(max(0.75rem, var(--bar-safe, 0rem)) + var(--shop-banner-height, 0px));
+    z-index: 5;
+    background: var(--wf-surface);
+    outline: 2px solid var(--wf-ink);
+  }
+}
+
+.summaryTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  dd {
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+
+.save {
+  flex: 1 1 11rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  cursor: pointer;
+  text-align: center;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@container order-edit (min-width: 36rem) {
+  .save { flex: 0 0 auto; }
+}
+
+.summaryNotes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  &:empty { display: none; }
+}
+
+.summaryText {
+  margin: 0;
+}
+
+.summaryMeta {
+  margin: 0;
+}
+
+.summaryError,
+.error {
+  margin: 0;
+}
+
+.confirmation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.confirmationTitle {
+  margin: 0;
+}
+
+.confirmationActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+.sheetRoot {
+  position: relative;
+  z-index: 1200;
+}
+
+.sheetBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / .35);
+}
+
+.sheetFrame {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  @include from-px(600px) {
+    align-items: center;
+    padding: 1rem;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  max-height: 85svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  background: var(--wf-surface);
+
+  @include from-px(600px) {
+    width: min(36rem, 100%);
+    max-height: min(85svh, 44rem);
+    padding: 1.25rem;
+  }
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sheetTitle {
+  margin: 0;
+}
+
+.sheetClose {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+  background: none;
+  cursor: pointer;
+}
+
+.sheetLead {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.sheetNote {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 1px solid var(--wf-line);
+}
+
+.sheetLabel {
+  margin: 0.25rem 0 0;
+}
+.otherProduct {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.7rem 0.6rem 0.7rem 0.9rem;
+  border: 1px solid var(--wf-line);
+
+  i {
+    display: grid;
+    flex: 0 0 auto;
+    width: 2rem;
+    aspect-ratio: 1;
+    place-items: center;
+    background: var(--wf-surface);
+  }
+}
+
+.otherProductText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  min-height: 5.25rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--wf-line);
+  cursor: pointer;
+  text-align: left;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tileTitle {
+  overflow-wrap: anywhere;
+}
+
+.tileDiff {
+  margin-top: auto
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  @include touch { min-height: 44px; }
+}
+
+.primary {
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+
+.secondary {
+  border: 1px solid var(--wf-line);
+  background: none;
+}
+.deliveryForm {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.6rem, 1.3vh, 1.1rem) clamp(0.5rem, 0.7vw, 0.95rem);
+}
+
+.deliveryFormWide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 599.98px) {
+  .deliveryForm {
+    grid-template-columns: 1fr;
+  }
+  .deliveryFormWide {
+    grid-column: auto;
+  }
+}
+.balikovnaModal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  height: 100svh;
+  padding: 0;
+}
+
+.balikovnaBackdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.balikovnaPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--wf-surface);
+}
+
+.balikovnaPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--wf-line);
+
+  button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+}
+
+.balikovnaFrame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+}

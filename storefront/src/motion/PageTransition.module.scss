@@ -1,0 +1,206 @@
+@use "../styles/system/_shortcuts.scss" as *;
+@use "../styles/fom/brand" as fom;
+
+// Scéna závoje Family of Move (PageTransition.tsx). Fáze z AppPageVeil:
+// cover (arch vyjíždí) → walk (držení, míček skáče) → final → reveal (arch
+// odjíždí nahoru, stránka se prolíná dovnitř).
+
+// Natržená horní a dolní hrana archu.
+$torn: polygon(
+  0% 3.2%, 4% 1.6%, 9% 2.9%, 14% 0.9%, 21% 2.4%, 27% 0.6%, 33% 2.1%, 40% 1%, 46% 2.8%, 53% 0.7%, 60% 2.2%,
+  66% 0.9%, 73% 2.7%, 79% 1.1%, 86% 2.5%, 92% 0.8%, 97% 2.2%, 100% 1.2%,
+  100% 97.4%, 95% 99.1%, 89% 97.6%, 82% 99.4%, 75% 97.9%, 68% 99.2%, 61% 97.5%, 54% 99.3%, 47% 97.7%,
+  40% 99.5%, 33% 97.8%, 26% 99.1%, 19% 97.4%, 12% 99.3%, 6% 97.9%, 0% 99%
+);
+
+.veil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4svh;
+  height: 108svh;
+  display: grid;
+  place-items: center;
+  color: var(--fom-dark-ink);
+  background: var(--fom-dark-bg);
+  clip-path: $torn;
+  transform: translate3d(0, 104%, 0) rotate(1.2deg);
+  will-change: transform;
+
+  .veil[data-phase="cover"] & {
+    animation: sheetIn 0.48s var(--fom-out) forwards;
+  }
+
+  .veil[data-phase="walk"] &,
+  .veil[data-phase="final"] & {
+    transform: none;
+  }
+
+  .veil[data-phase="reveal"] & {
+    transform: translate3d(0, -104%, 0) rotate(-1.2deg);
+    transition: transform 0.6s cubic-bezier(0.62, -0.12, 0.16, 1);
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  @include fom.grain(0.14);
+
+  & {
+    mix-blend-mode: overlay;
+  }
+
+  @include reduced-fx {
+    display: none;
+  }
+}
+
+.center {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 0 24px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.3s linear,
+    transform 0.45s var(--fom-out);
+
+  .veil[data-phase="walk"] &,
+  .veil[data-phase="final"] & {
+    opacity: 1;
+    transform: none;
+  }
+
+  .veil[data-phase="reveal"] & {
+    opacity: 0;
+    transform: translateY(-18px);
+    transition-duration: 0.25s;
+  }
+}
+
+// Míček skáče nad nápisem (stín = squash při dopadu).
+.ball {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  width: 22px;
+  height: 22px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--fom-ball);
+  box-shadow: 0 0 0 2px rgb(var(--fom-dark-bg-rgb) / 0.6);
+
+  .veil[data-phase="walk"] &,
+  .veil[data-phase="final"] & {
+    animation: hop 0.52s cubic-bezier(0.33, 0, 0.67, 1) infinite alternate;
+  }
+}
+
+.name {
+  font-family: var(--fom-font-brush);
+  font-size: clamp(44px, 13vw, 64px);
+  line-height: 1;
+  transform: rotate(-3deg);
+
+  @include v(md) {
+    font-size: clamp(60px, 10vw, 96px);
+  }
+
+  @include h(xs) {
+    font-size: clamp(56px, 7vw, 112px);
+  }
+
+  @include h(phs) {
+    font-size: 48px;
+  }
+}
+
+// Žlutý tah fixem pod nápisem.
+.stroke {
+  width: clamp(140px, 36vw, 300px);
+  height: 18px;
+  margin-top: -4px;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--fom-acid);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    vector-effect: non-scaling-stroke;
+    transition: stroke-dashoffset 0.4s var(--fom-out) 0.08s;
+  }
+
+  .veil[data-phase="walk"] & path,
+  .veil[data-phase="final"] & path {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    transform: translate3d(0, 104%, 0) rotate(1.2deg);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes hop {
+  0% {
+    transform: translateY(0) scale(1.18, 0.82);
+  }
+
+  18% {
+    transform: translateY(-6px) scale(0.92, 1.08);
+  }
+
+  100% {
+    transform: translateY(-38px) scale(1, 1);
+  }
+}
+
+// Omezený pohyb: arch se jen prolne, nic neskáče.
+@include reduced-motion {
+  .sheet,
+  .veil[data-phase] .sheet {
+    animation: none !important;
+    transform: none !important;
+    transition: opacity 0.25s linear !important;
+  }
+
+  .veil[data-phase="cover"] .sheet {
+    animation: fadeIn 0.25s linear forwards !important;
+  }
+
+  .veil[data-phase="reveal"] .sheet {
+    opacity: 0;
+  }
+
+  .ball {
+    animation: none !important;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

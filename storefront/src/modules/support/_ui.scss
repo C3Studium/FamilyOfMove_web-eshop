@@ -1,0 +1,192 @@
+@use "../../styles/system/_shortcuts.scss" as *;
+@use "../../styles/fom/brand" as fom;
+
+// Podpora a právní stránky — sdílené kousky prototypu 08 (zvýrazňovač, čip
+// s číslem, odkaz-podtržení, pole formuláře). Natržené okraje jsou pevné
+// polygony (prototyp je počítá v JS: --hlEdge = tornNote(61,4,4),
+// --chipEdge = tornNote(8,5,3)).
+
+$torn-hl: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 47%, 100% 94%, 86% 100%, 70% 93%, 55% 100%, 39% 95%, 24% 100%, 10% 94%, 0 100%, 1% 52%);
+$torn-chip: polygon(0 6%, 30% 0, 64% 9%, 100% 2%, 96% 38%, 100% 70%, 97% 100%, 66% 93%, 34% 100%, 3% 95%, 0 62%, 4% 31%);
+$torn-note: polygon(0 1.5%, 18% 0, 41% 2%, 63% 0.4%, 84% 1.8%, 100% 0, 99.2% 24%, 100% 49%, 98.8% 76%, 100% 100%, 79% 98.6%, 57% 100%, 36% 98.4%, 14% 100%, 0 99%, 1.2% 74%, 0 51%, 0.8% 26%);
+$red: var(--fom-red);
+
+/// Žlutý zvýrazňovač pod slovem (prototyp `.hl2`).
+@mixin hl {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: relative;
+  z-index: 0;
+  font-weight: inherit;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -0.2em;
+    right: -0.25em;
+    top: 0.45em;
+    bottom: 0;
+    z-index: -1;
+    background: var(--fom-acid);
+    transform: skewX(-8deg);
+    clip-path: $torn-hl;
+  }
+}
+
+/// Ručně psaný řádek pod nadpisem (prototyp `.mkr`).
+@mixin marker {
+  display: inline-block;
+  transform: rotate(-3deg);
+  line-height: 1.1;
+  @include font(fom-brush);
+}
+
+/// Číslo v kyselém štítku (prototyp `.sh i`, `.lsec h2 i`).
+@mixin chip {
+  @include fom.fixed-palette;
+  flex: none;
+  padding: 4px 7px 3px;
+  font-family: var(--fom-font-display);
+  font-size: 15px;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: var(--fom-black);
+  background: var(--fom-acid);
+  clip-path: $torn-chip;
+  transform: rotate(-3deg);
+}
+
+/// Odkaz verzálkami s podtržením míčkem (prototyp `.lnk`).
+@mixin link {
+  padding-bottom: 1px;
+  border-bottom: 2px solid var(--fom-ball);
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s;
+  @include fom.label(0.2em);
+
+  @include fine-pointer {
+    &:hover {
+      color: var(--fom-mute);
+    }
+  }
+}
+
+/// Lístek s páskou (prototyp `.note.tape`).
+@mixin taped-note($rotate: -2deg) {
+  position: relative;
+  padding: 16px 20px;
+  background: var(--fom-card);
+  clip-path: $torn-note;
+  box-shadow: var(--fom-shadow-note);
+  transform: rotate($rotate);
+}
+
+/// Malý popisek nad poznámkou („Tip", „Odesláno").
+@mixin note-kicker {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--fom-mute);
+  font-family: var(--fom-font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/// Popisek pole (prototyp `.fd label`).
+@mixin field-label {
+  color: rgb(var(--fom-ink-rgb) / 0.78);
+  @include fom.label(0.22em);
+}
+
+/// Vstup (prototyp `.fd input`): 16 px kvůli iOS, rámeček, žlutý stín při fokusu.
+@mixin field-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 14px;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
+  border-radius: 0;
+  background: rgb(var(--fom-card-rgb) / 0.6);
+  color: var(--fom-ink);
+  font-family: var(--fom-font-body);
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+
+  &::placeholder {
+    color: rgb(var(--fom-ink-rgb) / 0.4);
+  }
+
+  &:focus,
+  &:focus-visible {
+    border-color: var(--fom-ink);
+    box-shadow: 4px 4px 0 var(--fom-acid);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: $red;
+    animation: shake 0.4s;
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+}
+
+@keyframes shake {
+  25% {
+    translate: -5px 0;
+  }
+
+  50% {
+    translate: 4px 0;
+  }
+
+  75% {
+    translate: -2px 0;
+  }
+}
+
+/// Hledací pole s ikonou lupy a tvrdým žlutým stínem (prototyp `.srch input`).
+@mixin search-input {
+  width: 100%;
+  min-height: 56px;
+  padding: 16px 16px 16px 50px;
+  border: 1.5px solid var(--fom-ink);
+  border-radius: 0;
+  background: var(--fom-card);
+  color: var(--fom-ink);
+  box-shadow: 6px 6px 0 var(--fom-acid);
+  font-family: var(--fom-font-body);
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  appearance: none;
+
+  &::placeholder {
+    color: rgb(var(--fom-ink-rgb) / 0.45);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+}
+
+/// Lupa v hledacím poli.
+@mixin search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  translate: 0 -50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  pointer-events: none;
+}

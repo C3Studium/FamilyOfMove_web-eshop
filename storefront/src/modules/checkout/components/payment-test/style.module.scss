@@ -1,0 +1,7 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  min-height: auto !important;
+  padding: .28rem .48rem !important;
+  border: 1px solid var(--wf-line) !important
+}

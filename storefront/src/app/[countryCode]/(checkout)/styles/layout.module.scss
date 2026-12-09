@@ -1,0 +1,76 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+
+// Rozvržení pokladny: zúžená hlavička, obsah, tenká patička s právními odkazy.
+
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100svh;
+  overflow: clip;
+  // Bez vlastního pozadí: papír dává `body`, za obsahem je pouliční scéna.
+  color: var(--fom-ink);
+}
+
+.main {
+  position: relative;
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  // Na telefonu nad patičkou stojí lišta s tlačítkem — místo nechává `.cx`.
+  padding: 18px max(16px, env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  border-top: 2px solid var(--fom-ink);
+  color: var(--fom-mute);
+  @include fom.label(0.16em);
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        color: var(--fom-ink);
+        text-decoration: underline;
+        text-decoration-color: var(--fom-ball);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+      }
+    }
+  }
+
+  @include v(md) {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+  @include h(sm) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px clamp(24px, 2.4vw, 40px);
+  }
+}

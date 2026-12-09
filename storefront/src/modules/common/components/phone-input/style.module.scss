@@ -1,0 +1,55 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.rowTall {
+  align-items: stretch;
+}
+
+.number {
+  min-width: 0;
+  flex: 1 1 auto;
+  > div,
+  input {
+    width: 100%;
+  }
+}
+
+.dial {
+  flex: 0 0 auto;
+  align-self: center;
+  padding: 0.3125rem 0.5rem;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer
+}
+.dialTall {
+  min-height: 2.75rem;
+  align-self: flex-end;
+}
+.number input {
+  vertical-align: middle;
+}
+.rowTall {
+  align-items: flex-start;
+}
+
+.dial {
+  padding: 0 .75rem;
+  border: 1px solid var(--wf-line);
+}
+
+.dialTall {
+  align-self: flex-start;
+  height: calc(clamp(2.6rem, 6.5vh, 3.4rem) + .625rem);
+  min-height: 0;
+}
+.row:not(.rowTall) {
+  align-items: stretch;
+
+  .dial {
+    align-self: stretch;
+  }
+}

@@ -1,0 +1,61 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: grid;
+  grid-template-columns:
+    var(--qty-stepper-side, 2.375rem)
+    var(--qty-stepper-mid, 2.25rem)
+    var(--qty-stepper-side, 2.375rem);
+  align-items: center;
+  height: var(--qty-stepper-height, 2.75rem);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+}
+
+.control {
+  display: grid;
+  height: 100%;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.control:disabled {
+  cursor: default;
+}
+
+.value {
+  display: grid;
+  height: 1.375rem;
+  place-items: center;
+  border-right: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+}
+.valueInput {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border-top: 0;
+  border-bottom: 0;
+  text-align: center;
+  background: transparent;
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+  appearance: none;
+}
+.glyph {
+  position: relative;
+  display: block;
+  width: .7em;
+  height: .7em;
+}
+.control {
+  min-height: 0 !important;
+  height: 100%;
+}
+.root { grid-template-rows: 100%; }
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .control { min-width: 3.5rem; min-height: 3.5rem; }
+}

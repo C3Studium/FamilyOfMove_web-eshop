@@ -1,0 +1,100 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.shell {
+  --x-pad-y: 0rem;
+  --x-pad-x: 0rem;
+  --x-head-h: clamp(3.4rem, 8vh, 4.75rem);
+  --x-flow-pad-y: clamp(.65rem, 3.4vh, 2.375rem);
+  --x-axis: 1vw;
+
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100svh;
+  padding: var(--x-pad-y) var(--x-pad-x);
+  @include v(s) {
+    --x-pad-y: clamp(.75rem, 2.2vh, 1.75rem);
+    --x-pad-x: clamp(.75rem, 3vw, 1.75rem);
+  }
+
+  @include h(xxs) {
+    --x-pad-y: clamp(.75rem, 2.2vh, 1.75rem);
+    --x-pad-x: clamp(.75rem, 3vw, 1.75rem);
+  }
+  @include h(phs) {
+    --x-pad-y: 0rem;
+  }
+  @include v(md) {
+    display: grid;
+    align-content: center;
+    --x-axis: 1vh;
+  }
+}
+
+.frame {
+  box-sizing: border-box;
+  display: flex;
+  width: min(100%, 40rem);
+  min-height: calc(100svh - 2 * var(--x-pad-y));
+  margin: 0 auto;
+  overflow: hidden;
+  flex-direction: column;
+  border: 0;
+  @include v(s) {
+    border: 1px solid var(--wf-line);
+  }
+
+  @include h(xxs) {
+    border: 1px solid var(--wf-line);
+  }
+  @include h(phs) {
+    border-block: 0;
+  }
+  @include v(lg) {
+    min-height: min(calc(100svh - 2 * var(--x-pad-y)), 50rem);
+  }
+}
+
+.brandHeader {
+  box-sizing: border-box;
+  display: flex;
+  min-height: var(--x-head-h);
+  padding: clamp(.3rem, 1.6vh, 1rem) clamp(1.125rem, 5vw, 2rem);
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(.5rem, calc(.85 * var(--x-axis)), .85rem);
+  @include touch {
+    min-height: 2.75rem;
+  }
+  img {
+    width: clamp(2.1rem, max(2.6vw, 2.87vh), 2.75rem);
+    height: auto;
+  }
+}
+
+.flow {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  padding: var(--x-flow-pad-y) clamp(1.375rem, calc(3 * var(--x-axis)), 2.375rem);
+  flex: 1 1 auto;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(.4rem, 1vh, .7rem);
+}
+.flow > :global(main) {
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.flow :global(input),
+.flow :global(button[role="combobox"]) {
+  background: var(--wf-surface);
+}

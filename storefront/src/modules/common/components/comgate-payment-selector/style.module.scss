@@ -1,0 +1,456 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+$confirm-h: clamp(3.25rem, 6.6vh, 3.625rem);
+
+.selector {
+  width: 100%;
+}
+
+.chooser,
+.pickerWrap {
+  overflow: hidden;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+}
+
+.group {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(5.5rem, 11vh, 6.5rem);
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: clamp(0.5625rem, 0.9vw, 0.8125rem);
+  padding: clamp(0.875rem, 1.55vh, 1rem) clamp(0.75rem, 1.2vw, 1.0625rem);
+  overflow: hidden;
+  border: 0;
+  border-right: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.group[data-group="bank"] {
+  min-height: clamp(6rem, 12vh, 7rem);
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+.groups[data-count="4"] .group[data-group="bank"] {
+  min-height: clamp(5.5rem, 11vh, 6.5rem);
+  grid-column: auto;
+}
+
+.group:disabled,
+.method:disabled,
+.otherBank:disabled,
+.change:disabled {
+  cursor: wait;
+}
+
+.groupFill {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--wf-surface);
+  transform: scaleX(0);
+}
+.group:focus-visible .groupFill,
+.group[data-active="true"] .groupFill {
+  transform: scaleX(1);
+}
+
+.groupIndex {
+  align-self: start;
+  padding-top: 0.125rem;
+}
+
+.groupCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(0.1875rem, 0.5vh, 0.3125rem);
+}
+
+.logoStack {
+  display: flex;
+  align-items: center;
+  padding-left: clamp(0.4rem, 0.547vw, 0.5rem);
+}
+
+.logoStack > span,
+.selectedLogo,
+.methodLogo {
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  outline: 2px solid var(--wf-ink);
+}
+
+.logoStack > span {
+  width: clamp(1.5rem, 2.05vw, 1.875rem);
+  height: clamp(1.5rem, 2.05vw, 1.875rem);
+  margin-left: clamp(-0.5rem, -0.547vw, -0.4rem);
+}
+
+.logoStack img,
+.selectedLogo img,
+.methodLogo img {
+  display: block;
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+.logoStack svg,
+.selectedLogo svg,
+.methodLogo svg {
+  display: block;
+  width: 68%;
+  height: 68%;
+  outline: 2px solid var(--wf-ink);
+}
+
+.groupArrow {
+  display: grid;
+  width: clamp(1.3rem, 1.777vw, 1.625rem);
+  height: clamp(1.3rem, 1.777vw, 1.625rem);
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+
+.group:focus-visible,
+.group[data-active="true"] {
+  outline: 2px solid var(--wf-ink);
+}
+.groupChosen {
+  margin-top: 0.125rem;
+}
+
+.group:focus-visible .groupIndex,
+.group[data-active="true"] .groupIndex,
+.group:focus-visible .groupCopy small,
+.group[data-active="true"] .groupCopy small {
+  outline: 2px solid var(--wf-ink);
+}
+
+.picker {
+  padding: clamp(0.875rem, 1.75vh, 1.125rem) 0 clamp(0.1875rem, 0.4vh, 0.25rem);
+}
+
+.pickerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(0.5rem, 1.05vh, 0.6875rem);
+}
+
+.search {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.625rem, 1vw, 0.875rem);
+  margin-bottom: clamp(0.5rem, 1.15vh, 0.75rem);
+  padding: 0 clamp(0.625rem, 1vw, 0.875rem);
+  border: 1px solid var(--wf-line);
+}
+
+.search input {
+  min-width: 0;
+  height: clamp(2.5rem, 5.4vh, 2.8125rem);
+  border: 0;
+  background: transparent;
+}
+
+.search button {
+  display: grid;
+  width: clamp(1.4rem, 1.913vw, 1.75rem);
+  height: clamp(1.4rem, 1.913vw, 1.75rem);
+  padding: 0;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@include touch {
+  .search input {
+    min-height: 2.75rem;
+  }
+
+  .search button {
+    min-width: 2.75rem;
+  }
+}
+
+.methodGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+}
+
+.method {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: clamp(4rem, 7.5vh, 4.875rem);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.5rem, 0.72vw, 0.625rem);
+  padding: clamp(0.5rem, 0.95vh, 0.625rem) clamp(0.5rem, 0.72vw, 0.625rem);
+  border: 0;
+  border-right: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.methodLogo {
+  width: clamp(1.75rem, 2.392vw, 2.1875rem);
+  height: clamp(1.75rem, 2.392vw, 2.1875rem);
+  flex: 0 0 auto;
+}
+
+.otherBank {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  min-height: clamp(3.5rem, 6.4vh, 4.1875rem);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.5625rem, 0.87vw, 0.75rem);
+  margin-top: clamp(0.4375rem, 0.95vh, 0.625rem);
+  padding: clamp(0.4375rem, 0.85vh, 0.5625rem) clamp(0.625rem, 0.94vw, 0.8125rem);
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.otherBank > span:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.125rem, 0.3vh, 0.1875rem);
+}
+
+.noResults {
+  margin: clamp(0.5rem, 1.15vh, 0.75rem) 0 0;
+}
+
+.selectedState {
+  display: grid;
+  gap: clamp(0.625rem, 1.4vh, 0.9375rem);
+}
+
+.selected {
+  display: grid;
+  min-height: clamp(4.5rem, 9.5vh, 5.375rem);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.75rem, 1.08vw, 0.9375rem);
+  padding: clamp(0.625rem, 1.22vh, 0.8125rem) clamp(0.6875rem, 1vw, 0.875rem);
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.confirm {
+  display: flex;
+  width: 100%;
+}
+
+.confirm > button {
+  width: 100%;
+  min-height: $confirm-h;
+  background: transparent;
+}
+
+.confirmHint p {
+  margin: 0;
+}
+@include touch {
+  .method {
+    padding-block: clamp(0.5rem, 2.33vh, 1.53rem);
+  }
+
+  .otherBank {
+    padding-block: clamp(0.4375rem, 1.24vh, 0.84rem);
+  }
+
+  .confirm > button {
+    height: $confirm-h;
+  }
+}
+
+.selectedLogo {
+  width: clamp(2.4rem, 3.28vw, 3rem);
+  height: clamp(2.4rem, 3.28vw, 3rem);
+}
+
+.selectedCopy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: clamp(0.125rem, 0.3vh, 0.1875rem);
+}
+
+.selectedCopy small {
+  outline: 2px solid var(--wf-ink);
+}
+
+.selectedCopy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectedCopy > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  outline: 2px solid var(--wf-ink);
+}
+
+.change {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 0.72vw, 0.625rem);
+  padding: clamp(0.3125rem, 0.65vh, 0.4375rem) clamp(0.375rem, 0.58vw, 0.5rem) clamp(0.3125rem, 0.65vh, 0.4375rem) clamp(0.75rem, 1.08vw, 0.9375rem);
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.change span {
+  display: grid;
+  width: clamp(1.25rem, 1.708vw, 1.5625rem);
+  height: clamp(1.25rem, 1.708vw, 1.5625rem);
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+
+@include below-px(760px) {
+  .methodGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .group {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .group[data-group="bank"] {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .logoStack {
+    display: none;
+  }
+}
+@include v(md) {
+  .methodGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .group,
+  .group[data-group="bank"] {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+
+  .logoStack {
+    display: flex;
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include below-px(430px) {
+  .groups {
+    grid-template-columns: 1fr;
+  }
+
+  .search {
+    grid-template-columns: 1fr auto;
+  }
+
+  .search > span {
+    display: none;
+  }
+
+  .method {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .method > span:last-child {
+    display: none;
+  }
+
+  .selected {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .selectedCopy > span {
+    white-space: normal;
+  }
+
+  .change {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+.groupFill { display: none !important; }
+
+.group[data-active="true"],
+.method[data-active="true"] {
+  background: var(--wf-surface) !important;
+  outline: 2px solid var(--wf-ink);
+}
+.group[data-active="true"] *,
+.method[data-active="true"] * {
+  outline: 2px solid var(--wf-ink);
+}
+
+.confirmRow {
+  display: grid;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.confirmChosen {
+  margin: 0
+}
+.group {
+  grid-template-columns: auto minmax(0, 1fr) auto auto !important;
+  grid-template-areas:
+    "index . logos arrow"
+    "copy copy copy copy" !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  align-content: start !important;
+  row-gap: .5rem !important;
+}
+.group .groupIndex { grid-area: index; align-self: center; }
+.group .logoStack { grid-area: logos; justify-self: end; }
+.group .groupArrow { grid-area: arrow; justify-self: end; }
+.group .groupCopy {
+  grid-area: copy;
+  min-width: 0;
+  text-align: left;
+}
+.group .groupCopy strong { white-space: normal; overflow-wrap: normal; word-break: normal; }

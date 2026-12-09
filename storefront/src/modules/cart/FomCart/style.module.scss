@@ -1,0 +1,932 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "./kit" as kit;
+
+// Košík — prototyp 06-kosik-a-pokladna: `.cx`, `.grid2`, `.ttl`, `.free`,
+// `.under`/`.promo`, `.ups`, `.empty`, `.sumbox`. Řádky výrobků: line.module.scss.
+//
+// Prototyp: >1100 px dva sloupce (souhrn 320–430 px), 900–1100 užší souhrn,
+// ≤900 jeden sloupec (souhrn pod výpisem). Tady: základ = jeden sloupec,
+// dva od h(sm) (≥900 na šířku) a v(lg) (velký tablet na výšku).
+
+.page {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: min(1640px, 100%);
+  min-height: 70svh;
+  margin: 0 auto;
+  padding: 18px 16px 70px;
+  color: var(--fom-ink);
+  font-family: var(--fom-font-body);
+
+  @include v(md) {
+    padding: 24px 28px 96px;
+  }
+
+  @include h(xs) {
+    padding: 24px clamp(18px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
+  }
+
+  @include h(md) {
+    padding-top: clamp(28px, 3.4vw, 56px);
+  }
+
+  @include h(phs) {
+    padding: 14px 20px 60px;
+  }
+}
+
+// ── rozvržení ──
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+  animation: vin 0.7s var(--fom-out) backwards;
+
+  @include h(sm) {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    gap: clamp(30px, 4.6vw, 100px);
+  }
+
+  @include h(md) {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
+  }
+
+  @include v(lg) {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    gap: 40px;
+  }
+
+  @include h(phs) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.gridEmpty {
+  grid-template-columns: minmax(0, 1fr);
+
+  @include h(sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include h(md) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @include v(lg) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@keyframes vin {
+  0% {
+    opacity: 0;
+    translate: 0 18px;
+    clip-path: inset(0 0 12% 0);
+  }
+
+  30% {
+    clip-path: inset(4% 0 0 0);
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes gxh {
+  0% {
+    clip-path: inset(0 0 6% 0);
+    translate: -1.5px 0;
+  }
+
+  25% {
+    clip-path: inset(4% 0 0 0);
+    translate: 1.5px 0;
+  }
+
+  50% {
+    clip-path: inset(0 0 3% 0);
+    translate: -0.8px 0;
+  }
+
+  75% {
+    clip-path: inset(2% 0 0 0);
+    translate: 1px 0;
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
+.col {
+  position: relative;
+  min-width: 0;
+}
+
+// Načítání (loading.tsx): kroky + tlumené pruhy místo výpisu.
+.skeleton {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+
+  i {
+    display: block;
+    height: 104px;
+    background: rgb(var(--fom-ink-rgb) / 0.06);
+    animation: pulse 1.4s ease-in-out infinite alternate;
+  }
+
+  i:first-child {
+    width: 46%;
+    height: 72px;
+  }
+
+  @include reduced-motion {
+    i {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+// ── nadpis ──
+.ttl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 22px;
+  margin-bottom: 18px;
+
+  // Krátké „škubnutí" nadpisu při příchodu (prototyp `h1.g` → gxh).
+  h1 {
+    margin: 0;
+    letter-spacing: -0.005em;
+    animation: gxh 0.45s steps(1, end) 1;
+    @include fom.display(0.84);
+    @include font(fom-display-xl);
+
+    @include reduced-motion {
+      animation: none;
+    }
+  }
+
+  @include h(sm) {
+    margin-bottom: 26px;
+  }
+}
+
+.cnt {
+  margin: 0 0 0.4em;
+  transform: rotate(-3deg);
+  line-height: 1;
+  @include font(fom-brush);
+
+  b {
+    font-weight: 400;
+    @include kit.hl;
+  }
+}
+
+.lead {
+  max-width: 68ch;
+  margin: 0 0 22px;
+  color: rgb(var(--fom-ink-rgb) / 0.78);
+  line-height: 1.5;
+  font-size: 13.5px;
+
+  strong {
+    color: var(--fom-ink);
+    font-weight: 600;
+  }
+}
+
+// ── doprava zdarma ──
+.free {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px 18px;
+  padding: 16px 0 18px;
+  border-top: 2px solid var(--fom-ink);
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+
+  p {
+    margin: 0;
+    font-family: var(--fom-font-brush);
+    font-size: 17px;
+    line-height: 1.15;
+  }
+
+  p b {
+    font-weight: 400;
+    @include kit.hl;
+  }
+
+  small {
+    color: var(--fom-mute);
+    @include fom.label(0.2em);
+
+    & {
+      font-weight: 600;
+    }
+  }
+}
+
+// Natržený okraj nese podklad a výplň zvlášť — clip-path na samotném pruhu
+// by uřízl i míček, který z něj vyčnívá.
+.track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: 10px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(var(--fom-ink-rgb) / 0.13);
+    clip-path: kit.$torn-track;
+  }
+
+  i {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--p, 0%);
+    background: var(--fom-ball);
+    clip-path: kit.$torn-track;
+    transition: width 0.8s var(--fom-out);
+  }
+
+  em {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    position: absolute;
+    top: -5px;
+    left: calc(var(--p, 0%) - 9px);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--fom-ball);
+    box-shadow: inset -3px -3px 0 rgb(0 0 0 / 0.14);
+    transition: left 0.8s var(--fom-out);
+  }
+
+  @include reduced-motion {
+    i,
+    em {
+      transition: none;
+    }
+  }
+}
+
+.free[data-done] .track i {
+  background: var(--fom-ink);
+}
+
+// ── výpis ──
+.lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orphan {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  font-size: 13px;
+  color: rgb(var(--fom-ink-rgb) / 0.78);
+
+  b {
+    color: var(--fom-ink);
+    font-weight: 600;
+  }
+}
+
+// ── kód + zpět ──
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-top: 22px;
+}
+
+.promo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 420px;
+
+  > label {
+    @include fom.label(0.24em);
+  }
+}
+
+.promoForm {
+  display: flex;
+  border: 1.5px solid var(--fom-ink);
+  transition: border-color 0.25s;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 12px;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: none;
+    color: var(--fom-ink);
+    font: 600 16px/1.2 var(--fom-font-body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    &::placeholder {
+      color: var(--fom-mute);
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--fom-ball);
+    }
+  }
+
+  button {
+    min-width: 88px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    background: var(--fom-ink);
+    color: var(--fom-paper);
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    @include fom.label(0.2em);
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        @include fom.fixed-palette;
+        background: var(--fom-ball);
+        color: var(--fom-black);
+      }
+    }
+  }
+
+  @include h(sm) {
+    input {
+      font-size: 14px;
+    }
+  }
+}
+
+.promo[data-err] .promoForm {
+  border-color: var(--fom-red);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  @include fom.fixed-palette;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 4px 7px 10px;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  clip-path: kit.$torn-chip;
+  font: 700 11px/1 var(--fom-font-body);
+  letter-spacing: 0.12em;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: 700 15px/1 var(--fom-font-body);
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ink);
+      outline-offset: -4px;
+    }
+  }
+}
+
+.hint {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--fom-mute);
+
+  p {
+    margin: 0;
+  }
+}
+
+.hintErr {
+  margin: 0;
+  color: var(--fom-red);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.hintOk {
+  color: var(--fom-ink);
+  font-weight: 600;
+}
+
+.back {
+  margin-top: 14px;
+  @include kit.link-line;
+}
+
+// ── přihlášení ──
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(32px, 4vw, 52px);
+  padding: 18px 20px;
+  border: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.27);
+
+  h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--fom-mute);
+  }
+}
+
+.link {
+  @include kit.link-line;
+}
+
+// ── přihoď k tomu ──
+.ups {
+  margin-top: clamp(44px, 5vw, 72px);
+}
+
+.upsTitle {
+  margin: 0 0 14px;
+  color: var(--fom-mute);
+  @include fom.label(0.24em);
+
+  em {
+    margin-left: 8px;
+    color: var(--fom-ink);
+    font: 400 16px/1 var(--fom-font-brush);
+    font-style: normal;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+
+.upr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include v(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h(xs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h(md) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.uc {
+  position: relative;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 52px 10px 10px;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
+  background: rgb(var(--fom-card-rgb) / 0.4);
+  transition: border-color 0.3s, transform 0.4s var(--fom-out);
+
+  small {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--fom-font-display);
+    font-size: 18px;
+    letter-spacing: 0.02em;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: var(--fom-ink);
+      transform: translateY(-3px) rotate(-0.4deg);
+    }
+  }
+
+  @include reduced-motion {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.uth {
+  position: relative;
+  display: block;
+  width: 78px;
+  height: 88px;
+  overflow: hidden;
+  background: var(--fom-paper-2);
+  clip-path: kit.$torn-thumb;
+
+  &[data-variant="1"] {
+    background: rgb(var(--fom-ball-rgb) / 0.35);
+  }
+
+  &[data-variant="2"] {
+    background: rgb(var(--fom-ink-rgb) / 0.1);
+  }
+
+  &[data-variant="3"] {
+    background: rgb(var(--fom-acid-rgb) / 0.4);
+  }
+}
+
+.uimg {
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.uname {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  // Celá karta je odkaz na produkt (klient 3. 12. 2026): průhledná plocha
+  // přes celou `.uc`; tlačítko „+" / „→" leží nad ní (`.uadd` z-index).
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+}
+
+.uadd {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1.5px solid var(--fom-ink);
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+  text-decoration: none;
+  font: 400 18px/1 var(--fom-font-body);
+  transition: background-color 0.3s, transform 0.4s var(--fom-out);
+
+  &:disabled {
+    cursor: wait;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.uc[data-in] .uadd {
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  transform: none;
+}
+
+// ── prázdný košík ──
+.empty {
+  padding: 20px 0 10px;
+}
+
+.note {
+  display: inline-block;
+  max-width: 420px;
+  line-height: 1.15;
+  @include font(fom-brush);
+
+  & {
+    @include kit.note(-2deg);
+  }
+
+  & {
+    padding: 24px 28px;
+  }
+
+  small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--fom-mute);
+    font-family: var(--fom-font-body);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+}
+
+.row3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.cta {
+  @include kit.cta;
+}
+
+.arrow {
+  width: 22px;
+  height: 12px;
+}
+
+// ── shrnutí ──
+.sumbox {
+  position: relative;
+  min-width: 0;
+
+  @include h(sm) {
+    position: sticky;
+    top: calc(var(--fom-nav) + 20px);
+  }
+
+  @include v(lg) {
+    position: sticky;
+    top: calc(var(--fom-nav) + 20px);
+  }
+
+  @include h(phs) {
+    position: relative;
+    top: auto;
+  }
+}
+
+.sum {
+  display: flex;
+  flex-direction: column;
+}
+
+.sumTitle {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--fom-ink);
+  @include fom.display(0.9);
+  @include font(fom-display);
+}
+
+.rows {
+  padding: 14px 0 6px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 5px 0;
+    font-size: 13px;
+    color: rgb(var(--fom-ink-rgb) / 0.78);
+  }
+
+  b {
+    color: var(--fom-ink);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  a {
+    color: var(--fom-ink);
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--fom-ball);
+  }
+}
+
+.rows > .sub {
+  padding-left: 12px;
+  font-size: 12px;
+
+  b {
+    font-weight: 500;
+  }
+}
+
+.dc b {
+  color: var(--fom-ink);
+}
+
+.mt b {
+  color: var(--fom-mute);
+  font-weight: 500;
+}
+
+.ok {
+  color: var(--fom-ink);
+  font-weight: 700;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 14px 0 18px;
+  border-top: 2px solid var(--fom-ink);
+
+  > span {
+    @include fom.label(0.24em);
+  }
+
+  small {
+    display: block;
+    margin-top: 3px;
+    color: var(--fom-mute);
+    font: 500 11px/1.3 var(--fom-font-body);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  b {
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    white-space: nowrap;
+    @include font(fom-display);
+  }
+}
+
+.small {
+  margin: 0 0 14px;
+  color: var(--fom-mute);
+  font: 400 12px/1.45 var(--fom-font-body);
+}
+
+.go {
+  justify-content: space-between;
+  width: 100%;
+  min-height: 62px;
+  padding: 0 24px;
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  border-color: var(--fom-ink);
+}
+
+.blocked {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 18px;
+  font: 500 12px/1.3 var(--fom-font-body);
+  color: rgb(var(--fom-ink-rgb) / 0.78);
+
+  span::before {
+    content: "✓";
+    margin-right: 8px;
+    color: var(--fom-ink);
+    font-weight: 700;
+  }
+}
+
+.pays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 16px;
+
+  span {
+    padding: 5px 8px;
+    border: 1px solid rgb(var(--fom-ink-rgb) / 0.2);
+    color: rgb(var(--fom-ink-rgb) / 0.78);
+    font: 700 9.5px/1 var(--fom-font-body);
+    letter-spacing: 0.1em;
+  }
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 18px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
+  color: var(--fom-mute);
+  font: 500 10px/1.6 var(--fom-font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.2);
+    transition: color 0.25s, border-color 0.25s;
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 2px;
+    }
+
+    @include fine-pointer {
+      &:hover {
+        color: var(--fom-ink);
+        border-color: var(--fom-ball);
+      }
+    }
+  }
+}

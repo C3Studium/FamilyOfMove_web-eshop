@@ -1,0 +1,21 @@
+@use "../../../../../../../../styles/system/_shortcuts.scss" as *;
+
+.Select{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    gap: 0.55rem;
+    @include vb((
+        xs: (
+            flex-wrap: wrap,
+            justify-content: flex-start
+        ),
+    ));
+    @include hb((
+        phs: (flex-wrap: wrap),
+    ));
+}

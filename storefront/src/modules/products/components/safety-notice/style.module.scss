@@ -1,0 +1,39 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.notice {
+  margin: clamp(.9rem, 1.6vh, 1.25rem) 0 0;
+  padding: clamp(.75rem, 1.1vw, 1rem) clamp(1rem, 1.35vw, 1.25rem);
+  border: 1px solid var(--wf-line);
+}
+
+.title {
+  margin: 0 0 .4rem;
+}
+
+.list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: .25rem;
+}
+.takeBack {
+  display: flex;
+  gap: .6rem;
+  align-items: flex-start;
+  margin: .6rem 0 0;
+  padding-top: .6rem;
+  border-top: 1px solid var(--wf-line);
+}
+
+.bin {
+  flex: 0 0 auto;
+  width: 1.35rem;
+  height: 1.6rem;
+}
+.maker {
+  margin: clamp(.6rem, 1.1vh, .9rem) 0 0;
+  padding: 0 clamp(1rem, 1.35vw, 1.25rem);
+}
+
+.makerLine {
+  margin: 0
+}

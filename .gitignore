@@ -1,0 +1,76 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# pracovni kopie agentu (git worktree) - nikdy se neverzuji
+.claude/worktrees/
+
+# Snímky a stav nástrojů valecms (pc-devices, browser, devices)
+.valecms/
+
+# Plný stažený ceník ČP (2 MB): znovu ho stáhne docs/cp-kalkulacka/stahni.mjs
+docs/cp-kalkulacka/cp-ceny-zahranici.full.json
+
+# Sandbox a zkušební buildy
+.next-*/
+.cms-*/
+/.railway/.cac-migration.json
+
+# lokální databáze a R2 (local/)
+/local/.data/
+/local/node_modules/
+
+# Stažená data ze starého webu familyofmove.cz (fotky, JSON) — jen podklad pro import
+/import/
+
+
+# Veřejné repo (9. 12. 2026): žádné proměnné, zálohy, buildy ani místní data
+.env*
+!.env.example
+!.env.template
+!**/.env.example
+!**/.env.template
+**/.env*.bak*
+**/target/
+**/node_modules/
+**/.next*/
+**/.cms-dev/
+**/.valecms/
+**/.email-dist/
+**/.data/
+**/*.log
+**/tsconfig.tsbuildinfo
+local/data/

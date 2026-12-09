@@ -1,0 +1,233 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../kit" as *;
+@use "../../../../styles/fom/brand" as fom;
+
+// Přehled (prototyp my-account/components/overview).
+
+@include frames;
+
+.tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1.5px solid $l3;
+  background: $boxbg;
+
+  > * {
+    border-bottom: 1.5px solid $l3;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  @include mid {
+    grid-template-columns: 1fr 1fr;
+
+    > * {
+      border-right: 1.5px solid $l3;
+    }
+
+    > :nth-child(2n) {
+      border-right: 0;
+    }
+
+    > :nth-child(n + 3) {
+      border-bottom: 0;
+    }
+  }
+
+  @include desk {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    > * {
+      border-bottom: 0;
+      border-right: 1.5px solid $l3;
+    }
+
+    > :nth-child(2n) {
+      border-right: 1.5px solid $l3;
+    }
+
+    > :last-child {
+      border-right: 0;
+    }
+  }
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 18px 20px 20px;
+  color: $ink;
+  text-decoration: none;
+  transition: background 0.3s;
+
+  p {
+    color: $t2;
+    font-size: 13px;
+
+    b {
+      color: $ink;
+    }
+  }
+
+  > :last-child:not(p):not(.v) {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ball;
+    outline-offset: -3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      background: $card;
+    }
+  }
+}
+
+.v {
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font: 400 clamp(28px, 2.4vw, 40px) / 0.95 $fa;
+}
+
+.vs {
+  font-size: clamp(22px, 1.8vw, 28px);
+}
+
+.y {
+  // Žlutá dlaždice: v obou vzhledech tmavé písmo (i odkaz „Omluvit" a štítek —
+  // v tmavém vzhledu by byly světlé na žluté).
+  @include fom.fixed-palette;
+
+  background: $acid;
+  color: #111;
+
+  p,
+  p b,
+  small {
+    color: rgb(17 17 17 / 0.8);
+  }
+
+  @include fine-pointer {
+    &:hover {
+      background: $acid;
+    }
+  }
+}
+
+.bad {
+  color: $red !important;
+}
+
+.live {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: $green;
+  box-shadow: 0 0 0 0 rgb(61 154 79 / 0.53);
+  animation: pulse 1.8s infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+.todo {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px 14px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px dashed $l3;
+
+    > :nth-child(3) {
+      grid-column: 2;
+      justify-self: start;
+    }
+
+    @include mid {
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+
+      > :nth-child(3) {
+        grid-column: auto;
+      }
+    }
+  }
+
+  li > i {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid $ink;
+    border-radius: 50%;
+    font: 400 15px $fa;
+    font-style: normal;
+  }
+
+  b {
+    display: block;
+    font: 600 14.5px $fb;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    color: $mute;
+    font-size: 12.5px;
+  }
+}
+
+.u > i {
+  border-color: #111 !important;
+  background: $acid;
+  color: #111;
+}
+
+.d {
+  > i {
+    border-color: $green !important;
+    background: $green;
+    color: #fff;
+  }
+
+  b {
+    color: $mute;
+    text-decoration: line-through;
+  }
+}
+
+.onb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 70px);
+  align-items: start;
+
+  .note {
+    display: inline-block;
+    max-width: 420px;
+    padding: 22px 26px;
+    --r: -2deg;
+    font: 400 24px/1.2 $fm;
+  }
+
+  @include wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+}

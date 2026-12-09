@@ -1,0 +1,30 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+	width: 100%;
+
+	.formGrid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.25rem;
+		width: 100%;
+		.input {
+			margin: 0.25rem 0.25rem;
+			width: auto;
+		}
+		.countryField {
+			display: flex;
+			min-height: clamp(3rem, 7vh, 4rem);
+			margin: .25rem;
+			padding: clamp(.42rem, .9vh, .68rem) 0 clamp(.32rem, .7vh, .52rem);
+			flex-direction: column;
+			justify-content: center;
+			border: 0;
+			border-bottom: 1px solid var(--wf-line);
+			background: transparent
+		}
+	}
+
+	@include below-px(620px) {
+		.formGrid { grid-template-columns: 1fr; }
+	}
+}

@@ -1,0 +1,126 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Zúžená hlavička pokladny: logo · zabezpečená pokladna · zpět do košíku.
+// Výška jako hlavička webu (`--fom-nav`), spodní linka jako `.nav` prototypu.
+
+.head {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--fom-nav);
+  padding: 8px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  border-bottom: 2px solid var(--fom-ink);
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+
+  @include v(md) {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+  @include h(sm) {
+    gap: 24px;
+    padding: 10px clamp(24px, 2.4vw, 40px);
+  }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+}
+
+.logo {
+  display: block;
+  width: auto;
+  height: 30px;
+
+  @include v(md) {
+    height: 36px;
+  }
+  @include h(sm) {
+    height: 40px;
+  }
+  @include h(phs) {
+    height: 30px;
+  }
+}
+
+// „Zabezpečená pokladna" — na telefonu jen zámek (popisek pro čtečky zůstává).
+.secure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--fom-mute);
+  @include fom.label(0.2em);
+
+  svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--fom-ink);
+    stroke-width: 1.8;
+  }
+
+  span {
+    @include fom.visually-hidden;
+  }
+
+  @include v(s) {
+    span {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+    }
+  }
+  @include h(xxs) {
+    span {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+    }
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-bottom: 1px;
+  color: var(--fom-ink);
+  text-decoration: none;
+  @include fom.label(0.18em);
+
+  span:last-child {
+    border-bottom: 2px solid var(--fom-ball);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover span:last-child {
+      border-color: var(--fom-ink);
+    }
+  }
+}

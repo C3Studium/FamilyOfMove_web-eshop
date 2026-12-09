@@ -1,0 +1,230 @@
+@use "sass:math";
+@use "./index.scss" as sys;
+// up() — velikost od nízkého laptopu nahoru, viz _scale.scss
+@forward "./scale";
+
+// font shortcut
+@mixin font($token) { @include sys.font($token); }
+
+// layered breakpoint helpers
+@mixin h($bp)      { @include sys.h-layer($bp) { @content; } }
+@mixin v($bp)      { @include sys.v-layer($bp) { @content; } }
+@mixin hb($map)    { @include sys.h-block($map); }
+@mixin vb($map)    { @include sys.v-block($map); }
+
+// max-width off the same stops, for migrating existing rules — see _mixins.scss
+@mixin below($bp)   { @include sys.below($bp)   { @content; } }
+// below(), plus the landscape phone no max-width can reach — see _mixins.scss
+@mixin below-with-phone($bp) { @include sys.below-with-phone($bp) { @content; } }
+@mixin below-px($w) { @include sys.below-px($w) { @content; } }
+@mixin from-px($w)  { @include sys.from-px($w)  { @content; } }
+@mixin between-px($a, $b) { @include sys.between-px($a, $b) { @content; } }
+
+// device capability helpers — orthogonal to size, see _mixins.scss
+@mixin touch          { @include sys.touch          { @content; } }
+@mixin fine-pointer   { @include sys.fine-pointer   { @content; } }
+@mixin reduced-motion { @include sys.reduced-motion { @content; } }
+// What the machine can afford, not what the person prefers — see _mixins.scss.
+@mixin reduced-fx     { @include sys.reduced-fx     { @content; } }
+@mixin lite-fx        { @include sys.lite-fx        { @content; } }
+
+// Horizontal per-breakpoint helpers (compact)
+@mixin xxs-h  { @include h(xxs)  { @content; } }
+@mixin xs-h   { @include h(xs)   { @content; } }
+@mixin sm-h   { @include h(sm)   { @content; } }
+@mixin smt-h  { @include h(smt)  { @content; } }
+@mixin md-h   { @include h(md)   { @content; } }
+@mixin mdt-h  { @include h(mdt)  { @content; } }
+@mixin lg-h   { @include h(lg)   { @content; } }
+@mixin xl-h   { @include h(xl)   { @content; } }
+@mixin huge-h { @include h(huge) { @content; } }
+@mixin xxl-h  { @include h(xxl)  { @content; } }  // ≥1921px — odtud běží ramp
+@mixin qhd-h  { @include h(qhd)  { @content; } }  // ≥2200px a 16:9 — jiné uspořádání, ne jiná velikost
+
+// Device-qualified landscape stops (height-constrained; see _breakpoints.scss)
+@mixin phs-h  { @include h(phs)  { @content; } }  // phone landscape, from 568×320
+@mixin phl-h  { @include h(phl)  { @content; } }  // phone landscape, from 844×390
+@mixin lt-h   { @include h(lt)   { @content; } }  // short laptop, 1280×720 / 1220×660
+
+// Vertical per-breakpoint helpers (compact)
+@mixin xs-v { @include v(xs) { @content; } }
+@mixin sm-v { @include v(sm) { @content; } }
+@mixin s-v  { @include v(s)  { @content; } }
+@mixin md-v { @include v(md) { @content; } }
+@mixin lg-v { @include v(lg) { @content; } }
+
+// A light travelling along a rule. It is the same gesture the reviews' dots
+// make — a short bright stretch that passes and is gone — in its ambient form:
+// no dot, white rather than accent, and on every rule in the page instead of
+// only the three a dot happens to run.
+//
+// The light is the rule's own ::after, so it takes the rule's geometry and
+// nothing has to be restated; the rule clips, so the light comes out of one end
+// and is gone at the other with no fade needed at either — at both ends of the
+// travel the segment is entirely outside the box.
+//
+// `$axis` is the one thing that cannot be inferred. A rule 1px wide and a rule
+// 1px tall need the sweep on different axes, and CSS has no way to ask which
+// one it is looking at, so it is passed in beside the geometry that decides it.
+//
+// `$delay` is normally negative: it starts a rule part-way through its sweep
+// rather than making it wait, which is what keeps a section's rules from all
+// lighting at once. Given in order along a network, it reads as one light
+// travelling through it.
+//
+// Uniform duration rather than uniform speed, on purpose — the page pulses
+// together, and a long rule simply carries its light faster than a short one.
+// $strength turns the whole thing down without changing anything about it. The
+// keyframes own `opacity` — they fade the head in at each end of its travel —
+// so a caller cannot dim this by declaring one, and reaching for that is the
+// obvious mistake. It has to come out of the gradient and the glow, which is
+// what this does.
+@mixin lineSweep($axis: x, $delay: 0s, $duration: 6.5s, $length: 13, $strength: 1) {
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+
+        // How far the light has to travel to cross its own rule, in multiples
+        // of its own width — derived rather than written down, because the
+        // keyframes need it and they live in another file. Set it by hand and
+        // the two drift apart the first time $length changes.
+        --sweep-travel: #{math.div(100 - $length, $length) * 100%};
+
+        animation: $duration linear $delay infinite;
+
+        // The glow is what makes this read at all. A rule is one pixel tall: a
+        // brightness change confined to that one pixel is measurable and still
+        // invisible at arm's length — the accent version in the reviews only
+        // works because it drags a glowing dot. So the light has to leave the
+        // rule. drop-shadow follows the gradient's own alpha rather than the
+        // box, so it gathers at the head and thins along the tail.
+        //
+        // Which is also why the rule must not clip: an overflow tight to a
+        // hairline would cut the glow off at the hairline. Instead the travel
+        // stays inside the rule's own ends and fades at each of them.
+        //
+        // Kept deliberately faint. This is a compliment to the page, not a
+        // feature of it — the rule should read as a rule that happens to catch
+        // the light, never as a rule with a light running down it.
+        filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3 * $strength));
+
+        @if $axis == x {
+            right: auto;
+            width: $length * 1%;
+            background-image: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.18 * $strength) 62%,
+                rgba(255, 255, 255, 0.38 * $strength) 100%
+            );
+            animation-name: lineSweepX;
+        } @else {
+            bottom: auto;
+            height: $length * 1%;
+            background-image: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.18 * $strength) 62%,
+                rgba(255, 255, 255, 0.38 * $strength) 100%
+            );
+            animation-name: lineSweepY;
+        }
+    }
+}
+
+// Pilulka s kotoučem a šipkou — „klasické" tlačítko webu.
+//
+// Bylo napsané dvakrát slovo od slova: `.kurzyTimelineCtaButton` v
+// home/Kurzy/Intro/styles.scss a `.kurzyRezervaceCtaButton` v
+// kurzy/Rezervace/styles.scss. Oba soubory to ve svých komentářích samy
+// přiznávají („one component wearing two class names"), takže třetí kopie
+// v navbaru by byla ta, po které už nikdo nedohledá, kde se co mění.
+//
+// Mixin nese GEOMETRII a strukturu. Barvy, rámeček a stín zůstávají na
+// volajícím — každé místo sedí na jiném podkladu (kurzy na krému, panel
+// e-shopu na bílé) a míchat je do jednoho mixinu by znamenalo parametr
+// za každou barvu.
+//
+// Kotouč se odvozuje z výšky, ne aby byl napsaný podruhé: při výchozích
+// 3.25rem vyjde 2.375rem a pravé odsazení popisku 3.375rem, tedy přesně
+// čísla, která oba soubory měly ručně. Kde je pilulka nižší (navbar ji
+// váže na `--store-row-h`, 44–52px), zmenší se s ní i kotouč.
+//
+// Čeká WebButton uvnitř: `> div` je jeho posuvník a `p` jeho popisek.
+@mixin cta-pill($height: 3.25rem) {
+    --web-button-label-size: clamp(0.86rem, 0.82vw, 0.98rem);
+    --web-button-label-padding: 0;
+
+    --cta-pill-h: #{$height};
+    --cta-pill-inset: 0.4375rem;
+    --cta-pill-disc: calc(var(--cta-pill-h) - 2 * var(--cta-pill-inset));
+
+    // Popisek je to, co se musí vejít — pilulka si bere vlastní míru a clamp
+    // je podlaha, pod kterou se nesmrskne.
+    width: fit-content;
+    min-width: clamp(11.875rem, 13vw, 15rem);
+    max-width: 100%;
+    height: var(--cta-pill-h);
+    padding: 0;
+    border-radius: 999px;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease,
+        transform 0.35s ease;
+
+    &::after {
+        position: absolute;
+        top: 50%;
+        right: var(--cta-pill-inset);
+        z-index: 8;
+        width: var(--cta-pill-disc);
+        height: var(--cta-pill-disc);
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        /* Šipka → otočená o −45°, ne znak ↗: iOS kreslil ↗ v obsahu CSS jako
+           modrý emoji čtverec i s textovým selektorem (13. 11. 2026). → (U+2192)
+           emoji podobu nemá. Kotouč je kulatý, otočení ho nemění. */
+        content: "→";
+        font-family: "Sansation-Light", sans-serif;
+        font-size: 0.9rem;
+        transform: translateY(-50%) rotate(-45deg);
+        transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    // Pravé odsazení musí kotouč obejít i se vzduchem: inset + kotouč + 9px.
+    > div {
+        // Šířku posuvníku (a tím i dojezd výplně) řeší sám WebButton
+        // ve svém stylopisu — tady se opakovat nemusí.
+        padding: 0.1875rem
+            calc(var(--cta-pill-inset) + var(--cta-pill-disc) + 0.5625rem)
+            0.1875rem 1.375rem;
+    }
+
+    p {
+        // Scény si nastavují `p { color }` bare selectorem a ten chytá
+        // i popisek uvnitř tlačítka; WebButton si barvu animuje inline stylem
+        // na obalu, takže barva psaná přímo na <p> ho přebije. Dědění ji vrací
+        // té animaci.
+        color: inherit;
+        line-height: 1;
+        white-space: nowrap;
+
+        span {
+            display: none;
+        }
+    }
+
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-2px);
+
+        &::after {
+            transform: translate(-3px, -50%) rotate(0deg);
+        }
+    }
+
+    &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring);
+        outline-offset: 4px;
+    }
+}

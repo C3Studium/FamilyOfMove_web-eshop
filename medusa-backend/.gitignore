@@ -1,0 +1,41 @@
+/dist
+.env
+.env.test
+.env.*.local
+# Všechny další podoby .env — dřív sem spadalo jen `.env`, `.env.test` a
+# `.env.*.local`, takže soubor typu `.env.migrace` s přístupy k databázi by se
+# zacommitoval. Hvězdička to uzavírá; `.env.example` má výjimku níž.
+.env.*
+!.env.example
+!.env.template
+
+# Zálohy databáze — obsahují objednávky a adresy zákazníků.
+*.sql.gz
+/zaloha-*.sql
+/.migrace/
+.DS_Store
+/uploads
+/node_modules
+yarn-error.log
+.medusa-copy
+/.idea
+static
+coverage
+
+.medusa
+
+!src/**
+
+./tsconfig.tsbuildinfo
+# package-lock.json
+yarn.lock
+medusa-db.sql
+build
+.cache
+
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

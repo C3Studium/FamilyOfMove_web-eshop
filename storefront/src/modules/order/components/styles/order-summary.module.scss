@@ -1,0 +1,38 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: grid;
+  gap: 34px;
+}
+
+.title {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.content {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: baseline;
+}
+
+.row > span:last-child {
+  flex: 0 0 auto;
+  text-align: right;
+}
+
+.meta {
+  display: grid;
+  gap: 9px;
+}
+
+.separator {
+  height: 1px;
+  margin: 12px 0;
+}

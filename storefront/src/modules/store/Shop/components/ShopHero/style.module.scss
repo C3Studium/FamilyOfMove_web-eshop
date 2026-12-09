@@ -1,0 +1,112 @@
+@use "../../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  position: relative;
+  min-height: 80svh;
+  margin: 0 16px;
+  overflow: hidden;
+  background: var(--wf-surface);
+  @include lt-h {
+    min-height: 62svh;
+  }
+
+  @include phs-h {
+    min-height: 78svh;
+  }
+}
+
+.image {
+  position: absolute;
+  inset: -8% 0;
+
+  img { object-fit: cover; }
+}
+
+.veil {
+  position: absolute;
+  inset: 0;
+}
+
+.copy {
+  position: absolute;
+  left: clamp(28px, 5vw, 78px);
+  bottom: clamp(92px, 14vh, 150px);
+  z-index: 1;
+  width: min(760px, 72vw);
+
+  h1 {
+    margin: 12px 0 22px;
+  }
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 30px;
+    padding: 13px 18px 13px 22px;
+    border: 0;
+    background: var(--wf-surface);
+    cursor: pointer
+  }
+}
+
+.eyebrow {
+  margin: 0;
+}
+
+.intro {
+  max-width: 500px;
+  margin: 0;
+}
+
+.facts {
+  position: absolute;
+  right: clamp(24px, 4vw, 64px);
+  bottom: 38px;
+  z-index: 1;
+  display: flex;
+  gap: clamp(18px, 3vw, 48px);
+
+  span { display: flex; gap: 8px; }
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 36px;
+  left: clamp(28px, 5vw, 78px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  i { width: 42px; height: 1px; background: var(--wf-ink); }
+}
+
+@include below-px(760px) {
+  .root { min-height: 84svh; margin: 0 8px; }
+  .copy { bottom: 110px; width: calc(100% - 48px); }
+  .copy h1 {
+    overflow-wrap: break-word;
+  }
+  .facts { left: 24px; right: 24px; bottom: 28px; justify-content: space-between; }
+  .facts span:nth-child(2) { display: none; }
+  .scrollCue { display: none; }
+}
+@include phs-h {
+  .copy {
+    bottom: 40px;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: min(620px, calc(100% - 56px));
+  }
+
+  .copy h1 {
+    margin: 4px 0 10px;
+    overflow-wrap: break-word;
+  }
+  .copy button { margin-top: 14px; }
+  .facts { bottom: 16px; }
+  .facts span:nth-child(2) { display: none; }
+}

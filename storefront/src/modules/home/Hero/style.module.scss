@@ -1,0 +1,971 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "./bp" as *;
+
+// HERO úvodní stránky — arch s fotkou, nadpis, CTA, běžící pás.
+// Lišta rychlého vstupu má vlastní stylopis (rail.module.scss).
+// Port 01-hlavni-stranka (`.s-hero`) + 11-telefon-a-tablet/main.
+
+/* ───────── kořen a mřížka ───────── */
+
+.root {
+  position: relative;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  font-family: var(--fom-font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+
+  // Kolik hero odečítá od výšky okna: běžící pás pod ním (46 px, .ticker)
+  // + spodní lišta — telefon = dok (64 px + 2 px), tablet i desktop = pevná
+  // FAQ lišta (58 px, FomChrome/bars). Pás „Real people · Real spaces…" tak
+  // sedí těsně nad FAQ lištou a další sekce není vidět (klient 3. 12. 2026).
+  --ticker: 46px;
+  --hero-bot: calc(var(--ticker) + var(--fom-dock) + 2px + env(safe-area-inset-bottom, 0px));
+
+  @include tab {
+    --hero-bot: calc(var(--ticker) + 58px);
+  }
+  @include desk {
+    --hero-bot: calc(var(--ticker) + 58px + env(safe-area-inset-bottom, 0px));
+  }
+  @include land-phone {
+    --hero-bot: 0px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+}
+
+.hero {
+  --rail: 64px;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--rail);
+  height: calc(100svh - var(--fom-nav) - var(--hero-bot));
+  min-height: 500px;
+  max-height: none;
+  background: var(--fom-paper);
+
+  @include tab {
+    --rail: 132px;
+    min-height: 560px;
+  }
+  @include desk {
+    --rail: clamp(290px, 25vw, 390px);
+    min-height: 640px;
+    // Bez stropu: na vysoké obrazovce by pod hero vykukovala další sekce.
+    max-height: none;
+  }
+  // Nízký notebook: hero + pás přesně nad FAQ lištu (1220×660 → 484 px).
+  // Strop dolů jen pro okna nižší, než pro která je `lt` (pod 620 px výšky).
+  @include short-laptop {
+    min-height: 440px;
+  }
+  @include land-phone {
+    --rail: 150px;
+    min-height: 300px;
+    max-height: none;
+  }
+  @include land-phone-l {
+    --rail: 190px;
+  }
+}
+
+/* ───────── arch s fotkou ───────── */
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  margin: 8px 6px 10px 8px;
+
+  @include tab {
+    margin: 10px 8px 12px 10px;
+  }
+  @include desk {
+    margin: 16px 12px 18px 16px;
+  }
+  @include land-phone {
+    margin: 6px 6px 8px 8px;
+  }
+}
+
+.shd {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 1px 1px rgb(var(--fom-ink-rgb) / 0.28)) drop-shadow(0 8px 14px rgb(var(--fom-ink-rgb) / 0.16));
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--fom-card);
+    clip-path: var(--rim, none);
+  }
+
+  @include reduced-fx {
+    filter: drop-shadow(0 4px 8px rgb(var(--fom-ink-rgb) / 0.2));
+  }
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--fom-dark-bg);
+  isolation: isolate;
+  clip-path: var(--tear, none);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+// Výřez fotky pro široký arch (desktop, velký tablet, telefon na šířku).
+@mixin photo-wide {
+  object-position: 62% 40%;
+  transform: scale(1.06);
+  transform-origin: 60% 40%;
+
+  .stage[data-f="0"] & {
+    transform: scale(1.1);
+    transform-origin: 92% 78%;
+  }
+  .stage[data-f="1"] & {
+    transform: scale(1.08);
+    transform-origin: 18% 70%;
+  }
+  .stage[data-f="2"] & {
+    transform: scale(1.1);
+    transform-origin: 55% 18%;
+  }
+}
+
+.photoImg {
+  object-fit: cover;
+  object-position: 46% 18%;
+  transform: scale(1.04);
+  transform-origin: 50% 30%;
+  transition: transform 2.8s var(--fom-ease), transform-origin 2.8s var(--fom-ease), filter 0.6s, opacity 0.3s;
+
+  .stage[data-dim] & {
+    filter: brightness(0.72) saturate(0.75);
+  }
+
+  .photo[data-live] & {
+    opacity: 0;
+  }
+
+  @include bigtab {
+    @include photo-wide;
+  }
+  @include desk {
+    @include photo-wide;
+  }
+  @include land-phone {
+    @include photo-wide;
+  }
+}
+
+.photoCanvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: saturate(1.45) brightness(1.06) contrast(0.97);
+}
+
+.ytint {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--fom-ball);
+  mix-blend-mode: overlay;
+  opacity: 0.24;
+}
+
+.vig {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 55% 45%, transparent 58%, rgb(var(--fom-dark-bg-rgb) / 0.32) 100%);
+}
+
+.scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background: repeating-linear-gradient(0deg, var(--fom-ink) 0 1px, transparent 1px 3px);
+  mix-blend-mode: multiply;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgb(var(--fom-dark-bg-rgb) / 0.6) 0%, rgb(var(--fom-dark-bg-rgb) / 0.3) 34%, rgb(var(--fom-dark-bg-rgb) / 0) 58%),
+    linear-gradient(0deg, rgb(var(--fom-dark-bg-rgb) / 0.45) 0%, rgb(var(--fom-dark-bg-rgb) / 0) 40%),
+    linear-gradient(180deg, rgb(var(--fom-dark-bg-rgb) / 0.2) 0%, rgb(var(--fom-dark-bg-rgb) / 0) 18%);
+}
+
+.stageGrain {
+  position: absolute;
+  inset: -6%;
+  pointer-events: none;
+  opacity: 0.34;
+  mix-blend-mode: overlay;
+  animation: heroGrain 0.84s steps(10) infinite;
+  @include hero-grain;
+
+  // podpůrná vrstva: mimo silný stroj stojí (zrno zůstane, nepřekresluje se)
+  @include lite-fx {
+    animation: none;
+  }
+
+  .root[data-paused] & {
+    animation-play-state: paused;
+  }
+
+  @include reduced-fx {
+    animation: none;
+  }
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes heroGrain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+}
+
+/* filmové popisky (jen desktop) */
+.reel {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  color: var(--fom-light);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  pointer-events: none;
+
+  i {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--fom-ball);
+    animation: heroRec 1.2s steps(2) infinite;
+
+    .root[data-paused] & {
+      animation-play-state: paused;
+    }
+  }
+
+  @include desk {
+    display: flex;
+  }
+  @include land-phone {
+    display: none;
+  }
+  @include reduced-motion {
+    i {
+      animation: none;
+    }
+  }
+}
+
+.reelTl {
+  top: 22px;
+  right: 70px;
+}
+
+.reelBr {
+  right: 24px;
+  bottom: 22px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.16em;
+}
+
+@keyframes heroRec {
+  50% { opacity: 0.15; }
+}
+
+/* značky, křížky, šipka */
+.marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+  }
+}
+
+.cross {
+  stroke: var(--fom-light);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.crossY {
+  stroke: var(--fom-acid);
+  opacity: 0.85;
+}
+
+.dash {
+  stroke: var(--fom-light);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  opacity: 0.35;
+}
+
+.doodle {
+  stroke: var(--fom-light);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: var(--l);
+  stroke-dashoffset: var(--l);
+  opacity: 0.9;
+
+  .root[data-ready] & {
+    animation: heroDraw 1.1s 0.9s var(--fom-ease) forwards;
+  }
+
+  @include reduced-motion {
+    .root[data-ready] & {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@keyframes heroDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* index záběrů 01/02/03 */
+.idx {
+  position: absolute;
+  z-index: 3;
+  top: 16px;
+  left: 14px;
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+  color: var(--fom-light);
+  transform: none;
+
+  @include tab {
+    top: 20px;
+    left: 16px;
+  }
+  @include desk {
+    top: 50%;
+    left: 28px;
+    flex-direction: column;
+    gap: 10px;
+    transform: translateY(-62%);
+  }
+  @include land-phone {
+    top: 12px;
+    left: 14px;
+    flex-direction: row;
+    gap: 14px;
+    transform: none;
+  }
+}
+
+.idxBtn {
+  position: relative;
+  padding: 2px 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-align: left;
+  opacity: 0.45;
+  transition: opacity 0.3s;
+
+  // Neviditelně větší cíl dotyku (≥44 px), rozvržení se nemění.
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -14px -8px;
+  }
+
+  &[aria-pressed="true"] {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+    opacity: 1;
+  }
+}
+
+.tick {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 18px;
+  height: 2px;
+  background: var(--fom-ball);
+  transform-origin: left;
+  animation: heroTick var(--dur, 5.6s) linear forwards;
+
+  .root[data-paused] & {
+    animation-play-state: paused;
+  }
+
+  @include bigtab {
+    bottom: -4px;
+  }
+  @include desk {
+    bottom: -4px;
+  }
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes heroTick {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.rule {
+  display: none;
+  width: 1px;
+  height: 90px;
+  margin-top: 10px;
+  background: var(--fom-paper);
+  opacity: 0.35;
+
+  @include desk {
+    display: block;
+  }
+  @include land-phone {
+    display: none;
+  }
+}
+
+/* ───────── text ───────── */
+
+.copy {
+  position: absolute;
+  z-index: 4;
+  right: 12px;
+  bottom: 20px;
+  left: 16px;
+  max-width: none;
+  color: var(--fom-light);
+
+  @include tab {
+    right: 18px;
+    bottom: 26px;
+    left: 22px;
+  }
+  @include desk {
+    right: auto;
+    bottom: clamp(40px, 8vh, 92px);
+    left: clamp(56px, 7vw, 110px);
+    max-width: min(620px, 70%);
+  }
+  @include short-laptop {
+    bottom: clamp(28px, 5.5vh, 56px);
+  }
+  @include land-phone {
+    right: 12px;
+    bottom: 14px;
+    left: 20px;
+    max-width: none;
+  }
+}
+
+.welcome {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 18px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  .root[data-ret] & {
+    display: flex;
+  }
+
+  @include tab {
+    margin-bottom: 26px;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+  }
+  @include land-phone {
+    margin-bottom: 12px;
+    font-size: 10px;
+  }
+}
+
+.chip {
+  @include fom.fixed-palette;
+  padding: 5px 9px;
+  background: var(--fom-ball);
+  color: var(--fom-black);
+  letter-spacing: 0.2em;
+}
+
+.resume {
+  padding-bottom: 2px;
+  border-bottom: 1px dashed rgb(var(--fom-paper-rgb) / 0.5);
+  transition: border-color 0.3s;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: var(--fom-ball);
+    }
+    &:hover .resumeArrow {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.resumeArrow {
+  display: inline-block;
+  transition: transform 0.35s var(--fom-out);
+}
+
+// Hlavní nadpis štětcem (Permanent Marker). Jednorázový obří nápis — token
+// `fom-hero` je Anton; velikosti jsou clampy z prototypu po stupních.
+.h1 {
+  margin: 0 0 6px;
+  font-family: var(--fom-font-brush);
+  font-size: clamp(44px, 13vw, 64px);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  transform: rotate(-7deg) skewX(-3deg);
+  transform-origin: left bottom;
+
+  @include tab {
+    font-size: clamp(50px, 14vw, 84px);
+  }
+  @include bigtab {
+    font-size: clamp(58px, 7.2vw, 118px);
+  }
+  @include desk {
+    font-size: clamp(58px, 7.2vw, 118px);
+  }
+  @include short-laptop {
+    font-size: clamp(52px, 6.4vw, 100px);
+  }
+  @include land-phone {
+    font-size: clamp(34px, 11svh, 52px);
+  }
+  @include land-phone-l {
+    font-size: clamp(38px, 12svh, 60px);
+  }
+}
+
+.ln {
+  display: block;
+  overflow: hidden;
+  margin-right: -0.2em;
+  padding: 0.06em 0.2em 0.04em 0;
+
+  > span {
+    display: inline-block;
+    transform: translateY(105%);
+  }
+
+  .root[data-ready] & > span {
+    transform: none;
+    transition: transform 1s var(--fom-out);
+  }
+
+  .root[data-ready] &:nth-child(2) > span {
+    transition-delay: 0.12s;
+  }
+}
+
+.dot {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: var(--fom-ball);
+  vertical-align: baseline;
+  transform: scale(0);
+
+  .root[data-ready] & {
+    transform: scale(1);
+    transition: transform 0.5s 1s cubic-bezier(0.34, 1.8, 0.5, 1);
+  }
+}
+
+.stroke {
+  display: block;
+  width: min(380px, 70%);
+  height: 26px;
+  margin: -12px 0 14px 8px;
+  overflow: visible;
+  transform: rotate(-7deg);
+  transform-origin: left;
+
+  path {
+    fill: none;
+    stroke: var(--fom-light);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 480;
+    stroke-dashoffset: 480;
+  }
+
+  .root[data-ready] & path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.9s 0.55s var(--fom-ease);
+  }
+
+  @include bigtab {
+    margin-top: -18px;
+  }
+  @include desk {
+    width: min(430px, 78%);
+    margin-top: -18px;
+  }
+  @include land-phone {
+    width: min(300px, 60%);
+    margin: -10px 0 10px 8px;
+  }
+}
+
+.sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 22px 10px;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  transform-origin: left;
+
+  i {
+    font-style: normal;
+    opacity: 0.4;
+  }
+
+  @include tab {
+    gap: 9px;
+    margin-bottom: 28px;
+    font-size: 10.5px;
+    letter-spacing: 0.26em;
+  }
+  @include bigtab {
+    gap: 14px;
+    margin-bottom: 44px;
+    font-size: 13px;
+    letter-spacing: 0.36em;
+  }
+  @include desk {
+    gap: 14px;
+    margin-bottom: 44px;
+    font-size: 13px;
+    letter-spacing: 0.36em;
+  }
+  @include short-laptop {
+    margin-bottom: 32px;
+  }
+  @include land-phone {
+    gap: 7px;
+    margin-bottom: 14px;
+    font-size: 9.5px;
+    letter-spacing: 0.22em;
+  }
+}
+
+.subItem {
+  display: flex;
+  align-items: center;
+  gap: inherit;
+}
+
+.subWord {
+  position: relative;
+  transition: color 0.5s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0.3em;
+    bottom: -6px;
+    left: 0;
+    height: 2px;
+    background: var(--fom-ball);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.7s var(--fom-ease);
+  }
+
+  &[data-on] {
+    color: var(--fom-card);
+  }
+
+  &[data-on]::after {
+    transform: scaleX(1);
+  }
+}
+
+.act {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  @include tab {
+    gap: 22px;
+  }
+  @include bigtab {
+    gap: 44px;
+  }
+  @include desk {
+    gap: 44px;
+  }
+  @include land-phone {
+    gap: 14px;
+  }
+}
+
+.cta {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 13px 16px;
+  border: 1.5px solid var(--fom-light);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.2s 0.08s, border-color 0.3s;
+
+  // Výplň při najetí: žlutá vrstva + krémová pod ní, obě s natrženou pravou hranou.
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px -14px -2px -2px;
+    transform: translateX(-112%) rotate(-0.6deg);
+    transition: transform 0.6s var(--fom-out);
+  }
+
+  &::before {
+    z-index: -1;
+    background: var(--fom-ball);
+    clip-path: var(--ctaT);
+  }
+
+  &::after {
+    z-index: -2;
+    background: var(--fom-card);
+    clip-path: var(--ctaR);
+    transition-duration: 0.66s;
+  }
+
+  svg {
+    width: 22px;
+    height: 12px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    transition: transform 0.4s var(--fom-out);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+    color: var(--fom-ink);
+    border-color: var(--fom-ball);
+
+    &::before,
+    &::after {
+      transform: none;
+    }
+  }
+
+  @include tab {
+    padding: 14px 18px;
+    font-size: 11px;
+    letter-spacing: 0.34em;
+  }
+  @include bigtab {
+    gap: 22px;
+    padding: 17px 24px;
+    font-size: 12px;
+  }
+  @include desk {
+    gap: 22px;
+    padding: 17px 24px;
+    font-size: 12px;
+  }
+  @include land-phone {
+    gap: 14px;
+    padding: 11px 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.28em;
+  }
+  @include fine-pointer {
+    &:hover {
+      color: var(--fom-ink);
+      border-color: var(--fom-ball);
+    }
+    &:hover::before,
+    &:hover::after {
+      transform: none;
+    }
+    &:hover svg {
+      transform: translateX(5px);
+    }
+  }
+}
+
+.real {
+  display: none;
+  margin: 0;
+  padding-left: 10px;
+  border-left: 2px solid var(--fom-ball);
+  font-size: 8.5px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.24em;
+  white-space: pre-line;
+  opacity: 0.85;
+
+  @include tab {
+    display: block;
+  }
+  @include land-phone {
+    display: none;
+  }
+}
+
+/* ───────── běžící pás ───────── */
+
+.ticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--ticker);
+  overflow: hidden;
+  border-top: 1px solid var(--fom-ink);
+  background: var(--fom-ink);
+  color: var(--fom-light);
+
+  // Tmavý vzhled: inkoust je světlý — pás zůstane tmavý (karta), světlý text.
+  :global(html[data-theme="dark"]) & {
+    border-top-color: rgb(var(--fom-dark-ink-rgb) / 0.14);
+    background: var(--fom-dark-card);
+  }
+}
+
+// Anton 18 px — pás je jednorázový prvek; nejmenší display token (24 px) by ho přerostl.
+.tickerTrack {
+  display: flex;
+  gap: 42px;
+  padding-left: 42px;
+  font-family: var(--fom-font-display);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: heroTk 38s linear infinite;
+
+  b {
+    font-weight: 400;
+    color: var(--fom-ball);
+  }
+
+  .root[data-paused] & {
+    animation-play-state: paused;
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes heroTk {
+  to { transform: translateX(-50%); }
+}
+
+/* ───────── omezený pohyb: vstupy hned, bez dojezdů ───────── */
+
+.root {
+  @include reduced-motion {
+    .ln > span,
+    .dot,
+    .stroke path,
+    .photoImg,
+    .subWord,
+    .subWord::after,
+    .cta,
+    .cta::before,
+    .cta::after {
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+  }
+}

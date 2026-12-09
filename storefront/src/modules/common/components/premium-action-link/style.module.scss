@@ -1,0 +1,44 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: 1fr auto;
+  min-width: min(100%, 14.5rem);
+  min-height: 3.2rem;
+  align-items: center;
+  gap: 1.2rem;
+  padding: .45rem .55rem .45rem 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  width: 100%;
+}
+
+.surface {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--wf-surface);
+}
+
+.label,
+.arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.label {
+  white-space: nowrap;
+}
+
+.arrow {
+  display: grid;
+  width: 2.15rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+}
+
+.arrow i {
+  display: block;
+}

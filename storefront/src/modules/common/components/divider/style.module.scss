@@ -1,0 +1,8 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  height: 1px;
+  width: 100%;
+  border-bottom: 1px solid var(--wf-line);
+  margin-top: 0.25rem;
+  background: none;
+}

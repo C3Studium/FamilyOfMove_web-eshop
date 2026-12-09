@@ -1,0 +1,309 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.stepLabel {
+  margin: 0;
+}
+
+.lead {
+  margin: 0;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  margin: 0;
+  padding: 0 0 0.3rem
+}
+
+.static {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+
+  div { min-width: 0; }
+
+  dd {
+    margin: 0.15rem 0 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.factWide {
+  grid-column: 1 / -1;
+}
+
+@include below-px(520px) {
+  .facts { grid-template-columns: 1fr; }
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  resize: vertical
+}
+.itemList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.45rem 0.75rem 0.45rem 0.35rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+
+  &[data-checked] {
+    outline: 2px solid var(--wf-ink);
+  }
+}
+
+.itemMain {
+  flex: 1 1 14rem;
+  display: grid;
+  grid-template-columns: 44px 3.25rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 44px;
+  cursor: pointer;
+
+  input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    justify-self: center;
+    cursor: pointer;
+
+    &:disabled { cursor: not-allowed; }
+  }
+}
+
+.item[data-locked] .itemMain { cursor: not-allowed; }
+
+.itemThumb {
+  width: 3.25rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.itemTitle {
+  overflow-wrap: anywhere;
+}
+
+.itemLocked {
+  margin-top: 0.15rem;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+
+  button {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  input {
+    width: 3rem;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield
+  }
+}
+
+.stepperOf {
+  margin-left: 0.15rem;
+  white-space: nowrap;
+}
+
+@include below-px(480px) {
+  .stepper { margin-left: calc(44px + 0.5rem); }
+}
+.statement {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+
+.statementTitle {
+  margin: 0;
+}
+
+.statementItems {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+
+  li { margin: 0.15rem 0; }
+}
+
+.excludedNote {
+  margin: 0;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--wf-line);
+
+  p { margin: 0; }
+}
+
+.nextSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.2rem
+}
+.hint {
+  margin: 0
+}
+
+.warn {
+  margin: 0;
+}
+
+.error {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.submit,
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 1.75rem;
+  border: 1px solid var(--wf-line);
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.submit {
+  background: var(--wf-surface)
+}
+
+.ghost {
+  background: transparent
+}
+
+@include below-px(480px) {
+  .actions { flex-direction: column-reverse; }
+  .submit, .ghost { width: 100%; }
+}
+
+.legal {
+  margin: 0
+}
+.entry,
+.entryCompact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.entry {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface)
+}
+
+.entryEyebrow {
+  margin: 0;
+}
+
+.entryLead {
+  margin: 0;
+}
+
+.entryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.5rem;
+  border: 1px solid var(--wf-line);
+  background: transparent
+}
+
+.entryLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+
+  a {
+    overflow-wrap: anywhere;
+  }
+}

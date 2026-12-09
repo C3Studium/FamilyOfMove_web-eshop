@@ -1,0 +1,79 @@
+// Paleta webu — jediné místo, kde se mění barvy.
+//
+// Drátěný model má jen odstíny šedé. Tokeny s `-rgb` drží složky, aby šly použít
+// s průhledností: `rgb(var(--ink-01-rgb) / .6)`. Z tohohle souboru vzniká
+// i `palette.generated.ts` pro JavaScript (scripts/gen-palette.mjs).
+
+:root {
+  --ambient-showcase-1-rgb: 236 236 236;
+  --ambient-showcase-1: rgb(var(--ambient-showcase-1-rgb));
+  --black-03-rgb: 34 34 34;
+  --black-03: rgb(var(--black-03-rgb));
+  --clay-24-rgb: 119 119 119;
+  --clay-24: rgb(var(--clay-24-rgb));
+  --cream-06-rgb: 236 236 236;
+  --cream-06: rgb(var(--cream-06-rgb));
+  --cream-09-rgb: 243 243 243;
+  --cream-09: rgb(var(--cream-09-rgb));
+  --ink-05-rgb: 32 32 32;
+  --ink-05: rgb(var(--ink-05-rgb));
+  --olive-15-rgb: 122 122 122;
+  --olive-15: rgb(var(--olive-15-rgb));
+  --sage-01-rgb: 180 180 180;
+  --sage-01: rgb(var(--sage-01-rgb));
+  --select-cream-rgb: 249 249 249;
+  --select-cream: rgb(var(--select-cream-rgb));
+  --state-error-rgb: 79 79 79;
+  --state-error: rgb(var(--state-error-rgb));
+  --white-rgb: 255 255 255;
+  --white: rgb(var(--white-rgb));
+  --whiteText: var(--white);
+  --blackText: var(--black-03);
+  --bgBlack: var(--black-03);
+  --bgPrimary: var(--sage-01);
+  --darkOlive: var(--olive-15);
+
+  /* ── Family of Move ─────────────────────────────────────────────────
+     Barvy z prototypů (fom-styly/tokens.css). Ve stylech přes
+     `var(--fom-…)`, s průhledností `rgb(var(--fom-ink-rgb) / .2)`. */
+  --fom-paper-rgb: 239 235 228;   /* #EFEBE4 — papír, pozadí webu */
+  --fom-paper: rgb(var(--fom-paper-rgb));
+  --fom-paper-2-rgb: 247 244 236; /* #F7F4EC — světlejší papír */
+  --fom-paper-2: rgb(var(--fom-paper-2-rgb));
+  --fom-card-rgb: 251 249 244;    /* #FBF9F4 — lístky, poznámky, karty */
+  --fom-card: rgb(var(--fom-card-rgb));
+  --fom-ink-rgb: 17 17 17;        /* #111111 — text, linky, tmavé plochy */
+  --fom-ink: rgb(var(--fom-ink-rgb));
+  --fom-black: #111111;          /* inkoust, který se v tmavém vzhledu nemění (text na žluté) */
+  --fom-light-rgb: 239 235 228;  /* papír, který se v tmavém vzhledu nemění (text přes fotky) */
+  --fom-light: rgb(var(--fom-light-rgb));
+  --fom-mute-rgb: 109 105 96;     /* #6D6960 — tlumený text */
+  --fom-mute: rgb(var(--fom-mute-rgb));
+  --fom-line: rgb(var(--fom-ink-rgb) / 0.2); /* přerušované linky */
+  --fom-acid-rgb: 253 242 2;      /* #FDF202 — kyselá žlutá: zvýraznění, CTA */
+  --fom-acid: rgb(var(--fom-acid-rgb));
+  --fom-ball-rgb: 255 196 0;      /* #FFC400 — teplá žlutá: míček, tahy štětcem */
+  --fom-ball: rgb(var(--fom-ball-rgb));
+  --fom-red-rgb: 230 59 46;       /* #E63B2E — chyby, akce */
+  --fom-red: rgb(var(--fom-red-rgb));
+  --fom-dark-bg-rgb: 20 19 17;    /* #141311 — tmavý motiv: pozadí */
+  --fom-dark-bg: rgb(var(--fom-dark-bg-rgb));
+  --fom-dark-ink-rgb: 236 231 222; /* #ECE7DE — tmavý motiv: text */
+  --fom-dark-ink: rgb(var(--fom-dark-ink-rgb));
+  --fom-dark-card-rgb: 31 29 26;  /* #1F1D1A — tmavý motiv: karty */
+  --fom-dark-card: rgb(var(--fom-dark-card-rgb));
+  --fom-dark-mute-rgb: 154 148 136; /* #9A9488 — tmavý motiv: tlumený text */
+  --fom-dark-mute: rgb(var(--fom-dark-mute-rgb));
+
+  /* Pohyb a rozměry (fom-styly/tokens.css). */
+  --fom-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --fom-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  /* Pohybový slovník (motion/tokens.ts): nástup, najetí rychle, odjetí pomalu. */
+  --fom-enter: 1s;
+  --fom-hover-in: 0.25s;
+  --fom-hover-out: 0.5s;
+  --fom-nav: 75px; /* +25 % (dřív 60 px) */
+  --fom-dock: 64px;
+  --fom-shadow-note: 0 1px 1px rgb(0 0 0 / 0.13), 0 10px 20px -12px rgb(0 0 0 / 0.33);
+  --fom-shadow-hard: 4px 4px 0 var(--fom-ink);
+}

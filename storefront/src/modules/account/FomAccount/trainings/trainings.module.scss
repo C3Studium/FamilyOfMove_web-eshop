@@ -1,0 +1,444 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../kit" as *;
+
+// Tréninky (prototyp my-account/components/trainings): týden, nejbližší,
+// náhrady, docházka, volné dny.
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+
+  > b {
+    min-width: 0;
+    text-transform: uppercase;
+    font: 400 20px/1 $fa;
+
+    @include mid {
+      min-width: 220px;
+      font-size: 22px;
+    }
+  }
+}
+
+.nv {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid $ink;
+  background: none;
+  color: $ink;
+  cursor: pointer;
+  transition: background 0.25s;
+  font-size: 16px;
+
+  @include fine-pointer {
+    &:hover {
+      background: $acid;
+      color: #111;
+    }
+  }
+}
+
+.leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  width: 100%;
+  color: $t2;
+  font-size: 12px;
+
+  i {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    background: var(--kc);
+    clip-path: var(--chipEdge);
+  }
+
+  @include wide {
+    width: auto;
+    margin-left: auto;
+  }
+}
+
+.wk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1.5px solid $l3;
+  background: $boxbg;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 8px;
+    border-bottom: 1px solid $l2;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  // Na telefonu prázdné dny bez tréninku nezabírají místo navíc.
+  .off {
+    display: none;
+  }
+
+  @include wide {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    > div {
+      min-height: 190px;
+      border-right: 1px solid $l2;
+      border-bottom: 0;
+
+      &:last-child {
+        border-right: 0;
+      }
+    }
+
+    .off {
+      display: flex;
+    }
+  }
+}
+
+.dh {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed $l3;
+  color: $mute;
+  font: 700 9.5px $fb;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  b {
+    color: $ink;
+    letter-spacing: 0.02em;
+    font: 400 22px/1 $fa;
+  }
+}
+
+.td {
+  background: $card;
+
+  .dh b {
+    padding: 2px 5px 0;
+    background: $acid;
+    color: #111;
+    clip-path: var(--chipEdge);
+  }
+}
+
+.past {
+  opacity: 0.5;
+}
+
+.off {
+  background: repeating-linear-gradient(-45deg, transparent 0 7px, $l2 7px 8px);
+
+  em {
+    margin-top: 8px;
+    color: $t2;
+    font: 400 14px/1.1 $fm;
+    font-style: normal;
+  }
+}
+
+.ses {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 8px 9px 8px 11px;
+  border: 1px solid $l3;
+  background: $card;
+  color: $ink;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.35s $out, border-color 0.25s;
+  font: 400 11.5px/1.25 $fb;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: -1px;
+    bottom: -1px;
+    width: 5px;
+    background: var(--kc);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  b {
+    display: block;
+    letter-spacing: 0.02em;
+    font: 400 15px/1 $fa;
+  }
+
+  span {
+    display: block;
+    margin-top: 3px;
+    font-weight: 600;
+  }
+
+  small {
+    display: block;
+    color: $mute;
+  }
+
+  @include fine-pointer {
+    &:hover:not(:disabled) {
+      border-color: $ink;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.sesX {
+  opacity: 0.55;
+
+  b {
+    text-decoration: line-through;
+  }
+}
+
+.sesEv {
+  border-color: #111;
+  background: $acid;
+  color: #111;
+
+  small {
+    color: rgb(17 17 17 / 0.67);
+  }
+}
+
+.sesBk::after {
+  content: "náhrada";
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 1px 4px;
+  background: $ink;
+  color: $paper;
+  font: 700 8px $fb;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+// ── seznam nejbližších ──
+.up {
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 70px 5px minmax(0, 1fr);
+    gap: 10px 16px;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px dashed $l3;
+
+    > :last-child {
+      grid-column: 3;
+    }
+
+    @include mid {
+      grid-template-columns: 86px 6px minmax(0, 1fr) auto;
+
+      > :last-child {
+        grid-column: auto;
+      }
+    }
+  }
+
+  li > i {
+    align-self: stretch;
+    background: var(--kc);
+  }
+}
+
+.dt {
+  color: $mute;
+  font: 400 13px/1.1 $fb;
+
+  b {
+    display: block;
+    color: $ink;
+    font: 400 24px/1 $fa;
+  }
+}
+
+.tx {
+  b {
+    display: block;
+    font: 600 14.5px $fb;
+  }
+
+  small {
+    display: block;
+    margin-top: 2px;
+    color: $mute;
+    font-size: 12.5px;
+  }
+}
+
+.liX .tx b {
+  color: $mute;
+  text-decoration: line-through;
+}
+
+.r {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: $acid;
+  color: #111;
+  clip-path: var(--chipEdge);
+  font: 600 12.5px $fb;
+
+  b {
+    font: 400 22px/1 $fa;
+  }
+}
+
+// ── náhrady ──
+.bkl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 12px;
+}
+
+.bk {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1.5px solid $l3;
+  background: $boxbg;
+  transition: border-color 0.25s;
+
+  > b {
+    text-transform: uppercase;
+    font: 400 20px/1 $fa;
+  }
+
+  > span {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  > small {
+    color: $mute;
+    font-size: 12px;
+  }
+
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: $ink;
+    }
+  }
+}
+
+.bkOn {
+  border-color: $ink;
+  background: $card;
+  box-shadow: 5px 5px 0 $acid;
+}
+
+// ── docházka ──
+.att {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 18px;
+}
+
+.atc {
+  padding: 16px 18px 18px;
+  border: 1.5px solid $l3;
+  background: $boxbg;
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+
+    b {
+      text-transform: uppercase;
+      font: 400 24px/1 $fa;
+    }
+  }
+
+  p {
+    margin-top: 10px;
+    color: $mute;
+    font-size: 12px;
+  }
+}
+
+.pct {
+  margin-top: 10px;
+  font: 400 46px/1 $fa;
+
+  small {
+    margin-left: 8px;
+    color: $mute;
+    font: 500 12px $fb;
+  }
+}
+
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--kc);
+    color: var(--kt);
+    font: 700 9px/1 $fb;
+    font-style: normal;
+  }
+
+  .n {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px $red;
+    color: $red;
+  }
+
+  .o {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px $l4;
+    color: $mute;
+  }
+}

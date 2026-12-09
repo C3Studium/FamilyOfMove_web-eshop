@@ -1,0 +1,12 @@
+{
+  "name": "e-shop-template",
+  "private": true,
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "legal:build": "cd storefront && node scripts/legal-build.mjs",
+    "legal:upload": "cd medusa-backend && node scripts/legal-upload.mjs"
+  },
+  "devDependencies": {
+    "railway": "3.20.1"
+  }
+}

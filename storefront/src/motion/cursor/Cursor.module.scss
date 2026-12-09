@@ -1,0 +1,316 @@
+@use "../../styles/system/_shortcuts.scss" as *;
+@use "../../styles/fom/brand" as fom;
+
+// Kurzor FoM — varianta C „Lístek" (CursorProvider.tsx, prototyp fom-kurzor).
+// Kořen NEMÁ position ani z-index (display: contents): každá vrstva je fixed
+// sama. Systémový kurzor a posuvník schovávají globální pravidla
+// v styles/globals.scss (html[data-fom-cursor]).
+
+$out: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+
+.root {
+  display: contents;
+}
+
+.sc,
+.nt,
+.dotPos {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1300; // nad závojem stránky (1200) a dialogy
+  display: none;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.25s linear;
+}
+
+:global(html[data-fom-cursor]) {
+  & .sc,
+  & .nt,
+  & .dotPos,
+  & .bar {
+    display: block;
+  }
+}
+
+// ── Tečka ──────────────────────────────────────────────────────────────────
+
+.dot {
+  position: absolute;
+  left: -2.5px;
+  top: -2.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fom-ink);
+  box-shadow: 0 0 0 1.5px var(--fom-paper);
+}
+
+// ── Čmáranice fixem ────────────────────────────────────────────────────────
+
+.sc svg {
+  position: absolute;
+  left: -15px;
+  top: -15px;
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  transition:
+    width 0.35s $out,
+    height 0.35s $out,
+    left 0.35s $out,
+    top 0.35s $out,
+    scale 0.2s $out;
+
+  path {
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 180;
+    stroke-dashoffset: 0;
+  }
+}
+
+.ink {
+  stroke: var(--fom-ink);
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 1px rgb(var(--fom-paper-rgb) / 0.9));
+}
+
+.hl {
+  stroke: var(--fom-acid);
+  stroke-width: 9;
+  opacity: 0;
+  transition: opacity 0.2s linear;
+}
+
+// ── Lístek na pásce ────────────────────────────────────────────────────────
+
+.pp {
+  @include fom.fixed-palette;
+
+  position: absolute;
+  left: 14px;
+  top: 22px;
+  min-width: 64px;
+  padding: 15px 14px 10px;
+  transform-origin: 50% 0;
+  background: var(--fom-card);
+  color: var(--fom-ink);
+  font: 400 17px/1 var(--fom-font-brush);
+  white-space: nowrap;
+  text-align: center;
+  clip-path: polygon(
+    0 3%, 9% 0, 20% 4%, 33% 1%, 47% 4%, 61% 0, 76% 3%, 90% 0, 100% 4%,
+    98% 52%, 100% 97%, 86% 100%, 71% 96%, 55% 100%, 40% 97%, 26% 100%, 12% 96%, 0 100%, 2% 50%
+  );
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25)) drop-shadow(0 8px 10px rgb(0 0 0 / 0.22));
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 0.2s linear,
+    scale 0.3s $out;
+}
+
+.tape {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 38px;
+  height: 13px;
+  translate: -50% 0;
+  rotate: -5deg;
+  background: rgb(226 216 186 / 0.92);
+}
+
+// ── Stavy (data-state na kořeni) ───────────────────────────────────────────
+
+.root:is([data-state="link"], [data-state="label"], [data-state="drag"]) {
+  & .sc svg {
+    left: -27px;
+    top: -27px;
+    width: 54px;
+    height: 54px;
+  }
+
+  & .hl {
+    opacity: 0.85;
+  }
+
+  & .pp {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.root[data-yellow] .hl {
+  stroke: #fff;
+  opacity: 0.6;
+}
+
+.root[data-state="link"] .pp {
+  min-width: 0;
+  padding: 13px 11px 8px;
+  font-size: 14px;
+}
+
+// Karta s popiskem (vstup →, čti!, kdo to je?): žlutý lístek.
+.root[data-state="label"] .pp {
+  padding: 18px 18px 12px;
+  font-size: 20px;
+  background: var(--fom-acid);
+}
+
+.root[data-state="label"][data-yellow] .pp {
+  background: var(--fom-card);
+}
+
+// Pás na tažení: černý lístek.
+.root[data-state="drag"] .pp {
+  font-size: 19px;
+  background: var(--fom-ink);
+  color: var(--fom-acid);
+}
+
+// Nad posuvníkem reaguje jen lístek posuvníku.
+.root[data-state="bar"] {
+  & .sc,
+  & .nt {
+    opacity: 0;
+    transition-duration: 0.15s;
+  }
+}
+
+// Mimo okno / dotyk / pole pro psaní (systémový textový kurzor).
+.root:is([data-visible="0"], [data-state="text"], [data-state="hide"]) {
+  & .sc,
+  & .nt,
+  & .dotPos {
+    opacity: 0;
+  }
+}
+
+.root[data-down] {
+  & .pp {
+    scale: 0.9;
+  }
+
+  & .sc svg {
+    scale: 0.8;
+  }
+}
+
+// ── Posuvník: pruh malířské pásky + lístek ─────────────────────────────────
+
+.bar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1290; // pod kurzorem, nad stránkou
+  display: none;
+  width: 34px;
+  transition: opacity 0.25s linear;
+}
+
+// Stránka se neposouvá, nebo je zamčená pod oknem.
+.bar[data-none],
+:global(html.lenis-stopped) .bar,
+:global(html[data-about-open]) .bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.trk {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  bottom: 8px;
+  width: 16px;
+  background: rgb(226 216 186 / 0.55);
+  clip-path: polygon(10% 0, 30% 1%, 55% 0, 80% 1.2%, 100% 0, 94% 50%, 100% 100%, 74% 99%, 48% 100%, 22% 98.8%, 0 100%, 6% 50%);
+  opacity: 0.75;
+  transition: opacity 0.25s linear;
+}
+
+.th {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  width: 44px;
+  height: 42px;
+  will-change: transform;
+}
+
+.thIn {
+  @include fom.fixed-palette;
+
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 38px;
+  background: var(--fom-card);
+  rotate: var(--tilt, 0deg);
+  clip-path: polygon(0 4%, 22% 0, 50% 5%, 78% 0, 100% 4%, 96% 50%, 100% 96%, 72% 100%, 46% 95%, 20% 100%, 0 96%, 4% 50%);
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+  transition:
+    rotate 0.2s linear,
+    width 0.25s $out,
+    height 0.25s $out,
+    background-color 0.2s linear;
+
+  & .tape {
+    top: -1px;
+    width: 18px;
+    height: 7px;
+    rotate: none;
+    background: rgb(226 216 186 / 0.95);
+  }
+}
+
+.pct {
+  padding-top: 4px;
+  font: 400 10px/1 var(--fom-font-brush);
+  color: var(--fom-ink);
+  white-space: nowrap;
+}
+
+.bar[data-hov] .trk {
+  opacity: 1;
+}
+
+.bar:is([data-hov], [data-drag]) .thIn {
+  width: 44px;
+  height: 42px;
+  background: var(--fom-acid);
+}
+
+.bar[data-hov]:not([data-drag]) .thIn {
+  animation: barWiggle 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes barWiggle {
+  from {
+    rotate: -6deg;
+  }
+
+  to {
+    rotate: 5deg;
+  }
+}
+
+// Omezený pohyb (přepínač webu i OS).
+.root[data-reduced] ~ .bar .thIn {
+  animation: none !important;
+}
+
+@include reduced-motion {
+  .thIn {
+    animation: none !important;
+  }
+}

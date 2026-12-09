@@ -1,0 +1,92 @@
+// Horizontal (landscape) min-width breakpoints (bp → up), ordered smallest → largest.
+//
+// The first nine are a plain width ladder. The last three are device-qualified: they add a
+// height constraint, because width alone cannot tell a phone in landscape from a tablet, nor a
+// short laptop from a desktop. A 932×430 phone matches `sm` (900px) on width alone even though
+// `sm` is written for tablets. These three sit last in the layer order (_layers.scss) so they
+// override the width-only stop they overlap.
+$h: (
+  xxs: 400px,
+  xs:  750px,
+  sm:  900px,
+  smt: 900px,
+  md:  1200px,
+  mdt: 1300px,
+  lg:  1400px,
+  xl:  1500px,
+  huge: 1730px,
+
+  // Začátek rampu pro velké monitory. 1921, ne 1920: 0.8333vw je přesně 16px
+  // při 1920, takže ramp navazuje na hodnotu, která už platila, a přes hranici
+  // není skok. Sám o sobě nenese žádnou velikost — jen otevírá místo, kde
+  // globals.scss zvedá root font-size a s ním všechny stropy v rem.
+  xxl: 1921px,
+
+  // 2K / QHD desktop. Monitor 2560x1440 dává po odečtení lišt viewport
+  // 2552x1351. Ramp nad xxl už se postaral o VELIKOST; tenhle stop zůstává na
+  // to, co ramp neumí — jiné uspořádání, další sloupec, rozměr fyzicky v px.
+  qhd: 2200px,
+
+  // Phone, landscape. Smallest target 568×320, largest 932×430.
+  phs: 480px,
+  phl: 800px,
+
+  // Laptop with a short viewport: 1280×720, 1220×660, 1366×768, 1440×800.
+  lt:  1200px
+);
+
+// Extra constraints stay beside the breakpoint configuration instead of being
+// hidden inside the mixin implementation. Omitted keys use min-width only.
+$h-constraints: (
+  smt: (
+    max-width: 1399.98px,
+    min-height: 720px
+  ),
+  mdt: (
+    max-width: 1399.98px,
+    min-height: 950px
+  ),
+  // 520px clears the tallest phone in landscape (430px) with room for browser chrome,
+  // while staying well under the shortest tablet in landscape (768px).
+  phs: (
+    max-height: 520px
+  ),
+  phl: (
+    max-height: 520px
+  ),
+  lt: (
+    max-height: 800px
+  ),
+  // Poměr stran drží ultrawide stranou: 3440x1440 je širší, ale ne vyšší, a
+  // kompozice psaná pro 16:9 mu nesedí. 2552x1351 je 1.889:1, tedy s rezervou
+  // nad 16/9. V uvozovkách, jinak by Sass ten zlomek vydělil a poslal do CSS
+  // min-aspect-ratio: 1.7777777778.
+  qhd: (
+    min-aspect-ratio: "16 / 9"
+  )
+);
+
+// Max-width stops. Everything above is a min-width ladder, which is the right
+// default for designing upward from the phone; these name a width a layout has
+// to fold AT, which is what an existing `@media (max-width: N)` rule already
+// says. `below()` reads this map as well as the two ladders.
+$h-max: (
+  // The phone in portrait, as a form factor rather than as a width the design
+  // grows from. Above the widest phone this table recognises (430px — see the
+  // note on `phl`) and below the narrowest tablet in portrait (`$v md`, 600px),
+  // so a 7" tablet keeps the tablet layout and a large phone does not get it.
+  //
+  // Only half the answer on its own: a phone in landscape is 932px wide and
+  // matches no max-width a tablet does not. `below-with-phone()` in _mixins.scss
+  // is what pairs this with `phs`.
+  ph: 560px
+);
+
+// Vertical (portrait) min-width breakpoints (bp → up), ordered smallest → largest.
+$v: (
+  xs: 320px,
+  sm: 380px,
+  s:  400px,
+  md: 600px,
+  lg: 1000px
+);

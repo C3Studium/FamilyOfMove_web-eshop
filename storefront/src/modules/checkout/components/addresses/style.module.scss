@@ -1,0 +1,134 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+$col-gap: clamp(1rem, 1.6vw, 1.75rem);
+
+.root {
+	position: relative;
+	padding: clamp(.4rem, .93vh, .8rem) 0 clamp(1.75rem, 3.9vh, 3.2rem) 3.625rem;
+	background: transparent;
+
+	.headerRow {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: clamp(.5rem, 1vw, 1rem);
+		margin-bottom: clamp(1rem, 2.4vh, 1.75rem);
+
+		.heading {
+			display: flex;
+            align-items: center !important;
+			flex-direction: row;
+			gap: 0.5rem;
+			max-width: 47.5rem;
+            width: fit-content;
+
+            svg{
+                min-width: .9375rem;
+                min-height: .9375rem;
+            }
+
+		}
+		.editBtn {
+			width: auto;
+			height: auto;
+		}
+	}
+
+	.form {
+		.shippingAddress {
+			padding-bottom: clamp(1.25rem, 3vh, 2.25rem);
+		}
+		.billingAddress {
+			padding-bottom: clamp(1rem, 2.2vh, 1.75rem);
+			padding-top: clamp(1.25rem, 3vh, 2.25rem);
+		}
+		.submitBtn {
+			margin-top: clamp(1rem, 2.2vh, 1.75rem);
+			width: 100%;
+			display: flex;
+			justify-content: flex-start;
+		}
+	}
+
+		.summary {
+            padding-top: .2rem;
+
+			.row {
+				display: grid;
+                grid-template-columns: 1.05fr .9fr 1.15fr;
+				align-items: stretch;
+				gap: 0;
+                border-top: 1px solid var(--wf-line);
+                border-bottom: 1px solid var(--wf-line);
+			}
+
+			.col {
+				display: flex;
+				flex-direction: column;
+				width: auto;
+                min-height: clamp(6rem, 16vh, 9.5rem);
+                padding: clamp(.9rem, 2vh, 1.6rem) $col-gap clamp(.9rem, 2vh, 1.6rem) 0;
+                border-right: 1px solid var(--wf-line);
+
+                & + .col { padding-left: $col-gap; }
+
+                &:last-child {
+                    padding-right: 0;
+                    border-right: 0;
+                }
+
+				.label {
+                    margin: 0 0 .9rem;
+			    }
+
+			    .value {
+                    margin: 0 0 .28rem;
+			    }
+
+			    .note {
+                    max-width: 36ch;
+                    margin: 0;
+			    }
+		    }
+	    }
+
+	.divider {
+		margin-top: clamp(1.25rem, 3vh, 2.25rem);
+	}
+}
+
+.root::before {
+	content: "01";
+}
+
+@include below-px(640px) {
+	.root { padding: 6px 0 32px 36px; }
+    .root .summary {
+        .row { grid-template-columns: 1fr; }
+
+        .col {
+            min-height: auto;
+            padding: 1.1rem 0;
+            border-right: 0;
+            border-bottom: 1px solid var(--wf-line);
+
+            & + .col { padding-left: 0; }
+            &:last-child { border-bottom: 0; }
+        }
+    }
+}
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .root {
+    padding-left: 2.125rem;
+    padding-bottom: 1.5rem;
+
+    .headerRow {
+      margin-bottom: 0.875rem
+    }
+  }
+}
+.root { padding-left: 0 !important; }
+.root .heading::before {
+  content: "01";
+}

@@ -1,0 +1,64 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  display: flex;
+  width: 100%;
+  max-width: 31rem;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.root .title {
+  margin: 0 0 .65rem;
+}
+
+.root .desc {
+  max-width: 23rem;
+  margin-bottom: clamp(.9rem, 2.6vh, 1.6rem);
+  text-align: left;
+}
+
+.root .form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+
+.root .form .fields {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  row-gap: clamp(.6rem, 1.6vh, .95rem);
+}
+
+.root .form .fields :global(input) {
+  height: clamp(2.6rem, 6.5vh, 3.4rem) !important;
+  padding: clamp(1.05rem, 2.6vh, 1.35rem) 2.8rem clamp(.2rem, .6vh, .35rem) .875rem !important;
+  border: 1px solid var(--wf-line) !important;
+}
+
+.root .form .fields :global(label) {
+  transform: none !important;
+  left: .875rem !important;
+  top: .5rem !important;
+  margin-left: 0 !important;
+}
+.root .form .note,
+.root > .note {
+  margin-top: clamp(.7rem, 2vh, 1.1rem);
+  text-align: left;
+}
+
+.root .form .submit {
+  width: 100%;
+  margin-top: clamp(.9rem, 2.6vh, 1.5rem);
+  --premium-button-surface: transparent;
+}
+
+.root .form .submit > button {
+  width: 100%;
+  min-width: 0;
+}
+.underline {
+  position: relative;
+}

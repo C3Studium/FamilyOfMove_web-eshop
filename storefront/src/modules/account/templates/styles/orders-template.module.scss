@@ -1,0 +1,53 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3rem, 7vh, 5.25rem);
+  width: 100%;
+}
+
+.header {
+  display: grid;
+  gap: clamp(0.9rem, 2.3vh, 1.75rem);
+  padding-bottom: clamp(1.25rem, 3.1vh, 2.25rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.eyebrow,
+.titleRow > span {
+  margin: 0;
+}
+
+.titleRow {
+  display: grid;
+  align-items: end;
+  justify-content: space-between;
+  gap: clamp(1.25rem, 2.2vw, 2.5rem);
+
+  @include v(md) {
+    display: flex;
+  }
+
+  @include h(xs) {
+    display: flex;
+  }
+}
+
+.title {
+  margin: 0;
+}
+
+.title em {
+  display: block;
+  margin-left: 12%;
+}
+
+.desc {
+  max-width: 42rem;
+  margin: 0;
+}
+
+.body {
+  width: 100%;
+  min-width: 0;
+}

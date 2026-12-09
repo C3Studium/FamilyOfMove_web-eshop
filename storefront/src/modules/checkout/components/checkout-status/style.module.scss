@@ -1,0 +1,21 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin: clamp(.75rem, 1.6vh, 1.125rem) 0 clamp(1rem, 2vh, 1.5rem);
+}
+
+.line {
+  margin: 0;
+
+  strong {
+    overflow-wrap: anywhere;
+  }
+}
+
+.vacation {
+  margin: 0;
+  padding: .625rem .875rem;
+  border-left: 1px solid var(--wf-line);
+}

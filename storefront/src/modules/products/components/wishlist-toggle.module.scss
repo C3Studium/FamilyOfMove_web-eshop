@@ -1,0 +1,50 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+.button,
+.login {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+@include touch {
+  .button,
+  .login {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+.button:disabled {
+  cursor: wait;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  background: var(--wf-surface);
+}
+.icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+}
+.icon svg {
+  width: 55%;
+  height: 55%;
+}
+
+.pending {
+  position: absolute;
+  z-index: 2;
+  inset: 0.1875rem;
+}

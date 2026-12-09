@@ -1,0 +1,29 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  --avatar: 4rem;
+
+  display: grid;
+  flex: 0 0 auto;
+  width: var(--avatar);
+  height: var(--avatar);
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-fill);
+}
+
+.root[data-size="sm"] {
+  --avatar: 2.75rem;
+}
+
+.root[data-size="lg"] {
+  --avatar: 6rem;
+}
+
+.root img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

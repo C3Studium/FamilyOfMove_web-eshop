@@ -1,0 +1,48 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  border-top: 1px solid var(--wf-line);
+}
+
+.itemWrap {
+  width: 100%;
+  min-width: 0;
+}
+
+.empty {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: end;
+  min-height: clamp(11rem, 26vh, 20rem);
+  padding: clamp(1.5rem, 4.4vh, 3.5rem) 0;
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+
+  @include v(md) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  @include h(xs) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.emptyContent {
+  max-width: 36rem;
+}
+
+.ctaWrap {
+  display: grid;
+  min-width: 0;
+}
+
+.title {
+  margin: 0 0 clamp(0.5rem, 1vh, 1rem);
+}
+
+.desc {
+  margin: 0;
+}

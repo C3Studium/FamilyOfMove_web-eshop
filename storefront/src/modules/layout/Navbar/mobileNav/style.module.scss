@@ -1,0 +1,115 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.toggle {
+  display: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  span {
+    position: absolute;
+    left: 50%;
+    width: 19px;
+    height: 1.5px;
+    background: var(--wf-ink);
+  }
+
+  span:first-child {
+    transform: translate(-50%, -4px);
+  }
+
+  span:last-child {
+    transform: translate(-50%, 4px);
+  }
+
+  &[data-open] span:first-child {
+    transform: translate(-50%, 0) rotate(45deg);
+  }
+
+  &[data-open] span:last-child {
+    transform: translate(-50%, 0) rotate(-45deg);
+  }
+
+  @include below-px(900px) {
+    display: block;
+  }
+
+  @include phs-h {
+    display: block;
+  }
+}
+
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 995;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  cursor: default;
+}
+
+.panel {
+  position: absolute;
+  top: 74px;
+  right: 12px;
+  left: 12px;
+  max-height: calc(100dvh - 74px - var(--nav-bottom-clearance, 68px) - 8px);
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  @include phs-h {
+    top: 62px;
+    max-height: calc(100dvh - 62px - var(--nav-bottom-clearance, 68px) - 8px);
+  }
+}
+
+.list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-direction: column;
+  list-style: none;
+
+  li {
+    border-bottom: 1px solid var(--wf-line);
+  }
+
+  li:last-child {
+    border-bottom: 0;
+  }
+  a[data-current] {
+    position: relative;
+    outline: 2px solid var(--wf-ink)
+  }
+
+  a,
+  button {
+    display: flex;
+    width: 100%;
+    min-height: 56px;
+    align-items: center;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+  }
+  @include phs-h {
+    a,
+    button {
+      min-height: 46px;
+    }
+  }
+}
+

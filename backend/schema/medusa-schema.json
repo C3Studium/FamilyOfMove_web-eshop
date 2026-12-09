@@ -1,0 +1,10528 @@
+{
+ "medusa": "2.18.0",
+ "postgres": "17.10",
+ "tables": {
+  "account_holder": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "external_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "activity_event": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "kind",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "action",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "actor",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "ref_type",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "ref_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "summary",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "detail",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "duration_ms",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "api_key": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "token",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "salt",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "redacted",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "last_used_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "revoked_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "revoked_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "application_method_buy_rules": [
+   {
+    "name": "application_method_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "promotion_rule_id",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "application_method_target_rules": [
+   {
+    "name": "application_method_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "promotion_rule_id",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "auth_identity": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "app_metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "auth_mfa_factor": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "auth_identity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "provider",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "provider_metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "auth_mfa_recovery_code": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "auth_identity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "code_hash",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "auth_password_reset_token": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "auth_identity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "provider_identity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "entity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "token_hash",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "expires_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "auth_verification": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "auth_identity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "entity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "entity_type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "code_provider",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "verified_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "requested_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "provider_metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "bundle": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "pricing_mode",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "discount_percentage",
+    "type": "integer",
+    "nullable": true
+   }
+  ],
+  "bundle_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "quantity",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "bundle_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "display_order",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "variant_mode",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "bundledproduct_bundle_item_product_product": [
+   {
+    "name": "bundle_item_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "product_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "bundledproduct_bundle_item_product_product_variant": [
+   {
+    "name": "bundle_item_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "product_variant_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "bundledproduct_bundle_product_product": [
+   {
+    "name": "bundle_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "product_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "capture": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "payment_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "cart": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "region_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "sales_channel_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "shipping_address_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "billing_address_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "completed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "locale",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "cart_address": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "first_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "last_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "address_1",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "address_2",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "city",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "country_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "province",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "postal_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "cart_line_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "cart_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "subtitle",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "thumbnail",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "quantity",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "variant_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_subtitle",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_type",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_collection",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_handle",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_sku",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_barcode",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_option_values",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "requires_shipping",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "is_discountable",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "is_tax_inclusive",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "compare_at_unit_price",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_compare_at_unit_price",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "unit_price",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_unit_price",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "product_type_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_custom_price",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "is_giftcard",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "cart_line_item_adjustment": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "promotion_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "item_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_tax_inclusive",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "cart_line_item_tax_line": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "tax_rate_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "rate",
+    "type": "real",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "item_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "cart_payment_collection": [
+   {
+    "name": "cart_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "payment_collection_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "cart_promotion": [
+   {
+    "name": "cart_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "promotion_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "cart_shipping_method": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "cart_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "is_tax_inclusive",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "shipping_option_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "cart_shipping_method_adjustment": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "promotion_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "shipping_method_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "cart_shipping_method_tax_line": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "tax_rate_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "rate",
+    "type": "real",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "shipping_method_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "collection_category_assignment": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "collection_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "category_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "display_order",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "collection_profile": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "collection_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "cover_image_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "mobile_image_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "storefront_visible",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "display_order",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "seo_title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "seo_description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "consent_record": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "consent_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "preferences",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "analytics",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "marketing",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "decided_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "course_payment_request": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "reservation_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "party_size",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "total_price",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_total_price",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "payment_collection_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_session_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "paid_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "idoklad_invoice_id",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "idoklad_invoice_number",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "idoklad_pdf_url",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "course_reservation": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "term_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "party_size",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "pricing_tier",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "total_price",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "payment_method",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "payment_status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "paid_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "cancelled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "source",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_collection_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_session_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "provider_transaction_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "idoklad_invoice_id",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "idoklad_invoice_number",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "idoklad_pdf_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "raw_total_price",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "cancel_reason",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "refunded_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "consents",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "cancel_request_status",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "cancel_requested_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "cancel_request_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "cancel_decided_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "cancel_decision_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "paid_amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_paid_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "amount_due",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount_due",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "payment_choice_pending",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "children",
+    "type": "integer",
+    "nullable": false
+   }
+  ],
+  "course_term": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "location",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "starts_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "duration_minutes",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "capacity",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "price_single",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "price_two",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "group_min",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "price_group_per_person",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "raw_price_single",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "raw_price_two",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "raw_price_group_per_person",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "volume_pricing_enabled",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "price_child",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "child_max_age",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "raw_price_child",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "course_waitlist": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "term_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "party_size",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "notified_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "decided_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "decision_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "reservation_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "credit_line": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "cart_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "reference",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "reference_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "currency": [
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "symbol",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "symbol_native",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "decimal_digits",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "rounding",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_rounding",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "customer": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "company_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "first_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "last_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "has_account",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "customer_account_holder": [
+   {
+    "name": "customer_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "account_holder_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "customer_address": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "address_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_default_shipping",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "is_default_billing",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "first_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "last_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "address_1",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "address_2",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "city",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "country_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "province",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "postal_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "customer_group": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "customer_group_customer": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_group_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "customer_photo": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "file_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "email_opt_out": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "kind",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "fulfillment": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "location_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "packed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "shipped_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "delivered_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "canceled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "shipping_option_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "delivery_address_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "marked_shipped_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "requires_shipping",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "fulfillment_address": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "first_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "last_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "address_1",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "address_2",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "city",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "country_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "province",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "postal_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "fulfillment_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "sku",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "barcode",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "line_item_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "inventory_item_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "fulfillment_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "fulfillment_label": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "tracking_number",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "tracking_url",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "label_url",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "fulfillment_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "fulfillment_provider": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_enabled",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "fulfillment_set": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "geo_zone": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "country_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "province_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "city",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "service_zone_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "postal_expression",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "gift_voucher": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "kind",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "initial_value",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "balance",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "valid_until",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "recipient_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "recipient_email",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "dedication",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "buyer_name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "buyer_email",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "buyer_phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_method",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "payment_status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "paid_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "payment_collection_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_session_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "cancelled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "sent_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "sent_to",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "order_line_item_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "promotion_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "refunded_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "refund_note",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "gift_voucher_redemption": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "voucher_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "reversed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "reverse_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "image": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "rank",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "inventory_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "sku",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "origin_country",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "hs_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "mid_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "material",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "weight",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "length",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "height",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "width",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "requires_shipping",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "thumbnail",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "inventory_level": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "inventory_item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "location_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "stocked_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "reserved_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "incoming_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "raw_stocked_quantity",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "raw_reserved_quantity",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "raw_incoming_quantity",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "invite": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "accepted",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "token",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "expires_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "invite_rbac_role": [
+   {
+    "name": "invite_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "rbac_role_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "layout_configuration": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "zone",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "user_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_system_default",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "configuration",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "link_module_migrations": [
+   {
+    "name": "id",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "table_name",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "link_descriptor",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "nullable": true
+   }
+  ],
+  "location_fulfillment_provider": [
+   {
+    "name": "stock_location_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "fulfillment_provider_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "location_fulfillment_set": [
+   {
+    "name": "stock_location_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "fulfillment_set_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "merchant_order_state": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "stage",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "requires_attention",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "attention_reason",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "stage_changed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "stage_changed_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "internal_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "stage_history",
+    "type": "jsonb",
+    "nullable": false
+   }
+  ],
+  "mikro_orm_migrations": [
+   {
+    "name": "id",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "varchar(255)",
+    "nullable": true
+   },
+   {
+    "name": "executed_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "navod_klip": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "key",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "area",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "file_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "width",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "height",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "bytes",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "newsletter_campaign": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "subject",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "preheader",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "blocks",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "campaign_key",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "recipients",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "sent_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "tag",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "newsletter_event": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "campaign_key",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "dedupe_key",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "newsletter_subscriber": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "source",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "subscribed_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "unsubscribed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "confirmed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "suppressed_reason",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "notification": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "to",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "channel",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "template",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "trigger_type",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "resource_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "resource_type",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "receiver_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "original_notification_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "idempotency_key",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "external_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "from",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "provider_data",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "notification_provider": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "handle",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_enabled",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "channels",
+    "type": "text[]",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "region_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "display_id",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "sales_channel_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "\"order_status_enum\"",
+    "nullable": false
+   },
+   {
+    "name": "is_draft_order",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "shipping_address_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "billing_address_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "no_notification",
+    "type": "boolean",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "canceled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "custom_display_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "locale",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "order_address": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "first_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "last_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "address_1",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "address_2",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "city",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "country_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "province",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "postal_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_cart": [
+   {
+    "name": "order_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "cart_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_change": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "internal_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "requested_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "requested_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "confirmed_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "confirmed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "declined_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "declined_reason",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "declined_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "canceled_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "canceled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "change_type",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "return_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "claim_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "exchange_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "carry_over_promotions",
+    "type": "boolean",
+    "nullable": true
+   }
+  ],
+  "order_change_action": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "ordering",
+    "type": "bigint",
+    "nullable": false
+   },
+   {
+    "name": "order_change_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "reference",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "reference_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "action",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "details",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "internal_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "applied",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "return_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "claim_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "exchange_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "order_claim": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "return_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "order_version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "display_id",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "\"order_claim_type_enum\"",
+    "nullable": false
+   },
+   {
+    "name": "no_notification",
+    "type": "boolean",
+    "nullable": true
+   },
+   {
+    "name": "refund_amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_refund_amount",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "canceled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "order_claim_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "claim_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_additional_item",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "reason",
+    "type": "\"claim_reason_enum\"",
+    "nullable": true
+   },
+   {
+    "name": "quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_claim_item_image": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "claim_item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "url",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_credit_line": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "reference",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "reference_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   }
+  ],
+  "order_exchange": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "return_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "order_version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "display_id",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "no_notification",
+    "type": "boolean",
+    "nullable": true
+   },
+   {
+    "name": "allow_backorder",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "difference_due",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_difference_due",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "canceled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "order_exchange_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "exchange_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_fulfillment": [
+   {
+    "name": "order_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "fulfillment_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "fulfilled_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_fulfilled_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "shipped_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_shipped_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "return_requested_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_return_requested_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "return_received_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_return_received_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "return_dismissed_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_return_dismissed_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "written_off_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_written_off_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "delivered_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_delivered_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "unit_price",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_unit_price",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "compare_at_unit_price",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_compare_at_unit_price",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "order_line_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "totals_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "subtitle",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "thumbnail",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_subtitle",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_type",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_collection",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "product_handle",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_sku",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_barcode",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "variant_option_values",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "requires_shipping",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "is_discountable",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "is_tax_inclusive",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "compare_at_unit_price",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_compare_at_unit_price",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "unit_price",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_unit_price",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "is_custom_price",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "product_type_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_giftcard",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "order_line_item_adjustment": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "promotion_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "is_tax_inclusive",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   }
+  ],
+  "order_line_item_tax_line": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "tax_rate_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "rate",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_rate",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "order_payment_collection": [
+   {
+    "name": "order_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "payment_collection_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_promotion": [
+   {
+    "name": "order_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "promotion_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_shipping": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "shipping_method_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "return_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "claim_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "exchange_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "order_shipping_method": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "is_tax_inclusive",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "shipping_option_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "is_custom_amount",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "order_shipping_method_adjustment": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "promotion_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "shipping_method_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   }
+  ],
+  "order_shipping_method_tax_line": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "tax_rate_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "rate",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_rate",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "shipping_method_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "order_summary": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "totals",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "order_transaction": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "reference",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "reference_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "return_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "claim_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "exchange_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "parcel_tracking": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "carrier",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "parcel_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "service_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "phase",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "events",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "handed_over_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "stored_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "delivered_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "returned_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "last_state_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "last_state_text",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "last_checked_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "check_count",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "done",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "payment": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "captured_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "canceled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "payment_collection_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "payment_session_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "payment_collection": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "authorized_amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_authorized_amount",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "captured_amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_captured_amount",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "refunded_amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_refunded_amount",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "completed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "payment_collection_payment_providers": [
+   {
+    "name": "payment_collection_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "payment_provider_id",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "payment_provider": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_enabled",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "payment_session": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "context",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "authorized_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "payment_collection_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "price": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "price_set_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "rules_count",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "price_list_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "min_quantity",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "max_quantity",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_min_quantity",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "raw_max_quantity",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "price_history_entry": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "variant_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "kind",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "price_list_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "recorded_on",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "price_list": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "starts_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "ends_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "rules_count",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "price_list_rule": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "price_list_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "value",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "attribute",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "price_preference": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "attribute",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_tax_inclusive",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "price_rule": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "priority",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "price_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "attribute",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "operator",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "price_set": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "product": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "handle",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "subtitle",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_giftcard",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "thumbnail",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "weight",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "length",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "height",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "width",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "origin_country",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "hs_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "mid_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "material",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "collection_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "type_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "discountable",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "external_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "product_category": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "handle",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "mpath",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_active",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "is_internal",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "rank",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "parent_category_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "external_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "product_category_product": [
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_category_id",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "product_collection": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "handle",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "external_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "product_option": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "is_exclusive",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "product_option_value": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "option_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "rank",
+    "type": "integer",
+    "nullable": true
+   }
+  ],
+  "product_product_option": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_option_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "product_product_option_value": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_product_option_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_option_value_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "product_production_profile": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "enabled",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "specification_required",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "specification_prompt",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "production_time_min_days",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "production_time_max_days",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "default_deposit_percentage",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "contact_customer_after_order",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "allow_final_price_adjustment",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "allow_full_prepayment",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "product_sales_channel": [
+   {
+    "name": "product_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "sales_channel_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "product_shipping_profile": [
+   {
+    "name": "product_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "shipping_profile_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "product_tag": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "external_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "product_tags": [
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_tag_id",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "product_type": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "json",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "external_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "product_variant": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "sku",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "barcode",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "ean",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "upc",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "allow_backorder",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "manage_inventory",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "hs_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "origin_country",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "mid_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "material",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "weight",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "length",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "height",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "width",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "variant_rank",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "thumbnail",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "product_variant_inventory_item": [
+   {
+    "name": "variant_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "inventory_item_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "required_quantity",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "product_variant_option": [
+   {
+    "name": "variant_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "option_value_id",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "product_variant_price_set": [
+   {
+    "name": "variant_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "price_set_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "product_variant_product_image": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "variant_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "image_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "production_note": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "text",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "image_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "visible_to_customer",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "batch_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "images",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "production_order_id",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "production_order": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "stage",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "deposit_percentage",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "agreed_total",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "estimated_completion_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "specification_confirmed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "production_started_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "production_completed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "balance_requested_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "customer_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "internal_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "raw_agreed_total",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "original_total",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_original_total",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "final_total_confirmed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "ready_to_ship_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "completed_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "surcharge",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_surcharge",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "deposit_refunded",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_deposit_refunded",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "deposit_refunded_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "cancelled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "production_start_notified_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "production_start_email_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "cancelled_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "cancellation_phase",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "cancellation_refund_amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_cancellation_refund_amount",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "deposit_amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_deposit_amount",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "confirmation_pdf_key",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "confirmation_pdf_sha256",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "confirmation_pdf_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "confirmation_sent_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "confirmation_terms_version",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "line_item_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "line_title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "line_quantity",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_line_quantity",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "line_total",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_line_total",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "order_extras_paid",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_order_extras_paid",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "shipping_total",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_shipping_total",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "packaging_total",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_packaging_total",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "production_payment_request": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "payment_collection_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_session_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "idempotency_key",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "sent_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "paid_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "expires_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "production_order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "provider_transaction_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "payment_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "selected_method",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "provider_status",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "provider_error_reason",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "create_state",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "notification_sent_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "last_checked_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "promotion": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_automatic",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_tax_inclusive",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "limit",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "used",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "promotion_application_method": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_value",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "max_quantity",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "apply_to_quantity",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "buy_rules_min_quantity",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "target_type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "allocation",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "promotion_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "promotion_campaign": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "campaign_identifier",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "starts_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "ends_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "promotion_campaign_budget": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "campaign_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "limit",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_limit",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "used",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_used",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "attribute",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "promotion_campaign_budget_usage": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "attribute_value",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "used",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "budget_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "raw_used",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "promotion_promotion_rule": [
+   {
+    "name": "promotion_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "promotion_rule_id",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "promotion_rule": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "attribute",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "operator",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "promotion_rule_value": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "promotion_rule_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "property_label": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "entity",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "property",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "provider_identity": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "entity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "provider",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "auth_identity_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "user_metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "provider_metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "publishable_api_key_sales_channel": [
+   {
+    "name": "publishable_key_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "sales_channel_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "refund": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "payment_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "refund_reason_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "refund_reason": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "region": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "automatic_taxes",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "region_country": [
+   {
+    "name": "iso_2",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "iso_3",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "num_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "display_name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "region_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "region_payment_provider": [
+   {
+    "name": "region_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "payment_provider_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "reservation_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "line_item_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "location_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "external_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "inventory_item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "allow_backorder",
+    "type": "boolean",
+    "nullable": true
+   },
+   {
+    "name": "raw_quantity",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "restock_subscription": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "variant_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "sales_channel_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "return": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "claim_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "exchange_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "order_version",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "display_id",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "status",
+    "type": "\"return_status_enum\"",
+    "nullable": false
+   },
+   {
+    "name": "no_notification",
+    "type": "boolean",
+    "nullable": true
+   },
+   {
+    "name": "refund_amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "raw_refund_amount",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "received_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "canceled_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "location_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "requested_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   }
+  ],
+  "return_fulfillment": [
+   {
+    "name": "return_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "fulfillment_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "return_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "return_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "reason_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "item_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "received_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_received_quantity",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "damaged_quantity",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "raw_damaged_quantity",
+    "type": "jsonb",
+    "nullable": false
+   }
+  ],
+  "return_reason": [
+   {
+    "name": "id",
+    "type": "varchar",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "varchar",
+    "nullable": false
+   },
+   {
+    "name": "label",
+    "type": "varchar",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "varchar",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "parent_return_reason_id",
+    "type": "varchar",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "return_request": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_display_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "reason",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "items",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "decision_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "decided_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "photos",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "kind",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "resolve_by",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "refund_amount",
+    "type": "numeric",
+    "nullable": true
+   },
+   {
+    "name": "refund_method",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "refunded_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "protocol_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "protocol_number",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "requested_resolution",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "resolution",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "goods_received_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "goods_tracking",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "resolved_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "resolution_note",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "refunds",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "withdrawal_deadline",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "line_items",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "damage_cause",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "refund_account",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "submitted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "channel",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "takeover_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "review": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "content",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "rating",
+    "type": "real",
+    "nullable": false
+   },
+   {
+    "name": "first_name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "last_name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "verified_purchase",
+    "type": "boolean",
+    "nullable": false
+   }
+  ],
+  "sales_channel": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_disabled",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "sales_channel_stock_location": [
+   {
+    "name": "sales_channel_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "stock_location_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "script_migrations": [
+   {
+    "name": "id",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "script_name",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "finished_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "seasonal_selection": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "handle",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "cover_image_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "mobile_image_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "publication_status",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "starts_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "ends_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "linked_price_list_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "on_end",
+    "type": "text",
+    "nullable": false
+   }
+  ],
+  "seasonal_selection_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "display_order",
+    "type": "integer",
+    "nullable": false
+   },
+   {
+    "name": "selection_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "service_zone": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "fulfillment_set_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "shipping_label": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "kind",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "state",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "request_key",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "order_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "parcel_codes",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "label_pdf_base64",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "error",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "shipping_option": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "price_type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "service_zone_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "shipping_profile_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "data",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "shipping_option_type_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "shipping_option_price_set": [
+   {
+    "name": "shipping_option_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "price_set_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "shipping_option_rule": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "attribute",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "operator",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "shipping_option_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "shipping_option_type": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "label",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "description",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "shipping_profile": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "type",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "site_document": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "key",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "title",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "file_url",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "file_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "mime_type",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "size",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "stock_location": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "address_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "stock_location_address": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   },
+   {
+    "name": "address_1",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "address_2",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "company",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "city",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "country_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "phone",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "province",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "postal_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   }
+  ],
+  "store": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "default_sales_channel_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "default_region_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "default_location_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "store_currency": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_default",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "store_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "store_locale": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "locale_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "store_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "tax_provider": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_enabled",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "tax_rate": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "rate",
+    "type": "real",
+    "nullable": true
+   },
+   {
+    "name": "code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "is_default",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "is_combinable",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "tax_region_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "tax_rate_rule": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "tax_rate_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "reference_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "reference",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "tax_region": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "provider_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "country_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "province_code",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "parent_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "created_by",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "user": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "first_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "last_name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "email",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "avatar_url",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "metadata",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "user_preference": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "user_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "key",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "value",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "user_rbac_role": [
+   {
+    "name": "user_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "rbac_role_id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "id",
+    "type": "varchar(255)",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "variant_price_snapshot": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "variant_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "currency_code",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "amount",
+    "type": "numeric",
+    "nullable": false
+   },
+   {
+    "name": "product_title",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "captured_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "raw_amount",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "variant_production_profile": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "variant_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "deposit_percentage_override",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "production_time_min_days_override",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "production_time_max_days_override",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "view_configuration": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "entity",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "name",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "user_id",
+    "type": "text",
+    "nullable": true
+   },
+   {
+    "name": "is_system_default",
+    "type": "boolean",
+    "nullable": false
+   },
+   {
+    "name": "configuration",
+    "type": "jsonb",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "wishlist": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "customer_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "sales_channel_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "wishlist_item": [
+   {
+    "name": "id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "product_variant_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "wishlist_id",
+    "type": "text",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamptz",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamptz",
+    "nullable": true
+   }
+  ],
+  "workflow_execution": [
+   {
+    "name": "id",
+    "type": "varchar",
+    "nullable": false
+   },
+   {
+    "name": "workflow_id",
+    "type": "varchar",
+    "nullable": false
+   },
+   {
+    "name": "transaction_id",
+    "type": "varchar",
+    "nullable": false
+   },
+   {
+    "name": "execution",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "context",
+    "type": "jsonb",
+    "nullable": true
+   },
+   {
+    "name": "state",
+    "type": "varchar",
+    "nullable": false
+   },
+   {
+    "name": "created_at",
+    "type": "timestamp",
+    "nullable": false
+   },
+   {
+    "name": "updated_at",
+    "type": "timestamp",
+    "nullable": false
+   },
+   {
+    "name": "deleted_at",
+    "type": "timestamp",
+    "nullable": true
+   },
+   {
+    "name": "retention_time",
+    "type": "integer",
+    "nullable": true
+   },
+   {
+    "name": "run_id",
+    "type": "text",
+    "nullable": false
+   }
+  ]
+ },
+ "enums": {
+  "claim_reason_enum": [
+   "missing_item",
+   "wrong_item",
+   "production_failure",
+   "other"
+  ],
+  "order_claim_type_enum": [
+   "refund",
+   "replace"
+  ],
+  "order_status_enum": [
+   "pending",
+   "completed",
+   "draft",
+   "archived",
+   "canceled",
+   "requires_action"
+  ],
+  "return_status_enum": [
+   "open",
+   "requested",
+   "received",
+   "partially_received",
+   "canceled"
+  ]
+ },
+ "migrations": [
+  "Migration20240307161216",
+  "Migration20241210073813",
+  "Migration20250106142624",
+  "Migration20250120110820",
+  "Migration20240307132720",
+  "Migration20240719123015",
+  "Migration20241213063611",
+  "Migration20251010131115",
+  "InitialSetup20240401153642",
+  "Migration20240601111544",
+  "Migration202408271511",
+  "Migration20241122120331",
+  "Migration20241125090957",
+  "Migration20250411073236",
+  "Migration20250516081326",
+  "Migration20250910154539",
+  "Migration20250911092221",
+  "Migration20250929204438",
+  "Migration20251008132218",
+  "Migration20251011090511",
+  "Migration20251022153442",
+  "Migration20251029150809",
+  "Migration20251110180907",
+  "Migration20251113183352",
+  "Migration20260224120000",
+  "Migration20260301002050",
+  "Migration20260306120000",
+  "Migration20260623180000",
+  "Migration20230929122253",
+  "Migration20240322094407",
+  "Migration20240322113359",
+  "Migration20240322120125",
+  "Migration20240626133555",
+  "Migration20240704094505",
+  "Migration20241127114534",
+  "Migration20241127223829",
+  "Migration20241128055359",
+  "Migration20241212190401",
+  "Migration20250408145122",
+  "Migration20250409122219",
+  "Migration20251009110625",
+  "Migration20251112192723",
+  "Migration20260429163502",
+  "Migration20240227120221",
+  "Migration20240617102917",
+  "Migration20240624153824",
+  "Migration20241211061114",
+  "Migration20250113094144",
+  "Migration20250120110700",
+  "Migration20250226130616",
+  "Migration20250508081510",
+  "Migration20250828075407",
+  "Migration20250909083125",
+  "Migration20250916120552",
+  "Migration20250917143818",
+  "Migration20250919122137",
+  "Migration20251006000000",
+  "Migration20251015113934",
+  "Migration20251107050148",
+  "Migration20240124154000",
+  "Migration20240524123112",
+  "Migration20240602110946",
+  "Migration20241211074630",
+  "Migration20251010130829",
+  "Migration20240115152146",
+  "Migration20240222170223",
+  "Migration20240831125857",
+  "Migration20241106085918",
+  "Migration20241205095237",
+  "Migration20241216183049",
+  "Migration20241218091938",
+  "Migration20250120115059",
+  "Migration20250212131240",
+  "Migration20250326151602",
+  "Migration20250508081553",
+  "Migration20251017153909",
+  "Migration20251208130704",
+  "Migration20260626000000",
+  "Migration20240205173216",
+  "Migration20240624200006",
+  "Migration20250120110744",
+  "InitialSetup20240221144943",
+  "Migration20240604080145",
+  "Migration20241205122700",
+  "Migration20251015123842",
+  "InitialSetup20240227075933",
+  "Migration20240621145944",
+  "Migration20241206083313",
+  "Migration20251202184737",
+  "Migration20251212161429",
+  "Migration20240227090331",
+  "Migration20240710135844",
+  "Migration20240924114005",
+  "Migration20241212052837",
+  "InitialSetup20240228133303",
+  "Migration20240624082354",
+  "Migration20240225134525",
+  "Migration20240806072619",
+  "Migration20241211151053",
+  "Migration20250115160517",
+  "Migration20250120110552",
+  "Migration20250123122334",
+  "Migration20250206105639",
+  "Migration20250207132723",
+  "Migration20250625084134",
+  "Migration20250924135437",
+  "Migration20250929124701",
+  "Migration20260411223700",
+  "Migration20240219102530",
+  "Migration20240604100512",
+  "Migration20240715102100",
+  "Migration20240715174100",
+  "Migration20240716081800",
+  "Migration20240801085921",
+  "Migration20240821164505",
+  "Migration20240821170920",
+  "Migration20240827133639",
+  "Migration20240902195921",
+  "Migration20240913092514",
+  "Migration20240930122627",
+  "Migration20241014142943",
+  "Migration20241106085223",
+  "Migration20241129124827",
+  "Migration20241217162224",
+  "Migration20250326151554",
+  "Migration20250522181137",
+  "Migration20250702095353",
+  "Migration20250704120229",
+  "Migration20250910130000",
+  "Migration20251016160403",
+  "Migration20251016182939",
+  "Migration20251017155709",
+  "Migration20251114100559",
+  "Migration20251125164002",
+  "Migration20251210112909",
+  "Migration20251210112924",
+  "Migration20251225120947",
+  "Migration20260106185528",
+  "Migration20260625000000",
+  "Migration20250717162007",
+  "Migration20260127081758",
+  "Migration20260615151246",
+  "Migration20240205025928",
+  "Migration20240529080336",
+  "Migration20241202100304",
+  "Migration20260514083900",
+  "Migration20260525090000",
+  "Migration20260604120000",
+  "Migration20260616075929",
+  "Migration20240214033943",
+  "Migration20240703095850",
+  "Migration20241202103352",
+  "Migration20240311145700_InitialSetupMigration",
+  "Migration20240821170957",
+  "Migration20240917161003",
+  "Migration20241217110416",
+  "Migration20250113122235",
+  "Migration20250120115002",
+  "Migration20250822130931",
+  "Migration20250825132614",
+  "Migration20251114133146",
+  "Migration20240509083918_InitialSetupMigration",
+  "Migration20240628075401",
+  "Migration20240830094712",
+  "Migration20250120110514",
+  "Migration20251028172715",
+  "Migration20251121123942",
+  "Migration20251121150408",
+  "Migration20231228143900",
+  "Migration20241206101446",
+  "Migration20250128174331",
+  "Migration20250505092459",
+  "Migration20250819104213",
+  "Migration20250819110924",
+  "Migration20250908080305",
+  "Migration20250123095853",
+  "Migration20250312151153",
+  "Migration20250313081542",
+  "Migration20250801UpdateReviewStatusEnum",
+  "Migration20260805090000",
+  "Migration20261014153743",
+  "Migration20241203150813",
+  "Migration20260805090001",
+  "Migration20260818090000",
+  "Migration20260819132145",
+  "Migration20260805100000",
+  "Migration20261006180000",
+  "Migration20261006190000",
+  "Migration20261007100000",
+  "Migration20261009180000",
+  "Migration20261011200000",
+  "Migration20261014200000",
+  "Migration20261009100000",
+  "Migration20260805073000",
+  "Migration20261014153217",
+  "Migration20261015120000",
+  "Migration20261129120000",
+  "Migration20261201160000",
+  "Migration20261130160000",
+  "Migration20261119120000",
+  "Migration20250807214216",
+  "Migration20260801221509",
+  "Migration20260801221505",
+  "Migration20260801221725",
+  "Migration20260804180000",
+  "Migration20260801221507",
+  "Migration20260801221726",
+  "Migration20260806120000",
+  "Migration20260801221508",
+  "Migration20260801221727",
+  "Migration20260802000001",
+  "Migration20260804120000",
+  "Migration20260806150000",
+  "Migration20261003120000",
+  "Migration20261006000000",
+  "Migration20261006170000",
+  "Migration20261010120000",
+  "Migration20261020120000",
+  "Migration20261020180000",
+  "Migration20261030120000",
+  "Migration20260907090000",
+  "Migration20260818093000",
+  "Migration20260819110000",
+  "Migration20260820110000",
+  "Migration20261014120000",
+  "Migration20261024120000",
+  "Migration20261028120000",
+  "Migration20261028180000",
+  "Migration20261028200000",
+  "Migration20261108120000",
+  "Migration20261108130000",
+  "Migration20261109120000",
+  "Migration20261024150000",
+  "Migration20261103180000"
+ ]
+}

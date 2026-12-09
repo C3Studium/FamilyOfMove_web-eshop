@@ -1,0 +1,1388 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Aktivity („Čemu se věnujeme") — prototyp 01-hlavni-stranka, blok `aktivity`,
+// výchozí režim „Šipky + tah" a motiv „Papír".
+//
+// Dvě rozvržení:
+//   flow  — telefon (na výšku i na šířku), tablet na výšku, malé okno: plocha
+//           v toku stránky, karty se posouvají nativním scrollem se snapem.
+//   stage — tablet na šířku (≥900) a velký tablet na výšku (≥1000), desktop:
+//           plocha 70svh (580–880 px), řada karet posouvaná transformem
+//           (šipky, tah, kolečko, klávesy), míček na trase, efekty.
+// Které z nich platí, čte JS z `--stage` na `.pin` (jediný zdroj pravdy).
+
+$shadow-rgb: var(--fom-dark-bg-rgb);
+
+// ----------------------------------------------------------------- flow --
+// Úplný stav — slouží jako základ a znovu jako návrat z `stage` u telefonu
+// na šířku, který je dost široký na `h(sm)`. Proto vypisuje všechno, co
+// `stage` mění.
+@mixin flow {
+  .pin {
+    --stage: 0;
+    --vfs: 56px;
+    --gap: 26px;
+    height: auto;
+    padding: 54px 0 70px;
+  }
+
+  .head {
+    position: relative;
+    left: auto;
+    top: auto;
+    right: auto;
+    display: block;
+    padding: 0 56px 0 max(18px, env(safe-area-inset-left));
+  }
+
+  .title {
+    white-space: normal;
+  }
+
+  .nav {
+    margin-top: 14px;
+  }
+
+  .faint,
+  .vg,
+  .fly {
+    display: none;
+  }
+
+  .rail {
+    position: relative;
+    left: auto;
+    right: auto;
+    top: auto;
+    height: auto;
+    margin-top: 22px;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .track {
+    position: relative;
+    left: auto;
+    top: auto;
+    padding: 34px 56px 26px max(18px, env(safe-area-inset-left));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline-start: 18px;
+    scrollbar-width: none;
+    cursor: auto;
+    touch-action: auto;
+    will-change: auto;
+  }
+
+  .card {
+    --oy: 0px;
+    width: 68vw;
+    height: min(100vw, 440px);
+  }
+
+  .route {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 6px 56px 0 max(18px, env(safe-area-inset-left));
+  }
+
+  .stop {
+    justify-content: center;
+    padding: 0;
+    transform: translate(-50%, -50%);
+
+    span {
+      display: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------- stage --
+@mixin stage {
+  .pin {
+    --stage: 1;
+    // výchozí míry, než je JS dopočítá (fit)
+    --sideW: 120px;
+    --padL: 3.5vw;
+    --ch: 380px;
+    --cw: 330px;
+    --gap: 2.8vw;
+    --trackTop: 180px;
+    height: clamp(580px, 70svh, 880px);
+    padding: 0;
+  }
+
+  .head {
+    position: absolute;
+    left: var(--padL);
+    top: clamp(22px, 4.2svh, 40px);
+    right: var(--sideW);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px 24px;
+    padding: 0;
+  }
+
+  .title {
+    white-space: nowrap;
+  }
+
+  .nav {
+    margin-top: 0;
+  }
+
+  .faint,
+  .vg,
+  .fly {
+    display: block;
+  }
+
+  .rail {
+    position: absolute;
+    left: 0;
+    right: var(--sideW);
+    top: calc(var(--trackTop) - 34px);
+    height: calc(var(--ch) + 70px);
+    margin-top: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, var(--fom-ink) calc(100% - 90px), transparent);
+  }
+
+  .track {
+    position: absolute;
+    left: var(--padL);
+    top: 34px;
+    padding: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+    cursor: grab;
+    touch-action: pan-y;
+    will-change: transform;
+
+    &[data-drag] {
+      cursor: grabbing;
+    }
+  }
+
+  .card {
+    --oy: var(--oy0, 0px);
+    width: var(--cw);
+    height: var(--ch);
+  }
+
+  .route {
+    position: absolute;
+    left: var(--padL);
+    right: calc(var(--sideW) + 6vw);
+    bottom: clamp(14px, 2.6svh, 24px);
+    margin: 0;
+  }
+
+  .stop {
+    justify-content: flex-start;
+    padding: 0 4px;
+    transform: translate(-8.5px, -50%);
+
+    span {
+      display: inline;
+    }
+  }
+}
+
+@mixin compact-note {
+  .note {
+    gap: 4px;
+    padding: 18px 14px 12px 16px;
+  }
+
+  .ds {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+
+// ------------------------------------------------------------- sekce --
+.root {
+  position: relative;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  overflow-x: clip;
+
+  // Úvodní stránka s předávkami: průhledné — pod sekcí běží 3D scéna (HomeStage).
+  :global([data-fom-page="home"][data-pin]) & {
+    background: none;
+  }
+
+  :where(h2, h3, p, ul) {
+    margin: 0;
+  }
+
+  @include flow;
+
+  // Portrétní tablet: karty na výšku, dvě a kus další v záběru.
+  @include v(md) {
+    .pin {
+      --vfs: 72px;
+      padding: 72px 0 84px;
+    }
+
+    .head {
+      padding: 0 80px 0 32px;
+    }
+
+    .track {
+      padding: 34px 80px 30px 32px;
+      scroll-padding-inline-start: 32px;
+    }
+
+    .route {
+      margin: 10px 80px 0 32px;
+    }
+
+    .card {
+      width: 46vw;
+      height: min(62vw, 520px);
+    }
+  }
+
+  // Malé okno na šířku (750–899, ne telefon).
+  @include h(xs) {
+    .card {
+      width: min(38vw, 320px);
+      height: min(50vw, 440px);
+    }
+  }
+
+  // Tablet na šířku a desktop.
+  @include h(sm) {
+    @include stage;
+  }
+
+  // Velký tablet na výšku (prototyp: >860 px = desktop).
+  @include v(lg) {
+    @include stage;
+  }
+
+  // Nízký laptop: karty jsou nízké, popis na lístku na dva řádky, ať fotka dýchá.
+  // Plocha jen mezi hlavičkou a lištou FAQ (jinak by spodek karet zajel pod
+  // lištu); nadpis pod štítkem REC, hlavička těsnější, ať karty mají výšku.
+  @include h(lt) {
+    @include compact-note;
+
+    .pin {
+      height: max(500px, calc(100svh - var(--fom-nav) - 58px));
+    }
+
+    .head {
+      top: 42px;
+    }
+
+    .title {
+      margin-top: 4px;
+    }
+
+    .sub {
+      margin-top: 6px;
+    }
+
+    // Lístek na kartě menší, ať fotka dýchá a text se vejde.
+    .note {
+      width: 70%;
+      gap: 3px;
+      padding: 16px 12px 11px 14px;
+    }
+
+    .tape {
+      width: 50px;
+      height: 16px;
+    }
+
+    .need {
+      font-size: 16px;
+    }
+
+    .ds {
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .spec {
+      gap: 5px;
+      padding: 2px 0 8px;
+
+      > span {
+        font-size: 8.5px;
+      }
+
+      svg {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    .mp {
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .go {
+      height: 28px;
+      margin-top: 4px;
+      padding: 0 5px 0 11px;
+      font-size: 8.5px;
+
+      i {
+        width: 19px;
+        height: 19px;
+      }
+
+      svg {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  }
+
+  // Telefon na šířku — vždycky flow, i když je širší než 900 px.
+  @include h(phs) {
+    @include flow;
+    @include compact-note;
+
+    .pin {
+      padding: 30px 0 40px;
+    }
+
+    .rail {
+      margin-top: 12px;
+    }
+
+    .card {
+      width: min(40vw, 280px);
+      height: min(84svh, 340px);
+    }
+  }
+
+  @include reduced-motion {
+    * {
+      transition-duration: 0.01s !important;
+      animation: none !important;
+    }
+  }
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+// ------------------------------------------------------------- plocha --
+.pin {
+  position: relative;
+  overflow: hidden;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  clip-path: var(--edge);
+  isolation: isolate;
+
+  :global([data-fom-page="home"][data-pin]) & {
+    background: none;
+    clip-path: none;
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  transition: opacity 0.8s;
+
+  [data-ground] > & {
+    opacity: 0.45;
+  }
+
+  // Úvodní stránka: sekce úplně průhledná, za ní jen 3D scéna (klient 4. 12. 2026).
+  :global([data-fom-page="home"][data-pin]) & {
+    display: none;
+  }
+}
+
+.fx {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+
+  :global([data-fom-page="home"][data-pin]) & {
+    display: none;
+  }
+}
+
+// Tichá slova a čáry v pozadí — jen občas problikne.
+.faint {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  > * {
+    position: absolute;
+  }
+
+  svg {
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: rgb(var(--fom-ink-rgb) / 0.05);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: var(--rough);
+  }
+
+  [data-gx] {
+    animation: gx 0.45s steps(1, end) 1;
+  }
+}
+
+.ft {
+  color: rgb(var(--fom-ink-rgb) / 0.06);
+  white-space: nowrap;
+  line-height: 1;
+  @include font(fom-brush);
+}
+
+@keyframes gx {
+  0% {
+    clip-path: inset(0 0 60% 0);
+    translate: -3px 0;
+  }
+  33% {
+    clip-path: inset(45% 0 15% 0);
+    translate: 3px 0;
+  }
+  66% {
+    clip-path: inset(20% 0 45% 0);
+    translate: -2px 0;
+  }
+  100% {
+    clip-path: none;
+    translate: none;
+  }
+}
+
+// ------------------------------------------------- boční nápis sekce --
+.side {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  right: clamp(6px, 0.8vw, 14px);
+  display: flex;
+  align-items: center;
+  padding-right: calc(var(--vfs, 140px) * 0.12);
+  pointer-events: none;
+}
+
+.v {
+  writing-mode: vertical-rl;
+  font-family: var(--fom-font-display);
+  font-size: var(--vfs, 140px);
+  font-weight: 400;
+  line-height: 0.8;
+  color: rgb(var(--fom-ink-rgb) / 0.13);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.vg {
+  position: absolute;
+  left: calc(50% - var(--vfs, 140px) * 0.06);
+  top: 50%;
+  padding: 0 0.04em;
+  writing-mode: vertical-rl;
+  font-family: var(--fom-font-display);
+  font-size: var(--gfs, 100px);
+  font-weight: 400;
+  line-height: 0.8;
+  white-space: nowrap;
+  text-transform: uppercase;
+  color: rgb(var(--fom-ink-rgb) / 0.36);
+  background: var(--fom-paper);
+  opacity: 0;
+  clip-path: inset(var(--a, 0) 0 var(--b, 0) 0);
+  transform: translate(-50%, -50%);
+
+  &[data-on] {
+    opacity: 0.8;
+  }
+}
+
+// ------------------------------------------------------------ hlavička --
+.head {
+  z-index: 5;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--fom-mute);
+  @include fom.label(0.26em);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 3px;
+    background: var(--fom-ball);
+  }
+}
+
+.title {
+  margin-top: 8px;
+  @include fom.display;
+  @include font(fom-display);
+}
+
+.u {
+  position: relative;
+  display: inline-block;
+
+  svg {
+    position: absolute;
+    left: -3%;
+    bottom: -0.14em;
+    width: 106%;
+    height: 0.3em;
+    overflow: visible;
+  }
+
+  path {
+    fill: none;
+    stroke: var(--fom-ball);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 0.9s var(--fom-ease) 0.3s;
+
+    [data-in] & {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+.sub {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--fom-mute);
+  @include font(fom-body);
+
+  b {
+    color: var(--fom-ink);
+    font-weight: 700;
+    box-shadow: inset 0 -0.45em 0 rgb(var(--fom-acid-rgb) / 0.55);
+  }
+}
+
+.nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 4px;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.35);
+  border-radius: 50%;
+  background: none;
+  color: var(--fom-ink);
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s, opacity 0.3s;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+  }
+
+  &[aria-disabled="true"] {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover:not([aria-disabled="true"]) {
+      @include fom.fixed-palette;
+      background: var(--fom-acid);
+      border-color: var(--fom-acid);
+      color: var(--fom-black);
+    }
+  }
+}
+
+.all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-left: 8px;
+  color: var(--fom-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s;
+
+  @include fom.label(0.2em);
+
+  span {
+    padding-bottom: 4px;
+    border-bottom: 2px solid var(--fom-ball);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      color: var(--fom-ball);
+    }
+  }
+}
+
+// ---------------------------------------- míček skákající po kartách --
+.fly {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.75;
+
+  .trick {
+    position: absolute;
+    font-family: var(--fom-font-display);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--fom-ball);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: translate(-50%, 0);
+    animation: trk 1.3s var(--fom-out) forwards;
+  }
+
+  .puff {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    margin: -2px 0 0 -2px;
+    border-radius: 50%;
+    background: var(--fom-ball);
+    opacity: 0.5;
+  }
+}
+
+.ovl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+
+  path {
+    fill: none;
+    stroke: var(--fom-ball);
+    stroke-width: 1.3;
+    stroke-dasharray: 3 7;
+    stroke-linecap: round;
+  }
+}
+
+.bball {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  opacity: 0;
+  will-change: transform;
+
+  // vrstvy míčku (motion/ball): svisle, vzhled
+  i {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+
+  i i {
+    box-sizing: border-box;
+    border: 3px solid var(--fom-ball);
+    border-radius: 50%;
+  }
+}
+
+@keyframes trk {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  20% {
+    opacity: 0.9;
+    transform: translate(-50%, 0);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+
+// --------------------------------------------------------------- řada --
+.rail {
+  z-index: 3;
+}
+
+.track {
+  display: flex;
+  gap: var(--gap);
+  list-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.slot {
+  flex: none;
+  list-style: none;
+  scroll-snap-align: start;
+}
+
+// --------------------------------------------------------------- karta --
+.card {
+  --sh: drop-shadow(0 1px 1px rgb(#{$shadow-rgb} / 0.22)) drop-shadow(2px 5px 6px rgb(#{$shadow-rgb} / 0.16))
+    drop-shadow(6px 14px 18px rgb(#{$shadow-rgb} / 0.1));
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+  filter: var(--sh);
+  transform: translateY(var(--oy, 0px));
+  // nástup: karty po jedné zespodu
+  opacity: 0;
+  translate: 0 30px;
+  transition: transform 0.6s var(--fom-out), filter 0.45s;
+
+  [data-in] & {
+    opacity: 1;
+    translate: 0 0;
+    transition: transform 0.6s var(--fom-out), filter 0.45s, opacity 0.6s var(--d), translate 0.9s var(--fom-out) var(--d);
+  }
+
+  &:focus-visible {
+    z-index: 6;
+    outline: 2px dashed var(--fom-ink);
+    outline-offset: 4px;
+    transform: translateY(calc(var(--oy, 0px) - 10px));
+  }
+
+  @include fine-pointer {
+    &:hover {
+      --sh: drop-shadow(0 2px 2px rgb(#{$shadow-rgb} / 0.2)) drop-shadow(4px 12px 12px rgb(#{$shadow-rgb} / 0.16))
+        drop-shadow(10px 26px 30px rgb(#{$shadow-rgb} / 0.12));
+      z-index: 6;
+      transform: translateY(calc(var(--oy, 0px) - 10px));
+    }
+
+    .track:has(.card:hover) &:not(:hover) {
+      filter: var(--sh) brightness(0.78) saturate(0.7);
+    }
+  }
+}
+
+// fotka: středobod karty
+.ph {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 10%;
+  display: block;
+  overflow: hidden;
+  background: var(--fom-ink);
+  clip-path: var(--cs);
+
+  img {
+    object-fit: cover;
+    object-position: var(--op, 50% 40%);
+    filter: saturate(0.9) contrast(1.08);
+    pointer-events: none;
+    transition: filter 0.7s, transform 1.2s var(--fom-out);
+
+    &[data-flip] {
+      transform: scaleX(-1);
+    }
+  }
+
+  // tma pod svislým názvem a pod lístkem
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  &::before {
+    inset: 0 auto 0 0;
+    width: 34%;
+    background: linear-gradient(90deg, rgb(var(--fom-dark-bg-rgb) / 0.55), rgb(var(--fom-dark-bg-rgb) / 0));
+  }
+
+  &::after {
+    inset: auto 0 0 0;
+    height: 58%;
+    background: linear-gradient(
+      0deg,
+      rgb(var(--fom-dark-bg-rgb) / 0.78),
+      rgb(var(--fom-dark-bg-rgb) / 0.4) 45%,
+      rgb(var(--fom-dark-bg-rgb) / 0)
+    );
+  }
+}
+
+.gl {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(180deg, rgb(var(--fom-dark-bg-rgb) / 0.35), rgb(var(--fom-dark-bg-rgb) / 0.7));
+  opacity: 0;
+  transition: opacity 0.5s var(--fom-out);
+}
+
+// svislý název přes fotku
+.strip {
+  position: absolute;
+  z-index: 4;
+  left: 0;
+  top: 0;
+  bottom: 10%;
+  width: 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(16px, 2.2svh, 24px) 0 clamp(14px, 2svh, 22px);
+  color: var(--fom-paper-2);
+  pointer-events: none;
+}
+
+.no {
+  display: inline-block;
+  font-family: var(--fom-font-display);
+  font-size: clamp(16px, 1.3vw, 22px);
+  line-height: 1;
+  opacity: 0.75;
+  transform: skewX(-10deg);
+}
+
+.cardTitle {
+  position: absolute;
+  left: 50%;
+  top: calc(clamp(16px, 2.2svh, 24px) + 34px);
+  writing-mode: vertical-rl;
+  font-family: var(--fom-font-display);
+  font-size: var(--tfs, 56px);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  opacity: 0.92;
+  text-shadow: 0 2px 14px rgb(var(--fom-ink-rgb) / 0.35);
+  transform: translateX(-50%);
+}
+
+.card[data-first] {
+  .no,
+  .cardTitle {
+    color: var(--fom-acid);
+    opacity: 1;
+  }
+}
+
+// přilepený lístek: přání + jedna věta + akce
+.note {
+  position: absolute;
+  z-index: 6;
+  left: 21%;
+  bottom: -3%;
+  width: 74%;
+  display: grid;
+  gap: 6px;
+  padding: 22px 16px 14px 18px;
+  background: var(--fom-card);
+  color: var(--fom-ink);
+  clip-path: var(--ns);
+  transform: rotate(var(--nr));
+  transition: transform 0.6s var(--fom-out);
+}
+
+.tape {
+  @include fom.tape(-4deg);
+
+  & {
+    z-index: 2;
+    top: -2px;
+    left: 38%;
+    width: 64px;
+    height: 20px;
+    background: linear-gradient(180deg, rgb(var(--fom-card-rgb) / 0.18), rgb(var(--fom-ink-rgb) / 0.05)),
+      rgb(226 216 186 / 0.82);
+    box-shadow: 0 1px 2px rgb(var(--fom-ink-rgb) / 0.3);
+    clip-path: polygon(2% 10%, 6% 0, 96% 4%, 100% 22%, 97% 48%, 100% 76%, 95% 100%, 4% 96%, 0 70%, 3% 46%, 0 22%);
+  }
+}
+
+// údaje vyrostou z lístku po najetí
+.det {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--fom-out);
+}
+
+.di {
+  min-height: 0;
+  overflow: hidden;
+  border-bottom: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.22);
+  transition: margin 0.55s var(--fom-out);
+}
+
+.spec {
+  display: grid;
+  gap: 7px;
+  padding: 4px 0 10px;
+
+  > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--fom-ink);
+    white-space: nowrap;
+    @include fom.label(0.1em);
+
+    & {
+      line-height: 1.2;
+    }
+  }
+
+  svg {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--fom-ink);
+    stroke-width: 2;
+  }
+}
+
+.mp {
+  @include fom.fixed-palette;
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 6px 9px 5px;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  font-family: var(--fom-font-display);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  transform: rotate(-1.5deg);
+}
+
+.need {
+  display: block;
+  color: var(--fom-ink);
+  @include font(fom-brush);
+
+  & {
+    line-height: 1.08;
+  }
+}
+
+.ds {
+  display: block;
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+  @include font(fom-body);
+
+  & {
+    line-height: 1.4;
+  }
+}
+
+.go {
+  position: relative;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  margin-top: 6px;
+  padding: 0 6px 0 13px;
+  border: 1.5px solid rgb(var(--fom-paper-rgb) / 0.6);
+  border-radius: 17px;
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+  @include fom.label(0.16em);
+
+  em {
+    font-style: normal;
+  }
+
+  .g2 {
+    display: none;
+  }
+
+  i {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--fom-acid);
+    transition: transform 0.5s var(--fom-out), background-color 0.3s;
+  }
+
+  svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: var(--fom-ink);
+    stroke-width: 2.6;
+    transition: stroke 0.3s;
+  }
+}
+
+// lístek „nový? začni tady ↓" na první kartě
+.start {
+  position: absolute;
+  z-index: 7;
+  left: 30%;
+  top: -26px;
+  padding: 10px 15px 11px;
+  background: var(--fom-card);
+  color: var(--fom-ink);
+  white-space: nowrap;
+  clip-path: var(--nc);
+  transform: rotate(-4deg);
+  transition: opacity 0.4s;
+  @include font(fom-brush);
+
+  & {
+    line-height: 1;
+  }
+
+  .tape {
+    top: -9px;
+    left: 34%;
+    width: 52px;
+    height: 18px;
+    transform: rotate(6deg);
+  }
+
+  [data-in] & {
+    animation: wob 2.8s ease-in-out 2.2s 2;
+  }
+}
+
+@keyframes wob {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: -3deg;
+  }
+}
+
+// --- aktivní stav karty: najetí myší, fokus z klávesnice, aktuální karta ---
+@mixin card-open {
+  .ph img {
+    filter: saturate(1.1) contrast(1.05);
+    transform: scale(1.05);
+
+    &[data-flip] {
+      transform: scale(-1.05, 1.05);
+    }
+  }
+
+  .dim {
+    opacity: 1;
+  }
+
+  .det {
+    grid-template-rows: 1fr;
+  }
+
+  .di {
+    margin-bottom: 4px;
+  }
+
+  .go {
+    @include fom.fixed-palette;
+    background: var(--fom-acid);
+    border-color: var(--fom-acid);
+    color: var(--fom-black);
+
+    i {
+      background: var(--fom-ink);
+    }
+
+    svg {
+      stroke: var(--fom-acid);
+    }
+
+    .g1 {
+      display: none;
+    }
+
+    .g2 {
+      display: inline;
+    }
+  }
+}
+
+.card:focus-visible {
+  @include card-open;
+}
+
+.card[data-cur] .go {
+  @include fom.fixed-palette;
+  background: var(--fom-acid);
+  border-color: var(--fom-acid);
+  color: var(--fom-black);
+
+  i {
+    background: var(--fom-ink);
+  }
+
+  svg {
+    stroke: var(--fom-acid);
+  }
+}
+
+.card {
+  @include fine-pointer {
+    &:hover {
+      @include card-open;
+
+      .note {
+        transform: rotate(calc(var(--nr) * -0.4)) translateY(-6px);
+      }
+
+      .go i {
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  // Dotyk nemá najetí: údaje ukáže aktuální karta.
+  @include touch {
+    &[data-cur] .det {
+      grid-template-rows: 1fr;
+    }
+
+    &[data-cur] .di {
+      margin-bottom: 4px;
+    }
+  }
+}
+
+// ------------------------------------------- trasa: kde v řadě jsi --
+.route {
+  z-index: 4;
+  height: 34px;
+}
+
+.ln {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  overflow: visible;
+
+  // rovná „zem" pod skoky — jen náznak
+  line {
+    stroke: rgb(var(--fom-ink-rgb) / 0.14);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 7;
+  }
+}
+
+// Oblouk skoku mezi dvěma zastávkami (výška = HOP_PX v Activities.tsx).
+.hop {
+  position: absolute;
+  bottom: 50%;
+  height: 16px;
+  border: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.3);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  pointer-events: none;
+  transition: border-color 0.4s;
+
+  &[data-on] {
+    border-color: var(--fom-ball);
+    border-style: solid;
+  }
+}
+
+// Dráhy skoků karet při příjezdu (useCardFlight).
+.arcs {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--fom-ball);
+    stroke-width: 2;
+    stroke-dasharray: 2 9;
+    stroke-linecap: round;
+    filter: drop-shadow(0 1px 0 rgb(var(--fom-ink-rgb) / 0.35));
+  }
+}
+
+.fill {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: absolute;
+  left: 0;
+  top: calc(50% - 1px);
+  width: var(--fx, 0px);
+  height: 2px;
+  background: var(--fom-ball);
+}
+
+.stop {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--fom-mute);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.3s;
+  @include fom.label(0.18em);
+
+  i {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.55);
+    border-radius: 50%;
+    background: var(--fom-paper);
+    transition: background-color 0.3s, border-color 0.3s, transform 0.3s;
+  }
+
+  span {
+    padding: 0 6px;
+    background: var(--fom-paper);
+  }
+
+  &[data-on] {
+    color: var(--fom-ink);
+  }
+
+  &[data-on] i,
+  &[data-seen] i {
+    @include fom.fixed-palette;
+    color: var(--fom-ink);
+    background: var(--fom-ball);
+    border-color: var(--fom-ball);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      color: var(--fom-ink);
+    }
+  }
+}
+
+.ball {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 3px solid var(--fom-ball);
+  border-radius: 50%;
+  background: var(--fom-paper);
+  pointer-events: none;
+  will-change: transform;
+}

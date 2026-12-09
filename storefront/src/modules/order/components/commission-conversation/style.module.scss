@@ -1,0 +1,40 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.trigger {
+
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: clamp(0.85rem, 1.8vh, 1.15rem) clamp(1rem, 1.4vw, 1.35rem);
+  border: 1px solid var(--wf-line);
+  border-left: 1px solid var(--wf-line);
+  cursor: pointer;
+  text-align: left
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(2.1rem, 2.6vw, 2.5rem);
+  height: clamp(2.1rem, 2.6vw, 2.5rem);
+  border: 1px solid var(--wf-line);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.count {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 0.45rem;
+  background: var(--wf-surface);
+}

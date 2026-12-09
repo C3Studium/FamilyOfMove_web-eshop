@@ -1,0 +1,110 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(0.75rem, 1.7vh, 1.375rem) 0;
+  border-top: 1px solid var(--wf-line);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.inlineHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.125rem
+}
+
+.progress {
+  position: relative;
+  height: 2px;
+  margin-right: 5px;
+
+  span {
+    position: absolute;
+    inset: 0;
+  }
+
+  i {
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--wf-line);
+    background: var(--wf-surface);
+    transform: translate(-50%, -50%);
+  }
+}
+
+.popupRoot {
+  --nudge-edge: clamp(1.125rem, 2.5vw, 2.75rem);
+
+  position: fixed;
+  right: calc(var(--page-inset, 0px) + var(--nudge-edge));
+  bottom: clamp(1.125rem, 3.4vh, 2.875rem);
+  z-index: 810;
+  display: grid;
+  gap: clamp(1rem, 2.4vh, 1.5rem);
+  width: min(calc(100% - var(--nudge-edge) * 2), 26.875rem);
+  padding: clamp(1.25rem, 2.9vh, 1.75rem) clamp(1.375rem, 2vw, 1.75rem);
+  background: var(--wf-surface);
+}
+
+.popupTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: clamp(0.625rem, 1.4vh, 0.9375rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.close {
+  display: grid;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.popupCopy {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 0.875rem;
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    margin: 0.8125rem 0 0;
+  }
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  margin-top: 8px;
+  background: var(--wf-surface);
+}
+
+.popupActions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+  @include v(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include h(xxs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cartLink,
+.storeLink {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+}

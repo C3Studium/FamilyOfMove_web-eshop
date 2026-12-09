@@ -1,0 +1,112 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+}
+.button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(.9375rem, 1.25vw, 1.25rem);
+  min-width: min(100%, 13.75rem);
+  width: 100%;
+  max-width: 100%;
+  height: clamp(2.75rem, 5vh, 3.25rem);
+  padding: 0 clamp(.5625rem, .75vw, .75rem) 0 clamp(1rem, 1.375vw, 1.375rem);
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.indicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--wf-surface);
+  opacity: 0;
+}
+
+.labelStack,
+.arrow {
+  position: relative;
+  z-index: 1;
+}
+.labelStack {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.labelOver {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.arrow {
+  display: grid;
+  width: clamp(1.6rem, 2.9vh, 1.875rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--wf-line);
+  transform: rotate(0deg);
+}
+.compact .button {
+  min-width: min(100%, calc(8.25rem * var(--premium-button-scale, 1)));
+  height: calc(2.5rem * var(--premium-button-scale, 1));
+  gap: calc(clamp(.5625rem, .75vw, .75rem) * var(--premium-button-scale, 1));
+  padding:
+    0
+    calc(clamp(.375rem, .5vw, .5rem) * var(--premium-button-scale, 1))
+    0
+    calc(clamp(.75rem, 1vw, 1rem) * var(--premium-button-scale, 1));
+}
+.compact .arrow { width: calc(1.5rem * var(--premium-button-scale, 1)); }
+.plainButton { height: auto; min-height: clamp(2.75rem, 5vh, 3.25rem); padding-block: .5rem; }
+.plainButton .labelStack { white-space: normal; text-align: left; }
+.compact .plainButton { min-height: calc(2.5rem * var(--premium-button-scale, 1)); padding-block: .35rem; }
+.plainButton .arrow { transform: none; }
+.plainButton:focus-visible,
+.plainActive {
+  background: var(--wf-surface);
+  outline: 2px solid var(--wf-ink);
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .plainButton {
+    min-height: 0 !important;
+    height: auto !important;
+    margin-block: 0 !important;
+    padding-block: 2.5px !important;
+  }
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .button {
+    min-height: 0 !important;
+    height: auto !important;
+    margin-block: 0 !important;
+    padding-block: 2.5px !important;
+  }
+}
+.dark {
+  --premium-button-fill: var(--darkOlive);
+}
+.dark .button,
+.dark .plainButton {
+  background: var(--wf-surface);
+}
+@media (orientation: portrait) and (max-width: 599.98px), (orientation: landscape) and (max-height: 500px) {
+  .dark .plainButton,
+  .dark .button {
+    min-height: 3.75rem !important;
+    padding-block: 0.5rem !important;
+    padding-inline: 1.5rem 0.5rem !important;
+  }
+}

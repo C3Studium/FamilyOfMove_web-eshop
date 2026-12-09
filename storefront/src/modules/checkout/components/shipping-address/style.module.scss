@@ -1,0 +1,146 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  .addressPrompt {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 5vw, 4.375rem);
+    align-items: center;
+    margin-bottom: clamp(2.25rem, 5vh, 3.9rem);
+    padding-block: clamp(1.5rem, 3.4vh, 2.6rem);
+    border-block: 1px solid var(--wf-line);
+    background: transparent;
+    @include v(md) {
+      grid-template-columns: 1fr;
+    }
+
+    @include h(xs) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .addressPromptIntro {
+    display: grid;
+    gap: clamp(.625rem, 1.3vh, 1.125rem);
+    padding-right: clamp(1.125rem, 3vw, 2.625rem);
+
+    > div {
+      display: grid;
+      gap: clamp(.75rem, 1.55vh, 1.25rem);
+    }
+
+    h3 {
+      margin: 0;
+    }
+
+    p {
+      max-width: 29rem;
+      margin: 0;
+    }
+  }
+
+  .addressPromptSelect {
+    min-width: 0;
+  }
+
+  .formGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+
+    .input {
+      margin: 0.25rem 0.25rem;
+      width: auto;
+    }
+
+    @include v(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include h(xs) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .countryField {
+    display: flex;
+    min-height: clamp(3rem, 7vh, 4rem);
+    margin: .25rem;
+    padding: clamp(.42rem, .9vh, .68rem) 0 clamp(.32rem, .7vh, .52rem);
+    flex-direction: column;
+    justify-content: center;
+    border: 0;
+    border-bottom: 1px solid var(--wf-line);
+    background: transparent
+  }
+
+  .checkboxRow {
+    margin-block: clamp(1.25rem, 2.6vh, 2.4rem);
+  }
+
+  .contactGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    @include v(md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include h(xs) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+@media (orientation: portrait) and (min-width: 380px) and (max-width: 599.98px) {
+  .root .formGrid {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 0.5rem;
+  }
+  .root .formGrid > *:nth-child(3),
+  .root .formGrid > .countryField {
+    grid-column: 1 / -1;
+  }
+}
+.firmaToggle {
+  grid-column: 1 / -1;
+  margin: 0.35rem 0.25rem 0.15rem;
+}
+.firmaSekce {
+  grid-column: 1 / -1;
+  margin: clamp(1rem, 2.4vh, 1.75rem) 0.25rem 0;
+  padding: clamp(1.25rem, 2.8vh, 2rem) clamp(1rem, 1.6vw, 1.5rem);
+  border: 1px solid var(--wf-line);
+}
+
+.firmaHlavicka {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.firmaPopis {
+  margin: 0;
+}
+.firmaGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: clamp(1rem, 2.2vh, 1.5rem);
+  gap: clamp(.9rem, 2vh, 1.4rem) clamp(.75rem, 1.4vw, 1.25rem);
+
+  @include v(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include h(xs) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.firmaSiroke {
+  grid-column: 1 / -1;
+}
+
+.inputWide {
+  grid-column: 1 / -1;
+}

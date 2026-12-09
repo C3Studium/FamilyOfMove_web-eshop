@@ -1,0 +1,10 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  width: 100%;
+
+  .formGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 0.5rem;
+  }
+}

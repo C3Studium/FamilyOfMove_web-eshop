@@ -1,0 +1,312 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Stránka nenalezena (FomNotFound). Telefon: číslice nahoře, text pod nimi.
+// Od h(sm): dva sloupce — vlevo číslice s dráhou skoku, vpravo text a odkazy.
+
+.root {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 28px;
+  min-height: calc(100svh - var(--fom-nav));
+  padding: 48px 20px 72px;
+  overflow: hidden;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+
+  @include h(sm) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 96px);
+    padding: 64px clamp(28px, 5vw, 96px) 96px;
+  }
+}
+
+// Obrysový nápis přes celé pozadí (jako v patičce).
+.ghost {
+  position: absolute;
+  left: 50%;
+  bottom: -0.12em;
+  width: max-content;
+  translate: -50% 0;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--fom-ink-rgb) / 0.08);
+  font-family: var(--fom-font-display);
+  font-size: clamp(80px, 16vw, 280px);
+  line-height: 0.8;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lab {
+  position: absolute;
+  color: rgb(var(--fom-ink-rgb) / 0.4);
+  pointer-events: none;
+
+  @include fom.label(0.22em);
+
+  &[data-pos="a"] {
+    top: 22px;
+    left: 20px;
+  }
+
+  &[data-pos="b"] {
+    top: 22px;
+    right: 20px;
+  }
+
+  @include h(sm) {
+    &[data-pos="a"] {
+      top: 36px;
+      left: clamp(28px, 5vw, 96px);
+    }
+
+    &[data-pos="b"] {
+      top: 36px;
+      right: clamp(28px, 5vw, 96px);
+    }
+  }
+}
+
+/* ── číslice a dráha ─────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 620px);
+  padding-top: 40px;
+}
+
+.digits {
+  display: flex;
+  justify-content: center;
+  font-family: var(--fom-font-display);
+  font-size: clamp(130px, 34vw, 320px);
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+
+  span {
+    display: block;
+  }
+
+  @include h(sm) {
+    font-size: clamp(170px, 21vw, 360px);
+  }
+}
+
+// Prostřední nula je jen obrys se žlutou výplní — „díra", do které se nedopadlo.
+.zero {
+  position: relative;
+  color: var(--fom-acid);
+  -webkit-text-stroke: 3px var(--fom-ink);
+  transform: rotate(-6deg) translateY(4%);
+}
+
+.path {
+  position: absolute;
+  inset: 0 -4% 6% -2%;
+  width: 106%;
+  height: 94%;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--fom-ink);
+    stroke-width: 2.2;
+    stroke-dasharray: 2 9;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+}
+
+// Míček na konci dráhy — padá kousek za okraj.
+.ball {
+  @include fom.fixed-palette;
+  color: var(--fom-ink);
+  position: absolute;
+  right: -1%;
+  bottom: 2%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--fom-ball);
+  box-shadow: inset -3px -3px 0 rgb(0 0 0 / 0.18);
+  animation: fall 2.4s var(--fom-ease) infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes fall {
+  0%,
+  55% {
+    transform: translateY(-18px);
+  }
+
+  70% {
+    transform: translateY(0);
+  }
+
+  80% {
+    transform: translateY(-7px);
+  }
+
+  90%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+// Přilepený lístek přes číslice.
+.note {
+  position: absolute;
+  right: 0;
+  bottom: -16%;
+  display: block;
+  padding: 16px 20px 13px;
+  background: var(--fom-card);
+  color: var(--fom-ink);
+  box-shadow: var(--fom-shadow-note);
+  clip-path: polygon(0 4%, 12% 0, 31% 3%, 52% 0, 74% 4%, 100% 1%, 98% 50%, 100% 97%, 78% 100%, 55% 96%, 33% 100%, 9% 97%, 1% 100%, 2% 52%);
+  transform: rotate(-4deg);
+  font: 400 clamp(17px, 2.2vw, 28px) / 1.05 var(--fom-font-brush);
+
+  // Od 900 px vlevo dole přes první čtyřku (na telefonu by zakryl číslice).
+  @include h(sm) {
+    right: auto;
+    left: 4%;
+    bottom: -6%;
+  }
+
+  small {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--fom-mute);
+
+    @include fom.label(0.22em);
+  }
+
+  // Páska.
+  &::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 40%;
+    width: 64px;
+    height: 16px;
+    background: rgb(var(--fom-ink-rgb) / 0.12);
+    transform: rotate(3deg);
+  }
+}
+
+/* ── text a odkazy ───────────────────────────────────────── */
+
+.copy {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin-top: 64px;
+
+  @include h(sm) {
+    margin-top: 0;
+  }
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--fom-mute);
+
+  &::before {
+    content: "";
+    width: 24px;
+    height: 3px;
+    background: var(--fom-ball);
+  }
+
+  @include fom.label(0.26em);
+}
+
+.title {
+  margin: 14px 0 0;
+  padding-top: 0.12em;
+  font-family: var(--fom-font-display);
+  font-size: clamp(42px, 5.4vw, 84px);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.message {
+  max-width: 34em;
+  margin: 18px 0 0;
+  color: rgb(var(--fom-ink-rgb) / 0.75);
+  font: 400 16px/1.55 var(--fom-font-body);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.item {
+  display: contents;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1.5px solid var(--fom-ink);
+  color: var(--fom-ink);
+  text-decoration: none;
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    transform 0.35s var(--fom-out);
+
+  @include fom.label(0.2em);
+
+  & {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      background: var(--fom-ink);
+      color: var(--fom-paper);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.primary {
+  @include fom.fixed-palette;
+  border-color: var(--fom-acid);
+  background: var(--fom-acid);
+  color: var(--fom-black);
+
+  @include fine-pointer {
+    &:hover {
+      border-color: var(--fom-ink);
+      background: var(--fom-ink);
+      color: var(--fom-paper);
+    }
+  }
+}

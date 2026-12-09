@@ -1,0 +1,130 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  --input-height: clamp(2.6rem, 6.5vh, 3.4rem);
+}
+.topLabel {
+  margin-bottom: .5rem;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  z-index: 0;
+  width: 100%;
+}
+
+.inputWrapper input {
+  display: block;
+  width: 100%;
+  height: var(--input-height);
+  margin: 0;
+  padding: 1rem 1rem .25rem;
+  border: 1px solid var(--wf-line);
+  appearance: none;
+}
+
+.inputWrapper label {
+  position: absolute;
+  top: .75rem;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  margin-left: .75rem;
+  padding-inline: .25rem;
+  pointer-events: none;
+}
+
+.inputWrapper input:focus + label,
+.inputWrapper input:not(:placeholder-shown) + label {
+  top: .28rem;
+}
+
+.passwordBtn {
+  position: absolute;
+  top: .75rem;
+  right: 0;
+  display: flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1rem;
+  border: 0;
+  background: transparent;
+}
+.contact .inputWrapper {
+  --input-height: calc(clamp(2.6rem, 6.5vh, 3.4rem) + .625rem);
+  min-height: var(--input-height);
+  padding-inline: .875rem;
+  border: 1px solid var(--wf-line);
+}
+
+.contact .inputWrapper input {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--input-height);
+  padding: clamp(1.35rem, 2.9vh, 1.7rem) 2.75rem clamp(.28rem, .74vh, .42rem) 0;
+  border: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: text;
+}
+
+.contact .inputWrapper label {
+  top: .5rem;
+  left: .875rem;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.contact .inputWrapper input:focus + label,
+.contact .inputWrapper input:not(:placeholder-shown) + label {
+  transform: none;
+  top: .5rem;
+}
+
+.contact .passwordBtn {
+  top: .82rem;
+  right: .375rem;
+  padding: .5rem;
+}
+.requiredHint {
+  margin-left: .3em;
+}
+.inputWrapper input::-ms-reveal,
+.inputWrapper input::-ms-clear {
+  display: none;
+}
+
+.passwordBtn {
+  top: 0;
+  bottom: 0;
+  min-height: 0;
+  padding-block: 1rem .25rem;
+}
+
+.contact .passwordBtn {
+  top: 0;
+  bottom: 0;
+  min-height: 0;
+  padding-block: clamp(1.35rem, 2.9vh, 1.7rem) clamp(.28rem, .74vh, .42rem);
+}
+
+.passwordBtn svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.errorText {
+  margin: .375rem 0 0;
+}

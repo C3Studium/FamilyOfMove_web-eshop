@@ -1,0 +1,173 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Prototyp: `.steps` (06-kosik-a-pokladna). Telefon (≤900 px) ukazuje jen čísla
+// a popisek aktuálního kroku; od tabletu na šířku / velkého tabletu na výšku
+// všechny popisky.
+
+// Natržený okraj zvýrazňovače (prototyp: --hlEdge z tornNote()).
+$torn: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 47%, 100% 94%, 86% 100%, 70% 93%, 55% 100%, 39% 95%, 24% 100%, 10% 94%, 0 100%, 1% 52%);
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 clamp(26px, 3vw, 44px);
+  padding: 0;
+  list-style: none;
+  color: var(--fom-mute);
+  font-family: var(--fom-font-body);
+  font-weight: 600;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  @include h(sm) {
+    gap: 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+  }
+  @include v(lg) {
+    gap: 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+  }
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash {
+  display: block;
+  width: 14px;
+  height: 0;
+  margin-right: 0;
+  border-top: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.27);
+
+  @include h(sm) {
+    width: clamp(20px, 4vw, 70px);
+    margin-right: 4px;
+  }
+  @include v(lg) {
+    width: clamp(20px, 4vw, 70px);
+    margin-right: 4px;
+  }
+}
+
+.num {
+  font-family: var(--fom-font-display);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: rgb(var(--fom-ink-rgb) / 0.27);
+  transition: color 0.4s;
+}
+
+.label {
+  @include fom.fixed-palette;
+  position: relative;
+  z-index: 0;
+  display: none;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: -0.3em;
+    right: -0.3em;
+    top: 0.35em;
+    bottom: -0.1em;
+    z-index: -1;
+    background: var(--fom-acid);
+    clip-path: $torn;
+    transform: scaleX(0) skewX(-8deg);
+    transform-origin: left;
+    transition: transform 0.6s var(--fom-ease);
+  }
+
+  @include h(sm) {
+    display: inline;
+  }
+  @include v(lg) {
+    display: inline;
+  }
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.25s;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-bottom-color: currentColor;
+    }
+  }
+}
+
+.sr {
+  @include fom.visually-hidden;
+}
+
+.on {
+  color: var(--fom-ink);
+
+  .num {
+    color: var(--fom-ink);
+  }
+
+  .label {
+    display: inline;
+    // Na zvýrazňovači je text vždy tmavý (i v tmavém motivu).
+    color: var(--fom-black);
+  }
+
+  .label::before {
+    transform: scaleX(1) skewX(-8deg);
+  }
+}
+
+.ok {
+  color: rgb(var(--fom-ink-rgb) / 0.8);
+
+  .num {
+    color: var(--fom-ink);
+  }
+
+  .num::after {
+    content: "✓";
+    margin-left: 4px;
+    font-family: var(--fom-font-body);
+    font-weight: 700;
+    font-size: 12px;
+    vertical-align: 4px;
+    color: var(--fom-ink);
+  }
+}
+
+.bad {
+  .num {
+    color: var(--fom-red);
+  }
+
+  .label::before {
+    background: rgb(var(--fom-red-rgb) / 0.2);
+  }
+}
+
+@include reduced-motion {
+  .label::before,
+  .num {
+    transition: none;
+  }
+}

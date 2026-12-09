@@ -1,0 +1,253 @@
+[
+ {
+  "id": "merchant-notification#zaplacena",
+  "title": "Nová zaplacená objednávka",
+  "props": {
+   "title": "Nová zaplacená objednávka #1042",
+   "description": "Jana Nováková · 1 770 Kč · 2 položky",
+   "order": {
+    "number": "#1042",
+    "created": "21. 11. 2026 9:14",
+    "customer": "Jana Nováková",
+    "contact": "jana.novakova@example.cz\n+420 777 123 456",
+    "shipping_method": "Česká pošta — balík na adresu",
+    "shipping_price": "140 Kč",
+    "shipping_address": "Jana Nováková\nLipová 12\n100 00 Praha\nCZ",
+    "billing_address": null,
+    "payment": "Online platba (ComGate) — zaplaceno",
+    "items": [
+     {
+      "label": "3× Pomněnka - různé barvy",
+      "total": "120 Kč"
+     },
+     {
+      "label": "1× Květináč Zahrada · velký",
+      "total": "1 450 Kč"
+     }
+    ],
+    "subtotal": "1 570 Kč",
+    "packaging": "60 Kč",
+    "service": null,
+    "discount": null,
+    "shipping": "140 Kč",
+    "total": "1 770 Kč",
+    "customer_note": null,
+    "admin_url": null
+   }
+  }
+ },
+ {
+  "id": "merchant-notification#dobirka",
+  "title": "Nová objednávka — platba při převzetí (dobírka)",
+  "props": {
+   "title": "Nová objednávka #1043 — platba při převzetí",
+   "description": "Jana Nováková · 1 829 Kč · 2 položky",
+   "order": {
+    "number": "#1043",
+    "created": "21. 11. 2026 9:14",
+    "customer": "Jana Nováková",
+    "contact": "jana.novakova@example.cz\n+420 777 123 456",
+    "shipping_method": "Česká pošta — balík na adresu",
+    "shipping_price": "140 Kč",
+    "shipping_address": "Jana Nováková\nLipová 12\n100 00 Praha\nCZ",
+    "billing_address": null,
+    "payment": "Dobírka — zaplatí při převzetí",
+    "items": [
+     {
+      "label": "3× Pomněnka - různé barvy",
+      "total": "120 Kč"
+     },
+     {
+      "label": "1× Květináč Zahrada · velký",
+      "total": "1 450 Kč"
+     }
+    ],
+    "subtotal": "1 570 Kč",
+    "packaging": "60 Kč",
+    "service": "59 Kč",
+    "discount": null,
+    "shipping": "140 Kč",
+    "total": "1 829 Kč",
+    "customer_note": null,
+    "admin_url": null
+   }
+  }
+ },
+ {
+  "id": "merchant-notification#odber",
+  "title": "Nová objednávka — platba při převzetí (osobní odběr)",
+  "props": {
+   "title": "Nová objednávka #1044 — platba při převzetí",
+   "description": "Jana Nováková · 1 630 Kč · 2 položky",
+   "order": {
+    "number": "#1044",
+    "created": "21. 11. 2026 9:14",
+    "customer": "Jana Nováková",
+    "contact": "jana.novakova@example.cz\n+420 777 123 456",
+    "shipping_method": "Osobní odběr",
+    "shipping_price": "0 Kč",
+    "shipping_address": "",
+    "billing_address": null,
+    "payment": "Platba při vyzvednutí v provozovně",
+    "items": [
+     {
+      "label": "3× Pomněnka - různé barvy",
+      "total": "120 Kč"
+     },
+     {
+      "label": "1× Květináč Zahrada · velký",
+      "total": "1 450 Kč"
+     }
+    ],
+    "subtotal": "1 570 Kč",
+    "packaging": "60 Kč",
+    "service": null,
+    "discount": null,
+    "shipping": "0 Kč",
+    "total": "1 630 Kč",
+    "customer_note": null,
+    "admin_url": null
+   }
+  }
+ },
+ {
+  "id": "merchant-notification#z-poptavky",
+  "title": "Objednávka z poptávky — založená",
+  "props": {
+   "title": "Objednávka #1048 z poptávky — založená",
+   "description": "Jana Nováková · 4 500 Kč · 1 položka",
+   "order": {
+    "number": "#1048",
+    "created": "21. 11. 2026 9:14",
+    "customer": "Jana Nováková",
+    "contact": "jana.novakova@example.cz\n+420 777 123 456",
+    "shipping_method": "Osobní odběr",
+    "shipping_price": "0 Kč",
+    "shipping_address": "",
+    "billing_address": null,
+    "payment": "Online platba (ComGate) — zaplaceno",
+    "items": [
+     {
+      "label": "1× Domovní znamení na zakázku",
+      "total": "4 500 Kč"
+     }
+    ],
+    "subtotal": "4 500 Kč",
+    "packaging": null,
+    "service": null,
+    "discount": null,
+    "shipping": "0 Kč",
+    "total": "4 500 Kč",
+    "customer_note": null,
+    "admin_url": null
+   }
+  }
+ },
+ {
+  "id": "merchant-notification#zakazka-cela",
+  "title": "Nová zakázka — zaplacená celá",
+  "props": {
+   "title": "Nová zakázka #1045 — zaplacená celá",
+   "description": "Jana Nováková · zakázka · celkem 4 500 Kč · zaplaceno 4 500 Kč · 1 položka",
+   "order": {
+    "number": "#1045",
+    "created": "21. 11. 2026 9:14",
+    "customer": "Jana Nováková",
+    "contact": "jana.novakova@example.cz\n+420 777 123 456",
+    "shipping_method": "Osobní odběr",
+    "shipping_price": "0 Kč",
+    "shipping_address": "",
+    "billing_address": null,
+    "payment": "Online platba (ComGate) — zaplaceno",
+    "items": [
+     {
+      "label": "1× Domovní znamení na zakázku",
+      "total": "4 500 Kč"
+     }
+    ],
+    "subtotal": "4 500 Kč",
+    "packaging": null,
+    "service": null,
+    "discount": null,
+    "shipping": "0 Kč",
+    "total": "4 500 Kč",
+    "customer_note": null,
+    "admin_url": null
+   }
+  }
+ },
+ {
+  "id": "merchant-notification#zakazka-zaloha",
+  "title": "Nová zakázka — zaplacená záloha",
+  "props": {
+   "title": "Nová zakázka #1046 — zaplacená záloha 1 125 Kč",
+   "description": "Jana Nováková · zakázka · celkem 4 500 Kč · zaplacená záloha 1 125 Kč · zbývá doplatit 3 375 Kč · 1 položka",
+   "order": {
+    "number": "#1046",
+    "created": "21. 11. 2026 9:14",
+    "customer": "Jana Nováková",
+    "contact": "jana.novakova@example.cz\n+420 777 123 456",
+    "shipping_method": "Osobní odběr",
+    "shipping_price": "0 Kč",
+    "shipping_address": "",
+    "billing_address": null,
+    "payment": "Online platba (ComGate) — zaplaceno",
+    "items": [
+     {
+      "label": "1× Domovní znamení na zakázku",
+      "total": "4 500 Kč"
+     }
+    ],
+    "subtotal": "4 500 Kč",
+    "packaging": null,
+    "service": null,
+    "discount": null,
+    "shipping": "0 Kč",
+    "total": "4 500 Kč",
+    "customer_note": null,
+    "admin_url": null
+   }
+  }
+ },
+ {
+  "id": "merchant-notification#zakazka-cena-po-domluve",
+  "title": "Nová zakázka — cena po domluvě",
+  "props": {
+   "title": "Nová zakázka #1047 — cena po domluvě",
+   "description": "Jana Nováková · zakázka · celkem 0 Kč · zaplaceno 0 Kč · 1 položka",
+   "order": {
+    "number": "#1047",
+    "created": "21. 11. 2026 9:14",
+    "customer": "Jana Nováková",
+    "contact": "jana.novakova@example.cz\n+420 777 123 456",
+    "shipping_method": "Osobní odběr",
+    "shipping_price": "0 Kč",
+    "shipping_address": "",
+    "billing_address": null,
+    "payment": "Bez platby při objednání",
+    "items": [
+     {
+      "label": "1× Domovní znamení na zakázku",
+      "total": "0 Kč"
+     }
+    ],
+    "subtotal": "0 Kč",
+    "packaging": null,
+    "service": null,
+    "discount": null,
+    "shipping": "0 Kč",
+    "total": "0 Kč",
+    "customer_note": null,
+    "admin_url": null
+   }
+  }
+ },
+ {
+  "id": "merchant-notification#zakazka-zadani",
+  "title": "Nová zakázka — přečtěte si zadání",
+  "props": {
+   "title": "Nová zakázka #1046 — přečtěte si zadání",
+   "description": "Jana Nováková si objednal(a) výrobu na míru. Zadání najdete v Zakázkách."
+  }
+ }
+]

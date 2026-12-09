@@ -1,0 +1,36 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.root {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--wf-line);
+}
+.small { width: min(11.25rem, 100%); }
+.medium { width: min(18.125rem, 100%); }
+.large { width: min(27.5rem, 100%); }
+.full { width: 100%; height: 100%; }
+.square { aspect-ratio: 1; }
+
+.small:not(.featured),
+.medium:not(.featured),
+.large:not(.featured) {
+  aspect-ratio: 9 / 16;
+}
+
+.featured { aspect-ratio: 11 / 14; }
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}

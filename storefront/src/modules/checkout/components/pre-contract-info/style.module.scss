@@ -1,0 +1,72 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+
+.root {
+
+  margin-bottom: clamp(1rem, 2.37vh, 2rem);
+  padding-bottom: clamp(1rem, 2.22vh, 1.85rem);
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.title {
+  margin: 0 0 clamp(.65rem, 1.11vh, .95rem);
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  gap: 0;
+}
+.rows > div {
+  display: grid;
+  padding: clamp(.45rem, .83vh, .7rem) 0;
+  border-top: 1px solid var(--wf-line);
+  grid-template-columns: minmax(7.5rem, 11rem) 1fr;
+  gap: 1.125rem;
+}
+
+.rows > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.rows dd {
+  display: grid;
+  margin: 0;
+  gap: .15rem;
+}
+
+.line {
+  display: block;
+}
+.line + .line {
+  margin-top: clamp(.3rem, .6vh, .45rem);
+  padding-top: clamp(.4rem, .8vh, .6rem);
+  border-top: 1px solid var(--wf-line);
+}
+
+.docs {
+  margin: clamp(.75rem, 1.39vh, 1.15rem) 0 0;
+}
+.placeholder {
+  padding: 0 .2em;
+}
+.compact {
+  margin-bottom: clamp(.5rem, 1.1vh, .75rem);
+  padding-bottom: clamp(.5rem, 1.1vh, .75rem);
+}
+
+.compact .rows > div {
+  grid-template-columns: 1fr;
+  gap: .1rem;
+}
+
+@media (max-width: 640px) {
+  .rows > div {
+    grid-template-columns: 1fr;
+    gap: .1rem;
+  }
+}
+.nowrap {
+  white-space: nowrap;
+}
+.rows > div { padding-block: clamp(.4rem, 1vh, .65rem); }

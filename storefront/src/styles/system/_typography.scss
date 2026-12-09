@@ -1,0 +1,480 @@
+@use "sass:map";
+@use "./mixins" as m;
+@use "./scale" as sc;
+
+// Token structure:
+// - family: (system-ui, -apple-system, sans-serif)
+// - sizes-h: map of sizes per landscape breakpoint
+// - sizes-v: optional map for portrait (if you want)
+$font-scale: (
+  transition: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (phs: 1.3rem,
+      phl: 1.5rem,
+      huge: 3rem,
+      xl: 3rem,
+      lg: 2.5rem,
+      md: 2rem,
+      sm: 1.8rem,
+      xs: 1.6rem,
+      xxs: 1.5rem,
+
+      mdt: 2rem,
+      smt: 1.8rem),
+    sizes-v: (lg: 2.5rem,
+      md: 2rem,
+      s: 1.5rem,
+      sm: 1.5rem,
+      xs: 1.4rem)),
+
+  404: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (phs: 6rem,
+      phl: 8rem,
+      lt: 14rem,
+      huge: 30rem,
+      xl: 25rem,
+      lg: 20rem,
+      md: 18rem,
+      sm: 16rem,
+      xs: 14rem,
+      xxs: 12rem,
+
+      mdt: 20rem,
+      smt: 15rem),
+    sizes-v: (lg: 20rem,
+      md: 18rem,
+      s: 15rem,
+      sm: 12rem,
+      xs: 10rem)),
+
+  h1: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (phs: 2.5rem,
+      phl: 3rem,
+      lt: 4.5rem,
+      huge: 8rem,
+      xl: 8rem,
+      lg: 6rem,
+      md: 5.5rem,
+      sm: 5rem,
+      xs: 3.5rem,
+      xxs: 3rem,
+
+      mdt: 6rem,
+      smt: 5rem),
+    sizes-v: (lg: 6rem,
+      md: 5rem,
+      s: 4rem,
+      sm: 4rem,
+      xs: 3.5rem)),
+
+  h2: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (phs: 1.8rem,
+      phl: 2rem,
+      huge: 5rem,
+      xl: 5rem,
+      lg: 4rem,
+      md: 3rem,
+      sm: 3rem,
+      xs: 2.5rem,
+      xxs: 2rem,
+
+      mdt: 3.5rem,
+      smt: 3rem),
+    sizes-v: (lg: 3.5rem,
+      md: 3rem,
+      s: 2.5rem,
+      sm: 2.2rem,
+      xs: 2rem)),
+
+  h3: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (phs: 1.5rem,
+      phl: 1.8rem,
+      huge: 3rem,
+      xl: 3rem,
+      lg: 2.5rem,
+      md: 2rem,
+      sm: 2rem,
+      xs: 2rem,
+      xxs: 1.8rem,
+
+      mdt: 2.5rem,
+      smt: 2rem),
+    sizes-v: (lg: 2.5rem,
+      md: 2rem,
+      s: 1.5rem,
+      sm: 1.5rem,
+      xs: 1.3rem)),
+  h4: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (phs: 1.3rem,
+      phl: 1.5rem,
+      huge: 2.5rem,
+      xl: 2.5rem,
+      lg: 2rem,
+      md: 2rem,
+      sm: 1.8rem,
+      xs: 1.8rem,
+      xxs: 1.5rem,
+
+      mdt: 2rem,
+      smt: 1.8rem),
+    sizes-v: (lg: 2rem,
+      md: 1.8rem,
+      s: 1.3rem,
+      sm: 1.3rem,
+      xs: 1.2rem)),
+
+  BCTA: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (phs: 1.1rem,
+      phl: 1.2rem,
+      huge: 2rem,
+      xl: 2rem,
+      lg: 1.8rem,
+      md: 1.8rem,
+      sm: 1.5rem,
+      xs: 1.3rem,
+      xxs: 1.2rem,
+
+      mdt: 1.8rem,
+      smt: 1.5rem),
+    sizes-v: (lg: 1.8rem,
+      md: 1.5rem,
+      s: 1.3rem,
+      sm: 1.3rem,
+      xs: 1.2rem)),
+
+  SCTA: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (qhd: 1.55rem,
+      huge: 1.3rem,
+      xl: 1.3rem,
+      lg: 1.2rem,
+      md: 1.2rem,
+      sm: 1.1rem,
+      xs: 1rem,
+      xxs: 1rem,
+
+      mdt: 1.2rem,
+      smt: 1.1rem),
+    sizes-v: (lg: 1.2rem,
+      md: 1.2rem,
+      s: 1.1rem,
+      sm: 1rem,
+      xs: 1rem)),
+  Nav: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (qhd: 1.75rem,
+      huge: 1.5rem,
+      xl: 1.3rem,
+      lg: 1.15rem,
+      md: 1.15rem,
+      sm: 1rem,
+      xs: 1.2rem,
+      xxs: 1.2rem,
+
+      mdt: 1.2rem,
+      smt: 1.1rem),
+    sizes-v: (lg: 1.2rem,
+      md: 1.2rem,
+      s: 1.1rem,
+      sm: 1.1rem,
+      xs: 1.1rem)),
+  SBody: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (qhd: 1.55rem,
+      huge: 1.3rem,
+      xl: 1.3rem,
+      lg: 1.2rem,
+      md: 1.2rem,
+      sm: 1rem,
+      xs: 1rem,
+      xxs: 0.85rem,
+
+      mdt: 1.2rem,
+      smt: 1.1rem),
+    sizes-v: (lg: 1.3rem,
+      md: 1.2rem,
+      s: 1.1rem,
+      sm: 1rem,
+      xs: 1rem)),
+  XSBody: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (qhd: 1.2rem,
+      huge: 1rem,
+      xl: 1rem,
+      lg: 0.9rem,
+      md: 0.8rem,
+      sm: 0.75rem,
+      xs: 0.75rem,
+      xxs: 0.75rem,
+
+      mdt: 0.8rem,
+      smt: 0.75rem),
+    sizes-v: (lg: 0.9rem,
+      md: 0.9rem,
+      s: 0.8rem,
+      sm: 0.8rem,
+      xs: 0.75rem)),
+  MBody: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (phs: 1.05rem,
+      phl: 1.15rem,
+      huge: 2rem,
+      xl: 1.8rem,
+      lg: 1.5rem,
+      md: 1.35rem,
+      sm: 1.3rem,
+      xs: 1.3rem,
+      xxs: 1.15rem,
+
+      mdt: 1.2rem,
+      smt: 1.1rem),
+    sizes-v: (lg: 1.5rem,
+      md: 1.35rem,
+      s: 1.2rem,
+      sm: 1.15rem,
+      xs: 1.1rem)),
+  SLinks: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (qhd: 1.2rem,
+      huge: 1rem,
+      xl: 1rem,
+      lg: 0.9rem,
+      md: 0.9rem,
+      sm: 0.8rem,
+      xs: 0.8rem,
+      xxs: 0.75rem,
+
+      mdt: 0.8rem,
+      smt: 0.75rem),
+    sizes-v: (lg: 0.9rem,
+      md: 0.9rem,
+      s: 0.8rem,
+      sm: 0.8rem,
+      xs: 0.75rem)),
+  legal: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (qhd: 1.2rem,
+      huge: 1rem,
+      xl: 1rem,
+      lg: 0.9rem,
+      md: 0.9rem,
+      sm: 0.8rem,
+      xs: 0.8rem,
+      xxs: 0.75rem,
+
+      mdt: 0.8rem,
+      smt: 0.75rem),
+    sizes-v: (lg: 0.9rem,
+      md: 0.9rem,
+      s: 0.8rem,
+      sm: 0.8rem,
+      xs: 0.75rem)),
+  label: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (qhd: 1.55rem,
+      huge: 1.3rem,
+      xl: 1.3rem,
+      lg: 1.2rem,
+      md: 1.15rem,
+      sm: 1.1rem,
+      xs: 1.1rem,
+      xxs: 1rem,
+
+      mdt: 1.3rem,
+      smt: 1.15rem),
+    sizes-v: (lg: 1.2rem,
+      md: 1.15rem,
+      s: 1.1rem,
+      sm: 1.1rem,
+      xs: 1rem)),
+
+  input: (family: (system-ui, -apple-system, sans-serif),
+    sizes-h: (qhd: 1.35rem,
+      huge: 1.15rem,
+      xl: 1.15rem,
+      lg: 1.05rem,
+      md: 1.05rem,
+      sm: 1rem,
+      xs: 1rem,
+      xxs: 0.9rem,
+
+      mdt: 1.15rem,
+      smt: 1.05rem),
+    sizes-v: (lg: 1.15rem,
+      md: 1.05rem,
+      s: 1rem,
+      sm: 1rem,
+      xs: 0.9rem)),
+
+  // ── Family of Move ──────────────────────────────────────────────────
+  // Písma z prototypů (fom-styly): Anton na nadpisy, DM Sans na text,
+  // Permanent Marker na ručně psané poznámky, Saira Stencil na čísla,
+  // Playfair Display na novinové výstřižky. @font-face jsou v globals.scss.
+  //
+  // Velikosti: počítač (md, ≥1200 na šířku) = hodnota z nízkého laptopu
+  // 1220×660 přes sc.up() — na větším okně roste o 10 % pomaleji než okno
+  // (klient 4. 12. 2026: víc vzduchu, nic natěsno). Telefony a tablety
+  // (na výšku i na šířku) mají vlastní příčky, mobile-first.
+  // Řádkování, verzálky a prostrkání dodává mixin z `styles/fom/_brand.scss`
+  // (`fom.display`, `fom.label`…) — tokeny tady nesou jen písmo a velikost.
+
+  // Hlavní nadpis hero („Pohyb spojuje").
+  fom-hero: (family: ("Anton", Impact, sans-serif),
+    sizes-h: (xxs: clamp(56px, 11vw, 90px),
+      xs: clamp(80px, 12vw, 150px),
+      sm: clamp(80px, 13vw, 190px),
+      md: sc.up(146px),
+      phs: clamp(44px, 10vw, 72px),
+      phl: clamp(56px, 10vw, 88px)),
+    sizes-v: (xs: clamp(60px, 19vw, 92px),
+      md: clamp(96px, 15vw, 150px),
+      lg: clamp(130px, 14vw, 190px))),
+
+  // Velké nadpisy sekcí („Služby", „Náš tým", „Přidejte se do klanu").
+  fom-display-xl: (family: ("Anton", Impact, sans-serif),
+    sizes-h: (xxs: clamp(44px, 8vw, 64px),
+      xs: clamp(56px, 8vw, 96px),
+      md: sc.up(78px),
+      phs: clamp(40px, 7vw, 56px)),
+    sizes-v: (xs: clamp(46px, 14vw, 72px),
+      md: clamp(64px, 10vw, 104px),
+      lg: clamp(80px, 9vw, 120px))),
+
+  // Nadpisy h2 („Pohyb v číslech", „Čemu se věnujeme").
+  fom-display: (family: ("Anton", Impact, sans-serif),
+    sizes-h: (xxs: 34px,
+      xs: clamp(36px, 5vw, 52px),
+      md: sc.up(46px),
+      phs: 30px),
+    sizes-v: (xs: clamp(32px, 10vw, 46px),
+      md: clamp(40px, 6.4vw, 60px))),
+
+  // Menší nadpisy karet a dlaždic.
+  fom-display-s: (family: ("Anton", Impact, sans-serif),
+    sizes-h: (xxs: 24px,
+      xs: 28px,
+      md: sc.up(29px),
+      phs: 22px),
+    sizes-v: (xs: 24px,
+      md: 30px)),
+
+  // Ručně psané poznámky (Permanent Marker).
+  fom-brush: (family: ("Permanent Marker", cursive),
+    sizes-h: (xxs: 18px,
+      xs: 20px,
+      md: sc.up(22px),
+      phs: 18px),
+    sizes-v: (xs: 19px,
+      md: 22px)),
+
+  // Novinové výstřižky (Playfair Display).
+  fom-press: (family: ("Playfair Display", Georgia, serif),
+    sizes-h: (xxs: 14px,
+      md: sc.up(14px)),
+    sizes-v: (xs: 14px,
+      md: 15px)),
+
+  // Úvodní odstavce.
+  fom-lead: (family: ("DM Sans", system-ui, sans-serif),
+    sizes-h: (xxs: 16px,
+      md: sc.up(17px)),
+    sizes-v: (xs: 16px,
+      md: 18px)),
+
+  // Běžný text.
+  fom-body: (family: ("DM Sans", system-ui, sans-serif),
+    sizes-h: (xxs: 15px,
+      md: sc.up(15px)),
+    sizes-v: (xs: 15px,
+      md: 16px)),
+
+  // Popisky VERZÁLKAMI (prostrkání z `fom.label`).
+  fom-label: (family: ("DM Sans", system-ui, sans-serif),
+    sizes-h: (xxs: 10px,
+      md: sc.up(10px)),
+    sizes-v: (xs: 10px,
+      lg: 11px)),
+);
+// Public mixins.
+//
+// `font($token)` sets the face and the responsive size ladder. `font-size($token)` sets the
+// ladder alone, for a component that owns its own face.
+//
+// NOTE: this used to set `height` equal to `font-size` at every breakpoint, which clips Czech
+// diacritics on capitals and breaks any text that wraps. The audit flagged it as a trap on the
+// assumption that layouts depended on it — verified 2026-08-04 that the mixin has **zero call
+// sites**, so the height lines were removed with no visual consequence anywhere.
+//
+// The families were a second, quieter version of the same trap. Every token declared Helvetica,
+// Inter or Arimo; the site loads Sentient, Sansation and Oooh Baby and nothing else. Calling
+// `font()` therefore swapped the brand face for a system fallback, which is why the scale still
+// had zero call sites two years on and why every component hand-wrote its own ladder beside it.
+// Corrected 2026-08-27 to the faces globals.scss actually loads: Sentient for display, Sansation
+// for UI and body. There were no call sites to migrate.
+//
+// CAVEAT — Sass `mixed-decls`: these mixins emit nested media queries, so any plain declaration
+// written AFTER the `@include` in the same rule triggers the deprecation warning. Either put the
+// include last, or wrap the trailing declarations:
+//
+//   .thing {
+//     @include font(h2);
+//     & { color: var(--fg); }   // <- own rule, no warning
+//   }
+
+/// The size ladder only. No `font-family`.
+@mixin font-size($token) {
+  $cfg: map.get($font-scale, $token);
+
+  @if $cfg ==null {
+    @warn "Unknown type token: #{$token}";
+  } @else {
+    $sizesH: map.get($cfg, sizes-h);
+    $sizesV: map.get($cfg, sizes-v);
+
+    // Mobile-first: start at the smallest stop, then scale up with min-width breakpoints.
+    // Emission order IS cascade order here — every rung has the same specificity, so the last
+    // one that matches wins. It mirrors the layer order in _layers.scss.
+    @each $key in (xxs, xs, sm, smt, md, mdt, lg, xl, huge, qhd) {
+      $size: map.get($sizesH, $key);
+
+      @if $size !=null {
+        @include m.h-layer($key) {
+          font-size: $size;
+        }
+      }
+    }
+
+    // The device-qualified stops come last so they beat the width-only stop they overlap.
+    //
+    // Without these a phone in landscape took its type from whichever width rung it happened to
+    // clear: 932x430 matched `sm` (900px) and rendered an h1 at 5rem/80px on a 430px-tall
+    // screen. Only the display tokens define them — on a short screen it is the headline that
+    // eats the viewport, and dropping body copy to the same rung would push it under 12px.
+    @each $key in (phs, phl, lt) {
+      $size: map.get($sizesH, $key);
+
+      @if $size !=null {
+        @include m.h-layer($key) {
+          font-size: $size;
+        }
+      }
+    }
+
+    // Portrait overrides.
+    @if $sizesV !=null {
+      @each $key in (xs, sm, s, md, lg) {
+        $size: map.get($sizesV, $key);
+
+        @if $size !=null {
+          @include m.v-layer($key) {
+            font-size: $size;
+          }
+        }
+      }
+    }
+  }
+}
+
+/// The face and the ladder.
+@mixin font($token) {
+  $cfg: map.get($font-scale, $token);
+
+  @if $cfg ==null {
+    @warn "Unknown type token: #{$token}";
+  } @else {
+    font-family: map.get($cfg, family);
+
+    @include font-size($token);
+  }
+}

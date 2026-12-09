@@ -1,0 +1,162 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+.accountOrderDetailsRoot {
+  container: account-order / inline-size;
+  display: grid;
+  gap: clamp(42px, 6vh, 74px);
+  width: 100%;
+}
+
+.accountOrderDetailsHeader {
+  display: grid;
+  gap: 22px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.accountOrderDetailsHeader > p,
+.accountOrderDetailsSection > span,
+.accountOrderDetailsAside > span {
+  margin: 0;
+}
+
+.accountOrderDetailsHeading {
+  display: flex;
+  justify-content: space-between;
+  gap: 28px;
+  align-items: end;
+}
+
+.accountOrderDetailsHeading h1 {
+  margin: 0;
+}
+
+.accountOrderDetailsHeading h1 em {
+  display: block;
+  margin-left: 15%;
+}
+
+.accountOrderBackLink {
+  flex: 0 0 auto;
+  max-width: max-content;
+  margin-bottom: .25rem;
+}
+
+.accountOrderDetailsIntro {
+  border-block: 1px solid var(--wf-line);
+}
+
+.accountOrderDetailsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, .72fr);
+  gap: clamp(28px, 3.8vw, 60px);
+  align-items: start;
+}
+
+.accountOrderDetailsMain {
+  display: grid;
+  border-top: 1px solid var(--wf-line);
+}
+
+.accountOrderDetailsSection {
+  display: grid;
+  gap: 18px;
+  padding: clamp(28px, 4vw, 48px) 0;
+  border-bottom: 1px solid var(--wf-line);
+}
+
+.accountOrderDetailsSection > h2 {
+  margin: 0;
+}
+.accountOrderDetailsClaims > div {
+  max-width: 40rem;
+  margin: 0;
+}
+
+.accountOrderClaimsLink {
+  justify-self: start;
+}
+
+.accountOrderClaimsFallback {
+  max-width: 40rem;
+  margin: 0
+}
+
+.accountOrderDetailsAside {
+  position: sticky;
+  top: 120px;
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  padding: clamp(28px, 2.7vw, 44px);
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+}
+.accountOrderEdit {
+  display: grid;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--wf-line);
+
+  p {
+    margin: 0;
+  }
+}
+
+.accountOrderEditLink {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 46px;
+  padding: 0 .4rem 0 1.2rem;
+  border: 1px solid var(--wf-line);
+  background: var(--wf-surface);
+
+  i {
+    display: grid;
+    width: 1.9rem;
+    aspect-ratio: 1;
+    place-items: center;
+    background: var(--wf-surface);
+  }
+}
+
+@container account-order (max-width: 980px) {
+  .accountOrderDetailsLayout {
+    grid-template-columns: 1fr;
+  }
+  .accountOrderDetailsAside {
+    position: static;
+    order: -1;
+    width: min(100%, 520px);
+    justify-self: start;
+  }
+}
+
+@container account-order (max-width: 620px) {
+  .accountOrderDetailsHeading {
+    display: grid;
+  }
+
+  .accountOrderDetailsAside {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
+.accountOrderClaimsToggle {
+  margin-top: 1rem;
+}
+
+.accountOrderClaimsToggle > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .625rem 1.25rem;
+  border: 1px solid var(--wf-line);
+  list-style: none;
+  cursor: pointer;
+}
+
+.accountOrderClaimsToggle[open] > summary {
+  margin-bottom: 1.25rem;
+}
