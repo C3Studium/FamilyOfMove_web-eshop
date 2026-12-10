@@ -188,10 +188,14 @@ async fn do_confirm(s: &AppState, ctx: &ActCtx, id: &str, b: &Obj, spot_offered:
     }
     if kind == "club" {
         let mut f = Obj::new();
-        for k in ["group_id", "slot_ids", "plan", "period"] {
+        for k in ["group_id", "plan", "period"] {
             if let Some(v) = b.get(k).filter(|v| !v.is_null()) {
                 f.insert(k.into(), v.clone());
             }
+        }
+        // Náhradník / nabídnuté místo bez těla si dny nechá; přesun do jiné skupiny dostane její dny.
+        if let Some(slots) = slots_for_change(db, id, b).await? {
+            f.insert("slot_ids".into(), json!(slots));
         }
         if !f.is_empty() {
             super::update_row(db, "act_registration", id, &f).await?;
@@ -268,8 +272,14 @@ async fn to_waitlist(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id): 
 async fn registration_patch(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id): Path<String>, body: Bytes) -> Response {
     if let Err(e) = ctx.require_manager() { return err(e) }
     let r: Result<Value, ApiError> = async {
-        let f = super::pick(&body_obj(&body)?, &["note_internal", "renew", "slot_ids", "group_id", "price_note"])?;
+        let b = body_obj(&body)?;
+        let mut rest = b.clone();
+        rest.remove("slot_ids");
+        let mut f = super::pick(&rest, &["note_internal", "renew", "group_id", "price_note"])?;
         let db = super::act_db(&s);
+        if let Some(slots) = slots_for_change(db, &id, &b).await? {
+            f.insert("slot_ids".into(), json!(slots));
+        }
         super::update_row(db, "act_registration", &id, &f).await?.ok_or_else(|| ApiError::NotFound(format!("Přihláška {id} nenalezena.")))?;
         audit(db, &ctx, "registration.update", "act_registration", &id, Value::Object(f)).await;
         reg_full(&s, &ctx, &id).await
@@ -726,6 +736,24 @@ mod tests {
     use super::*;
 
     #[test]
+    fn paid_days_pick_slots() {
+        let active = vec!["sl_po".to_string(), "sl_st".to_string()];
+        assert_eq!(pick_slots(&active, None).unwrap(), active, "bez pole = všechny dny");
+        assert_eq!(pick_slots(&active, Some(&Value::Null)).unwrap(), active);
+        assert_eq!(pick_slots(&active, Some(&json!(["sl_st"]))).unwrap(), vec!["sl_st".to_string()]);
+        assert_eq!(pick_slots(&active, Some(&json!(["sl_st", "sl_po", "sl_st"]))).unwrap(), active, "pořadí rozvrhu, bez duplicit");
+        for bad in [json!([]), json!(["sl_jinde"]), json!(["sl_po", "sl_jinde"]), json!("sl_po"), json!([1])] {
+            match pick_slots(&active, Some(&bad)) {
+                Err(ApiError::Json(code, v)) => {
+                    assert_eq!(code, axum::http::StatusCode::UNPROCESSABLE_ENTITY);
+                    assert_eq!(v["message"], "Vyberte aspoň jeden den skupiny.");
+                }
+                other => panic!("{bad} → {other:?}"),
+            }
+        }
+    }
+
+    #[test]
     fn paid_states() {
         assert_eq!(paid_status("camp", 750000, 0, false), "none");
         assert_eq!(paid_status("camp", 750000, 100000, true), "deposit");
@@ -748,6 +776,48 @@ mod tests {
 
 fn conflict(msg: &str) -> ApiError {
     ApiError::Json(axum::http::StatusCode::CONFLICT, json!({ "type": "conflict", "message": msg }))
+}
+
+/// Ze `slot_ids` z těla vybere dny, které dítě platí (pravidlo 10. 12. 2026: dítě chodí přesně na
+/// tréninky zaplacených dnů). Bez pole = všechny platné dny skupiny. S polem musí být neprázdné
+/// a každý den musí být platný den té skupiny, jinak 422. Pořadí drží rozvrh skupiny.
+pub(crate) fn pick_slots(active: &[String], requested: Option<&Value>) -> Result<Vec<String>, ApiError> {
+    let Some(v) = requested.filter(|v| !v.is_null()) else { return Ok(active.to_vec()) };
+    let bad = || ApiError::Json(axum::http::StatusCode::UNPROCESSABLE_ENTITY, json!({ "type": "slots", "message": "Vyberte aspoň jeden den skupiny." }));
+    let ids: Vec<&str> = v.as_array().ok_or_else(bad)?.iter().map(|x| x.as_str().ok_or_else(bad)).collect::<Result<_, _>>()?;
+    if ids.is_empty() || ids.iter().any(|id| !active.iter().any(|a| a == id)) {
+        return Err(bad());
+    }
+    Ok(active.iter().filter(|a| ids.contains(&a.as_str())).cloned().collect())
+}
+
+/// Platné dny (sloty) skupiny v pořadí rozvrhu.
+async fn active_slots(db: &PgPool, group_id: &str) -> Result<Vec<String>, ApiError> {
+    sqlx::query_scalar(
+        "select id from act_group_slot where group_id = $1 and (valid_to is null or valid_to >= current_date) and (valid_from is null or valid_to is null or valid_to >= valid_from) order by weekday, starts_time",
+    )
+    .bind(group_id).fetch_all(db).await.map_err(db_err)
+}
+
+/// Pro potvrzení a úpravu přihlášky: když se mění skupina nebo dny, vrátí nové `slot_ids`.
+/// Přesun do jiné skupiny bez `slot_ids` dá všechny dny nové skupiny — staré sloty patří
+/// jiné skupině a dítě by se neobjevilo na žádném tréninku.
+async fn slots_for_change(db: &PgPool, reg_id: &str, b: &Obj) -> Result<Option<Vec<String>>, ApiError> {
+    let new_group = b.get("group_id").and_then(Value::as_str).map(str::to_string);
+    let requested = b.get("slot_ids").filter(|v| !v.is_null());
+    if new_group.is_none() && requested.is_none() {
+        return Ok(None);
+    }
+    let current: Option<String> = sqlx::query_scalar("select group_id from act_registration where id = $1").bind(reg_id).fetch_optional(db).await.map_err(db_err)?.flatten();
+    let group = match (&new_group, &current) {
+        (Some(g), _) => g.clone(),
+        (None, Some(g)) => g.clone(),
+        (None, None) => return Ok(None),
+    };
+    if requested.is_none() && new_group.as_deref() == current.as_deref() {
+        return Ok(None);
+    }
+    Ok(Some(pick_slots(&active_slots(db, &group).await?, requested)?))
 }
 
 /// `POST /admin/activities/registrations` — správce přihlásí dítě do skupiny sám, jako by to udělal
@@ -798,10 +868,7 @@ async fn registration_create(State(s): St, Extension(ctx): Extension<ActCtx>, bo
                 }
             }
         }
-        let slot_ids: Vec<String> = sqlx::query_scalar(
-            "select id from act_group_slot where group_id = $1 and (valid_to is null or valid_to >= current_date) and (valid_from is null or valid_to is null or valid_to >= valid_from)",
-        )
-        .bind(&group_id).fetch_all(db).await.map_err(db_err)?;
+        let slot_ids = pick_slots(&active_slots(db, &group_id).await?, b.get("slot_ids"))?;
         let plan = if period.as_deref() == Some("year") { "year" } else { "term" };
         // Cena se ověří předem: potvrzená přihláška s nulovým kurzovným by po sobě nechala řádek bez předpisu.
         if state == "confirmed" && super::money::club_price(&g.get::<Value, _>("prices"), slot_ids.len(), plan) <= 0 {

@@ -179,4 +179,13 @@ a/nebo ručně vybrané děti (obojí jde spolu). Vybrané dítě musí mít ve 
 `GET /series/{id}/children` → `{ series_id, items: [{ child_id, name, registration_id, state, in_series }], in_series, whole_group }`.
 `PUT /series/{id}/children` `{ whole_group: true }` = všechny děti skupiny, nebo `{ child_ids: [...] }` = přesně tyto
 (ostatním se řada odebere). Odpověď jako GET.
-Ruční přihláška (`POST /registrations`) dává dítěti všechny živé řady skupiny.
+Ruční přihláška (`POST /registrations`) dává dítěti všechny živé řady skupiny, pokud nepošle `slot_ids` (níž).
+
+### Dítě chodí jen na zaplacené dny (pravidlo Matěje 10. 12., ValeCMS alpha.5)
+`POST /registrations` navíc `slot_ids?: [aslot_…]` — dny, které rodič platí. Bez pole = všechny živé dny skupiny
+(jako dřív). S polem musí být neprázdné a každý den musí být živý slot té skupiny, jinak 422
+„Vyberte aspoň jeden den skupiny.“ Kurzovné podle počtu dnů (1 = 1× týdně, 2 = 2× týdně), docházka jen na trénincích
+těch dnů (`expected` v kalendáři sedí). Stejná kontrola platí pro `PATCH /registrations/{id}` a `/confirm`
+se `slot_ids`. Náhradník, kterému se nabídne místo, si dny nechá. Přesun do jiné skupiny (`group_id`) bez `slot_ids`
+dá všechny dny nové skupiny — staré sloty patří jiné skupině. Přihláška z webu ukládá dny, které vybral rodič,
+a cenu počítá stejně podle jejich počtu.

@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@c3studium/valecms':
-        specifier: 2.1.0-alpha.4
-        version: 2.1.0-alpha.4(@electric-sql/pglite@0.6.1)(next@15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0))(react-dom@19.0.5(react@19.0.5))(react@19.0.5)
+        specifier: 2.1.0-alpha.5
+        version: 2.1.0-alpha.5(@electric-sql/pglite@0.6.1)(next@15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0))(react-dom@19.0.5(react@19.0.5))(react@19.0.5)
       '@headlessui/react':
         specifier: ^2.2.7
         version: 2.2.7(react-dom@19.0.5(react@19.0.5))(react@19.0.5)
@@ -264,8 +264,8 @@ packages:
     resolution: {integrity: sha512-ruv7Ae4J5dUYULmeXw1gmb7rYRz57OWCPM57pHojnLq/3Z1CK2lNSLTCVjxVk1F/TZHwOZZrOWi0ur95BbLxNQ==}
     engines: {node: '>=6.9.0'}
 
-  '@c3studium/valecms@2.1.0-alpha.4':
-    resolution: {integrity: sha512-LlvLMG2FjgVNdfsWpGE9XOvszJNXmOhWYO5J+UgQo9F02PUF/jU8FmZZ1S+oAFY5QNcIylWTGJ8quHJp3PchMQ==, tarball: https://npm.pkg.github.com/download/@c3studium/valecms/2.1.0-alpha.4/600a685606ea87aed801ac882a18a8e119dd808d}
+  '@c3studium/valecms@2.1.0-alpha.5':
+    resolution: {integrity: sha512-ywUOyti1t39oyCaP2s4g74roI/kJC5LoyO7YhkIN9OcNRBvPFxp8b0q76eDa6mGc9EuM2dOIGaNz2R/EbjArWg==, tarball: https://npm.pkg.github.com/download/@c3studium/valecms/2.1.0-alpha.5/689c2fa3067018fb3da692436719636c95940300}
     engines: {node: '>=18.18'}
     hasBin: true
     peerDependencies:
@@ -5551,7 +5551,7 @@ snapshots:
       '@babel/helper-string-parser': 7.27.1
       '@babel/helper-validator-identifier': 7.27.1
 
-  '@c3studium/valecms@2.1.0-alpha.4(@electric-sql/pglite@0.6.1)(next@15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0))(react-dom@19.0.5(react@19.0.5))(react@19.0.5)':
+  '@c3studium/valecms@2.1.0-alpha.5(@electric-sql/pglite@0.6.1)(next@15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0))(react-dom@19.0.5(react@19.0.5))(react@19.0.5)':
     dependencies:
       '@electric-sql/pglite': 0.6.1
       next: 15.5.21(@babel/core@7.28.0)(@playwright/test@1.54.2)(react-dom@19.0.5(react@19.0.5))(react@19.0.5)(sass@1.90.0)
