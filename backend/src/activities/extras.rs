@@ -180,6 +180,9 @@ async fn makeup_book(State(st): St, Extension(a): Extension<AuthContext>, body: 
         let cust = super::series::parent_for(db, &cust, &child).await;
         own_child(db, &cust, &child).await?;
         let (slots, _, _) = makeup_state(db, &cust).await?;
+        if regular_on(db, &child, &sid).await? {
+            return Err(conflict("Na tenhle trénink už dítě chodí."));
+        }
         let slot = slots.iter().find(|x| x["id"] == sid.as_str()).ok_or_else(|| conflict("Na tenhle trénink náhradu zapsat nejde."))?;
         if !slot["forKids"].as_array().is_some_and(|k| k.iter().any(|x| x == child.as_str())) {
             return Err(conflict("Na tenhle trénink se dítě věkem nehodí."));
@@ -223,6 +226,31 @@ async fn makeup_unbook(State(st): St, Extension(a): Extension<AuthContext>, Path
 }
 
 /// Děti na náhradě v detailu tréninku (host, `makeup: true`), značky docházky jako u ostatních.
+/// Chodí dítě na tenhle trénink pravidelně (potvrzená přihláška do skupiny a den tréninku je mezi jeho dny)?
+async fn regular_on(db: &PgPool, child: &str, session_id: &str) -> Result<bool, ApiError> {
+    sqlx::query_scalar(
+        "select exists(select 1 from act_session se join act_registration r on r.group_id = se.group_id and r.child_id = $1
+                 and r.state = 'confirmed' and r.deleted_at is null and (se.slot_id is null or se.slot_id = any(r.slot_ids))
+           where se.id = $2)",
+    )
+    .bind(child).bind(session_id).fetch_one(db).await.map_err(db_err)
+}
+
+/// Dítě začalo chodit na tréninky, na které mělo zapsanou náhradu (přidání do skupiny, změna dnů):
+/// náhrada na budoucí takový trénink se vrátí jako volná — jinak by kredit propadl na tréninku, kam dítě chodí stejně.
+pub async fn release_makeups_now_regular(db: &PgPool, child: &str) -> Result<u64, ApiError> {
+    let n = sqlx::query(
+        "update act_makeup_credit m set state = 'available', booked_session_id = null, updated_at = now()
+           from act_session se
+          where se.id = m.booked_session_id and m.child_id = $1 and m.state = 'booked'
+            and (se.on_date + se.starts_time) > (now() at time zone 'Europe/Prague')
+            and exists(select 1 from act_registration r where r.group_id = se.group_id and r.child_id = $1
+                         and r.state = 'confirmed' and r.deleted_at is null and (se.slot_id is null or se.slot_id = any(r.slot_ids)))",
+    )
+    .bind(child).execute(db).await.map_err(db_err)?;
+    Ok(n.rows_affected())
+}
+
 pub async fn makeup_guests(db: &PgPool, session_id: &str) -> Result<Vec<Value>, ApiError> {
     json_query(
         db,

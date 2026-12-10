@@ -305,7 +305,9 @@ pub async fn session_json(db: &PgPool, id: &str) -> Result<Value, ApiError> {
     let checklist: Value = sqlx::query_scalar("select checklist from act_session where id = $1").bind(id).fetch_one(db).await.map_err(db_err)?;
     let mut kids = rows(children);
     kids.extend(super::trials::guests(db, id).await?);
-    kids.extend(super::extras::makeup_guests(db, id).await?);
+    // Jedno dítě = jeden řádek: pravidelné dítě vyhrává nad náhradou zapsanou dřív, než na trénink začalo chodit.
+    let regular: std::collections::HashSet<String> = kids.iter().filter(|k| k["role"] == "regular").filter_map(|k| k["child_id"].as_str().map(str::to_string)).collect();
+    kids.extend(super::extras::makeup_guests(db, id).await?.into_iter().filter(|k| !k["child_id"].as_str().is_some_and(|c| regular.contains(c))));
     Ok(json!({ "session": session, "children": kids, "checklist": checklist }))
 }
 

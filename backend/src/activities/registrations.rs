@@ -206,6 +206,7 @@ async fn do_confirm(s: &AppState, ctx: &ActCtx, id: &str, b: &Obj, spot_offered:
     if state == "waitlist" {
         renumber_waitlist(db, id).await?;
     }
+    release_makeups_of(db, id).await?;
     let charges = super::money::issue_for_registration(db, id).await?;
     if b.get("notify") != Some(&Value::Bool(false)) {
         super::notify::registration_confirmed(s, id, spot_offered).await;
@@ -214,6 +215,15 @@ async fn do_confirm(s: &AppState, ctx: &ActCtx, id: &str, b: &Obj, spot_offered:
     let mut v = reg_full(s, ctx, id).await?;
     v["issued"] = json!(charges);
     Ok(v)
+}
+
+/// Náhrady zapsané na tréninky, kam dítě teď chodí pravidelně, se vrátí jako volné.
+async fn release_makeups_of(db: &PgPool, reg_id: &str) -> Result<(), ApiError> {
+    let child: Option<String> = sqlx::query_scalar("select child_id from act_registration where id = $1 and kind = 'club'").bind(reg_id).fetch_optional(db).await.map_err(db_err)?.flatten();
+    if let Some(child) = child {
+        super::extras::release_makeups_now_regular(db, &child).await?;
+    }
+    Ok(())
 }
 
 /// Po odchodu z pořadníku posune ostatní náhradníky téže skupiny / tábora.
@@ -281,6 +291,9 @@ async fn registration_patch(State(s): St, Extension(ctx): Extension<ActCtx>, Pat
             f.insert("slot_ids".into(), json!(slots));
         }
         super::update_row(db, "act_registration", &id, &f).await?.ok_or_else(|| ApiError::NotFound(format!("Přihláška {id} nenalezena.")))?;
+        if f.contains_key("slot_ids") {
+            release_makeups_of(db, &id).await?;
+        }
         audit(db, &ctx, "registration.update", "act_registration", &id, Value::Object(f)).await;
         reg_full(&s, &ctx, &id).await
     }
