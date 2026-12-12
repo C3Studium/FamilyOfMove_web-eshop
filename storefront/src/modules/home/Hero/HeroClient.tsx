@@ -27,7 +27,7 @@ import Image from "next/image"
 import type { CSSProperties, MouseEvent, PointerEvent, ReactNode } from "react"
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 
-import { useChapter } from "../Scroll/context"
+import { useChapter, useChapterOff } from "../Scroll/context"
 import { FOCUS_MS, HERO_COPY, RAIL_COPY, TILES, type TileKey } from "./data"
 import { createFilm, type Film } from "./film"
 import { coverSampler, makeGlitch, type Glitch } from "./glitch"
@@ -178,7 +178,7 @@ export default function HeroClient({ hero, rail, ticker, cta, photo, photoAlt, t
   const [glitchEpoch, setGlitchEpoch] = useState(0)
 
   // + hero schovaný pod další kapitolou úvodní stránky (Scroll/Chapter)
-  const chapterOff = useChapter()?.off ?? false
+  const chapterOff = useChapterOff()
   const running = inView && pageVisible && !chapterOff
 
   /* ── refs ── */

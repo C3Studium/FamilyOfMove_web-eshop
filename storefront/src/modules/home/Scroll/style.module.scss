@@ -120,9 +120,13 @@
 }
 
 // Kapitola mimo obraz / schovaná pod další: nekonečné CSS animace stojí.
-.chapter[data-fom-off] *,
-.chapter[data-fom-off] *::before,
-.chapter[data-fom-off] *::after {
+// Jen prvky, které nekonečnou animaci opravdu mají (Chapter je označí přes
+// getAnimations) — dřív `.chapter[data-fom-off] *`: každé probuzení sekce
+// přepočítalo styly všech ~1 500 prvků v jednom snímku scrollu (zásek při
+// příjezdu karet; 150–300 ms na 6× CPU, měřeno 12. 12. 2026).
+:global([data-fom-paused]),
+:global([data-fom-paused])::before,
+:global([data-fom-paused])::after {
   animation-play-state: paused !important;
 }
 

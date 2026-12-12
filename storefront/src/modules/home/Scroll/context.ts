@@ -36,8 +36,7 @@ export const StageContext = createContext<StageCtx | null>(null)
 export const useHomeStage = () => useContext(StageContext)
 
 export type ChapterCtx = {
-  /** Sekce je schovaná pod další nebo mimo obraz — smyčky mají stát. */
-  off: boolean
+  /** Sekce je schovaná pod další nebo mimo obraz (ref, bez překreslení). Stav: `useChapterOff()`. */
   offRef: { current: boolean }
   /** Vodorovný úsek (Aktivity): 0–1 podle svislého scrollu, jen když `trackOn`. */
   track: MotionValue<number>
@@ -63,6 +62,14 @@ export type ChapterCtx = {
 
 export const ChapterContext = createContext<ChapterCtx | null>(null)
 export const useChapter = () => useContext(ChapterContext)
+
+/**
+ * Sekce je schovaná pod další nebo mimo obraz — smyčky mají stát.
+ * Vlastní kontext: přepnutí překreslí jen sekce, které ho čtou (hero, aktivity),
+ * ne všechny, které používají `useChapter()` (dřív při každém příjezdu sekce).
+ */
+export const ChapterOffContext = createContext(false)
+export const useChapterOff = () => useContext(ChapterOffContext)
 
 /** Událost (bublá) po schování / ukázání obsahu kapitoly — Chapter podle ní přepne `off`. */
 export const HIDE_EVENT = "fom:hidden"

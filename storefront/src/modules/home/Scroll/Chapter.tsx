@@ -9,7 +9,7 @@ import { cssLengthPx } from "@lib/util/css-length"
 import { trackGeo, useDocProgress } from "@/motion/scroll-geometry"
 import { sfx } from "@/motion/sound/engine"
 
-import { ChapterContext, type ChapterCtx, HIDE_EVENT, type Tone, useHomeStage } from "./context"
+import { ChapterContext, type ChapterCtx, ChapterOffContext, HIDE_EVENT, type Tone, useHomeStage } from "./context"
 import { GateMarks, useGate } from "./Gate"
 import { PAN_DWELL, PAN_INTRO, panEase, panScale, panShift, usePanIn } from "./Pan"
 import { usePasteIn } from "./Paste"
@@ -329,6 +329,8 @@ export default function Chapter({
   /** Obsah schovaný předávkou (ještě nepřetřený, nebo přetřený další) — viz `setHidden`. */
   const hiddenRef = useRef(false)
   const idleRef = useRef(0)
+  /** Prvky s nekonečnou CSS animací, které kapitola pozastavila (`data-fom-paused`). */
+  const pausedRef = useRef<Element[]>([])
   const sync = useCallback(() => {
     const now = !inViewRef.current || hiddenRef.current || exit.get() >= 0.97
     if (now === offRef.current) return
@@ -341,16 +343,34 @@ export default function Chapter({
     const ric = window.requestIdleCallback
     if (idleRef.current && window.cancelIdleCallback) window.cancelIdleCallback(idleRef.current)
     idleRef.current = 0
-    if (!now) delete wrap.dataset.fomOff
-    else if (ric) {
+    /* Pozastavit jen prvky, které nekonečnou animaci mají (pár desítek), ne celý
+       podstrom — přepnutí atributu přepočítá styly jen jim. CSS vlastní
+       přepínání (hover, `.isLive`) dál funguje: Web Animations API se nevolá. */
+    const pause = () => {
+      wrap.dataset.fomOff = ""
+      const els = new Set<Element>()
+      for (const a of wrap.getAnimations({ subtree: true })) {
+        const fx = a.effect as KeyframeEffect | null
+        if (!fx?.target || fx.getTiming().iterations !== Infinity) continue
+        if (typeof CSSAnimation !== "undefined" && !(a instanceof CSSAnimation)) continue
+        els.add(fx.target)
+      }
+      els.forEach((el) => el.setAttribute("data-fom-paused", ""))
+      pausedRef.current = Array.from(els)
+    }
+    if (!now) {
+      delete wrap.dataset.fomOff
+      pausedRef.current.forEach((el) => el.removeAttribute("data-fom-paused"))
+      pausedRef.current = []
+    } else if (ric) {
       idleRef.current = ric(
         () => {
           idleRef.current = 0
-          if (offRef.current) wrap.dataset.fomOff = ""
+          if (offRef.current) pause()
         },
         { timeout: 400 }
       )
-    } else wrap.dataset.fomOff = ""
+    } else pause()
   }, [exit])
   useEffect(
     () => () => {
@@ -416,8 +436,8 @@ export default function Chapter({
   const setTrack = useCallback((px: number) => setOwnPx(Math.max(0, Math.round(px))), [])
 
   const ctx = useMemo<ChapterCtx>(
-    () => ({ off, offRef, track, trackOn: pin && ownLen > 0, setTrack, seekTrack, trackY, panIn, viewTop, innerRef }),
-    [off, track, pin, ownLen, setTrack, seekTrack, trackY, panIn, viewTop]
+    () => ({ offRef, track, trackOn: pin && ownLen > 0, setTrack, seekTrack, trackY, panIn, viewTop, innerRef }),
+    [track, pin, ownLen, setTrack, seekTrack, trackY, panIn, viewTop]
   )
 
   const style = {
@@ -427,6 +447,7 @@ export default function Chapter({
 
   return (
     <ChapterContext.Provider value={ctx}>
+      <ChapterOffContext.Provider value={off}>
       <div
         ref={wrapRef}
         className={s.chapter}
@@ -460,6 +481,7 @@ export default function Chapter({
         {enter === "pan" && pin ? <div ref={leadRef} aria-hidden="true" /> : null}
         <div ref={spacerRef} className={s.spacer} aria-hidden="true" />
       </div>
+      </ChapterOffContext.Provider>
     </ChapterContext.Provider>
   )
 }

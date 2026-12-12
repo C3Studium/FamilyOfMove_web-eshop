@@ -1491,3 +1491,31 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     scale: 1;
   }
 }
+
+// ── Úsporný režim (FX lite → data-fx="reduced") ───────────────────────────
+// Najetí bez filtrů: ostatní fotky ustoupí průhledností (kompozitor), ne
+// brightness/saturate (překreslení každé fotky po dobu přechodu); zvedaná
+// fotka bez barevného filtru. Pohyb (zvednutí, srovnání, stín) zůstává.
+.ph {
+  @include reduced-fx {
+    transition:
+      transform 0.7s var(--fom-out),
+      opacity 0.4s var(--fom-out),
+      translate 0.9s var(--fom-out);
+  }
+
+  @include fine-pointer {
+    &:hover .im img {
+      @include reduced-fx {
+        filter: none;
+      }
+    }
+
+    .board:has(&:hover) &:not(:hover) {
+      @include reduced-fx {
+        filter: none;
+        opacity: 0.8;
+      }
+    }
+  }
+}

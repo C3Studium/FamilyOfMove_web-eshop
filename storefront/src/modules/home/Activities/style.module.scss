@@ -1386,3 +1386,33 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   pointer-events: none;
   will-change: transform;
 }
+
+// ── Úsporný režim (FX lite → data-fx="reduced") ───────────────────────────
+// Stín karty jedním drop-shadow místo tří a bez animace filtru: dřív každé
+// najetí 0,45 s překreslovalo trojitý stín všech karet (zásek na integrované
+// grafice). Ztlumení ostatních karet průhledností — tu skládá kompozitor.
+.card {
+  @include reduced-fx {
+    --sh: drop-shadow(3px 9px 10px rgb(#{$shadow-rgb} / 0.2));
+    transition: transform 0.6s var(--fom-out), opacity 0.3s;
+
+    [data-in] & {
+      transition: transform 0.6s var(--fom-out), opacity 0.6s var(--d), translate 0.9s var(--fom-out) var(--d);
+    }
+  }
+
+  @include fine-pointer {
+    &:hover {
+      @include reduced-fx {
+        --sh: drop-shadow(5px 16px 16px rgb(#{$shadow-rgb} / 0.22));
+      }
+    }
+
+    .track:has(.card:hover) &:not(:hover) {
+      @include reduced-fx {
+        filter: var(--sh);
+        opacity: 0.78;
+      }
+    }
+  }
+}

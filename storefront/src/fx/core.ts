@@ -37,7 +37,7 @@ export type FxSource = "boot" | "detect" | "monitor" | "user"
 export const MODES: readonly FxMode[] = ["high", "default", "lite", "static"]
 export const FX_COOKIE = "fom_fx"
 /** Zvýšit, když se změní detekce — stará cookie se pak zahodí a měří se znovu. */
-export const FX_VERSION = 1
+export const FX_VERSION = 2
 
 export type FxState = {
   mode: FxMode
@@ -276,10 +276,10 @@ function readGpu(): GpuInfo {
 }
 
 /**
- * Krátký test hlavního vlákna (~20–60 ms na běžném stroji): práce, jakou dělá
- * web ve snímku — výpočty, objekty, řetězce, kreslení cest do plátna. Měří se
- * třikrát, platí nejrychlejší (jedna rušená chvíle stroj neodsoudí).
- * Hodnoty: rychlý desktop ~8 ms, 4× zpomalený ~30, 6× ~45 (Edge, 12. 12. 2026).
+ * Krátký test hlavního vlákna: práce, jakou dělá web ve snímku — výpočty,
+ * objekty, řetězce, kreslení cest do plátna. Měří se třikrát, platí nejrychlejší
+ * (jedna rušená chvíle stroj neodsoudí). Kalibrace (Edge, 12. 12. 2026, desktop
+ * 24 vláken): 1× ~6 ms, 2× ~14, 4× ~32, 6× ~60 (zpomalení CPU v DevTools).
  */
 function bench(): number {
   const cv = document.createElement("canvas")
@@ -290,13 +290,13 @@ function bench(): number {
     const t0 = performance.now()
     let acc = 0
     const arr: { a: number; b: string }[] = []
-    for (let i = 0; i < 40000; i++) {
+    for (let i = 0; i < 160000; i++) {
       acc += Math.sin(i * 0.01) * Math.sqrt(i)
       if (i % 8 === 0) arr.push({ a: acc, b: (i & 255).toString(16) })
     }
     arr.sort((p, q) => p.a - q.a)
     if (x) {
-      for (let i = 0; i < 400; i++) {
+      for (let i = 0; i < 1600; i++) {
         x.beginPath()
         x.moveTo((i * 7) % 256, (i * 13) % 256)
         x.lineTo((i * 17) % 256, (i * 3) % 256)
@@ -309,9 +309,12 @@ function bench(): number {
   return Math.round(best * 10) / 10
 }
 
-/** Prahy testu (ms). Pod FAST může být high, nad SLOW je lite. */
-const BENCH_FAST = 14
-const BENCH_SLOW = 32
+/**
+ * Prahy testu (ms). FAST ≈ do 3× pomalejší než silný desktop (i7 / M1 a výš),
+ * SLOW ≈ 5× a víc (i3 a slabší). Mezi nimi default.
+ */
+const BENCH_FAST = 18
+const BENCH_SLOW = 45
 
 /**
  * Detekce bez cookie. Telefony a tablety (klient: „jsou v pořádku") dostanou
@@ -331,12 +334,18 @@ export function detect(): FxState {
   if (gpu.tier === "software" || gpu.tier === "weak") return { ...base, mode: "lite", reason: `gpu-${gpu.tier}` }
   if ((cores > 0 && cores <= 4) || (mem > 0 && mem <= 4)) return { ...base, mode: "lite", reason: "thin-machine" }
   if (b > BENCH_SLOW) return { ...base, mode: "lite", reason: "slow-cpu" }
-  // Velká plocha (px × DPR) na integrované grafice je nejdražší případ — plátna přes celé okno.
+  /*
+   * Klient: i7 / Mac M1 a výš je v pořádku (high), potíže mají stroje s 8 a 4 GB.
+   * Prohlížeč hlásí paměť nejvýš „8" (8 i 16 GB vypadají stejně), proto rozhoduje
+   * test a počet vláken: i7 má 12+ vláken, i5 8–12, i3 4–8.
+   */
+  const fast = b <= BENCH_FAST
+  if ((gpu.tier === "discrete" || gpu.tier === "apple") && fast) return { ...base, mode: "high", reason: `${gpu.tier}-fast` }
+  if (gpu.tier === "integrated" && fast && cores >= 12) return { ...base, mode: "high", reason: "integrated-fast-12t" }
+  // Velká plocha (px × DPR) na integrované grafice bez rychlého CPU — plátna přes celé okno.
   const px = screen.width * screen.height * (devicePixelRatio || 1) ** 2
-  const strongGpu = gpu.tier === "discrete" || gpu.tier === "apple"
-  if (strongGpu && b <= BENCH_FAST) return { ...base, mode: "high", reason: `${gpu.tier}-fast` }
-  if (gpu.tier === "integrated" && px > 5_000_000) return { ...base, mode: b <= BENCH_FAST ? "default" : "lite", reason: "integrated-bigscreen" }
-  return { ...base, mode: "default", reason: `${gpu.tier}-${b <= BENCH_FAST ? "fast" : "mid"}` }
+  if (gpu.tier === "integrated" && !fast && px > 5_000_000) return { ...base, mode: "lite", reason: "integrated-bigscreen" }
+  return { ...base, mode: "default", reason: `${gpu.tier}-${fast ? "fast" : "mid"}` }
 }
 
 /* ── start ────────────────────────────────────────────────────────────── */

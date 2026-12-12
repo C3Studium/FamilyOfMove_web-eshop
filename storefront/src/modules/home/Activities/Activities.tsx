@@ -18,7 +18,7 @@ import { useGate } from "@/motion/LoadProvider"
 import { useHeavyFx } from "@/providers/PerformanceProvider"
 import { follow, tick as clock } from "@/motion/ticker"
 
-import { useChapter } from "../Scroll/context"
+import { useChapter, useChapterOff } from "../Scroll/context"
 
 import ActivityCard, { SmartLink } from "./ActivityCard"
 import { EDGE, NOTE_EDGE, moznosti, resolveActivities } from "./data"
@@ -77,6 +77,7 @@ export default function Activities({ block, cards, button, buttonLabel, buttonHr
   const fxOn = heavy && !reduced
   /* Kapitola úvodní stránky: na desktopu posouvá řadu svislý scroll (sticky). */
   const chapter = useChapter()
+  const chapterOff = useChapterOff()
   const chapterRef = useRef(chapter)
   chapterRef.current = chapter
 
@@ -349,7 +350,7 @@ export default function Activities({ block, cards, button, buttonLabel, buttonHr
     document.addEventListener("visibilitychange", onVis)
     return () => document.removeEventListener("visibilitychange", onVis)
   }, [])
-  const running = inView && !docHidden && !chapter?.off
+  const running = inView && !docHidden && !chapterOff
 
   /* Příjezd z týmu (Scroll/Pan.tsx): karty doskáčou po obloucích. */
   useCardFlight({ panIn: chapter?.panIn, on: stage && !reduced, pinRef, trackRef, arcsRef })
