@@ -7,7 +7,7 @@ import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import useEditRerender from "@lib/hooks/use-edit-rerender"
 import { type CopyBlock, itemFieldPath, itemText } from "@lib/util/site-copy"
 import { useGate } from "@/motion/LoadProvider"
-import { usePerformance } from "@/providers/PerformanceProvider"
+import { useHeavyFx } from "@/providers/PerformanceProvider"
 
 import { useHomeStage } from "../Scroll/context"
 
@@ -40,7 +40,7 @@ export default function ProofClient({ cisla, psali, sponzori, recenze, stats, cl
   useEditRerender()
   const { go } = useGate()
   const reduced = useSiteReducedMotion()
-  const { heavy } = usePerformance()
+  const { on: heavy } = useHeavyFx("proof-walls+ball", { kind: "3d", weight: "heavy" })
   /** Desktop s předávkami: pod zdí je scéna HomeStage, bloky zdi mají hloubku (myš). */
   const pin = !!useHomeStage()?.pin && !reduced
 

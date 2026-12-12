@@ -90,7 +90,8 @@ export default function SmoothScroll() {
         lenis.raf(now)
         return lenis.isScrolling === "smooth" || Math.abs(lenis.targetScroll - lenis.animatedScroll) > 0.5
       },
-      { lane: "smooth" }
+      // first: na začátku snímku, než kdokoli zapíše styl (zápis scrollu pak nic nepřepočítává)
+      { lane: "smooth", first: true }
     )
     const wake = () => loop.wake()
     const scrollTo = lenis.scrollTo.bind(lenis)

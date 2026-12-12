@@ -1,38 +1,23 @@
 /**
- * Device tier — one answer for "how much motion does this machine get".
+ * Device tier — dnes jen pohled na režim FX enginu (src/fx/core), pro kód, který
+ * zná tři stupně:
  *
- *   high  desktop / laptop with a capable GPU (data-fx="full") and 8+ cores
- *         → smooth lane at the display rate (120 / 144 Hz panels run at their rate)
- *   mid   phones, tablets, thinner laptops → smooth lane capped to 60
- *   low   weak GPU, ≤ 4 cores, data saver, or demoted by the watchdog
- *         → smooth lane 60, film and glitch lanes at 12, scenes go still
+ *   high  ← fx „high"
+ *   mid   ← fx „default"
+ *   low   ← fx „lite" / „static"  (low = platí i všechna pravidla `reduced-fx`)
  *
- * Written to `<html data-tier>` so CSS can tone itself down too. The shared clock
- * (motion/ticker) reads it every frame, so a demotion takes effect immediately.
+ * O režimu rozhoduje engine (cookie, detekce, hlídač snímků); tady se jen
+ * převádí a píše na `<html data-tier>`. Společný čas (motion/ticker) čte tier
+ * v každém snímku, takže snížení režimu platí okamžitě.
  */
+import { demoteFx, fxMode, initFx, onFx, type FxMode } from "@/fx/core"
 
 export type Tier = "high" | "mid" | "low"
 
-const ORDER: Tier[] = ["high", "mid", "low"]
+const toTier = (m: FxMode): Tier => (m === "high" ? "high" : m === "default" ? "mid" : "low")
+
 let current: Tier | null = null
 const listeners = new Set<(t: Tier) => void>()
-
-function detect(): Tier {
-  if (typeof window === "undefined") return "mid"
-  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number }
-  const root = document.documentElement
-  const touch = matchMedia("(hover: none) and (pointer: coarse)").matches
-  const cores = nav.hardwareConcurrency || 0
-  const memory = nav.deviceMemory || 0
-  if (nav.connection?.saveData) return "low"
-  if (cores > 0 && cores <= 4) return "low"
-  if (memory > 0 && memory < 4) return "low"
-  if (touch) return "mid"
-  // data-fx is the GPU probe (lib/hooks/use-shaders-enabled); "reduced" on a desktop = weak GPU
-  if (root.dataset.fx === "reduced" && root.dataset.fxReason !== "unknown") return "low"
-  if (cores >= 8) return "high"
-  return "mid"
-}
 
 function stamp(t: Tier) {
   if (typeof document === "undefined") return
@@ -42,37 +27,44 @@ function stamp(t: Tier) {
   if (t === "low") root.dataset.fx = "reduced"
 }
 
-export function getTier(): Tier {
-  if (!current) {
-    current = detect()
-    stamp(current)
-  }
-  return current
+let wired = false
+function wire() {
+  if (wired || typeof window === "undefined") return
+  wired = true
+  initFx()
+  onFx((s) => {
+    const t = toTier(s.mode)
+    if (t === current) return
+    current = t
+    stamp(t)
+    listeners.forEach((fn) => fn(t))
+  })
 }
 
-/** Re-read the device (after the GPU probe stamped data-fx). Never raises a demoted tier. */
+export function getTier(): Tier {
+  if (typeof window === "undefined") return "mid"
+  wire()
+  const t = toTier(fxMode())
+  if (t !== current) {
+    current = t
+    stamp(t)
+  }
+  return t
+}
+
+/** Po změně `data-fx` (GPU probe) — engine už rozhoduje sám; jen zajistí start. */
 export function refreshTier() {
-  const before = current
-  const next = detect()
-  if (before && ORDER.indexOf(next) < ORDER.indexOf(before)) return
-  current = next
-  stamp(next)
-  if (before !== next) listeners.forEach((fn) => fn(next))
+  getTier()
 }
 
 /** One step down (watchdog). Returns the new tier. */
 export function demoteTier(): Tier {
-  const t = getTier()
-  const next = ORDER[Math.min(ORDER.length - 1, ORDER.indexOf(t) + 1)]
-  if (next !== t) {
-    current = next
-    stamp(next)
-    listeners.forEach((fn) => fn(next))
-  }
-  return next
+  wire()
+  return toTier(demoteFx("tier-demote"))
 }
 
 export function onTier(fn: (t: Tier) => void) {
+  wire()
   listeners.add(fn)
   return () => {
     listeners.delete(fn)

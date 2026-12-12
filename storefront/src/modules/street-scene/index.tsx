@@ -39,6 +39,7 @@ import { useEffect, useRef } from "react"
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import { mayIdle, scrolling } from "@/motion/glitch"
 import { getTier } from "@/motion/tier"
+import { useFx } from "@/fx/react"
 
 import { createStreetScene, type StreetSceneOptions } from "./engine"
 import s from "./style.module.scss"
@@ -61,6 +62,10 @@ const lowFx = () => document.documentElement.dataset.fx === "reduced"
 export default function StreetScene({ disabled, className, drift, driftY, ...opts }: StreetSceneProps) {
   const ref = useRef<HTMLCanvasElement>(null)
   const reduced = useSiteReducedMotion()
+  /* FX engine: high = plná scéna, default = lehčí (tier mid: méně efektů, DPR 1,25),
+     lite = jeden statický snímek (`data-fx="reduced"` → setStill) — pozadí
+     nikdy pod 24 snímků, raději obraz. */
+  useFx("street-scene", { kind: "2d", weight: "heavy", hasPreset: true })
   const scene = useRef<ReturnType<typeof createStreetScene> | null>(null)
   const reducedRef = useRef(reduced)
   reducedRef.current = reduced

@@ -22,7 +22,7 @@ import type { CopyBlock, CopyButton } from "@lib/util/site-copy"
 import { itemFieldPath, itemText } from "@lib/util/site-copy"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useGate } from "@/motion/LoadProvider"
-import { usePerformance } from "@/providers/PerformanceProvider"
+import { useHeavyFx } from "@/providers/PerformanceProvider"
 import Image from "next/image"
 import type { CSSProperties, MouseEvent, PointerEvent, ReactNode } from "react"
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
@@ -120,7 +120,7 @@ export default function HeroClient({ hero, rail, ticker, cta, photo, photoAlt, t
   useEditRerender()
   const { go, ground } = useGate()
   const rm = useSiteReducedMotion()
-  const { heavy } = usePerformance()
+  const { on: heavy } = useHeavyFx("hero-film", { kind: "2d", weight: "heavy" })
   const fx = heavy && !rm
   const headingId = "hero-title-" + useId().replace(/[^a-zA-Z0-9_-]/g, "")
 

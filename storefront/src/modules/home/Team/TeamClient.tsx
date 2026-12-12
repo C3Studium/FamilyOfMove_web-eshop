@@ -5,7 +5,7 @@ import useEditRerender from "@lib/hooks/use-edit-rerender"
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import type { CopyBlock } from "@lib/util/site-copy"
 import { useGate } from "@/motion/LoadProvider"
-import { usePerformance } from "@/providers/PerformanceProvider"
+import { useHeavyFx } from "@/providers/PerformanceProvider"
 import Image from "next/image"
 import type { CSSProperties } from "react"
 import { useCallback, useEffect, useRef } from "react"
@@ -39,7 +39,7 @@ export default function TeamClient({ block, side, headline, small, members }: Pr
   useEditRerender()
   const { go } = useGate()
   const reduced = useSiteReducedMotion()
-  const { heavy } = usePerformance()
+  const { on: heavy } = useHeavyFx("team-wall+ball", { kind: "2d", weight: "heavy" })
 
   const wallRef = useRef<HTMLDivElement>(null)
   // Okno člena = okno „O nás" (3D prstenec), natočené na kliknutého člověka.

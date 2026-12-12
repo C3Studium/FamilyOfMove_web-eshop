@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 
+import { atMost, fxMode, onFx } from "@/fx/core"
 import { refreshTier } from "@/motion/tier"
 
 import {
@@ -113,9 +114,14 @@ function resolveVerdict(): boolean {
     }
 
     stampDocument()
+    /* FX engine (src/fx): v režimu lite / static žádné shadery — i když ho
+       hlídač snímků sníží až za běhu. */
+    onFx((st) => {
+      if (atMost(st.mode, "lite")) demote(`fx-${st.mode}`)
+    })
   }
 
-  return cachedVerdict.allowed && !demoted
+  return cachedVerdict.allowed && !demoted && !atMost(fxMode(), "lite")
 }
 
 function subscribe(listener: (enabled: boolean) => void): () => void {
@@ -153,7 +159,7 @@ function stampDocument(runtimeReason?: string) {
   if (typeof document === "undefined") return
 
   const root = document.documentElement
-  const allowed = (cachedVerdict?.allowed ?? false) && !demotedHere
+  const allowed = (cachedVerdict?.allowed ?? false) && !demotedHere && !atMost(fxMode(), "lite")
 
   root.dataset.fx = allowed ? "full" : "reduced"
   root.dataset.fxReason =

@@ -50,6 +50,15 @@ export type ChapterCtx = {
   trackY(f: number): number
   /** Příjezd zprava (`enter="pan"`): 0 = ještě vpravo mimo obraz, 1 = nástup dohraný (jízda + úvod). Jinak vždy 1. */
   panIn: MotionValue<number>
+  /**
+   * Horní hrana obsahu kapitoly v okně (px), počítaná ze sdílené geometrie
+   * (motion/scroll-geometry) — bez `getBoundingClientRect` ve snímku scrollu.
+   * Sticky obsah: zdola přijede, nahoře stojí na `--top`, na konci ho obal pustí.
+   * Transformace odchodu (zmenšení, posun) nezahrnuje.
+   */
+  viewTop: MotionValue<number>
+  /** Obsah kapitoly (`.inner`) — kotva pro `offsetWithin`. */
+  innerRef: { current: HTMLDivElement | null }
 }
 
 export const ChapterContext = createContext<ChapterCtx | null>(null)

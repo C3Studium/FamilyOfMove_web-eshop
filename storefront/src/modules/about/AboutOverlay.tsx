@@ -15,6 +15,7 @@ import MemberCard from "./MemberCard"
 import MemberDetail from "./MemberDetail"
 import { takeAboutStart } from "./start"
 import a from "./about.module.scss"
+import { fxMode } from "@/fx/core"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 const TEAM = FALLBACK_TEAM
@@ -123,9 +124,13 @@ export default function AboutOverlay({
   /* Režim podle zařízení — hned po připojení, před prvním vykreslením scény. */
   useLayoutEffect(() => {
     const mq = (q: string) => window.matchMedia(q).matches
+    /* 3D prstenec je nosná část webu (klient 12. 12. 2026): drží se ve všech
+       výkonových režimech kromě `static` (src/fx). Úsporný `data-fx` ho
+       vypíná jen na dotykových zařízeních — jako dřív. */
     const flat =
       reduced ||
-      document.documentElement.dataset.fx === "reduced" ||
+      fxMode() === "static" ||
+      (document.documentElement.dataset.fx === "reduced" && mq("(hover: none) and (pointer: coarse)")) ||
       !mq("(min-width: 750px)") ||
       mq("(max-height: 520px)") ||
       (typeof CSS !== "undefined" && !CSS.supports("transform-style", "preserve-3d"))

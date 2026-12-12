@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { scrollWithLenis } from "@lib/helpers/scrollWithLenis"
 import { cssLengthPx } from "@lib/util/css-length"
+import { trackGeo, useDocProgress } from "@/motion/scroll-geometry"
 import { sfx } from "@/motion/sound/engine"
 
 import { ChapterContext, type ChapterCtx, HIDE_EVENT, type Tone, useHomeStage } from "./context"
@@ -127,14 +128,12 @@ export default function Chapter({
   const ownLen = trackLen - introLen
 
   /* ── průběh rozpěrky: 0 = sekce právě zastavila, 1 = odjela ── */
-  const { scrollYProgress } = useScroll({
-    target: spacerRef,
-    offset: [`start ${edge}px`, `end ${edge}px`],
-  })
+  // = useScroll({ target: spacer, offset: [start edge, end edge] }) bez měření ve snímku
+  const scrollYProgress = useDocProgress(spacerRef, (g) => [g.top - edge, g.top + g.height - edge], [edge])
   const total = trackLen + hold
   /* `scroll`: odchod = cesta obalu z okna (spodní hrana od spodku okna po
      horní) — kvůli tónu scény, předávka sama žádná není. */
-  const { scrollYProgress: flowOut } = useScroll({ target: wrapRef, offset: ["end end", "end start"] })
+  const flowOut = useDocProgress(wrapRef, (g) => [g.top + g.height - g.vh, g.top + g.height], [])
   const holdExit = useTransform(scrollYProgress, (v) =>
     !pin || !hold ? 0 : Math.max(0, Math.min(1, (v * total - trackLen) / hold))
   )
@@ -210,13 +209,35 @@ export default function Chapter({
   useMotionValueEvent(exit, "change", apply)
   useEffect(() => apply(exit.get()), [apply, exit])
 
+  /* ── horní hrana obsahu v okně, bez měření ve snímku ── */
+  const { scrollY: pageY } = useScroll()
+  const viewTop = useMotionValue(0)
+  useEffect(() => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    let geo = { top: 0, height: 0, vh: 1 }
+    const upd = () => {
+      const sy = pageY.get()
+      // pin: obsah je sticky na `top` uvnitř obalu; jinak leží na začátku obalu
+      viewTop.set(pin ? Math.min(Math.max(top, geo.top - sy), geo.top + geo.height - h - sy) : geo.top - sy)
+    }
+    const offGeo = trackGeo(wrap, (g) => {
+      geo = g
+      upd()
+    })
+    const off = pageY.on("change", upd)
+    return () => {
+      off()
+      offGeo()
+    }
+  }, [pin, top, h, pageY, viewTop])
+
   /* ── příjezd listu zdola (`enter="slide"`, e-shop přes aktivity) ──
      List jede nahoru mírně pootočený a posunutý (jako papír zasunutý rukou),
      cestou se srovná; nahoře dosedne — krátké plácnutí a zvuk. Jen v režimu
      `pin` (bez omezeného pohybu); píše `rotate` / `translate` (skládají se
      s transformací obalu). */
   const slideOn = !!stage?.pin && enter === "slide"
-  const { scrollY: pageY } = useScroll()
   useEffect(() => {
     const wrap = wrapRef.current
     const inner = innerRef.current
@@ -226,15 +247,16 @@ export default function Chapter({
      *  dokud list znovu nesjede pod 0,9. */
     let lastK = -1
     let armed = false
+    /* Poloha listu bez měření ve snímku: `viewTop` ze sdílené geometrie. */
+    let vw = document.documentElement.clientWidth
     const paint = () => {
-      const de = document.documentElement
-      const vhNow = de.clientHeight
-      const t = inner.getBoundingClientRect().top
+      const vhNow = vh || 1
+      const t = viewTop.get()
       const k = Math.max(0, Math.min(1, (vhNow - t) / Math.max(1, vhNow - nav)))
       const e = k * k * (3 - 2 * k)
       const r = 1 - e
       inner.style.rotate = r > 0.002 ? `${(-2.4 * r).toFixed(3)}deg` : ""
-      inner.style.translate = r > 0.002 ? `${(de.clientWidth * 0.035 * r).toFixed(1)}px 0` : ""
+      inner.style.translate = r > 0.002 ? `${(vw * 0.035 * r).toFixed(1)}px 0` : ""
       if (lastK < 0) armed = k < 0.9
       else if (lastK <= 0.04 && k > 0.04) sfx.whoosh(1, 0.9, 0.2)
       if (k < 0.9) armed = true
@@ -248,15 +270,19 @@ export default function Chapter({
       }
       lastK = k
     }
-    // scroll z framer-motion: jeden sdílený posluchač, jednou za snímek
+    const onResize = () => {
+      vw = document.documentElement.clientWidth
+    }
+    window.addEventListener("resize", onResize)
     paint()
-    const off = pageY.on("change", paint)
+    const off = viewTop.on("change", paint)
     return () => {
       off()
+      window.removeEventListener("resize", onResize)
       inner.style.rotate = ""
       inner.style.translate = ""
     }
-  }, [slideOn, nav, pageY])
+  }, [slideOn, nav, vh, viewTop])
 
   /* ── příchod clonou (jen `enter="gate"`) ── */
   const gate = useGate({
@@ -390,8 +416,8 @@ export default function Chapter({
   const setTrack = useCallback((px: number) => setOwnPx(Math.max(0, Math.round(px))), [])
 
   const ctx = useMemo<ChapterCtx>(
-    () => ({ off, offRef, track, trackOn: pin && ownLen > 0, setTrack, seekTrack, trackY, panIn }),
-    [off, track, pin, ownLen, setTrack, seekTrack, trackY, panIn]
+    () => ({ off, offRef, track, trackOn: pin && ownLen > 0, setTrack, seekTrack, trackY, panIn, viewTop, innerRef }),
+    [off, track, pin, ownLen, setTrack, seekTrack, trackY, panIn, viewTop]
   )
 
   const style = {

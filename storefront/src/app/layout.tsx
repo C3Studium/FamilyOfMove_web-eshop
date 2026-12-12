@@ -10,6 +10,8 @@ import { POLYFILLS_JS, VIEWPORT_GUARD_JS } from "@lib/util/viewport-guard"
 import { StateProvider } from "@lib/context/StateContext"
 import { getBaseURL } from "@lib/util/env"
 import { THEME_BOOT_JS } from "@lib/util/theme"
+import { FX_BOOT_JS } from "@/fx/boot"
+import FxHud from "@/fx/Hud"
 import CookieNotice from "@modules/layout/CookieNotice"
 import Analytics from "@modules/analytics"
 import AhrefsAnalytics from "@modules/analytics/ahrefs-analytics"
@@ -98,6 +100,8 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: POLYFILLS_JS }} />
         {/* Světlý / tmavý vzhled před prvním vykreslením (lib/util/theme). */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_JS }} />
+        {/* Výkonový režim z cookie ještě před prvním vykreslením (src/fx). */}
+        <script dangerouslySetInnerHTML={{ __html: FX_BOOT_JS }} />
         {/* Úklid po předchozí verzi obchodu. Musí běžet dřív než cokoli
             jiného na stránce, proto je to vložený skript a ne komponenta:
             aplikace se tak nikdy nedostane ke stavu po verzi, která už
@@ -131,6 +135,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
         {/* Stamps the effect budget on <html> for every page, including the ones that render
             outside the (main) layout and have no shader of their own. */}
         <EffectBudgetFlag />
+        <FxHud />
         {/* Vzhled i tam, kde vložené skripty neproběhly (404 uvnitř skupiny). */}
         <ThemeBootFallback />
         <MotionPreferenceProvider>

@@ -15,7 +15,7 @@ import { useEditRerender } from "@lib/hooks/use-edit-rerender"
 import type { CopyBlock, CopyButton } from "@lib/util/site-copy"
 import { fillPlaceholders, itemFieldPath, itemText } from "@lib/util/site-copy"
 import { useGate } from "@/motion/LoadProvider"
-import { usePerformance } from "@/providers/PerformanceProvider"
+import { useHeavyFx } from "@/providers/PerformanceProvider"
 import { follow, tick as clock } from "@/motion/ticker"
 
 import { useChapter } from "../Scroll/context"
@@ -72,7 +72,7 @@ export default function Activities({ block, cards, button, buttonLabel, buttonHr
   useEditRerender()
 
   const reduced = useSiteReducedMotion()
-  const { heavy } = usePerformance()
+  const { on: heavy } = useHeavyFx("activities-fx+ball", { kind: "2d", weight: "heavy" })
   const { go, ground } = useGate()
   const fxOn = heavy && !reduced
   /* Kapitola úvodní stránky: na desktopu posouvá řadu svislý scroll (sticky). */

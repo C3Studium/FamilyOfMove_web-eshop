@@ -11,9 +11,11 @@ import {
 } from "@lib/util/site-copy"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useGate } from "@/motion/LoadProvider"
-import { usePerformance } from "@/providers/PerformanceProvider"
+import { useHeavyFx } from "@/providers/PerformanceProvider"
 import { follow, tick as clock } from "@/motion/ticker"
 import { cancelFrame, frame, useScroll } from "framer-motion"
+import { offsetWithin, trackGeo } from "@/motion/scroll-geometry"
+import { useChapter } from "../Scroll/context"
 import { getImageProps } from "next/image"
 import {
   useCallback,
@@ -76,7 +78,7 @@ export default function ShopCtaClient({
 }) {
   useEditRerender()
   const { go: gateGo } = useGate()
-  const { heavy } = usePerformance()
+  const { on: heavy } = useHeavyFx("shop-film", { kind: "2d", weight: "heavy" })
   const reduced = useSiteReducedMotion()
 
   const sheetRef = useRef<HTMLDivElement>(null)
@@ -229,6 +231,10 @@ export default function ShopCtaClient({
 
   /** Posun stránky z framer-motion — jeden sdílený posluchač pro celý web. */
   const { scrollY: pageY } = useScroll()
+  /** Kapitola: horní hrana jejího obsahu v okně bez měření ve snímku (Scroll/context). */
+  const chapter = useChapter()
+  const viewTop = chapter?.viewTop
+  const chapterInner = chapter?.innerRef
 
   /* ── příjezd fotky (scroll): jak list vyjíždí zdola, fotka se z přiblížení
      a lehkého posunu usadí, zprůhlední se závoj a dojede trochu pomaleji než
@@ -239,29 +245,45 @@ export default function ShopCtaClient({
     const stage = stageRef.current
     if (!sheet || !stage || reduced) return
     let last = -1
-    const paint = () => {
-      const vh = document.documentElement.clientHeight || 1
-      const top = stage.getBoundingClientRect().top
+    /* Poloha fotky = horní hrana kapitoly + stálý odstup uvnitř ní (přeměří se
+       jen při změně rozvržení). Bez kapitoly obdélník jako dřív. */
+    let vh = document.documentElement.clientHeight || 1
+    let rel = 0
+    const inner = chapterInner?.current
+    const offGeo = inner && viewTop
+      ? trackGeo(stage, (g) => {
+          vh = g.vh || 1
+          rel = offsetWithin(stage, inner)
+          paint()
+        })
+      : null
+    // deklarace funkce (ne const): trackGeo výše ji volá hned při přihlášení
+    function paint() {
+      const top = inner && viewTop ? viewTop.get() + rel : stage!.getBoundingClientRect().top
       // 0 = horní hrana fotky u spodku okna, 1 = fotka usazená (horní třetina)
       const k = Math.max(0, Math.min(1, (vh - top) / (vh * 0.78)))
       const e = 1 - Math.pow(1 - k, 3)
       if (Math.abs(e - last) < 0.002) return
       last = e
-      sheet.style.setProperty("--en", e.toFixed(4))
+      sheet!.style.setProperty("--en", e.toFixed(4))
     }
     // scroll z framer-motion (sdílený posluchač, jednou za snímek); změna
     // velikosti okna přes jeho snímek taky (frame.read), žádná vlastní smyčka
     paint()
-    const off = pageY.on("change", paint)
-    const onResize = () => frame.read(paint)
+    const off = (viewTop ?? pageY).on("change", paint)
+    const onResize = () => {
+      vh = document.documentElement.clientHeight || 1
+      frame.read(paint)
+    }
     window.addEventListener("resize", onResize)
     return () => {
       off()
+      offGeo?.()
       cancelFrame(paint)
       window.removeEventListener("resize", onResize)
       sheet.style.removeProperty("--en")
     }
-  }, [reduced, pageY])
+  }, [reduced, pageY, viewTop, chapterInner])
 
   /* ── pozorovatelé: blízko (načíst), na obrazovce (smyčka), vstup ───────── */
   useEffect(() => {
@@ -338,10 +360,21 @@ export default function ShopCtaClient({
     const d = { tx: 0, ty: 0, x: 0, y: 0 }
     const clamp1 = (v: number) => Math.max(-1, Math.min(1, v))
     // pruh „smooth" společných hodin (motion/ticker); spí, když list stojí
+    /* Střed listu v okně ze sdílené geometrie (viz `--en` výše), ne obdélník ve snímku. */
+    let vh = document.documentElement.clientHeight || 1
+    let rel = 0
+    let sh = sheet.offsetHeight
+    const inner = chapterInner?.current
+    const offGeo = inner && viewTop
+      ? trackGeo(sheet, (g) => {
+          vh = g.vh || 1
+          rel = offsetWithin(sheet, inner)
+          sh = g.height
+        })
+      : null
     const step = (_now: number, dt: number) => {
-      const vh = document.documentElement.clientHeight || 1
-      const r = sheet.getBoundingClientRect()
-      const sc = clamp1((r.top + r.height / 2 - vh / 2) / vh)
+      const top = inner && viewTop ? viewTop.get() + rel : sheet.getBoundingClientRect().top
+      const sc = clamp1((top + sh / 2 - vh / 2) / vh)
       const f = follow(0.1, dt)
       d.x += (d.tx - d.x) * f
       d.y += (d.ty - d.y) * f
@@ -373,10 +406,11 @@ export default function ShopCtaClient({
       sheet.removeEventListener("pointermove", onMove)
       sheet.removeEventListener("pointerleave", onLeave)
       offScroll()
+      offGeo?.()
       sheet.style.removeProperty("--px")
       sheet.style.removeProperty("--py")
     }
-  }, [live, near, filmSlides, pageY])
+  }, [live, near, filmSlides, pageY, viewTop, chapterInner])
 
   useEffect(() => {
     filmRef.current?.setVisible(visible)

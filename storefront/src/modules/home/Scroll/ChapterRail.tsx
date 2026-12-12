@@ -36,10 +36,23 @@ export default function ChapterRail({
     }))
     itemsRef.current = list
     setItems(list)
-    const update = () => {
+    /* Hit-test (elementsFromPoint) nejvýš 4× za vteřinu a jednou po dojetí scrollu. */
+    const HIT_MS = 250
+    let lastHit = -Infinity
+    let trailing = 0
+    let vw = document.documentElement.clientWidth
+    let vh = document.documentElement.clientHeight
+    const update = (force = false) => {
       const de = document.documentElement
+      const now = performance.now()
+      if (!force && now - lastHit < HIT_MS) {
+        window.clearTimeout(trailing)
+        trailing = window.setTimeout(() => update(true), HIT_MS)
+        return
+      }
+      lastHit = now
       let found = -1
-      for (const el of document.elementsFromPoint(de.clientWidth / 2, de.clientHeight / 2)) {
+      for (const el of document.elementsFromPoint(vw / 2, vh / 2)) {
         const c = el.closest<HTMLElement>("[data-nav]")
         if (c && root.contains(c) && c.firstElementChild?.contains(el)) {
           found = itemsRef.current.findIndex((it) => it.el === c)
@@ -48,7 +61,7 @@ export default function ChapterRail({
         if (el === document.body) break
       }
       // pod poslední kapitolou (patička) — žádná
-      const end = root.getBoundingClientRect().bottom < de.clientHeight * 0.5
+      const end = root.getBoundingClientRect().bottom < vh * 0.5
       setCur(end ? -1 : found)
       const tone = found >= 0 ? itemsRef.current[found]?.el.dataset.tone : undefined
       setLook(tone === "dark" || (tone === "auto" && de.dataset.theme === "dark") ? "dark" : "light")
@@ -60,14 +73,20 @@ export default function ChapterRail({
       return false
     }, { lane: "glitch", awake: false })
     const onScroll = () => loop.wake()
-    update()
+    const onResize = () => {
+      vw = document.documentElement.clientWidth
+      vh = document.documentElement.clientHeight
+      loop.wake()
+    }
+    update(true)
     // scroll z framer-motion (jeden sdílený posluchač)
     const off = pageY.on("change", onScroll)
-    window.addEventListener("resize", onScroll)
+    window.addEventListener("resize", onResize)
     return () => {
       loop.stop()
       off()
-      window.removeEventListener("resize", onScroll)
+      window.clearTimeout(trailing)
+      window.removeEventListener("resize", onResize)
     }
   }, [rootRef, pageY])
 

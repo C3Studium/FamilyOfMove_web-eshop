@@ -15,8 +15,12 @@ import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { getTier, onTier, type Tier } from '@/motion/tier'
+import type { FxLevel, FxMode, FxSpec } from '@/fx/core'
+import { useFx, useFxMode } from '@/fx/react'
 
 type Perf = {
+    /** režim FX enginu (src/fx): high | default | lite | static */
+    mode: FxMode
     slowNetwork: boolean
     lowPower: boolean
     mobile: boolean
@@ -58,9 +62,10 @@ export function PerformanceProvider({ children }: { children: ReactNode }) {
         return onTier(sync)
     }, [])
 
+    const mode = useFxMode()
     const value = useMemo(
-        () => ({ slowNetwork, lowPower, mobile, touch, heavy: !slowNetwork && !lowPower }),
-        [slowNetwork, lowPower, mobile, touch],
+        () => ({ mode, slowNetwork, lowPower, mobile, touch, heavy: !slowNetwork && !lowPower }),
+        [mode, slowNetwork, lowPower, mobile, touch],
     )
 
     return <PerformanceContext.Provider value={value}>{children}</PerformanceContext.Provider>
@@ -74,6 +79,21 @@ export function PerformanceProvider({ children }: { children: ReactNode }) {
  */
 export function usePerformance(): Perf {
     return useContext(PerformanceContext) ?? {
-        slowNetwork: false, lowPower: false, mobile: false, touch: false, heavy: true,
+        mode: 'default', slowNetwork: false, lowPower: false, mobile: false, touch: false, heavy: true,
     }
+}
+
+/**
+ * Těžká animace sekce, zapsaná v FX enginu (panel `?fx=hud`):
+ *
+ *   const { on, level, mode } = useHeavyFx('hero-film', { kind: '2d', weight: 'heavy' })
+ *
+ * `on` = smí běžet: engine ji v tomhle režimu nevypnul (`level` není fallback)
+ * a zároveň platí dosavadní `heavy` (pomalá síť, telefon / tablet v úsporném
+ * režimu — klient: telefony jsou v pořádku, jejich chování se nemění).
+ */
+export function useHeavyFx(name: string, spec: FxSpec): { on: boolean; level: FxLevel; mode: FxMode } {
+    const { heavy } = usePerformance()
+    const { level, mode } = useFx(name, spec)
+    return { on: heavy && level !== 'fallback', level, mode }
 }

@@ -346,10 +346,13 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     let lastY = window.scrollY
     let settle = 0
     let barDrag: { grab: number } | null = null
-    const viewH = () => html.clientHeight
-    const travel = () => Math.max(1, viewH() - THUMB_H - BAR_PAD * 2)
+    // Výška okna jen při měření (ResizeObserver), ne při každém posunu:
+    // čtení clientHeight po zápisu stylu ve snímku = vynucený přepočet.
+    let viewH = html.clientHeight
+    const travel = () => Math.max(1, viewH - THUMB_H - BAR_PAD * 2)
     const measure = () => {
-      barMax = Math.max(0, html.scrollHeight - viewH())
+      viewH = html.clientHeight
+      barMax = Math.max(0, html.scrollHeight - viewH)
       bar.toggleAttribute("data-none", barMax < 4)
       paintBar(false)
     }
@@ -379,6 +382,7 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
       recheckT = window.setTimeout(() => frame.read(recheck), 120)
     })
     const ro = new ResizeObserver(() => frame.read(measure))
+    const onResize = () => frame.read(measure)
 
     const scrollToY = (top: number, smooth: boolean) => {
       const lenis = getLenis()
@@ -431,6 +435,7 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
       bar.addEventListener("pointerenter", onBarEnter)
       bar.addEventListener("pointerleave", onBarLeave)
       ro.observe(document.body)
+      window.addEventListener("resize", onResize)
       measure()
     }
     const unlisten = () => {
@@ -448,6 +453,7 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
       bar.removeEventListener("pointerenter", onBarEnter)
       bar.removeEventListener("pointerleave", onBarLeave)
       ro.disconnect()
+      window.removeEventListener("resize", onResize)
       onBarEnd()
     }
 

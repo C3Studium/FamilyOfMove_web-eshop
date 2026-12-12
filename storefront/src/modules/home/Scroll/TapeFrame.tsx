@@ -61,10 +61,17 @@ export default function TapeFrame({
     }
 
     const pad = (n: number) => String(n).padStart(2, "0")
+    /* Hit-test záběru (elementsFromPoint = přepočet rozvržení a hit-test celé
+       stránky) nejvýš 4× za vteřinu a jednou po dojetí scrollu; timecode a stav
+       pásku dál na každém kroku pruhu. */
+    const HIT_MS = 250
+    let lastHit = -Infinity
+    let trailing = 0
+    let vw = document.documentElement.clientWidth
+    let vh = document.documentElement.clientHeight
 
-    const update = () => {
+    const update = (force = false) => {
       const y = window.scrollY
-      const de = document.documentElement
       const dy = y - lastY
       lastY = y
       if (Math.abs(dy) > 0.5) {
@@ -80,6 +87,13 @@ export default function TapeFrame({
         Math.floor(sec / 60) % 60
       )}:${pad(sec % 60)}:${pad(fr % 25)}`
 
+      const now = performance.now()
+      if (!force && now - lastHit < HIT_MS) {
+        window.clearTimeout(trailing)
+        trailing = window.setTimeout(() => update(true), HIT_MS)
+        return
+      }
+      lastHit = now
       // záběr = kapitola uprostřed okna
       // (jen obsah kapitoly — prázdná předsádka / rozpěrka další kapitoly
       // leží nad ní, ale nic neukazuje)
@@ -87,10 +101,7 @@ export default function TapeFrame({
         root.querySelectorAll<HTMLElement>(":scope > [data-tone]")
       )
       let ch: HTMLElement | null = null
-      for (const el of document.elementsFromPoint(
-        de.clientWidth / 2,
-        de.clientHeight / 2
-      )) {
+      for (const el of document.elementsFromPoint(vw / 2, vh / 2)) {
         const c = el.closest<HTMLElement>("[data-tone]")
         if (c && root.contains(c) && c.firstElementChild?.contains(el)) {
           ch = c
@@ -140,16 +151,22 @@ export default function TapeFrame({
       return false
     }, { lane: "glitch", awake: false })
     const onScroll = () => loop.wake()
+    const onResize = () => {
+      vw = document.documentElement.clientWidth
+      vh = document.documentElement.clientHeight
+      loop.wake()
+    }
     setMode("pause")
-    update()
+    update(true)
     // scroll z framer-motion (jeden sdílený posluchač)
     const off = pageY.on("change", onScroll)
-    window.addEventListener("resize", onScroll)
+    window.addEventListener("resize", onResize)
     return () => {
       loop.stop()
       window.clearTimeout(idle)
+      window.clearTimeout(trailing)
       off()
-      window.removeEventListener("resize", onScroll)
+      window.removeEventListener("resize", onResize)
     }
   }, [rootRef, pageY])
 

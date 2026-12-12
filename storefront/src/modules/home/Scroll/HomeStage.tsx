@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import StreetScene from "@modules/street-scene"
 import { SCENE_WORDS } from "@modules/street-scene/words"
+import { useDocProgress } from "@/motion/scroll-geometry"
 import { SPRING } from "@/motion/tokens"
 
 import { type ChapterEntry, StageContext, type StageCtx } from "./context"
@@ -145,7 +146,8 @@ function SceneBackdrop({
   dark: MotionValue<number>
   pan: MotionValue<number>
 }) {
-  const { scrollYProgress } = useScroll({ target: rootRef, offset: ["start start", "end end"] })
+  // = useScroll({ target: root, offset: ["start start", "end end"] }) bez měření ve snímku
+  const scrollYProgress = useDocProgress(rootRef, (g) => [g.top, g.top + g.height - g.vh], [])
   // Kamera jede s celou stránkou ulicí zprava doleva a pomalu se přibližuje
   // (posun + zvětšení celé vrstvy — jen kompozice, scéna se kvůli scrollu
   // nepřekresluje; 3D náklon zůstává myši). Pružina (SPRING.follow) bere

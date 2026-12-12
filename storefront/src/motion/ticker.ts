@@ -17,24 +17,29 @@
  * With an element it only runs while that element is on screen. When nobody is
  * awake the clock removes itself from the frame loop: an idle page costs nothing.
  *
- * Watchdog: if frames take more than 1.6× the display interval for ~2 s while
- * something animates, the tier drops one step (high → mid → low; low also stamps
- * data-fx="reduced", which stills the scenes and idle glitches).
+ * Watchdog: frame times go to the FX engine (src/fx/core); it drops the mode one
+ * step when the machine can't hold a steady 60 (low also stamps data-fx="reduced").
  */
 import { cancelFrame, frame } from "framer-motion"
 
-import { demote as demoteEffects } from "@lib/hooks/use-shaders-enabled"
+import { reportFrame } from "@/fx/core"
 
-import { demoteTier, getTier, type Tier } from "./tier"
+import { getTier, type Tier } from "./tier"
 
 export type Lane = "smooth" | "film" | "glitch"
 /** `now` = performance.now() of the frame, `dt` = ms since this subscriber last ran (clamped). */
 export type TickFn = (now: number, dt: number) => boolean | void
 
+/*
+ * Klient 12. 12. 2026: plynulé věci stabilně 60 (žádných 30), pozadí nikdy pod 24.
+ * Slabší stroj proto nedostane méně snímků, ale méně práce (motion/fx: lehčí
+ * předvolby, statické záložní snímky). Pruh „smooth" je 60 i na 120/144 Hz panelu
+ * (rovnoměrně: každý n-tý snímek displeje).
+ */
 const FPS: Record<Tier, Record<Lane, number>> = {
-  high: { smooth: 0, film: 24, glitch: 24 },
+  high: { smooth: 60, film: 24, glitch: 24 },
   mid: { smooth: 60, film: 24, glitch: 12 },
-  low: { smooth: 60, film: 12, glitch: 12 },
+  low: { smooth: 60, film: 24, glitch: 12 },
 }
 
 export const laneFps = (lane: Lane) => FPS[getTier()][lane]
@@ -42,6 +47,8 @@ export const laneFps = (lane: Lane) => FPS[getTier()][lane]
 type Sub = {
   fn: TickFn
   lane: Lane
+  /** běží na začátku snímku (fáze čtení framer-motion), před všemi zápisy — Lenis */
+  first?: boolean
   awake: boolean
   visible: boolean
   last: number
@@ -79,45 +86,16 @@ const observer = () =>
   ))
 
 /* ── watchdog ── */
-const WARMUP_MS = 1500
-/**
- * Načítání stránky (hydratace, fonty, dekódování fotek, opona) zpomalí každý
- * stroj. Dřív se měřilo od prvního snímku a Arc — snímky nosí méně pravidelně
- * než Chrome — spadl kvůli tomu na „low" hned při načtení: scény stály,
- * filmové animace jely 12 fps.
+/*
+ * Hlídání snímků dělá FX engine (src/fx/core → reportFrame): když stroj nedrží
+ * stabilních 60, sníží režim o stupeň (méně práce, ne méně snímků) a uloží ho
+ * do cookie. Tady se mu jen posílají délky snímků, kdy se něco hýbe.
  */
-const LOAD_GRACE_MS = 4000
-/** Dolů až po dvou pomalých oknech za sebou (~4 s), jeden zásek nestačí. */
-const STRIKES = 2
-let watchFrom = -1
-let slow = 0
-let seen = 0
-let strikes = 0
-
 /** Shortest display interval seen = the panel's real rate (the average drifts on a slow machine). */
 let bestMs = 1000 / 60
 
 function watch(dt: number, now: number) {
-  if (watchFrom < 0) watchFrom = now + LOAD_GRACE_MS
-  if (now < watchFrom || dt > 250) return
-  // Okno na pozadí nebo bez fokusu prohlížeč smí přiškrtit — to o stroji nic neříká.
-  if (document.hidden || !document.hasFocus()) return
-  seen++
-  // high: can't hold the panel's rate → cap to 60 (evenly paced). mid: under 40 fps → low.
-  const limit = getTier() === "high" ? Math.max(bestMs * 1.6, 9) : 25
-  if (dt > limit) slow++
-  if (seen < 120) return
-  if (slow / seen > 0.5) {
-    if (++strikes >= STRIKES) {
-      strikes = 0
-      const t = demoteTier()
-      if (t === "low") demoteEffects("runtime-frame-budget")
-      watchFrom = now + WARMUP_MS
-    }
-  } else {
-    strikes = 0
-  }
-  seen = slow = 0
+  reportFrame(dt, now)
 }
 
 function process({ timestamp: now }: { timestamp: number }) {
@@ -139,8 +117,61 @@ function process({ timestamp: now }: { timestamp: number }) {
   // snapshot:a subscriber added during this pass (a one-shot scheduling its next
   // frame) starts on the next frame — iterating the live Set would run it again now, forever
   Array.from(subs).forEach((s) => {
-    if (!s.awake || !s.visible || !subs.has(s)) return
+    if (s.first) return
+    run(s, now, tier, frameNo)
+  })
+  // after the pass: who is still awake (incl. added / woken during it), and when is the next film frame
+  any = false
+  subs.forEach((s) => {
+    if (!s.awake || !s.visible) return
     any = true
+    if (s.lane === "smooth" || !FPS[tier][s.lane]) smooth = true
+    else due = Math.min(due, s.next)
+  })
+  if (!any) return stop()
+  // Only 24 / 12 fps work left: leave the frame loop and come back just under one
+  // display frame before the next step is due — the next vsync after the timer then
+  // lands inside the step's tolerance, so the first frame back is the one that draws.
+  // The browser renders 24 frames a second for a 24 fps film, not the panel's 60 / 144
+  // (each of those is a full style + paint + commit).
+  if (!smooth && due > now + displayMs * 2) {
+    stop()
+    resumeTimer = window.setTimeout(() => {
+      resumeTimer = 0
+      start()
+    }, Math.max(0, due - now - displayMs * 0.9))
+    return
+  }
+  // Next frame, one at a time — not framer's keepAlive: that re-queues the job before
+  // running it, so every stop would still cost the browser one empty frame.
+  frame.update(process)
+  scheduleFirst()
+}
+
+/** Subscribers with `first`: start of the next frame, before anything writes styles. */
+function scheduleFirst() {
+  let any = false
+  subs.forEach((s) => {
+    if (s.first && s.awake && s.visible) any = true
+  })
+  if (any) frame.read(processFirst)
+}
+
+/**
+ * Lenis zapisuje polohu scrollu (`window.scrollTo`) — to chce čisté rozvržení.
+ * Uprostřed průchodu (po zápisech ostatních) to byl vynucený přepočet stylů
+ * v každém snímku scrollu (~0,7 s za průjezd stránkou na 6× CPU). Ve fázi čtení
+ * je rozvržení ještě čisté.
+ */
+function processFirst({ timestamp: now }: { timestamp: number }) {
+  const tier = getTier()
+  Array.from(subs).forEach((s) => {
+    if (s.first) run(s, now, tier, frameNo + 1)
+  })
+}
+
+function run(s: Sub, now: number, tier: Tier, frameNo: number) {
+    if (!s.awake || !s.visible || !subs.has(s)) return
     const fps = FPS[tier][s.lane]
     if (fps) {
       if (s.lane === "smooth") {
@@ -174,32 +205,6 @@ function process({ timestamp: now }: { timestamp: number }) {
       s.awake = false
       s.last = 0
     }
-  })
-  // after the pass: who is still awake (incl. added / woken during it), and when is the next film frame
-  any = false
-  subs.forEach((s) => {
-    if (!s.awake || !s.visible) return
-    any = true
-    if (s.lane === "smooth" || !FPS[tier][s.lane]) smooth = true
-    else due = Math.min(due, s.next)
-  })
-  if (!any) return stop()
-  // Only 24 / 12 fps work left: leave the frame loop and come back just under one
-  // display frame before the next step is due — the next vsync after the timer then
-  // lands inside the step's tolerance, so the first frame back is the one that draws.
-  // The browser renders 24 frames a second for a 24 fps film, not the panel's 60 / 144
-  // (each of those is a full style + paint + commit).
-  if (!smooth && due > now + displayMs * 2) {
-    stop()
-    resumeTimer = window.setTimeout(() => {
-      resumeTimer = 0
-      start()
-    }, Math.max(0, due - now - displayMs * 0.9))
-    return
-  }
-  // Next frame, one at a time — not framer's keepAlive: that re-queues the job before
-  // running it, so every stop would still cost the browser one empty frame.
-  frame.update(process)
 }
 
 let resumeTimer = 0
@@ -212,14 +217,15 @@ function start() {
   }
   running = true
   lastStamp = 0
-  if (!watchFrom) watchFrom = performance.now() + WARMUP_MS
   frame.update(process)
+  scheduleFirst()
 }
 
 function stop() {
   if (!running) return
   running = false
   cancelFrame(process)
+  cancelFrame(processFirst)
 }
 
 /**
@@ -229,8 +235,11 @@ function stop() {
  *   h.wake()   // after input
  *   h.stop()   // on unmount
  */
-export function tick(fn: TickFn, opts: { lane: Lane; el?: Element | null; awake?: boolean }): TickHandle {
-  const s: Sub = { fn, lane: opts.lane, awake: opts.awake ?? true, visible: true, last: 0, next: 0, el: opts.el ?? undefined }
+export function tick(
+  fn: TickFn,
+  opts: { lane: Lane; el?: Element | null; awake?: boolean; first?: boolean }
+): TickHandle {
+  const s: Sub = { fn, lane: opts.lane, first: opts.first, awake: opts.awake ?? true, visible: true, last: 0, next: 0, el: opts.el ?? undefined }
   subs.add(s)
   if (s.el) {
     s.visible = false
@@ -249,6 +258,8 @@ export function tick(fn: TickFn, opts: { lane: Lane; el?: Element | null; awake?
         s.next = 0
       }
       start()
+      // běžící hodiny: `first` musí naskočit už v příštím snímku, ne o snímek později
+      if (s.first) scheduleFirst()
     },
     sleep() {
       s.awake = false
