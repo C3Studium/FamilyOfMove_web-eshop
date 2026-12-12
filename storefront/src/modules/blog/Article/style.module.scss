@@ -1010,6 +1010,10 @@
   padding: 26px 28px;
   background: var(--fom-ink);
   color: var(--fom-paper);
+  // Barva písma boxu podle motivu — tlačítko níž má pevnou paletu (kvůli
+  // žlutému najetí), klidový obrys a text bere odsud. Vlastní vlastnost se
+  // dosadí tady, takže si nese barvu motivu i do pevné palety tlačítka.
+  --cta-fg: var(--fom-paper);
 
   b {
     display: block;
@@ -1043,8 +1047,8 @@
   padding: 18px 26px;
   overflow: hidden;
   isolation: isolate;
-  border: 1.5px solid var(--fom-paper) !important;
-  color: var(--fom-paper) !important;
+  border: 1.5px solid var(--cta-fg, var(--fom-paper)) !important;
+  color: var(--cta-fg, var(--fom-paper)) !important;
   text-decoration: none;
   transition: color 0.2s 0.08s, border-color 0.3s;
   @include fom.label(0.34em);
