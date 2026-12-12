@@ -28,6 +28,18 @@ export const COLORS: Record<string, { label: string; hex: string }> = {
   cervena: { label: "Červená", hex: "#b8312f" },
   zluta: { label: "Žlutá", hex: "#FDF202" },
   bezova: { label: "Béžová", hex: "#d8c7a8" },
+  zelena: { label: "Zelená", hex: "#2f9a48" },
+  limetkova: { label: "Limetková", hex: "#c6e83a" },
+  oranzova: { label: "Oranžová", hex: "#ee7a25" },
+  fialova: { label: "Fialová", hex: "#6a3fa0" },
+  ruzova: { label: "Růžová", hex: "#e58bb0" },
+  hneda: { label: "Hnědá", hex: "#6e4a2f" },
+  khaki: { label: "Khaki", hex: "#7d7a4f" },
+  "svetle modra": { label: "Světle modrá", hex: "#4fb3e0" },
+  "tmave modra": { label: "Tmavě modrá", hex: "#1c2b4f" },
+  "tmave cervena": { label: "Tmavě červená", hex: "#7e1f24" },
+  "tmave seda": { label: "Tmavě šedá", hex: "#4a4743" },
+  "svetle seda": { label: "Světle šedá", hex: "#c9c5bd" },
 }
 
 /** Tečka „Skladem" (zelená) — v paletě FoM zelená není, proto data tady. */

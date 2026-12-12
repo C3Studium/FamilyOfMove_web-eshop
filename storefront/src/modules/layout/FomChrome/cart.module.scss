@@ -491,6 +491,8 @@
       transition: none;
     }
   }
+
+  @include fom.dark-fill;
 }
 
 .meta {

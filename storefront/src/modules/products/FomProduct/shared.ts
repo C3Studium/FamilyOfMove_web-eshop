@@ -1,21 +1,17 @@
 import type { HttpTypes } from "@medusajs/types"
 import { convertToLocale } from "@lib/util/money"
 import type { CopyBlock } from "@lib/util/site-copy"
+import { COLORS } from "@modules/store/FomStore/catalogue"
 
 /**
  * Barvy vzorníku podle názvu hodnoty volby „Barva" (prototyp `COLORS`).
- * Klíč je název bez diakritiky malými písmeny — „Černá" → `cerna`.
+ * Klíč je název bez diakritiky malými písmeny — „Černá" → `cerna`. Jedna
+ * tabulka s výpisem e-shopu (`COLORS` ve FomStore/catalogue).
  * Neznámá barva dostane neutrální kolečko a název v popisku.
  */
-export const SWATCHES: Record<string, string> = {
-  cerna: "#151515",
-  bila: "#F4F1EA",
-  seda: "#9a958c",
-  modra: "#2b4c8c",
-  cervena: "#b8312f",
-  zluta: "#FDF202",
-  bezova: "#d8c7a8",
-}
+export const SWATCHES: Record<string, string> = Object.fromEntries(
+  Object.entries(COLORS).map(([key, c]) => [key, c.hex])
+)
 
 export const fold = (value: string) =>
   value

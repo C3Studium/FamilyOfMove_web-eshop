@@ -297,14 +297,14 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: var(--c, var(--fom-paper-2));
-    box-shadow: inset 0 0 0 1px rgb(var(--fom-ink-rgb) / 0.2);
+    background: var(--c, #c9c4ba);
+    box-shadow: inset 0 0 0 1px rgb(var(--fom-ink-rgb) / 0.32);
     pointer-events: none;
     transition: transform 0.3s var(--fom-out);
   }
 
   input:checked + i {
-    box-shadow: inset 0 0 0 1px rgb(var(--fom-ink-rgb) / 0.2), 0 0 0 2.5px var(--fom-paper), 0 0 0 4.5px var(--fom-ink);
+    box-shadow: inset 0 0 0 1px rgb(var(--fom-ink-rgb) / 0.32), 0 0 0 2.5px var(--fom-paper), 0 0 0 4.5px var(--fom-ink);
   }
 
   input:focus-visible + i {

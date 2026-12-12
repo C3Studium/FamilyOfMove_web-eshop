@@ -590,6 +590,8 @@
   @include fine-pointer {
     &:hover::before { transform: none; }
   }
+
+  @include fom.dark-outline;
 }
 
 /* ── závoj pod spodním listem ────────────────────────────────────────────── */

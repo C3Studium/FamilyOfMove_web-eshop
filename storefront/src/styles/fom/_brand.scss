@@ -129,6 +129,50 @@
   --fom-line: rgb(var(--fom-ink-rgb) / 0.2);
 }
 
+/// Obrysové tlačítko s `fixed-palette` (tmavý popisek kvůli žluté při najetí)
+/// v tmavém vzhledu: v klidu obrys a popisek světlé, jinak by na tmavé stránce
+/// zmizelo. `$hover` = selektor stavu, ve kterém je pod popiskem žlutá.
+/// Patří na konec pravidla (nese media dotaz).
+@mixin dark-outline($hover: "&:hover") {
+  :global(html[data-theme="dark"]) & {
+    border-color: rgb(var(--fom-paper-rgb));
+    color: rgb(var(--fom-paper-rgb));
+
+    &:focus-visible {
+      border-color: var(--fom-ink);
+      color: var(--fom-ink);
+    }
+
+    @include fine-pointer {
+      #{$hover} {
+        border-color: var(--fom-ink);
+        color: var(--fom-ink);
+      }
+    }
+  }
+}
+
+/// Plné černé tlačítko s `fixed-palette` v tmavém vzhledu: černá výplň by na
+/// tmavé ploše splynula, obrátí se na papír s tmavým popiskem (žlutá při
+/// najetí zůstává). Patří na konec pravidla (nese media dotaz).
+@mixin dark-fill($hover: "&:hover") {
+  :global(html[data-theme="dark"]) & {
+    border-color: var(--fom-paper);
+    background: var(--fom-paper);
+    color: var(--fom-ink);
+
+    &:focus-visible {
+      border-color: var(--fom-ball);
+    }
+
+    @include fine-pointer {
+      #{$hover} {
+        border-color: var(--fom-ball);
+      }
+    }
+  }
+}
+
 /// Skrytý text pro čtečky.
 @mixin visually-hidden {
   position: absolute;
