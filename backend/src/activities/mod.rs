@@ -11,6 +11,7 @@ pub mod admin;
 pub mod docs;
 pub mod emails;
 pub mod extras;
+pub mod history;
 pub mod io;
 pub mod jobs;
 pub mod money;
@@ -99,6 +100,8 @@ pub async fn parents(shop: &PgPool, ids: &[String]) -> Result<std::collections::
 #[derive(Clone, Debug)]
 pub struct ActCtx {
     pub manager: bool,
+    /// Majitel (role `owner` ve Studiu, nebo správce obchodu) — záloha dat.
+    pub owner: bool,
     pub staff_id: Option<String>,
     /// Do auditu: `owner:<email>`, `staff:<id>`, `user:<id>`.
     pub actor: String,
@@ -123,6 +126,7 @@ pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
         .merge(io::routes(Router::new()))
         .merge(trials::admin_routes(Router::new()))
         .merge(extras::admin_routes(Router::new()))
+        .merge(history::routes(Router::new()))
         .merge(emails::routes(Router::new()));
     // Podepsané odkazy na soubory (CSV, PDF) jsou mimo vrstvu oprávnění: oprávnění nese podpis.
     admin.route_layer(middleware::from_fn_with_state(state, act_auth)).merge(money::file_routes(Router::new()))
@@ -157,7 +161,7 @@ async fn act_auth(State(state): State<Arc<AppState>>, mut req: Request, next: Ne
     if let Ok(c) = jwt::verify(&token, &state.cfg.jwt_secret) {
         if c.get("actor_type").and_then(Value::as_str) == Some("user") && c.get("actor_id").and_then(Value::as_str).is_some_and(|s| !s.is_empty()) {
             let id = c.get("actor_id").and_then(Value::as_str).unwrap_or_default();
-            req.extensions_mut().insert(ActCtx { manager: true, staff_id: None, actor: format!("user:{id}") });
+            req.extensions_mut().insert(ActCtx { manager: true, owner: true, staff_id: None, actor: format!("user:{id}") });
             return next.run(req).await;
         }
     }
@@ -176,7 +180,7 @@ async fn act_auth(State(state): State<Arc<AppState>>, mut req: Request, next: Ne
         return unauthorized("Unauthorized");
     }
     let ctx = match c.get("role").and_then(Value::as_str) {
-        Some("owner" | "admin") => ActCtx { manager: true, staff_id: None, actor: format!("owner:{email}") },
+        Some(r @ ("owner" | "admin")) => ActCtx { manager: true, owner: r == "owner", staff_id: None, actor: format!("owner:{email}") },
         Some("member") => {
             let staff: Option<String> = sqlx::query_scalar("select id from act_staff where email = $1 and active and deleted_at is null")
                 .bind(&email)
@@ -185,7 +189,7 @@ async fn act_auth(State(state): State<Arc<AppState>>, mut req: Request, next: Ne
                 .ok()
                 .flatten();
             match staff {
-                Some(id) => ActCtx { manager: false, staff_id: Some(id.clone()), actor: format!("staff:{id}") },
+                Some(id) => ActCtx { manager: false, owner: false, staff_id: Some(id.clone()), actor: format!("staff:{id}") },
                 None => return forbidden(&format!("Účet {email} není trenér spolku.")),
             }
         }

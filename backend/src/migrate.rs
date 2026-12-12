@@ -149,6 +149,7 @@ pub const MODULE_MIGRATIONS: &[(&str, &str)] = &[
     ("0006_activities_email_texts", include_str!("../migrations/0006_activities_email_texts.sql")),
     ("0008_activities_series", include_str!("../migrations/0008_activities_series.sql")),
     ("0009_activities_excuse_slots", include_str!("../migrations/0009_activities_excuse_slots.sql")),
+    ("0010_shop_audit", include_str!("../migrations/0010_shop_audit.sql")),
     // Základ obchodu FOM (obchod, oblasti, klíč webu, sklad, doprava) — na prázdné DB po 0001/0002.
     ("0007_fom_bootstrap", include_str!("../migrations/0007_fom_bootstrap.sql")),
 ];

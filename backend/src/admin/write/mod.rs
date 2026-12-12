@@ -19,6 +19,7 @@
 //! databáze + volání ven).
 
 mod bundles;
+pub mod manual_order;
 mod customers;
 mod contract_resend;
 mod damaged;

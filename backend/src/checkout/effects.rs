@@ -101,8 +101,17 @@ pub async fn after_order_placed_signal(ctx: &Ctx, ev: Placed, upozorneno: Option
     if let Err(e) = super::commission::initialize(ctx, id).await {
         tracing::warn!("[zakázka] objednávka {id}: {e}");
     }
-    // `order-placed-email`
-    if let Err(e) = super::confirmation::on_order_placed(ctx, id).await {
+    // `order-placed-email` — ruční objednávka s `notify: false` (Studio, 10. 12.) potvrzení neposílá.
+    let quiet: bool = sqlx::query_scalar(r#"select coalesce(metadata->'manual_order'->>'notify', 'true') = 'false' from "order" where id = $1"#)
+        .bind(id)
+        .fetch_optional(&ctx.db)
+        .await
+        .ok()
+        .flatten()
+        .unwrap_or(false);
+    if quiet {
+        tracing::info!("[order-placed] ruční objednávka {id} bez potvrzení zákazníkovi (notify: false).");
+    } else if let Err(e) = super::confirmation::on_order_placed(ctx, id).await {
         tracing::error!("[order-placed] potvrzení objednávky {id}: {e}");
     }
     // `pickup-shipping-address` — v Meduse doběhne až po e-mailech (ty ukazují adresu

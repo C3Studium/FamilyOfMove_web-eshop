@@ -8,7 +8,9 @@
 //!
 //! Pokrytí (co admin opravdu volá): `docs/admin-pokryti.md`, ověření: `tools/admin-check.mjs`.
 
+pub mod audit;
 mod catalog;
+pub mod export;
 mod custom;
 mod pricing;
 pub mod graph;
@@ -805,6 +807,10 @@ pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
     // Zápisy (díl 3): co Rust neumí, handler sám přepošle Meduse; ostatní POST/DELETE
     // bez routy → „method not allowed“ → Medusa (fallback v main.rs).
     let r = write::routes(r);
+    // Historie, záloha a ruční objednávka pro Studio (10. 12.).
+    let r = audit::routes(r).route("/admin/export", get(export::export)).route("/admin/orders/manual", axum::routing::post(write::manual_order::create));
+    // Historie: uvnitř deníku (vidí přihlášení), stav před a po se čte routami adminu.
+    let r = r.route_layer(middleware::from_fn_with_state(state.clone(), audit::zapis));
     // Deník a obnova obchodu běží uvnitř přihlášení (vidí, kdo zápis udělal).
     let r = r.route_layer(middleware::from_fn_with_state(state.clone(), write::denik_a_obnova));
     let authed =r.route_layer(middleware::from_fn_with_state((state.clone(), ADMIN), context::authenticate));

@@ -613,7 +613,11 @@ async fn refresh_shipping(pool: &PgPool, g: &CartGraph) -> ApiResult<()> {
         let mut ch = Map::new();
         ch.insert("shipping_option_id".into(), json!(o.id()));
         ch.insert("name".into(), o.obj.get("name").cloned().unwrap_or(Value::Null));
-        ch.extend(money("amount", o.calculated_amount().as_ref()));
+        // Ruční objednávka (Studio): cena dopravy z formuláře (`metadata.manual_amount`, píše jen
+        // server — web metadata dopravy nastavit neumí), jinak cena volby.
+        let manual = m.row.get("metadata").and_then(|x| x.get("manual_amount")).filter(|v| v.is_number()).cloned();
+        let calculated = o.calculated_amount();
+        ch.extend(money("amount", manual.as_ref().or(calculated.as_ref())));
         ch.insert("is_tax_inclusive".into(), json!(o.tax_inclusive()));
         update_row(pool, "cart_shipping_method", &m.row, &ch).await?;
     }

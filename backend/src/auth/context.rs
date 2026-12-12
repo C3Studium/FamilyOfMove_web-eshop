@@ -111,6 +111,8 @@ async fn studio_context(state: &AppState, token: &str) -> Result<Option<AuthCont
         return Err(email);
     }
     c.insert("via".into(), Value::from("studio"));
+    // Role ve Studiu (`owner` / `admin`): zálohu obchodu smí jen majitel.
+    c.insert("studio_role".into(), claims.get("role").cloned().unwrap_or(Value::Null));
     Ok(Some(AuthContext(c)))
 }
 
