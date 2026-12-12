@@ -189,3 +189,12 @@ těch dnů (`expected` v kalendáři sedí). Stejná kontrola platí pro `PATCH 
 se `slot_ids`. Náhradník, kterému se nabídne místo, si dny nechá. Přesun do jiné skupiny (`group_id`) bez `slot_ids`
 dá všechny dny nové skupiny — staré sloty patří jiné skupině. Přihláška z webu ukládá dny, které vybral rodič,
 a cenu počítá stejně podle jejich počtu.
+
+### Cena za 3× týdně (pravidlo Matěje 10. 12., ValeCMS alpha.6)
+
+Ceník kroužku má třetí řádek: Studio posílá a dostává `term_three` / `year_three` v Kč vedle `term`/`year`
+a `term_two`/`year_two`, úložiště `prices` má klíč `"3"` (haléře). Cena přihlášky se bere podle počtu dnů:
+1 → `"1"`, 2 → `"2"`, 3 a víc → `"3"` (`money::club_price` / `price_key`). **Levnější ceník se nikdy nepoužije:**
+chybí-li cena pro daný počet dnů, potvrzení vrátí 422 `no_price` („… pro 3× týdně — doplňte ceník kroužku.“).
+Nabídka pro web (`/store/activities/offer`) vrací `prices["3"]` v Kč, formulář na webu bere cenu podle
+`min(počet dnů, 3)` a „od … / pololetí“ počítá i z ceny za 3×.

@@ -133,11 +133,11 @@ pub fn kc(minor: &Value) -> Value {
     }
 }
 
-/// Ceník kroužku pro Studio: `{term, year, term_two, year_two}` v Kč (z `{"1":{term,year},"2":{…}}`).
+/// Ceník kroužku pro Studio: `{term, year, term_two, year_two, term_three, year_three}` v Kč (z `{"1":{term,year},"2":{…},"3":{…}}`).
 fn club_view(mut v: Value) -> Value {
     let p = v.get("prices").cloned().unwrap_or(Value::Null);
     let at = |n: &str, k: &str| kc(p.get(n).and_then(|x| x.get(k)).unwrap_or(&Value::Null));
-    v["prices"] = json!({ "term": at("1", "term"), "year": at("1", "year"), "term_two": at("2", "term"), "year_two": at("2", "year") });
+    v["prices"] = json!({ "term": at("1", "term"), "year": at("1", "year"), "term_two": at("2", "term"), "year_two": at("2", "year"), "term_three": at("3", "term"), "year_three": at("3", "year") });
     v
 }
 
@@ -252,11 +252,11 @@ async fn clubs(State(s): St, Extension(c): Extension<ActCtx>) -> Response {
         Err(e) => err(db_err(e)),
     }
 }
-/// Ceny kroužku se zapisují ve stejném tvaru, v jakém je vrací `club_view`: `{ term, year, term_two, year_two }`
-/// v Kč → úložiště `{"1": {term, year}, "2": {term, year}}` v haléřích. Úložný tvar projde beze změny.
+/// Ceny kroužku se zapisují ve stejném tvaru, v jakém je vrací `club_view`: `{ term, year, term_two, year_two, term_three, year_three }`
+/// v Kč → úložiště `{"1": {term, year}, "2": {…}, "3": {…}}` v haléřích. Úložný tvar projde beze změny.
 fn club_body(b: &Bytes) -> Result<Bytes, ApiError> {
     let mut o = body_obj(b)?;
-    if let Some(p) = o.get("prices").filter(|p| p.is_object() && p.get("1").is_none() && p.get("2").is_none()).cloned() {
+    if let Some(p) = o.get("prices").filter(|p| p.is_object() && p.get("1").is_none() && p.get("2").is_none() && p.get("3").is_none()).cloned() {
         let minor = |k: &str| -> Result<Value, ApiError> {
             match p.get(k) {
                 None | Some(Value::Null) => Ok(Value::Null),
@@ -272,6 +272,7 @@ fn club_body(b: &Bytes) -> Result<Bytes, ApiError> {
         o.insert("prices".into(), json!({
             "1": { "term": minor("term")?, "year": minor("year")? },
             "2": { "term": minor("term_two")?, "year": minor("year_two")? },
+            "3": { "term": minor("term_three")?, "year": minor("year_three")? },
         }));
     }
     Ok(Bytes::from(serde_json::to_vec(&Value::Object(o)).unwrap_or_default()))

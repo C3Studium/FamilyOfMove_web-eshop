@@ -885,7 +885,7 @@ async fn registration_create(State(s): St, Extension(ctx): Extension<ActCtx>, bo
         let plan = if period.as_deref() == Some("year") { "year" } else { "term" };
         // Cena se ověří předem: potvrzená přihláška s nulovým kurzovným by po sobě nechala řádek bez předpisu.
         if state == "confirmed" && super::money::club_price(&g.get::<Value, _>("prices"), slot_ids.len(), plan) <= 0 {
-            return Err(ApiError::Json(axum::http::StatusCode::UNPROCESSABLE_ENTITY, json!({ "type": "no_price", "message": format!("Kroužek nemá cenu {} pro {}× týdně — doplňte ceník kroužku.", if plan == "year" { "za celý rok" } else { "za pololetí" }, slot_ids.len().clamp(1, 2)) })));
+            return Err(ApiError::Json(axum::http::StatusCode::UNPROCESSABLE_ENTITY, json!({ "type": "no_price", "message": format!("Kroužek nemá cenu {} pro {}× týdně — doplňte ceník kroužku.", if plan == "year" { "za celý rok" } else { "za pololetí" }, super::money::price_key(slot_ids.len())) })));
         }
         let year = chrono::Datelike::year(&g.get::<NaiveDate, _>("starts_on"));
         let no = super::store::reg_number(db, "PK", year).await?;

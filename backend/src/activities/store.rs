@@ -134,12 +134,12 @@ async fn offer_groups(db: &PgPool, only: Option<&str>, section: &str) -> Result<
             let free = if cap.is_none() { Value::Null } else { json!(slots.iter().map(|x| num(&x["free"])).min().unwrap_or(0)) };
             let prices = &g["prices"];
             let kc = |n: &str, k: &str| prices.get(n).and_then(|p| p.get(k)).map(|v| kc_i(num(v))).unwrap_or(Value::Null);
-            let min_term = ["1", "2"].iter().filter_map(|n| prices.get(*n).and_then(|p| p.get("term")).map(num)).min().unwrap_or(0);
+            let min_term = ["1", "2", "3"].iter().filter_map(|n| prices.get(*n).and_then(|p| p.get("term")).map(num)).min().unwrap_or(0);
             json!({
                 "id": g["id"], "name": g["name"], "age": g["age"], "days": days, "time": times.join(" / "), "place": g["place"],
                 "price": if min_term > 0 { format!("od {} / pololetí", fmt_kc(min_term)) } else { String::new() },
                 "free": free, "slots": slots,
-                "prices": { "1": { "term": kc("1", "term"), "year": kc("1", "year") }, "2": { "term": kc("2", "term"), "year": kc("2", "year") } },
+                "prices": { "1": { "term": kc("1", "term"), "year": kc("1", "year") }, "2": { "term": kc("2", "term"), "year": kc("2", "year") }, "3": { "term": kc("3", "term"), "year": kc("3", "year") } },
                 "coach": g["coach"], "level": g["level"], "club": g["club"], "waitlist": g["waitlist"],
                 "description": g["description"], "venue": g["venue_name"], "terms_version": g["terms_version"],
             })

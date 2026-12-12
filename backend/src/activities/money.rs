@@ -131,11 +131,16 @@ pub async fn slots_text(db: &PgPool, slot_ids: &[String]) -> Result<String, ApiE
     Ok(rs.iter().map(|r| format!("{} {}", WEEKDAYS[(r.get::<i16, _>("weekday") as usize).min(7)], r.get::<String, _>("t"))).collect::<Vec<_>>().join(", "))
 }
 
-/// Cena kroužku z ceníku `{"1":{term,year},"2":{…}}` podle počtu slotů a plánu (haléře).
+/// Cena kroužku z ceníku `{"1":{term,year},"2":{…},"3":{…}}` podle počtu slotů a plánu (haléře).
+/// Klíč = počet dní 1–3 (4+ dní platí cenu za 3×). Chybějící cena = 0 → přihláška hlásí `no_price`,
+/// nikdy se nepoužije levnější ceník (pravidlo Matěje 10. 12.).
 pub fn club_price(prices: &Value, slots: usize, plan: &str) -> i64 {
-    let key = slots.max(1).to_string();
-    let p = prices.get(&key).or_else(|| prices.get("1"));
-    p.and_then(|p| p.get(plan)).map(num).unwrap_or(0)
+    prices.get(price_key(slots)).and_then(|p| p.get(plan)).map(num).unwrap_or(0)
+}
+
+/// Klíč ceníku pro počet dní: "1" / "2" / "3".
+pub fn price_key(slots: usize) -> &'static str {
+    match slots { 0 | 1 => "1", 2 => "2", _ => "3" }
 }
 
 /// Předpisy po potvrzení přihlášky (kroužek: kurzovné za období; tábor: záloha nebo celá částka).
@@ -809,8 +814,12 @@ mod tests {
         let p = json!({ "1": { "term": 200000, "year": 400000 }, "2": { "term": 370000, "year": 740000 } });
         assert_eq!(club_price(&p, 1, "term"), 200000);
         assert_eq!(club_price(&p, 2, "year"), 740000);
-        assert_eq!(club_price(&p, 3, "term"), 200000, "neznámý počet slotů → ceník pro 1");
+        assert_eq!(club_price(&p, 3, "term"), 0, "3 dny bez ceny za 3× → 0 (no_price), ne levnější ceník");
         assert_eq!(club_price(&p, 0, "term"), 200000);
+        let p3 = json!({ "1": { "term": 200000, "year": 400000 }, "2": { "term": 370000, "year": 740000 }, "3": { "term": 520000, "year": 1040000 } });
+        assert_eq!(club_price(&p3, 3, "term"), 520000);
+        assert_eq!(club_price(&p3, 4, "year"), 1040000, "4+ dní = cena za 3×");
+        assert_eq!(club_price(&json!({ "1": { "term": 200000 } }), 2, "term"), 0, "2 dny bez ceny za 2× → 0");
     }
 
     #[test]

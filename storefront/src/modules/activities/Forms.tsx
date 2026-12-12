@@ -114,7 +114,7 @@ export function SignupForm({
 
   const kid = kids.find((k) => k.id === f.v.child)
   const nSlots = Math.max(1, slots.length)
-  const price = group ? group.prices[String(Math.min(nSlots, 2))]?.[f.v.plan as "term" | "year"] ?? null : camp?.price_amount ?? null
+  const price = group ? group.prices[String(Math.min(Math.max(nSlots, 1), 3))]?.[f.v.plan as "term" | "year"] ?? null : camp?.price_amount ?? null
   const periodOptions = (group?.periods ?? []).filter((p) => (f.v.plan === "year" ? p.key === "year" : p.key !== "year"))
 
   const submit = async () => {
