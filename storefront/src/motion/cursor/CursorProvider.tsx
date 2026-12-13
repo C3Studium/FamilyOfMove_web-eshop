@@ -497,6 +497,7 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
         data-visible="0"
         data-reduced={reduced ? "1" : undefined}
         aria-hidden="true"
+        data-valecms-hide-in-editor=""
       >
         <div ref={scRef} className={styles.sc}>
           <svg viewBox="0 0 60 60" focusable="false">
