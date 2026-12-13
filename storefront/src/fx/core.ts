@@ -11,7 +11,7 @@
  *            filtry, částice) vypnuté přes props
  *   lite     těžké věci → jejich záložní podoba (statický snímek scény, plakát
  *            filmu); lehké animace (CSS, SVG) zůstávají; bez blur / blend / skla
- *   static   žádný pohyb (omezený pohyb v systému, nebo ručně)
+ *   static   žádný pohyb (jen ručně, `?fx=static`)
  *
  * Pravidla klienta (12. 12. 2026): plynulé věci stabilně 60 snímků, pozadí nikdy
  * pod 24 — slabší stroj nedostane méně snímků, ale méně práce. 3D „O nás" drží
@@ -22,7 +22,7 @@
  *   2. jinak detekce: GPU, jádra, paměť, krátký test výkonu ve volné chvíli,
  *   3. za běhu hlídač snímků (`reportFrame` z motion/ticker): když stroj
  *      nedrží 60, režim klesne o stupeň — hned, bez obnovení stránky — a zapíše
- *      se do cookie, aby další návštěva začala rovnou tam.
+ *      se do cookie na den (silný stroj nejvýš na `default`).
  *   `?fx=high|default|lite|static` vynutí režim (cookie), `?fx=auto` ho vrátí
  *   detekci, `?fx=hud` ukáže panel s režimem a snímky.
  */
@@ -37,7 +37,7 @@ export type FxSource = "boot" | "detect" | "monitor" | "user"
 export const MODES: readonly FxMode[] = ["high", "default", "lite", "static"]
 export const FX_COOKIE = "fom_fx"
 /** Zvýšit, když se změní detekce — stará cookie se pak zahodí a měří se znovu. */
-export const FX_VERSION = 2
+export const FX_VERSION = 3
 
 export type FxState = {
   mode: FxMode
@@ -47,6 +47,12 @@ export type FxState = {
   /** výsledek testu výkonu (ms, menší = rychlejší), když proběhl */
   bench?: number
   gpu?: string
+  /**
+   * Nejnižší režim, kam smí hlídač snímků stroj poslat. Silný stroj (vlastní
+   * grafika / Apple / 12+ vláken s rychlým testem) má `default`: jedno trhnutí při
+   * načítání ho nesmí odsoudit k ploché verzi. Bez hodnoty = `lite`.
+   */
+  floor?: FxMode
 }
 
 const rank = (m: FxMode) => MODES.indexOf(m)
@@ -72,18 +78,25 @@ export function onFx(fn: (s: FxState) => void) {
 
 /* ── cookie ───────────────────────────────────────────────────────────── */
 
-/** `1.lite.monitor` — verze, režim, odkud. */
-export function readCookie(): { mode: FxMode; source: FxSource } | null {
+/** `3.lite.monitor.default` — verze, režim, odkud, (podlaha hlídače). */
+export function readCookie(): { mode: FxMode; source: FxSource; floor?: FxMode } | null {
   if (typeof document === "undefined") return null
-  const m = document.cookie.match(/(?:^|;\s*)fom_fx=(\d+)\.(high|default|lite|static)\.(\w+)/)
+  const m = document.cookie.match(/(?:^|;\s*)fom_fx=(\d+)\.(high|default|lite|static)\.(\w+)(?:\.(high|default|lite))?/)
   if (!m || Number(m[1]) !== FX_VERSION) return null
-  return { mode: m[2] as FxMode, source: (m[3] as FxSource) || "detect" }
+  return { mode: m[2] as FxMode, source: (m[3] as FxSource) || "detect", floor: m[4] as FxMode | undefined }
 }
 
+/**
+ * Detekce a ruční volba platí půl roku. Snížení od hlídače jen den: zpomalení
+ * bývá chvilkové (jiná záložka, aktualizace, přehrávání videa) a další den se
+ * stroj změří znovu, místo aby zůstal na horší verzi navždy.
+ */
 function writeCookie(mode: FxMode, source: FxSource) {
   try {
     const secure = location.protocol === "https:" ? "; Secure" : ""
-    document.cookie = `${FX_COOKIE}=${FX_VERSION}.${mode}.${source}; Path=/; Max-Age=${60 * 60 * 24 * 180}; SameSite=Lax${secure}`
+    const age = source === "monitor" ? 60 * 60 * 24 : 60 * 60 * 24 * 180
+    const floor = state.floor ? `.${state.floor}` : ""
+    document.cookie = `${FX_COOKIE}=${FX_VERSION}.${mode}.${source}${floor}; Path=/; Max-Age=${age}; SameSite=Lax${secure}`
   } catch {
     /* cookies vypnuté — režim platí aspoň pro tuhle stránku */
   }
@@ -113,10 +126,12 @@ export function setFx(mode: FxMode, source: FxSource, reason: string, extra?: Pa
   if (changed || source !== "boot") listeners.forEach((fn) => fn(state))
 }
 
-/** O stupeň níž (nejvýš na `lite` — `static` jen ručně nebo omezený pohyb). */
+/** O stupeň níž — nejvýš na podlahu stroje (`lite`, silný stroj `default`); `static` jen ručně. */
 export function demoteFx(reason: string): FxMode {
   if (state.source === "user") return state.mode
-  const next = MODES[Math.min(rank("lite"), rank(state.mode) + 1)]
+  const floor = rank(state.floor ?? "lite")
+  if (rank(state.mode) >= floor) return state.mode
+  const next = MODES[Math.min(floor, rank(state.mode) + 1)]
   if (next !== state.mode) setFx(next, "monitor", reason)
   return next
 }
@@ -323,7 +338,13 @@ const BENCH_SLOW = 45
  */
 export function detect(): FxState {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return { mode: "static", source: "detect", reason: "reduced-motion" }
+  /*
+   * Systémové „omezit animace" se záměrně nečte: web ho celý ignoruje
+   * (MotionPreferenceProvider, reducedMotion="never" — rozhodnutí klienta). Ve Windows ho
+   * zapínají i majitelé herních PC („Animační efekty" vypnuté) a engine z něj dělal `static`:
+   * plochá „O nás", bez pozadí, uložené v cookie na půl roku (13. 12. 2026, RTX 4070 Ti).
+   * `static` je jen ruční volba (`?fx=static`).
+   */
   if (matchMedia("(hover: none) and (pointer: coarse)").matches) return { mode: "default", source: "detect", reason: "touch" }
   if (nav.connection?.saveData) return { mode: "lite", source: "detect", reason: "save-data" }
   const cores = nav.hardwareConcurrency || 0
@@ -340,8 +361,8 @@ export function detect(): FxState {
    * test a počet vláken: i7 má 12+ vláken, i5 8–12, i3 4–8.
    */
   const fast = b <= BENCH_FAST
-  if ((gpu.tier === "discrete" || gpu.tier === "apple") && fast) return { ...base, mode: "high", reason: `${gpu.tier}-fast` }
-  if (gpu.tier === "integrated" && fast && cores >= 12) return { ...base, mode: "high", reason: "integrated-fast-12t" }
+  if ((gpu.tier === "discrete" || gpu.tier === "apple") && fast) return { ...base, mode: "high", reason: `${gpu.tier}-fast`, floor: "default" }
+  if (gpu.tier === "integrated" && fast && cores >= 12) return { ...base, mode: "high", reason: "integrated-fast-12t", floor: "default" }
   // Velká plocha (px × DPR) na integrované grafice bez rychlého CPU — plátna přes celé okno.
   const px = screen.width * screen.height * (devicePixelRatio || 1) ** 2
   if (gpu.tier === "integrated" && !fast && px > 5_000_000) return { ...base, mode: "lite", reason: "integrated-bigscreen" }
@@ -367,7 +388,7 @@ export function initFx() {
   if (q === "auto") clearCookie()
   const c = q === "auto" ? null : readCookie()
   if (c) {
-    setFx(c.mode, c.source, "cookie", undefined, false)
+    setFx(c.mode, c.source, "cookie", { floor: c.floor }, false)
     return
   }
   // Do detekce zatím rozumný výchozí režim podle dotyku (bez zápisu do cookie).
@@ -377,7 +398,7 @@ export function initFx() {
     const d = detect()
     // Hlídač mohl mezitím režim snížit — detekce ho nezvedne.
     const mode = atMost(state.mode, d.mode) && state.source === "monitor" ? state.mode : d.mode
-    setFx(mode, d.source, d.reason, { bench: d.bench, gpu: d.gpu })
+    setFx(mode, d.source, d.reason, { bench: d.bench, gpu: d.gpu, floor: d.floor })
   }
   const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
   if (document.readyState === "complete") setTimeout(() => (ric ? ric(run, { timeout: 2000 }) : run()), 300)

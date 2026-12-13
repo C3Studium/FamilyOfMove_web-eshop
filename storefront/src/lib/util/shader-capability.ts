@@ -93,11 +93,11 @@ export function probeShaderCapability(): ShaderVerdict {
     return { allowed: false, reason: "ssr" }
   }
 
-  /* Both of these are the user asking for less, and outrank any amount of hardware. */
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-    return { allowed: false, reason: "reduced-motion" }
-  }
-
+  /* Systémové „omezit animace" se tu záměrně NEčte — stejně jako ve zbytku webu
+     (MotionPreferenceProvider: reducedMotion="never", rozhodnutí klienta). Windows ho mají
+     zapnuté na spoustě výkonných strojů („Animační efekty" vypnuté kvůli rychlosti) a web pak
+     přišel o pozadí i 3D na RTX 4070 Ti (13. 12. 2026). Až se přepínač vrátí na „user",
+     patří sem zpátky. Šetření dat je výslovná volba, ta platí. */
   const connection = (
     navigator as Navigator & { connection?: { saveData?: boolean } }
   ).connection

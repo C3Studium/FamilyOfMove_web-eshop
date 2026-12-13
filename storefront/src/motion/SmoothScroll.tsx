@@ -85,8 +85,17 @@ export default function SmoothScroll() {
     /* Pruh „smooth" společných hodin (motion/ticker) — pořád ve snímku framer-motion,
        ale spí, když stránka stojí (dřív smyčka běžela navždy, 144× za vteřinu).
        Budí ho kolečko, klávesy, tah, nativní scroll i každé `lenis.scrollTo`. */
+    /* Lenis tlumí podle času od svého posledního snímku (`time - this.time`). Pruh
+       mezi gesty spí, takže první snímek po probuzení by viděl mezeru několika
+       vteřin a tlumení doběhlo v jediném snímku — kolečko skočilo rovnou na cíl
+       a plynulý posun zmizel (naměřeno 13. 12. 2026: 0 → 344 px v jednom snímku).
+       Po pauze se hodiny Lenisu posunou tak, aby viděl jeden běžný snímek. */
+    const lc = lenis as unknown as { time?: number }
+    let last = 0
     const loop = clock(
       (now) => {
+        if (now - last > 50) lc.time = now - 1000 / 60
+        last = now
         lenis.raf(now)
         return lenis.isScrolling === "smooth" || Math.abs(lenis.targetScroll - lenis.animatedScroll) > 0.5
       },
