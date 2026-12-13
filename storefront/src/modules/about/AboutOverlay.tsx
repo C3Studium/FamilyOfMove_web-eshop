@@ -60,9 +60,9 @@ type Mode = "ring" | "flat"
 /**
  * „O nás" — okno přes celou obrazovku s týmem. Na počítači a tabletu karty
  * členů stojí na prstenci ve 3D (engine.ts, pohyb z DepthRibbon); klik na
- * hlavní kartu otevře údaje člena, řada ustoupí doleva. Telefon, „méně
- * efektů" (`data-fx="reduced"`), omezený pohyb a prohlížeč bez CSS 3D
- * dostanou plochou vodorovnou řadu stejných karet.
+ * hlavní kartu otevře údaje člena, řada ustoupí doleva. Telefon (úzké nebo
+ * nízké okno), prohlížeč bez CSS 3D a ruční `?fx=static` dostanou plochou
+ * vodorovnou řadu stejných karet — výkon prstenec nevypíná.
  *
  * Smyčka enginu běží jen při otevřeném okně (a jen když se něco hýbe);
  * zavřením se komponenta odpojí a engine uklidí posluchače i časovače.
@@ -124,13 +124,12 @@ export default function AboutOverlay({
   /* Režim podle zařízení — hned po připojení, před prvním vykreslením scény. */
   useLayoutEffect(() => {
     const mq = (q: string) => window.matchMedia(q).matches
-    /* 3D prstenec je nosná část webu (klient 12. 12. 2026): drží se ve všech
-       výkonových režimech kromě `static` (src/fx). Úsporný `data-fx` ho
-       vypíná jen na dotykových zařízeních — jako dřív. */
+    /* 3D prstenec je nosná část webu a je optimalizovaný (klient 12. a 13. 12.
+       2026): žádná záložní podoba kvůli výkonu — plochá řada jen tam, kam se
+       prstenec nevejde (úzké / nízké okno), prohlížeč bez CSS 3D a ruční `static`. */
     const flat =
       reduced ||
       fxMode() === "static" ||
-      (document.documentElement.dataset.fx === "reduced" && mq("(hover: none) and (pointer: coarse)")) ||
       !mq("(min-width: 750px)") ||
       mq("(max-height: 520px)") ||
       (typeof CSS !== "undefined" && !CSS.supports("transform-style", "preserve-3d"))
