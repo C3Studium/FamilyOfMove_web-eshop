@@ -22,9 +22,8 @@
  *     náklon myší = CSS posun hotového plátna; DPR 1,5 jen na silném stroji,
  *   · klidová část scény je v mezipaměti, klid = žádné snímky,
  *   · okno O nás (`role="modal"`) pozadí pod sebou pozastaví — kreslí jen jedna scéna,
- *   · bez záložního statického snímku (klient 13. 12. 2026: scéna je
- *     optimalizovaná, záložní podobu nepotřebuje) — slabší stroj (tier low,
- *     úzké okno) dostane lehčí kvalitu, ale scéna se hýbe vždy,
+ *   · pod režimem high (slabý notebook, telefon) jediný snímek scény —
+ *     „fotka pozadí", žádná smyčka (klient 13. 12. 2026),
  *   · `?park=off` scénu vypne, `?park=lite` vynutí lehký režim,
  *     `?seed=123` jiné rozestavění ulice.
  *
@@ -40,7 +39,6 @@ import { useEffect, useRef } from "react"
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import { mayIdle, scrolling } from "@/motion/glitch"
 import { getTier } from "@/motion/tier"
-import { fxMode } from "@/fx/core"
 import { useFx } from "@/fx/react"
 
 import { createStreetScene, type StreetSceneOptions } from "./engine"
@@ -63,12 +61,13 @@ const hierarchyGate = (kind: "glitch" | "fx" | "doodle") =>
 export default function StreetScene({ disabled, className, drift, driftY, ...opts }: StreetSceneProps) {
   const ref = useRef<HTMLCanvasElement>(null)
   const reduced = useSiteReducedMotion()
-  /* FX engine: nosná scéna — běží ve všech režimech (kromě ručního `static`);
-     high = plná kvalita, slabší tier lehčí kvalitu (méně efektů, nižší DPR). */
-  useFx("street-scene", { kind: "2d", weight: "heavy", essential: true })
+  /* FX engine: pozadí. high = živá scéna; pod high (slabý stroj, telefon) jeden
+     snímek scény — „fotka pozadí" (klient 13. 12. 2026). Mění se i za běhu. */
+  const { level } = useFx("street-scene", { kind: "2d", weight: "heavy" })
+  const photo = level === "fallback"
   const scene = useRef<ReturnType<typeof createStreetScene> | null>(null)
   const stillRef = useRef(false)
-  stillRef.current = reduced || fxMode() === "static"
+  stillRef.current = reduced || photo
 
   // Předměty a síla se čtou při vzniku scény; změna = nová scéna. Slova a seed
   // se mění za běhu (setScene, prolnutí) — jedno plátno, žádné nové.
@@ -87,7 +86,7 @@ export default function StreetScene({ disabled, className, drift, driftY, ...opt
     const q = new URLSearchParams(location.search)
     if (q.get("park") === "off") return
     const seed = Number(q.get("seed")) || opts.seed
-    const lowEnd = getTier() === "low" || matchMedia("(max-width: 860px)").matches
+    const lowEnd = getTier() !== "high" || matchMedia("(max-width: 860px)").matches
     const created = createStreetScene(cv, {
       gate: hierarchyGate,
       ...opts,
@@ -105,8 +104,8 @@ export default function StreetScene({ disabled, className, drift, driftY, ...opt
   }, [disabled, key])
 
   useEffect(() => {
-    scene.current?.setStill(reduced || fxMode() === "static")
-  }, [reduced])
+    scene.current?.setStill(reduced || photo)
+  }, [reduced, photo])
 
   /* Jiná slova / ulice za běhu: prolnutí v témže plátně. */
   const sceneKey = JSON.stringify([opts.words ?? null, opts.seed ?? null])

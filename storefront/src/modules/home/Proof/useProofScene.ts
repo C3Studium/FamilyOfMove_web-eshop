@@ -398,6 +398,11 @@ export function useProofScene(
       boot()
       ready = true
       if (!go) return
+      // Odlehčená verze (slabý stroj, telefon): bez skákajícího míčku.
+      if (!heavy) {
+        ball.style.opacity = "0"
+        return
+      }
       if (reduced) {
         const at = topOf(Math.min(2, walls().length - 1), 0.5)
         state.cur = at

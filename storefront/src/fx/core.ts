@@ -6,11 +6,11 @@
  *
  * Režimy (od nejbohatšího):
  *
- *   high     všechno v plné kvalitě
- *   default  3D a scény zůstávají, ale v lehčí předvolbě; drahé doplňky (paměť,
- *            filtry, částice) vypnuté přes props
- *   lite     těžké věci → jejich záložní podoba (statický snímek scény, plakát
- *            filmu); lehké animace (CSS, SVG) zůstávají; bez blur / blend / skla
+ *   high     všechno v plné kvalitě (16 GB, i7 / Ryzen 7 / M1 a výš)
+ *   default  odlehčená verze (8 GB, třída i5): interaktivní 3D zůstává, pozadí
+ *            jako snímek, filmy jako fotka, bez létajícího míčku, glitche jen
+ *            při najetí, bez blur / blend / zrna — jako telefon, ale velká plocha
+ *   lite     totéž + lehčí „mid" animace (4 GB, i3, špatná síť)
  *   static   žádný pohyb (jen ručně, `?fx=static`)
  *
  * Pravidla klienta (12. 12. 2026): plynulé věci stabilně 60 snímků, pozadí nikdy
@@ -159,7 +159,10 @@ export type FxSpec = {
  *   mid      full   full      preset     fallback
  *   low      full   full      full       fallback
  *
- * „preset" bez předvolby = full (heavy v default) / fallback (mid v lite).
+ * „preset" bez předvolby = fallback. Pod high je web odlehčený jako na telefonu
+ * (klient 13. 12. 2026): pozadí jako snímek, filmy jako fotka, bez létajícího
+ * míčku, glitche jen při najetí. Interaktivní 3D (`essential`, prstenec „O nás")
+ * zůstává všude.
  */
 export function levelFor(spec: FxSpec, mode: FxMode = state.mode): FxLevel {
   if (mode === "static") return "fallback"
@@ -167,7 +170,7 @@ export function levelFor(spec: FxSpec, mode: FxMode = state.mode): FxLevel {
   if (spec.offBelow && rank(mode) > rank(spec.offBelow)) return "fallback"
   if (spec.weight === "heavy") {
     if (mode === "high") return "full"
-    if (mode === "default") return spec.hasPreset ? "preset" : "full"
+    if (mode === "default") return spec.hasPreset ? "preset" : "fallback"
     return "fallback"
   }
   if (spec.weight === "mid") {

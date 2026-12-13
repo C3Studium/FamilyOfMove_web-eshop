@@ -57,7 +57,9 @@ export function PerformanceProvider({ children }: { children: ReactNode }) {
         const isTouch = Boolean(coarse) || navigator.maxTouchPoints > 0
         setTouch(isTouch)
         setMobile(window.matchMedia?.('(max-width: 900px)').matches ?? false)
-        const sync = (t: Tier) => setLowPower(t === 'low' || (t === 'mid' && isTouch))
+        // Pod high (slabý notebook 8 GB / i5, telefon) = odlehčená verze jako na
+        // telefonu: film jako fotka, bez létajícího míčku, glitche jen při najetí.
+        const sync = (t: Tier) => setLowPower(t !== 'high')
         sync(getTier())
         return onTier(sync)
     }, [])

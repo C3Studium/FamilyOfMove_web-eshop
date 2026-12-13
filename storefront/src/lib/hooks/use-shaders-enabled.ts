@@ -163,7 +163,8 @@ function stampDocument(runtimeReason?: string) {
   if (typeof document === "undefined") return
 
   const root = document.documentElement
-  const allowed = (cachedVerdict?.allowed ?? false) && !demotedHere && !atMost(fxMode(), "lite")
+  // Plná verze (`data-fx="full"`) jen v režimu high; pod ním odlehčená (src/fx, motion/tier).
+  const allowed = (cachedVerdict?.allowed ?? false) && !demotedHere && fxMode() === "high"
 
   root.dataset.fx = allowed ? "full" : "reduced"
   root.dataset.fxReason =

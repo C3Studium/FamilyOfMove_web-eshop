@@ -3,8 +3,8 @@
  * zná tři stupně:
  *
  *   high  ← fx „high"
- *   mid   ← fx „default"
- *   low   ← fx „lite" / „static"  (low = platí i všechna pravidla `reduced-fx`)
+ *   mid   ← fx „default"            (mid i low = odlehčená verze, `reduced-fx`)
+ *   low   ← fx „lite" / „static"
  *
  * O režimu rozhoduje engine (cookie, detekce, hlídač snímků); tady se jen
  * převádí a píše na `<html data-tier>`. Společný čas (motion/ticker) čte tier
@@ -23,8 +23,10 @@ function stamp(t: Tier) {
   if (typeof document === "undefined") return
   const root = document.documentElement
   root.dataset.tier = t
-  // low = every `@include reduced-fx` rule applies too (blur, blend, grain, idle glitches, still scenes)
-  if (t === "low") root.dataset.fx = "reduced"
+  // Pod high (slabý stroj, telefon) = odlehčená verze: platí všechna pravidla
+  // `reduced-fx` (blur, blend, zrno, žádné glitche naprázdno, scéna jako snímek).
+  // high nechá `data-fx` na testu grafiky (lib/hooks/use-shaders-enabled).
+  if (t !== "high") root.dataset.fx = "reduced"
 }
 
 let wired = false
