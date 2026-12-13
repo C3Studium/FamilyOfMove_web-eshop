@@ -363,8 +363,8 @@ export function badNetwork(): string | null {
  *   lite      4 GB a méně, do 4 vláken, test třídy i3, nebo bez grafiky (software)
  *
  * Paměť: Chromium (Chrome, Edge, Vivaldi, Opera) ji dnes hlásí skutečně (až 32);
- * Firefox a Safari vůbec — tam rozhoduje test a počet vláken. Starší Chromium
- * strop 8 měl: 8 + 16 a více vláken + rychlý test = nejspíš strop, ne 8 GB.
+ * Firefox a Safari vůbec — tam rozhoduje test a počet vláken. 8 GB = vždy nižší
+ * režim, i s rychlým procesorem (klient).
  *
  * Telefony a tablety (klient: „jsou v pořádku") `default` jako dřív.
  * Systémové „omezit animace" se záměrně nečte (MotionPreferenceProvider:
@@ -383,8 +383,7 @@ export function detect(): FxState {
   if ((mem > 0 && mem <= 4) || (cores > 0 && cores <= 4) || b > BENCH_SLOW)
     return { ...base, mode: "lite", reason: mem > 0 && mem <= 4 ? `mem-${mem}gb` : b > BENCH_SLOW ? "cpu-i3" : `cpu-${cores}t` }
   const fast = b <= BENCH_FAST
-  const memCapped = mem === 8 && cores >= 16 && fast
-  if (mem > 0 && mem < MEM_OK && !memCapped) return { ...base, mode: "default", reason: `mem-${mem}gb` }
+  if (mem > 0 && mem < MEM_OK) return { ...base, mode: "default", reason: `mem-${mem}gb` }
   if (!fast) return { ...base, mode: "default", reason: "cpu-i5" }
   if (cores > 0 && cores <= 8) return { ...base, mode: "default", reason: `cpu-${cores}t` }
   // Silný stroj: plná verze a hlídač snímků ho nesníží (jen ruční volba).
