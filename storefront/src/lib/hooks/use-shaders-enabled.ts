@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-import { atMost, fxMode, onFx } from "@/fx/core"
+import { atMost, fxMode, getFx, onFx } from "@/fx/core"
 import { refreshTier } from "@/motion/tier"
 
 import {
@@ -114,15 +114,19 @@ function resolveVerdict(): boolean {
     }
 
     stampDocument()
-    /* FX engine (src/fx): v režimu lite / static žádné shadery — i když ho
-       hlídač snímků sníží až za běhu. */
-    onFx((st) => {
-      if (atMost(st.mode, "lite")) demote(`fx-${st.mode}`)
+    /* FX engine (src/fx): v režimu lite / static žádné shadery. Bez zápisu do
+       relace — lite kvůli špatné síti se po zlepšení vrátí a shadery s ním. */
+    onFx(() => {
+      stampDocument()
+      const on = current()
+      listeners.forEach((listener) => listener(on))
     })
   }
 
-  return cachedVerdict.allowed && !demoted && !atMost(fxMode(), "lite")
+  return current()
 }
+
+const current = () => (cachedVerdict?.allowed ?? false) && !demoted && !atMost(fxMode(), "lite")
 
 function subscribe(listener: (enabled: boolean) => void): () => void {
   listeners.add(listener)
@@ -221,6 +225,9 @@ let watching = false
 
 function startWatchdog() {
   if (watching || typeof window === "undefined") return
+  /* Silný stroj (16 GB, i7 / Ryzen 7 / M1 a výš — src/fx detect) se nesnižuje podle
+     snímků: klient 13. 12. 2026 — omezovat jen slabý stroj a špatnou síť. */
+  if (getFx().floor === "high") return
   if (typeof window.requestAnimationFrame !== "function") return
 
   watching = true

@@ -37,7 +37,7 @@ export type FxSource = "boot" | "detect" | "monitor" | "user"
 export const MODES: readonly FxMode[] = ["high", "default", "lite", "static"]
 export const FX_COOKIE = "fom_fx"
 /** Zvýšit, když se změní detekce — stará cookie se pak zahodí a měří se znovu. */
-export const FX_VERSION = 3
+export const FX_VERSION = 4
 
 export type FxState = {
   mode: FxMode
@@ -325,48 +325,70 @@ function bench(): number {
 }
 
 /**
- * Prahy testu (ms). FAST ≈ do 3× pomalejší než silný desktop (i7 / M1 a výš),
- * SLOW ≈ 5× a víc (i3 a slabší). Mezi nimi default.
+ * Prahy testu (ms, kalibrace výš). FAST ≈ i7 / Ryzen 7 / M1 a výš (do ~3× pomalejší
+ * než silný desktop), SLOW ≈ i3 a slabší (5× a víc). Mezi nimi = třída i5.
  */
 const BENCH_FAST = 18
 const BENCH_SLOW = 45
 
+/** Paměť (GB), od které je stroj v pořádku — klient: „16 GB je pořád dobré, 8 GB ne". */
+const MEM_OK = 16
+
+type Net = { saveData?: boolean; effectiveType?: string; downlink?: number; addEventListener?: (t: string, fn: () => void) => void }
+const connection = () => (navigator as Navigator & { connection?: Net }).connection
+
 /**
- * Detekce bez cookie. Telefony a tablety (klient: „jsou v pořádku") dostanou
- * `default` jako dřív — jejich úsporné chování řídí dotyk (`data-fx`, PerformanceProvider).
- * Počítač: GPU + jádra + paměť + plocha obrazovky + test výkonu.
+ * Špatné připojení: úsporný režim dat, odhad 2G/3G, nebo propustnost pod 1,5 Mb/s.
+ * Prohlížeče bez Network Information API (Firefox, Safari) ho nehlásí — tam nic.
+ * Platí jen pro tuhle návštěvu (síť se mění), do cookie se neukládá.
+ */
+export function badNetwork(): string | null {
+  const c = connection()
+  if (!c) return null
+  if (c.saveData) return "save-data"
+  if (c.effectiveType && /^(slow-2g|2g|3g)$/.test(c.effectiveType)) return `net-${c.effectiveType}`
+  if (typeof c.downlink === "number" && c.downlink > 0 && c.downlink < 1.5) return "net-slow"
+  return null
+}
+
+/**
+ * Detekce bez cookie — jen dvě věci rozhodují (klient 13. 12. 2026):
+ *
+ *   1. slabý stroj: 8 GB paměti a méně, procesor třídy i5 a slabší → nižší režim
+ *      (16 GB a i7 / Ryzen 7 / M1 a výš = plná verze, ať je grafika jakákoli),
+ *   2. špatné připojení → `lite` (viz `badNetwork`, řeší initFx za běhu).
+ *
+ *   high      paměť ≥ 16 GB (nebo neznámá) a rychlý test (i7 a výš)
+ *   default   8 GB, nebo test třídy i5, nebo do 8 vláken
+ *   lite      4 GB a méně, do 4 vláken, test třídy i3, nebo bez grafiky (software)
+ *
+ * Paměť: Chromium (Chrome, Edge, Vivaldi, Opera) ji dnes hlásí skutečně (až 32);
+ * Firefox a Safari vůbec — tam rozhoduje test a počet vláken. Starší Chromium
+ * strop 8 měl: 8 + 16 a více vláken + rychlý test = nejspíš strop, ne 8 GB.
+ *
+ * Telefony a tablety (klient: „jsou v pořádku") `default` jako dřív.
+ * Systémové „omezit animace" se záměrně nečte (MotionPreferenceProvider:
+ * reducedMotion="never"); `static` je jen ruční `?fx=static`.
  */
 export function detect(): FxState {
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } }
-  /*
-   * Systémové „omezit animace" se záměrně nečte: web ho celý ignoruje
-   * (MotionPreferenceProvider, reducedMotion="never" — rozhodnutí klienta). Ve Windows ho
-   * zapínají i majitelé herních PC („Animační efekty" vypnuté) a engine z něj dělal `static`:
-   * plochá „O nás", bez pozadí, uložené v cookie na půl roku (13. 12. 2026, RTX 4070 Ti).
-   * `static` je jen ruční volba (`?fx=static`).
-   */
+  const nav = navigator as Navigator & { deviceMemory?: number }
   if (matchMedia("(hover: none) and (pointer: coarse)").matches) return { mode: "default", source: "detect", reason: "touch" }
-  if (nav.connection?.saveData) return { mode: "lite", source: "detect", reason: "save-data" }
   const cores = nav.hardwareConcurrency || 0
   const mem = nav.deviceMemory || 0
   const gpu = readGpu()
   const b = bench()
   const base = { source: "detect" as const, bench: b, gpu: gpu.renderer }
-  if (gpu.tier === "software" || gpu.tier === "weak") return { ...base, mode: "lite", reason: `gpu-${gpu.tier}` }
-  if ((cores > 0 && cores <= 4) || (mem > 0 && mem <= 4)) return { ...base, mode: "lite", reason: "thin-machine" }
-  if (b > BENCH_SLOW) return { ...base, mode: "lite", reason: "slow-cpu" }
-  /*
-   * Klient: i7 / Mac M1 a výš je v pořádku (high), potíže mají stroje s 8 a 4 GB.
-   * Prohlížeč hlásí paměť nejvýš „8" (8 i 16 GB vypadají stejně), proto rozhoduje
-   * test a počet vláken: i7 má 12+ vláken, i5 8–12, i3 4–8.
-   */
+  // Bez grafické karty (software) se nic z webu plynule nevykreslí — to je slabý stroj.
+  if (gpu.tier === "software") return { ...base, mode: "lite", reason: "gpu-software" }
+  if ((mem > 0 && mem <= 4) || (cores > 0 && cores <= 4) || b > BENCH_SLOW)
+    return { ...base, mode: "lite", reason: mem > 0 && mem <= 4 ? `mem-${mem}gb` : b > BENCH_SLOW ? "cpu-i3" : `cpu-${cores}t` }
   const fast = b <= BENCH_FAST
-  if ((gpu.tier === "discrete" || gpu.tier === "apple") && fast) return { ...base, mode: "high", reason: `${gpu.tier}-fast`, floor: "default" }
-  if (gpu.tier === "integrated" && fast && cores >= 12) return { ...base, mode: "high", reason: "integrated-fast-12t", floor: "default" }
-  // Velká plocha (px × DPR) na integrované grafice bez rychlého CPU — plátna přes celé okno.
-  const px = screen.width * screen.height * (devicePixelRatio || 1) ** 2
-  if (gpu.tier === "integrated" && !fast && px > 5_000_000) return { ...base, mode: "lite", reason: "integrated-bigscreen" }
-  return { ...base, mode: "default", reason: `${gpu.tier}-${fast ? "fast" : "mid"}` }
+  const memCapped = mem === 8 && cores >= 16 && fast
+  if (mem > 0 && mem < MEM_OK && !memCapped) return { ...base, mode: "default", reason: `mem-${mem}gb` }
+  if (!fast) return { ...base, mode: "default", reason: "cpu-i5" }
+  if (cores > 0 && cores <= 8) return { ...base, mode: "default", reason: `cpu-${cores}t` }
+  // Silný stroj: plná verze a hlídač snímků ho nesníží (jen ruční volba).
+  return { ...base, mode: "high", reason: mem ? `ok-${mem}gb` : "ok", floor: "high" }
 }
 
 /* ── start ────────────────────────────────────────────────────────────── */
@@ -389,6 +411,7 @@ export function initFx() {
   const c = q === "auto" ? null : readCookie()
   if (c) {
     setFx(c.mode, c.source, "cookie", { floor: c.floor }, false)
+    watchNetwork()
     return
   }
   // Do detekce zatím rozumný výchozí režim podle dotyku (bez zápisu do cookie).
@@ -399,8 +422,34 @@ export function initFx() {
     // Hlídač mohl mezitím režim snížit — detekce ho nezvedne.
     const mode = atMost(state.mode, d.mode) && state.source === "monitor" ? state.mode : d.mode
     setFx(mode, d.source, d.reason, { bench: d.bench, gpu: d.gpu, floor: d.floor })
+    watchNetwork()
   }
   const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
   if (document.readyState === "complete") setTimeout(() => (ric ? ric(run, { timeout: 2000 }) : run()), 300)
   else window.addEventListener("load", () => setTimeout(() => (ric ? ric(run, { timeout: 2000 }) : run()), 300), { once: true })
+}
+
+/**
+ * Špatné připojení sníží režim na `lite` jen pro tuhle návštěvu (bez zápisu do
+ * cookie — stroj se tím nemění). Když se síť zlepší, vrátí se režim stroje.
+ */
+let hwMode: FxMode | null = null
+let netWatched = false
+function watchNetwork() {
+  const apply = () => {
+    const net = badNetwork()
+    if (state.source === "user") return
+    if (net && !atMost(state.mode, "lite")) {
+      hwMode = state.mode
+      setFx("lite", state.source, net, undefined, false)
+    } else if (!net && hwMode) {
+      const back = hwMode
+      hwMode = null
+      setFx(back, state.source, "net-ok", undefined, false)
+    }
+  }
+  apply()
+  if (netWatched) return
+  netWatched = true
+  connection()?.addEventListener?.("change", apply)
 }
