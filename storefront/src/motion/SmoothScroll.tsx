@@ -78,6 +78,10 @@ export default function SmoothScroll() {
       wheelMultiplier: 0.86,
       allowNestedScroll: true,
       anchors: false,
+      // Lenis 1.3 sám vypne plynulý posun při systémovém „omezit animace" (výchozí true).
+      // Web tu volbu ignoruje (MotionPreferenceProvider, rozhodnutí klienta) — bez
+      // tohohle na PC s vypnutými animačními efekty Windows Lenis „chyběl" (13. 12. 2026).
+      respectReducedMotion: false,
     })
     const w = window as unknown as { lenisInstance?: Lenis }
     w.lenisInstance = lenis
