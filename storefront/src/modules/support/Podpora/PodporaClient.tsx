@@ -92,43 +92,10 @@ export default function PodporaClient({
         <SupportSearch block={search} index={index} />
       </div>
 
-      <section className={s.blk} aria-labelledby="podpora-temata">
-        <div className={s.sh}>
-          <i aria-hidden="true">01</i>
-          <h2 id="podpora-temata" {...ed(topicsBlock, "title")}>
-            {fieldOr(topicsBlock, "title", "Témata")}
-          </h2>
-        </div>
-        <ul className={s.topics}>
-          {topics.map((topic, i) => (
-            <li key={`${topic.key}-${i}`}>
-              <SmartLink href={topic.href} className={s.topic} data-yellow={topic.yellow || undefined}>
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  dangerouslySetInnerHTML={{ __html: topic.icon }}
-                />
-                <span className={s.n} aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <b {...ed(topicsBlock, topic.item >= 0 ? `items.${topic.item}.value` : undefined)}>
-                  {topic.title}
-                </b>
-                <p {...ed(topicsBlock, topic.item >= 0 ? `items.${topic.item}.note` : undefined)}>
-                  {topic.desc}
-                </p>
-                <span className={s.lnk} aria-hidden="true">
-                  Otevřít
-                </span>
-              </SmartLink>
-            </li>
-          ))}
-        </ul>
-      </section>
-
+      {/* Napiš nám první, témata pod ním (majitel, 14. 12. 2026). */}
       <section className={s.blk} aria-labelledby="podpora-kontakt" id={FORM_ID}>
         <div className={s.sh}>
-          <i aria-hidden="true">02</i>
+          <i aria-hidden="true">01</i>
           <h2 id="podpora-kontakt" {...ed(contact, "title")}>
             {fieldOr(contact, "title", "Napiš nám")}
           </h2>
@@ -191,6 +158,40 @@ export default function PodporaClient({
 
           <ContactForm block={form} prefill={prefill} idPrefix="podpora" />
         </div>
+      </section>
+
+      <section className={s.blk} aria-labelledby="podpora-temata">
+        <div className={s.sh}>
+          <i aria-hidden="true">02</i>
+          <h2 id="podpora-temata" {...ed(topicsBlock, "title")}>
+            {fieldOr(topicsBlock, "title", "Témata")}
+          </h2>
+        </div>
+        <ul className={s.topics}>
+          {topics.map((topic, i) => (
+            <li key={`${topic.key}-${i}`}>
+              <SmartLink href={topic.href} className={s.topic} data-yellow={topic.yellow || undefined}>
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  dangerouslySetInnerHTML={{ __html: topic.icon }}
+                />
+                <span className={s.n} aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <b {...ed(topicsBlock, topic.item >= 0 ? `items.${topic.item}.value` : undefined)}>
+                  {topic.title}
+                </b>
+                <p {...ed(topicsBlock, topic.item >= 0 ? `items.${topic.item}.note` : undefined)}>
+                  {topic.desc}
+                </p>
+                <span className={s.lnk} aria-hidden="true">
+                  Otevřít
+                </span>
+              </SmartLink>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   )

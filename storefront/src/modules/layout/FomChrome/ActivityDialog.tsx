@@ -158,6 +158,11 @@ export default function ActivityDialog({
             ? { kind: "dated", title: info.plan.title, terms: live.komunita.terms, months: live.komunita.months }
             : null
   const plan = livePlan ?? info.plan
+  /* Akce: vypsané workshopy a vystoupení ze živých akcí (Studio → Akce). */
+  const workshops =
+    shown === "akce"
+      ? (live?.komunita?.terms ?? []).filter((t) => /workshop|vystoupen/i.test(`${t.name} ${t.kind}`) || t.kind === "akce")
+      : []
   const lf = liveFacts(shown, live)
   const facts = lf.facts ?? info.facts
   const perk = lf.perk ?? info.perk
@@ -243,6 +248,34 @@ export default function ActivityDialog({
           </div>
         </div>
 
+        {shown === "akce" && workshops.length > 0 && (
+          <section className={a.sched} aria-labelledby="fom-activity-now">
+            <div className={a.schedHead}>
+              <h3 id="fom-activity-now">Nynější workshopy</h3>
+            </div>
+            <ul className={a.list}>
+              {workshops.map((t) => (
+                <li key={t.id} className={a.row}>
+                  <span className={a.rowName}>
+                    <b>{t.name}</b>
+                    <small>{t.kind}</small>
+                  </span>
+                  <span className={a.rowWhen}>{termRange(t)}</span>
+                  <span className={a.rowPlace}>
+                    {t.place}
+                    {t.age ? ` · ${t.age}` : ""}
+                  </span>
+                  <span className={a.rowPrice}>{t.price}</span>
+                  <Free free={t.free} />
+                  <ChromeLink to={`/poptavka?co=${encodeURIComponent(`${t.name} · ${termRange(t)}`)}`} className={a.rowGo} aria-label={`Mám zájem: ${t.name}`}>
+                    Mám zájem <span aria-hidden="true">→</span>
+                  </ChromeLink>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className={a.sched} aria-labelledby="fom-activity-sched">
           <div className={a.schedHead}>
             <h3 id="fom-activity-sched">{plan.title}</h3>
@@ -288,6 +321,7 @@ export default function ActivityDialog({
 function Schedule({ activity, plan, view, live }: { activity: ActivityKey; plan: Plan; view: View; live?: boolean }) {
   if (plan.kind === "offer") {
     return (
+      <>
       <ul className={a.list}>
         {plan.offers.map((offer) => (
           <li key={offer.id} className={a.row}>
@@ -304,6 +338,12 @@ function Schedule({ activity, plan, view, live }: { activity: ActivityKey; plan:
           </li>
         ))}
       </ul>
+      <ChromeLink to="/poptavka?typ=other" className={a.special}>
+        <b>Něco speciálního?</b>
+        <span>Vystoupení na festival, workshop na míru, sportovní den… Napiš, co potřebuješ, kdy a kde — ozveme se do dvou pracovních dnů.</span>
+        <i aria-hidden="true">Napsat poptávku →</i>
+      </ChromeLink>
+      </>
     )
   }
 

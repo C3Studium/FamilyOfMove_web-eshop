@@ -42,3 +42,16 @@ export const HELP_TABS: HelpTabDef[] = [
 
 export const tabHref = (key: HelpTab): string =>
   HELP_TABS.find((tab) => tab.key === key)?.href ?? "/podpora"
+
+/**
+ * Záložka podle cesty BEZ kódu země (`/smluvni-podminky/2015-01-01` →
+ * `obchodni-podminky`), nebo null, když cesta do nápovědy nepatří.
+ */
+export const helpTabOf = (path: string): HelpTab | null => {
+  const segment = `/${path.split(/[?#]/)[0].split("/").filter(Boolean)[0] ?? ""}`
+  return HELP_TABS.find((tab) => tab.href === segment)?.key ?? null
+}
+
+/** Hodnota `data-fom-page` rámu (podpora, dotazy, pravni). */
+export const helpPageOf = (tab: HelpTab): string =>
+  tab === "podpora" ? "podpora" : tab === "faq" ? "dotazy" : "pravni"

@@ -231,3 +231,42 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   }
 }
+
+// Widget „Získáváte slevu 500,-" — děti z kroužku mají slevu na tábory.
+.perk {
+  @include fom.fixed-palette;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px 20px;
+  align-items: center;
+  margin: 0 0 22px;
+  padding: 22px 24px;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  rotate: -0.6deg;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 400;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  span {
+    line-height: 1.45;
+  }
+
+  > a {
+    justify-self: start;
+  }
+
+  @include h(md) {
+    grid-template-columns: auto 1fr auto;
+
+    > a {
+      justify-self: end;
+    }
+  }
+}

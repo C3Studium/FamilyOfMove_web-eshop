@@ -1,0 +1,925 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Kroužky — průvodce přihláškou přes celou obrazovku (KrouzkyStepper.tsx).
+// Podklad a hlavička jako okno „O nás" (tma, obří nadpis, štětcová poznámka),
+// karty jako koláž Služeb (natržený papír, páska, mírné natočení).
+// Pohyb: podklad se rozsvítí, obsah vyjede; krok se vymění posunem do strany.
+
+$out: cubic-bezier(0.16, 1, 0.3, 1);
+$torn: polygon(
+  0 2%, 8% 0, 22% 1.5%, 37% 0, 52% 1.2%, 68% 0, 83% 1.6%, 100% 0, 99% 22%, 100% 47%, 98.5% 71%, 100% 98%,
+  86% 100%, 71% 98.4%, 55% 100%, 39% 98.6%, 24% 100%, 9% 98.2%, 0 100%, 1.2% 76%, 0 51%, 1.4% 27%
+);
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 72;
+  opacity: 0;
+  transition: opacity 0.35s linear;
+
+  &[data-on] {
+    opacity: 1;
+  }
+
+  button {
+    font: inherit;
+  }
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--fom-dark-bg);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.07;
+    filter: grayscale(1) invert(1);
+    mix-blend-mode: screen;
+    pointer-events: none;
+
+    @include fom.concrete;
+  }
+
+  @include reduced-fx {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100%;
+  color: var(--fom-dark-ink);
+  translate: 0 26px;
+  transition: translate 0.8s $out 0.1s;
+
+  .layer[data-on] & {
+    translate: 0 0;
+  }
+}
+
+/* ── hlavička ─────────────────────────────────────────────────── */
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 16px 0;
+
+  @include h(sm) {
+    padding: 22px 28px 0;
+  }
+}
+
+.titles {
+  position: relative;
+
+  small {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--fom-dark-mute);
+
+    &::before {
+      content: "";
+      flex: none;
+      width: 24px;
+      height: 3px;
+      background: var(--fom-ball);
+    }
+
+    & {
+      @include fom.label(0.26em);
+    }
+  }
+
+  h2 {
+    margin: 10px 0 0;
+    padding-top: 0.16em;
+    color: var(--fom-dark-ink);
+    font-family: var(--fom-font-display);
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 0.86;
+    text-transform: uppercase;
+
+    @include h(sm) {
+      font-size: clamp(60px, 6vw, 100px);
+    }
+
+    @include h(phs) {
+      font-size: 38px;
+    }
+  }
+}
+
+.brush {
+  position: absolute;
+  left: calc(100% + 12px);
+  bottom: 6px;
+  color: var(--fom-acid);
+  font-family: var(--fom-font-brush);
+  font-size: 18px;
+  line-height: 1;
+  white-space: nowrap;
+  transform: rotate(-5deg);
+
+  @include h(sm) {
+    font-size: 24px;
+  }
+
+  @include below(sm) {
+    display: none;
+  }
+}
+
+.x {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.3);
+  background: none;
+  color: var(--fom-dark-ink);
+  font-size: 17px;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    border-color 0.25s;
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 3px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      @include fom.fixed-palette;
+      border-color: var(--fom-acid);
+      background: var(--fom-acid);
+      color: var(--fom-black);
+    }
+  }
+}
+
+/* ── kroky ────────────────────────────────────────────────────── */
+
+.steps {
+  display: flex;
+  gap: 4px;
+  margin: 18px 16px 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.25);
+
+  @include h(sm) {
+    margin: 22px 28px 0;
+    gap: 10px;
+  }
+
+  li {
+    flex: 1;
+    min-width: 0;
+  }
+
+  button {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    width: 100%;
+    padding: 10px 0 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1.5px;
+    background: none;
+    color: rgb(var(--fom-dark-ink-rgb) / 0.42);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      color 0.25s,
+      border-color 0.25s;
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-acid);
+      outline-offset: 2px;
+    }
+  }
+
+  i {
+    font-family: var(--fom-font-display);
+    font-size: 20px;
+    font-style: normal;
+  }
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @include fom.label(0.2em);
+
+    @include below(sm) {
+      display: none;
+    }
+  }
+
+  li[data-state="done"] button {
+    color: rgb(var(--fom-dark-ink-rgb) / 0.75);
+  }
+
+  li[data-state="now"] button {
+    border-bottom-color: var(--fom-acid);
+    color: var(--fom-dark-ink);
+
+    span {
+      display: inline;
+    }
+  }
+}
+
+/* ── tělo ─────────────────────────────────────────────────────── */
+
+.body {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 16px 32px;
+
+  @include h(sm) {
+    padding: 34px 28px 40px;
+  }
+}
+
+.loading,
+.empty {
+  max-width: 560px;
+  margin: 10vh auto 0;
+  color: var(--fom-dark-mute);
+  font-size: 18px;
+  line-height: 1.5;
+  text-align: center;
+
+  a {
+    color: var(--fom-acid);
+  }
+}
+
+.pane {
+  max-width: 1180px;
+  margin: 0 auto;
+  animation: paneIn 0.55s $out both;
+
+  &[data-dir="-1"] {
+    animation-name: paneBack;
+  }
+}
+
+@keyframes paneIn {
+  from {
+    opacity: 0;
+    translate: 48px 0;
+  }
+}
+
+@keyframes paneBack {
+  from {
+    opacity: 0;
+    translate: -48px 0;
+  }
+}
+
+.paneIn {
+  display: grid;
+  gap: 26px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 14px;
+
+  i {
+    padding: 2px 6px;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+    font-family: var(--fom-font-display);
+    font-size: 18px;
+    font-style: normal;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--fom-font-display);
+    font-size: clamp(30px, 3.4vw, 52px);
+    font-weight: 400;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  p {
+    grid-column: 2;
+    max-width: 640px;
+    margin: 10px 0 0;
+    color: var(--fom-dark-mute);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+
+/* ── karty (Služby) ───────────────────────────────────────────── */
+
+.cards {
+  display: grid;
+  gap: 18px;
+
+  @include h(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 980px;
+  }
+}
+
+.card {
+  @include fom.fixed-palette;
+
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-height: 210px;
+  padding: 34px 26px 26px;
+  border: 0;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  text-align: left;
+  cursor: pointer;
+  clip-path: $torn;
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate 0.45s $out,
+    translate 0.45s $out,
+    box-shadow 0.3s;
+
+  @include h(sm) {
+    min-height: 260px;
+    padding: 40px 32px 30px;
+  }
+
+  &[data-tone="yellow"] {
+    background: var(--fom-acid);
+    color: var(--fom-black);
+  }
+
+  &[data-tone="black"] {
+    background: #111;
+    color: #f4f0e8;
+    outline: 1.5px solid rgb(244 240 232 / 0.25);
+    outline-offset: -10px;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      rotate: 0deg;
+      translate: 0 -4px;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--fom-ball);
+    outline-offset: -8px;
+  }
+
+  &[data-on] {
+    rotate: 0deg;
+    translate: 0 -6px;
+    box-shadow: inset 0 0 0 4px var(--fom-ball);
+  }
+}
+
+.cardPic {
+  position: absolute;
+  inset: 0 0 0 52%;
+  opacity: 0.9;
+  filter: grayscale(1) contrast(1.1);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(90deg, transparent, #000 40%);
+
+  img {
+    object-fit: cover;
+  }
+
+  @include reduced-fx {
+    mix-blend-mode: normal;
+    opacity: 0.35;
+  }
+}
+
+.tape {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  translate: -50% 0;
+
+  @include fom.tape(-3deg);
+}
+
+.cardBig {
+  position: relative;
+  font-family: var(--fom-font-display);
+  font-size: clamp(40px, 4.6vw, 72px);
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.cardSub {
+  position: relative;
+  max-width: 60%;
+  opacity: 0.75;
+  font-size: 15px;
+
+  @include below(sm) {
+    max-width: none;
+  }
+}
+
+.cardPrice {
+  position: relative;
+  margin-top: 14px;
+  font-family: var(--fom-font-display);
+  font-size: 30px;
+  line-height: 1;
+}
+
+.cardFoot {
+  position: relative;
+  opacity: 0.7;
+
+  @include fom.label(0.18em);
+}
+
+.cardTick {
+  position: relative;
+  margin-top: 10px;
+  justify-self: start;
+  padding: 6px 10px;
+  border: 1.5px solid currentColor;
+
+  @include fom.label(0.2em);
+
+  [data-on] > & {
+    border-color: var(--fom-ball);
+    background: var(--fom-ball);
+    color: var(--fom-black);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 10px 16px;
+  border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.35);
+  background: none;
+  color: var(--fom-dark-ink);
+  cursor: pointer;
+
+  @include fom.label(0.16em);
+
+  &[aria-checked="true"] {
+    border-color: var(--fom-acid);
+    background: var(--fom-acid);
+    color: var(--fom-black);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 3px;
+  }
+}
+
+/* ── časy ─────────────────────────────────────────────────────── */
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  @include h(sm) {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 22px;
+  }
+}
+
+.slot {
+  @include fom.fixed-palette;
+
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 190px;
+  padding: 22px 18px 18px;
+  border: 0;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  text-align: left;
+  cursor: pointer;
+  clip-path: $torn;
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate 0.4s $out,
+    translate 0.4s $out,
+    opacity 0.3s,
+    filter 0.3s;
+
+  @include h(sm) {
+    min-height: 230px;
+    padding: 28px 24px 22px;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--fom-ball);
+    outline-offset: -8px;
+  }
+
+  @include fine-pointer {
+    &:not([data-off]):hover {
+      rotate: 0deg;
+      translate: 0 -4px;
+    }
+  }
+
+  &[data-on] {
+    rotate: 0deg;
+    translate: 0 -6px;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+  }
+
+  &[data-off] {
+    opacity: 0.32;
+    filter: grayscale(1);
+    cursor: not-allowed;
+  }
+}
+
+.slotDay {
+  font-family: var(--fom-font-display);
+  font-size: clamp(46px, 5vw, 76px);
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+
+.slotTime {
+  font-family: var(--fom-font-display);
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1;
+}
+
+.slotMeta {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+.slotFree {
+  margin-top: auto;
+  padding-top: 10px;
+
+  @include fom.label(0.16em);
+
+  [data-full] > & {
+    color: #b3261e;
+  }
+}
+
+.tick {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--fom-black);
+  color: var(--fom-acid);
+  font-size: 18px;
+}
+
+.warn {
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 4px solid var(--fom-acid);
+  background: rgb(var(--fom-dark-ink-rgb) / 0.06);
+  color: var(--fom-dark-ink);
+  line-height: 1.5;
+}
+
+/* ── dítě, souhrn (papírový list s formulářem účtu) ───────────── */
+
+.form,
+.summary {
+  @include fom.fixed-palette;
+
+  display: grid;
+  gap: 14px;
+  padding: 26px 20px;
+  background: var(--fom-paper);
+  color: var(--fom-ink);
+  clip-path: $torn;
+
+  @include h(sm) {
+    padding: 34px 34px 30px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--fom-ball);
+    text-underline-offset: 3px;
+  }
+}
+
+.summary {
+  @include h(md) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 34px;
+    align-items: start;
+  }
+
+  > .form {
+    padding: 0;
+    clip-path: none;
+  }
+
+  dl {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgb(var(--fom-ink-rgb) / 0.25);
+  }
+
+  dt {
+    padding-top: 3px;
+    opacity: 0.6;
+
+    @include fom.label(0.18em);
+  }
+
+  dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+
+.total dd {
+  font-family: var(--fom-font-display);
+  font-size: 34px;
+  line-height: 1;
+}
+
+.acct {
+  margin: 0;
+  font-size: 15px;
+}
+
+.kids {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kid {
+  display: grid;
+  gap: 2px;
+  min-width: 150px;
+  padding: 12px 16px;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.3);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  b {
+    font-size: 16px;
+  }
+
+  small {
+    opacity: 0.65;
+  }
+
+  &[aria-checked="true"] {
+    border-color: var(--fom-ink);
+    background: var(--fom-acid);
+    color: var(--fom-black);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ── spodní lišta a tlačítka ──────────────────────────────────── */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  border-top: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.2);
+  background: rgb(var(--fom-dark-bg-rgb) / 0.94);
+
+  @include h(sm) {
+    padding: 16px 28px;
+  }
+}
+
+.inlineBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.sum {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 12px;
+  min-width: 0;
+  color: var(--fom-dark-mute);
+  font-size: 14px;
+
+  b {
+    color: var(--fom-acid);
+    font-family: var(--fom-font-display);
+    font-size: 26px;
+    font-weight: 400;
+  }
+
+  @include below(sm) {
+    display: none;
+  }
+}
+
+.back,
+.next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.25s,
+    color 0.25s,
+    opacity 0.25s;
+
+  @include fom.label(0.2em);
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 3px;
+  }
+}
+
+.back {
+  border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.35);
+  background: none;
+  color: var(--fom-dark-ink);
+}
+
+.next {
+  @include fom.fixed-palette;
+
+  margin-left: auto;
+  border: 0;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+
+  &:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  @include fine-pointer {
+    &:not(:disabled):hover {
+      background: var(--fom-ball);
+    }
+  }
+
+  @include below(sm) {
+    flex: 1;
+  }
+}
+
+/* ── hotovo + sleva ───────────────────────────────────────────── */
+
+.done {
+  display: grid;
+  gap: 18px;
+  max-width: 720px;
+  margin: 4vh auto 0;
+  animation: paneIn 0.6s $out both;
+
+  h3 {
+    margin: 0;
+    font-family: var(--fom-font-display);
+    font-size: clamp(44px, 6vw, 88px);
+    font-weight: 400;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  > p {
+    margin: 0;
+    color: var(--fom-dark-mute);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+.doneNo {
+  color: var(--fom-acid);
+
+  @include fom.label(0.24em);
+}
+
+.perk {
+  @include fom.fixed-palette;
+
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 34px 26px 24px;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  clip-path: $torn;
+  rotate: -1.2deg;
+  animation: perkIn 0.9s $out 0.35s both;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: clamp(36px, 4.4vw, 60px);
+    font-weight: 400;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  span:last-child {
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}
+
+@keyframes perkIn {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    rotate: -6deg;
+  }
+}

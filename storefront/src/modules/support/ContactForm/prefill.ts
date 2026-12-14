@@ -19,6 +19,7 @@ export const DEFAULT_TOPICS = [
   "Tábory",
   "Platby a pojišťovny",
   "Účet",
+  "Workshop nebo vystoupení",
   "Něco jiného",
 ]
 
@@ -28,7 +29,8 @@ const TOPIC_ALIASES: [string[], number][] = [
   [["tabory", "tabor", "kempy", "kemp"], 2],
   [["platby", "platba", "pojistovny", "pojistovna"], 3],
   [["ucet"], 4],
-  [["jine", "ostatni", "komunita", "akce", "workshopy", "workshop", "jamy", "vystoupeni"], 5],
+  [["akce", "workshopy", "workshop", "vystoupeni", "vystoupení", "show", "najem", "objednat"], 5],
+  [["jine", "ostatni", "komunita", "jamy"], 6],
 ]
 
 const ACTIVITY_NAMES: Record<string, string> = {
@@ -83,7 +85,7 @@ export function prefillFrom(
     /* `termin` = skupina nebo turnus z okna aktivity („Junior · Po + Čt 17:00–18:30"). */
     const termin = first(params.termin)
     const subject = `Aktivita: ${name}${termin ? ` — ${termin}` : ""}`
-    return { topicIndex: topicFor(aktivita) ?? 5, subject }
+    return { topicIndex: topicFor(aktivita) ?? 6, subject }
   }
   if (tema) {
     const index = topicFor(tema)

@@ -28,7 +28,7 @@ import q from "./quick.module.scss"
  */
 export default function Quick() {
   useEditRerender()
-  const { data, open, hide } = useChrome()
+  const { data, open, hide, showActivity } = useChrome()
   const block = data.blocks.quick
   const title = block?.title?.trim() || QUICK.title
   const note = block?.accent?.[0]?.trim() || QUICK.note
@@ -101,7 +101,7 @@ export default function Quick() {
                 className={q.row}
                 data-key={tile.key}
                 aria-haspopup="dialog"
-                onClick={() => setDetail(tile.key)}
+                onClick={(e) => (tile.key === "krouzky" ? showActivity("krouzky", e.currentTarget) : setDetail(tile.key))}
               >
                 <span className={q.thumb}>
                   <Image src={galleryUrl(block, index, tile.img)} alt="" fill sizes="96px" />

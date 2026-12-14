@@ -38,6 +38,8 @@ export default function Overview({ orders }: { orders: OrderView[] }) {
     </>
   )
   const full = !!a.data.kids.length
+  /* Děti s přihláškou na kroužek → widget „Získáváte slevu 500,-" (zadání 12. 12. 2026). */
+  const members = a.data.kids.filter((k) => (k.registrations ?? []).some((r) => r.kind === "club" && ["confirmed", "submitted"].includes(r.state)))
 
   if (!a.kids.length)
     return (
@@ -178,6 +180,18 @@ export default function Overview({ orders }: { orders: OrderView[] }) {
           )
         }
       />
+      {members.length > 0 && (
+        <aside className={s.perk} aria-label="Sleva pro členy kroužku">
+          <b>Získáváte slevu 500,-</b>
+          <span>
+            {members.map((k) => k.first).join(" a ")} chodí na kroužek — na letní tábory máte členskou slevu. Uplatní se sama při přihlášce.
+          </span>
+          <a className={cx(ui.btn, ui.btnK, ui.btnSm)} href="#aktivita-tabory" data-activity="tabory">
+            Vybrat tábor
+            <Arrow />
+          </a>
+        </aside>
+      )}
       <section className={ui.blk}>
         <div className={s.tiles}>
           {n0 ? (

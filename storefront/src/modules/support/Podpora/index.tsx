@@ -30,7 +30,6 @@ import { getMerchantIdentity } from "@lib/data/merchant"
 import { prefillFrom } from "../ContactForm/prefill"
 import { productTitle } from "../product-title"
 import { resolveFaq } from "../Faq/data"
-import HelpShell from "../HelpShell"
 import { buildSearchIndex } from "../search-index"
 import { SUPPORT_PAGE } from "../copy"
 import { topicsFrom } from "./data"
@@ -58,26 +57,25 @@ export default async function SupportPage({
   const faq = resolveFaq(faqCms, dotazy["dotazy.otazky"])
   const index = await buildSearchIndex(faq.list)
 
+  // Rám s lištou záložek je v layoutu skupiny `(pomoc)` (`HelpShell`).
   return (
-    <HelpShell current="podpora" page="podpora" copy={copy}>
-      <PodporaClient
-        hero={copy["podpora.hero"] ?? null}
-        search={copy["podpora.hledani"] ?? null}
-        topicsBlock={copy["podpora.temata"] ?? null}
-        topics={topicsFrom(copy["podpora.temata"])}
-        contact={copy["podpora.kontakt"] ?? null}
-        form={copy["podpora.formular"] ?? null}
-        index={index}
-        channels={{
-          email: emails.dotazy,
-          phone: merchant.phone,
-          phoneDial: merchant.phoneDial,
-          name: merchant.name,
-          address: merchant.address,
-          ico: merchant.registrationNumber,
-        }}
-        prefill={prefillFrom(searchParams, title)}
-      />
-    </HelpShell>
+    <PodporaClient
+      hero={copy["podpora.hero"] ?? null}
+      search={copy["podpora.hledani"] ?? null}
+      topicsBlock={copy["podpora.temata"] ?? null}
+      topics={topicsFrom(copy["podpora.temata"])}
+      contact={copy["podpora.kontakt"] ?? null}
+      form={copy["podpora.formular"] ?? null}
+      index={index}
+      channels={{
+        email: emails.dotazy,
+        phone: merchant.phone,
+        phoneDial: merchant.phoneDial,
+        name: merchant.name,
+        address: merchant.address,
+        ico: merchant.registrationNumber,
+      }}
+      prefill={prefillFrom(searchParams, title)}
+    />
   )
 }

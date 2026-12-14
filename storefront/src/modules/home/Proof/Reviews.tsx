@@ -17,6 +17,8 @@ import { type CopyBlock, itemFieldPath, itemText } from "@lib/util/site-copy"
 import type { ProofReview } from "./data"
 import { CROWN_PATHS } from "./geometry"
 import s from "./reviews.module.scss"
+import { useFitText } from "./useFitText"
+import { useSwipeStep } from "./useSwipeStep"
 
 type Props = {
   ref?: Ref<HTMLDivElement>
@@ -30,12 +32,22 @@ type Props = {
 
 const pad = (n: number) => String(n).padStart(2, "0")
 
+/** Iniciály do kroužku místo fotky („Jméno Příjmení" → „JP"). */
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("")
+
 /** Doba do další recenze (prototyp: 7 s, po odjetí myší z karty 3,5 s). */
 const NEXT_MS = 7000
 const RESUME_MS = 3500
 
 /**
- * 03 · Recenze jako karta blogu: samy se střídají, šipkami ručně, celá
+ * 03 · Recenze jako karta blogu: samy se střídají, šipkami nebo tahem
+ * (prst i myš, jeden švih = jedna recenze — useSwipeStep), celá
  * recenze v okně (`<dialog>`).
  *
  * Střídání stojí, když je pod myší nebo v ní je fokus, když je karta mimo
@@ -59,10 +71,24 @@ export default function Reviews({
   const [inView, setInView] = useState(true)
   const [visible, setVisible] = useState(true)
   const [userNav, setUserNav] = useState(false)
+  const [drag, setDrag] = useState(false)
   const [open, setOpen] = useState(false)
   const [dlgI, setDlgI] = useState(0)
   const dlgRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  const slideRef = useRef<HTMLDivElement>(null)
+  const fitRef = useRef<HTMLDivElement>(null)
+  const fitInnerRef = useRef<HTMLDivElement>(null)
+
+  useFitText(fitRef, fitInnerRef, `${ri}:${reviews[ri % (n || 1)]?.key ?? ""}`)
+  useSwipeStep(cardRef, slideRef, {
+    onStep: (dir) => {
+      if (n < 2) return
+      setUserNav(true)
+      setRi((i) => (i + dir + n) % n)
+    },
+    onDrag: setDrag,
+  })
 
   useScrollLock(open)
 
@@ -83,7 +109,7 @@ export default function Reviews({
   }, [cardRef])
 
   useEffect(() => {
-    if (reduced || hover || focus || open || !inView || !visible || n < 2)
+    if (reduced || hover || focus || drag || open || !inView || !visible || n < 2)
       return
     const t = window.setTimeout(
       () => {
@@ -93,7 +119,7 @@ export default function Reviews({
       resume ? RESUME_MS : NEXT_MS
     )
     return () => window.clearTimeout(t)
-  }, [ri, reduced, hover, focus, open, inView, visible, resume, n])
+  }, [ri, reduced, hover, focus, drag, open, inView, visible, resume, n])
 
   /* Okno: stav Reactu → showModal / close. Esc a klik vedle zavřou přes `onClose`. */
   useEffect(() => {
@@ -112,7 +138,7 @@ export default function Reviews({
     setRi((i) => (i + delta + n) % n)
   }
   const wipe = reduced ? undefined : s.wipe
-  const paused = hover || focus || open || !inView || !visible
+  const paused = hover || focus || drag || open || !inView || !visible
 
   return (
     <div
@@ -126,6 +152,9 @@ export default function Reviews({
         ref={cardRef}
         className={s.card}
         data-paused={paused || undefined}
+        data-swipe={n > 1 || undefined}
+        // Vodorovný tah = další recenze; svislý posun nechat stránce.
+        data-lenis-prevent-touch=""
         aria-live={userNav ? "polite" : "off"}
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => {
@@ -154,25 +183,47 @@ export default function Reviews({
             {block?.title?.trim() || "Co o nás říkají"}
           </span>
           <i className={s.dot} aria-hidden="true" data-write="pop" />
-        </h2>
-        <div className={s.meta}>
-          <span className={s.chip}>Recenze</span>
-          <span>{r.name}</span>
-          {r.facebook ? (
-            <span className={s.fb} role="img" aria-label="Facebook" />
-          ) : null}
-          {r.demo ? <span className={s.demo}>ukázka</span> : null}
-        </div>
-        <h3 key={`q${ri}`} className={`${s.quote} ${wipe ?? ""}`}>
-          <span className={s.qm} aria-hidden="true">
-            „
+          <span className={s.chip} aria-hidden="true">
+            Recenze
           </span>
-          {r.head ? `${r.head} ` : null}
-          <mark>{r.mark}</mark>
-        </h3>
-        <p key={`x${ri}`} className={`${s.excerpt} ${wipe ?? ""}`}>
-          {r.excerpt}
-        </p>
+        </h2>
+        <div
+          ref={slideRef}
+          className={s.slide}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${ri + 1} z ${n}`}
+        >
+          <div key={`m${ri}`} className={`${s.meta} ${wipe ?? ""}`}>
+            {r.avatar ? (
+              // Fotka z CMS / Facebooku — libovolná doména, proto ne next/image.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className={s.avatar} src={r.avatar} alt="" width={30} height={30} loading="lazy" decoding="async" draggable={false} />
+            ) : (
+              <span className={`${s.avatar} ${s.initials}`} aria-hidden="true">
+                {initials(r.name)}
+              </span>
+            )}
+            <span className={s.name}>{r.name}</span>
+            {r.facebook ? <span className={s.fb} role="img" aria-label="Facebook" /> : null}
+            {r.demo ? <span className={s.demo}>ukázka</span> : null}
+          </div>
+          {/* Pevné místo pro text: čím delší recenze, tím menší písmo (useFitText). */}
+          <div ref={fitRef} className={s.fit}>
+            <div ref={fitInnerRef} className={s.fitInner}>
+              <h3 key={`q${ri}`} className={`${s.quote} ${wipe ?? ""}`}>
+                <span className={s.qm} aria-hidden="true">
+                  „
+                </span>
+                {r.head ? `${r.head} ` : null}
+                <mark>{r.mark}</mark>
+              </h3>
+              <p key={`x${ri}`} className={`${s.excerpt} ${wipe ?? ""}`} data-fit-clamp="">
+                {r.excerpt}
+              </p>
+            </div>
+          </div>
+        </div>
         <button
           type="button"
           className={s.cta}

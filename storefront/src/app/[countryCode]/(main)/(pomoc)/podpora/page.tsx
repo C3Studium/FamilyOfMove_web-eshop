@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * Podpora (prototyp 08-podpora-a-pravni-stranky, #podpora): hledání v otázkách
- * a pravidlech, témata, kontakty a formulář. `?tema=`, `?aktivita=` a
+ * a pravidlech, kontakty a formulář (první), pod nimi témata. `?tema=`, `?aktivita=` a
  * `?produkt=` předvyplní formulář (viz `@modules/support/ContactForm/prefill`).
  */
 export default async function Page(props: {

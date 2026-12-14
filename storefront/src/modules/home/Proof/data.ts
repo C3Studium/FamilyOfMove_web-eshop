@@ -219,6 +219,8 @@ export type ProofReview = {
   excerpt: string
   full: string
   name: string
+  /** Fotka autora (kulatá u jména); `null` = kroužek s iniciálami. */
+  avatar: string | null
   /** Razítko dole: velký řádek a malý pod ním. */
   stampBig: string
   stampSmall: string
@@ -276,6 +278,12 @@ function headline(message: string): { head: string; mark: string } {
   return { head: words.slice(0, -2).join(" "), mark: words.slice(-2).join(" ") }
 }
 
+/** Fotka autora, pokud ji zdroj recenzí nese (`ClubReview` ji zatím nemá — pole je nepovinné). */
+function avatarOf(review: ClubReview): string | null {
+  const v = (review as ClubReview & { avatar?: unknown }).avatar
+  return typeof v === "string" && v.trim() ? v.trim() : null
+}
+
 export function buildReviews(reviews: ClubReview[]): ProofReview[] {
   if (reviews.length) {
     return reviews.map((review, i) => {
@@ -289,6 +297,7 @@ export function buildReviews(reviews: ClubReview[]): ProofReview[] {
         excerpt: review.message,
         full: review.message,
         name: review.name || "Family of Move",
+        avatar: avatarOf(review),
         stampBig: tag ? `#${tag}` : "FoM",
         stampSmall: review.about || "Family of Move",
         who: [review.name, review.about].filter(Boolean).join(" · "),
@@ -306,6 +315,7 @@ export function buildReviews(reviews: ClubReview[]): ProofReview[] {
     excerpt: review.full || DEMO_EXCERPT,
     full: review.full || DEMO_FULL,
     name: review.name,
+    avatar: null,
     stampBig: review.y,
     stampSmall: `${review.town} · Facebook`,
     who: `${review.name} · ${review.town} · ${review.y}`,

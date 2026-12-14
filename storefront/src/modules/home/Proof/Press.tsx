@@ -185,7 +185,7 @@ function Logo({
   block: CopyBlock | undefined
 }) {
   const pic = tile.src ? (
-    <Image src={tile.src} alt={real ? tile.alt : ""} fill quality={90} sizes="180px" />
+    <Image src={tile.src} alt={real ? tile.alt : ""} fill quality={90} sizes="240px" />
   ) : tile.word ? (
     <span className={s.word}>
       {tile.word.kicker ? <small>{tile.word.kicker}</small> : null}

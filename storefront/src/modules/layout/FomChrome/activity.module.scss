@@ -861,3 +861,50 @@ $torn-r: polygon(0 0, 100% 0, 97% 12%, 100% 26%, 98% 41%, 100% 58%, 97% 73%, 100
     opacity: 1;
   }
 }
+
+// Akce: karta „Něco speciálního?" pod nabídkou — vlastní poptávka (12. 12. 2026).
+.special {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 20px 22px;
+  border: 1.5px dashed var(--fom-ink);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  span {
+    max-width: 620px;
+    line-height: 1.5;
+  }
+
+  i {
+    font-style: normal;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-style: solid;
+      background: var(--fom-acid);
+      color: var(--fom-black);
+    }
+  }
+}

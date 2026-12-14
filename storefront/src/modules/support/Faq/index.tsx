@@ -1,5 +1,6 @@
 /**
- * Časté otázky (`/dotazy`) — prototyp 08, pohled #faq, v rámu nápovědy.
+ * Časté otázky (`/dotazy`) — prototyp 08, pohled #faq, v rámu nápovědy
+ * (rám je v layoutu skupiny `(pomoc)`).
  *
  * Data jako dřív (viz `./data.ts`): otázky ze Studia (`getFaq()`), záložně
  * seznam v kódu s přepisy z bloku `dotazy.otazky`.
@@ -24,7 +25,6 @@ import type { CopyBlocks, FaqCategory, FaqQuestion } from "@lib/util/site-copy"
 
 import ContactForm from "../ContactForm"
 import { prefillFrom } from "../ContactForm/prefill"
-import HelpShell from "../HelpShell"
 import FaqHead from "./FaqHead"
 import FaqClient from "./FaqClient"
 import { resolveFaq } from "./data"
@@ -49,7 +49,8 @@ export default function FaqPage({
   const prefill = produkt ? prefillFrom({ produkt: produkt.handle }, produkt.title) : null
 
   return (
-    <HelpShell current="faq" page="dotazy" copy={support}>
+    // Rám s lištou záložek je v layoutu skupiny `(pomoc)` (`HelpShell`).
+    <>
       <FaqHead block={copy["dotazy.hero"] ?? null} />
 
       {prefill ? (
@@ -66,6 +67,6 @@ export default function FaqPage({
       ) : null}
 
       <FaqClient chips={chips} list={list} texts={texts} />
-    </HelpShell>
+    </>
   )
 }

@@ -3,7 +3,6 @@ import { isValidElement, type ComponentProps } from "react"
 import LegalDocument from "@modules/legal/LegalDocument"
 import LegalPage from "@modules/legal/LegalPage"
 
-import HelpShell from "../HelpShell"
 import type { HelpTab } from "../tabs"
 import LegalViewClient from "./LegalViewClient"
 
@@ -35,9 +34,6 @@ export default async function LegalView({
       ? element.props
       : null
 
-  return (
-    <HelpShell current={tab} page="pravni">
-      {props ? <LegalViewClient {...props} tab={tab} /> : element}
-    </HelpShell>
-  )
+  // Rám s lištou záložek je v layoutu skupiny `(pomoc)` (`HelpShell`).
+  return props ? <LegalViewClient {...props} tab={tab} /> : element
 }

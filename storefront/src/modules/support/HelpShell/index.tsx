@@ -1,17 +1,19 @@
 import type { ReactNode } from "react"
 
 import { getPageCopy } from "@lib/data/site-copy"
-import type { CopyBlocks } from "@lib/util/site-copy"
 
 import { SUPPORT_PAGE } from "../copy"
-import type { HelpTab } from "../tabs"
-import HelpNav from "./HelpNav"
-import s from "./style.module.scss"
+import HelpFrame from "./HelpFrame"
 
 /**
  * Rám stránek nápovědy a pravidel (prototyp 08-podpora-a-pravni-stranky):
  * plocha stránky, lišta záložek Podpora · Obchodní podmínky · GDPR · Cookies
  * · Reklamace · Doprava · FAQ a pod ní obsah stránky.
+ *
+ * Žije v layoutu skupiny `app/[countryCode]/(main)/(pomoc)`, takže se při
+ * přechodu mezi záložkami neodmontuje — lišta stojí a vymění se jen obsah
+ * (odjede a přijede, jako sekce účtu; viz `HelpFrame`). Každá záložka je
+ * dál vlastní routa vykreslená na serveru (přímé odkazy, SEO, tisk).
  *
  * Bloky (Studio, stránka `podpora`):
  *   podpora.navigace
@@ -21,25 +23,8 @@ import s from "./style.module.scss"
  * Obsah (právní text, otázky) rám nemění — jen ho obklopí. `data-fom-page`
  * vypíná přechodný drátěný model (styles/wireframe.scss).
  */
-export default async function HelpShell({
-  current,
-  page,
-  copy,
-  children,
-}: {
-  current: HelpTab
-  /** Hodnota `data-fom-page` (podpora, pravni, dotazy). */
-  page: string
-  /** Bloky stránky `podpora`, když je stránka už načetla. */
-  copy?: CopyBlocks
-  children: ReactNode
-}) {
-  const blocks = copy ?? (await getPageCopy(SUPPORT_PAGE))
+export default async function HelpShell({ children }: { children: ReactNode }) {
+  const blocks = await getPageCopy(SUPPORT_PAGE)
 
-  return (
-    <div className={s.page} data-fom-page={page}>
-      <HelpNav current={current} block={blocks["podpora.navigace"] ?? null} />
-      {children}
-    </div>
-  )
+  return <HelpFrame block={blocks["podpora.navigace"] ?? null}>{children}</HelpFrame>
 }
