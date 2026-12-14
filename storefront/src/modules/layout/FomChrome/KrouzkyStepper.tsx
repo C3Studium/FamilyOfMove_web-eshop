@@ -117,6 +117,7 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
   const [days, setDays] = useState<1 | 2 | null>(null)
   const [picked, setPicked] = useState<string[]>([])
   const [done, setDone] = useState<null | { kind: "reg" | "inq"; no: string; state?: string }>(null)
+  const kidForm = useKidForm()
 
   /* Nové otevření = čistý průvodce (po odeslání i po zavření). */
   useEffect(() => {
@@ -345,6 +346,7 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
 
               {(step === 3 || step === 4) && plan && days && (
                 <Finish
+                  form={kidForm}
                   step={step}
                   account={data.account}
                   plan={plan}
@@ -451,7 +453,30 @@ function Empty({ children }: { children: ReactNode }) {
 
 /* ── 04 Dítě + 05 Souhrn ─────────────────────────────────────────────── */
 
+/** Formulář kroků 04–05 žije v průvodci, ne v kroku — přepnutí kroku ho nesmí vymazat. */
+function useKidForm() {
+  return useForm({
+    child: "",
+    first: "",
+    last: "",
+    born: "",
+    insurer: "",
+    parent: "",
+    email: "",
+    phone: "",
+    call: false as boolean,
+    photo: true as boolean,
+    alone: false as boolean,
+    share: true as boolean,
+    terms: false as boolean,
+    note: "",
+    website: "",
+  })
+}
+type KidForm = ReturnType<typeof useKidForm>
+
 function Finish({
+  form,
   step,
   account,
   plan,
@@ -477,40 +502,27 @@ function Finish({
   onNext: () => void
   onBack: () => void
   onDone: (d: { kind: "reg" | "inq"; no: string; state?: string }) => void
+  form: KidForm
 }) {
   const kids = account?.kids ?? []
-  const f = useForm({
-    child: kids[0]?.id ?? "new",
-    first: "",
-    last: "",
-    born: "",
-    insurer: "",
-    parent: "",
-    email: "",
-    phone: "",
-    call: false as boolean,
-    photo: true as boolean,
-    alone: false as boolean,
-    share: true as boolean,
-    terms: false as boolean,
-    note: "",
-    website: "",
-  })
+  const f = form
+  /* Výchozí dítě: první z účtu, jinak nové (účet se načte až po otevření). */
+  const child = f.v.child || kids[0]?.id || "new"
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState("")
   const guest = !account
-  const kid = kids.find((x) => x.id === f.v.child)
+  const kid = kids.find((x) => x.id === child)
   const childName = kid ? `${kid.first} ${kid.last}` : `${f.v.first} ${f.v.last}`.trim()
   const when = chosen.map((c) => `${DAY_LONG[c.day]} ${c.from}–${c.to} (${c.group.name})`).join(" + ")
   const asInquiry = guest || mixed
 
   const checkChild = () => {
-    const newKid = f.v.child === "new" || guest
+    const newKid = child === "new" || guest
     return f.check({
       first: newKid && !f.v.first.trim(),
       last: newKid && !f.v.last.trim(),
       born: newKid && !f.v.born,
-      insurer: !guest && f.v.child === "new" && !f.v.insurer,
+      insurer: !guest && child === "new" && !f.v.insurer,
       parent: guest && !f.v.parent.trim(),
       email: guest && !mailOk(f.v.email),
       phone: guest && f.v.phone.trim().length < 9,
@@ -548,7 +560,7 @@ function Finish({
         onDone({ kind: "inq", no: r.data.inquiry?.no ?? "" })
         return
       }
-      let childId = f.v.child
+      let childId = child
       if (childId === "new") {
         const c = await createChild({
           first: f.v.first.trim(),
@@ -604,7 +616,7 @@ function Finish({
           {!guest && kids.length > 0 && (
             <div className={k.kids} role="radiogroup" aria-label="Dítě">
               {[...kids.map((x) => ({ id: x.id, name: `${x.first} ${x.last}`, sub: x.group || "z účtu" })), { id: "new", name: "+ Nové dítě", sub: "přidat do účtu" }].map((x) => (
-                <button key={x.id} type="button" role="radio" aria-checked={f.v.child === x.id} className={k.kid} onClick={() => f.setV((p) => ({ ...p, child: x.id }))}>
+                <button key={x.id} type="button" role="radio" aria-checked={child === x.id} className={k.kid} onClick={() => f.setV((p) => ({ ...p, child: x.id }))}>
                   <b>{x.name}</b>
                   <small>{x.sub}</small>
                 </button>
@@ -619,7 +631,7 @@ function Finish({
                 <Field id="kMail" type="email" wide label="E-mail" autoComplete="email" value={f.v.email} onChange={f.set("email")} invalid={f.err.email} shake={f.shake} error="Zkontroluj e-mail." />
               </>
             )}
-            {(guest || f.v.child === "new") && (
+            {(guest || child === "new") && (
               <>
                 <Field id="kFirst" label="Jméno dítěte" value={f.v.first} onChange={f.set("first")} invalid={f.err.first} shake={f.shake} error="Doplň jméno." />
                 <Field id="kLast" label="Příjmení" value={f.v.last} onChange={f.set("last")} invalid={f.err.last} shake={f.shake} error="Doplň příjmení." />
