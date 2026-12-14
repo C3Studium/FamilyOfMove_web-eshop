@@ -382,7 +382,7 @@ async fn ensure_payment_link(state: &AppState, r: &Obj, term: &Obj) -> Result<St
         "email": r.get("email"),
         "full_name": r.get("name"),
         "country_code": "CZ",
-        "label": "Kurz výrobků",
+        "label": "Rezervace kurzu", // ComGate: max 16 znaků (dřív „Kurz výrobků“, test 12. 12.)
         "name": format!("Rezervace kurzu — {}", s(term, "title").unwrap_or("")),
         "lang": "cs",
         "category": "OTHER",

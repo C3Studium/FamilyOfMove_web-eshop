@@ -480,28 +480,47 @@ async fn inventory_levels(pool: &PgPool, ids: &[String], by_product: bool) -> an
         if !seen.insert(item.clone()) {
             continue;
         }
-        create_inventory_level(pool, item, misto, 0.0).await?;
+        insert_inventory_level(pool, item, misto, 0.0, false).await?;
     }
     Ok(())
 }
 
-/// Řádek `inventory_level` jako `createInventoryLevels`.
+/// Řádek `inventory_level` jako `createInventoryLevels`. Volají ho přidání kusů na sklad,
+/// takže když úroveň mezitím vznikla (souběžný subscriber `product.created` /
+/// `product-variant.created` ji založí s 0 ks), kusy se k ní přičtou místo chyby
+/// „duplicate key“.
 pub async fn create_inventory_level(pool: &PgPool, item: &str, location: &str, stocked: f64) -> anyhow::Result<String> {
+    insert_inventory_level(pool, item, location, stocked, true).await
+}
+
+/// Vloží úroveň; při souběhu (unikátní index položka + místo) buď přičte kusy (`add`),
+/// nebo nechá existující být. Duplikace výrobku pouštěla oba subscribery naráz a druhý
+/// padal na `IDX_inventory_level_location_id_inventory_item_id` (test 12. 12. 2026).
+async fn insert_inventory_level(pool: &PgPool, item: &str, location: &str, stocked: f64, add: bool) -> anyhow::Result<String> {
     let id = ids::entity_id("ilev");
     let n = crate::db::num_json(stocked);
-    sqlx::query(
+    let on_conflict = if add {
+        "do update set stocked_quantity = inventory_level.stocked_quantity + excluded.stocked_quantity,
+            raw_stocked_quantity = jsonb_build_object('value', (inventory_level.stocked_quantity + excluded.stocked_quantity)::text, 'precision', 20),
+            updated_at = now()"
+    } else {
+        "do nothing"
+    };
+    let found: Option<String> = sqlx::query_scalar(&format!(
         "insert into inventory_level (id, inventory_item_id, location_id, stocked_quantity, raw_stocked_quantity, reserved_quantity,
             raw_reserved_quantity, incoming_quantity, raw_incoming_quantity, metadata, created_at, updated_at)
-         values ($1, $2, $3, $4::numeric, $5, 0, '{\"value\":\"0\",\"precision\":20}', 0, '{\"value\":\"0\",\"precision\":20}', null, now(), now())",
-    )
+         values ($1, $2, $3, $4::numeric, $5, 0, '{{\"value\":\"0\",\"precision\":20}}', 0, '{{\"value\":\"0\",\"precision\":20}}', null, now(), now())
+         on conflict (inventory_item_id, location_id) where deleted_at is null {on_conflict}
+         returning id"
+    ))
     .bind(&id)
     .bind(item)
     .bind(location)
     .bind(n.to_string())
     .bind(json!({ "value": n.to_string(), "precision": 20 }))
-    .execute(pool)
+    .fetch_optional(pool)
     .await?;
-    Ok(id)
+    Ok(found.unwrap_or(id))
 }
 
 /// `default-shipping-profile` (`lib/shipping-profile-default.ts`).

@@ -23,6 +23,7 @@ pub mod manual_order;
 mod customers;
 mod contract_resend;
 mod damaged;
+mod order_delay;
 mod fulfil;
 mod discountable;
 mod dokumenty;
@@ -173,6 +174,7 @@ pub fn routes(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     let r = damaged::routes(r);
     let r = payment_request::routes(r);
     let r = contract_resend::routes(r);
+    let r = order_delay::routes(r);
     let r = made_to_order::routes(r);
     let r = made_to_order::action_routes(r);
     let r = made_to_order::note_routes(r);

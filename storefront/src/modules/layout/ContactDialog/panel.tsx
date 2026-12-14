@@ -420,6 +420,66 @@ export default function ContactDialogPanel({
               </h2>
             </motion.div>
 
+            {/*
+              Stejně velké okno jako kontakt (12. 12. 2026, vývojář): změna
+              objednávky i „odesláno" mají méně obsahu, okno se proto
+              smrsklo. Pod nimi leží ve stejné buňce mřížky neviditelná
+              kopie kontaktního formuláře (`inert`, bez id a jmen polí),
+              takže sloupec je vysoký přesně jako kontaktní formulář —
+              v každé velikosti okna a s každým písmem.
+            */}
+            <div className={styles.formStack}>
+              {(orderChange || submitState.kind === "sent") && (
+                <div className={`${styles.form} ${styles.sizer}`} aria-hidden="true" inert>
+                  <fieldset className={styles.topics} disabled>
+                    <legend>{text("temata.otazka")}</legend>
+                    <div>
+                      {inquiryOptions.map((option, index) => (
+                        <button type="button" key={option} tabIndex={-1}>
+                          <span className={styles.topicLabel}>
+                            {dialogText(copy, TOPIC_LABELS[index], option)}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                  <div className={styles.fieldGrid}>
+                    {[text("pole.jmeno"), text("pole.email")].map((label) => (
+                      <div className={styles.field} key={label}>
+                        <label>
+                          {label} <i>(povinné)</i>
+                        </label>
+                        <input className={styles.input} tabIndex={-1} readOnly />
+                      </div>
+                    ))}
+                    <div className={styles.field}>
+                      <label>
+                        {text("pole.telefon")} <i>(nepovinné)</i>
+                      </label>
+                      <PhoneInput
+                        id={`${fieldId}-sizer-phone`}
+                        name="sizer-phone"
+                        className={styles.phoneRow}
+                        inputClassName={styles.input}
+                      />
+                    </div>
+                  </div>
+                  <div className={`${styles.field} ${styles.message}`}>
+                    <label>
+                      {text("pole.zprava")} <i>(povinné)</i>
+                    </label>
+                    <textarea className={styles.input} tabIndex={-1} readOnly />
+                  </div>
+                  <div className={styles.formFooter}>
+                    <p>
+                      Odesláním souhlasíte s tím, že vaše údaje použiju jen k odpovědi
+                      na tuhle zprávu.
+                    </p>
+                    <WebButton Kind="Button" title={text("odeslat")} type="button" className={styles.submitButton} />
+                  </div>
+                </div>
+              )}
+
             {submitState.kind === "sent" ? (
               <SentMessage
                 email={replyEmail}
@@ -430,9 +490,9 @@ export default function ContactDialogPanel({
             ) : orderChange ? (
               /* Změna objednávky (12. 10. 2026, vývojář): bez témat, jména
                  a e-mailu — jen zpráva a povinný telefon. Číslo objednávky
-                 jede s žádostí samo. */
+                 jede s žádostí samo. Zpráva se roztáhne do výšky okna. */
               <motion.form
-                className={styles.form}
+                className={`${styles.form} ${styles.fill}`}
                 onSubmit={handleSubmit}
                 variants={itemVariants}
                 noValidate={false}
@@ -661,6 +721,7 @@ export default function ContactDialogPanel({
                 </div>
               </motion.form>
             )}
+            </div>
           </motion.div>
 
           {/*

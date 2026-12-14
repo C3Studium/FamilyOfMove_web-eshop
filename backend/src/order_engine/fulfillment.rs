@@ -660,9 +660,13 @@ pub async fn create_shipment(pool: &PgPool, order_id: &str, fulfillment_id: &str
     ch.insert("shipped_at".into(), json!(crate::db::iso(chrono::Utc::now())));
     ch.insert("marked_shipped_by".into(), json!(created_by));
     wdb::force_update(&mut *conn, "fulfillment", fulfillment_id, &ch).await?;
-    // `updateFulfillmentWorkflow({ labels: input.labels ?? [] })`: štítky expedice se nahradí
-    // seznamem z odeslání — bez štítků v požadavku zmizí i štítek z podání (ORM je smaže).
-    sqlx::query("delete from fulfillment_label where fulfillment_id = $1").bind(fulfillment_id).execute(&mut *conn).await?;
+    // Medusa (`updateFulfillmentWorkflow({ labels: input.labels ?? [] })`) štítky expedice
+    // nahradí seznamem z odeslání — bez štítků v požadavku tak zmizel i štítek z podání
+    // a karta „Zásilka u České pošty“ pak ukazovala „Bez štítku“ (test 12. 12.).
+    // Tady se štítky nahrazují, jen když odeslání nějaké nese; jinak zůstanou.
+    if !labels.is_empty() {
+        sqlx::query("delete from fulfillment_label where fulfillment_id = $1").bind(fulfillment_id).execute(&mut *conn).await?;
+    }
     for l in labels {
         let mut x = Obj::new();
         x.insert("id".into(), json!(ids::entity_id("fulla")));

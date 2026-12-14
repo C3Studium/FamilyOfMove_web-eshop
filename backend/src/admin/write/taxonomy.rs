@@ -39,7 +39,8 @@ use crate::{
 };
 
 pub fn routes(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
-    r.route("/admin/collections/{id}", post(collection_update))
+    r.route("/admin/collections", post(collection_create))
+        .route("/admin/collections/{id}", post(collection_update).delete(collection_delete))
         .route("/admin/product-categories", post(category_create))
         .route("/admin/product-categories/{id}", post(category_update).delete(category_delete))
 }
@@ -74,6 +75,70 @@ async fn collection_update(State(state): State<Arc<AppState>>, Path(id): Path<St
         Err(QueryError::Api(e)) => e.into_response(),
         Err(QueryError::Unsupported) => unsupported_query().into_response(),
     }
+}
+
+/// `createCollectionsWorkflow` (`AdminCreateCollection`: `title` povinný, `handle`
+/// jinak `kebabCase(title)` jako `ProductModuleService.createCollections_`).
+/// Studio „Kolekce a kategorie“ → „Nová kolekce“ (test 12. 12.: Rust ji neměl).
+async fn collection_create(State(state): State<Arc<AppState>>, req: Request) -> Response {
+    let raw = raw(req).await;
+    let Some(mut body) = raw.json() else { return not_object() };
+    body.remove("additional_data");
+    if !body.get("title").is_some_and(Value::is_string) {
+        return bad_field("title");
+    }
+    let schema = [("title", T::Str), ("handle", T::Str), ("external_id", T::NullStr), ("metadata", T::NullRecord)];
+    if let Some((k, _)) = body.iter().find(|(k, v)| !schema.iter().any(|(n, t)| n == k && super::products::fits(v, *t))) {
+        return bad_field(k);
+    }
+    let r: ApiResult<String> = async {
+        let mut tx = state.db.begin().await?;
+        let id = ids::entity_id("pcol");
+        let title = s(&body, "title").unwrap_or("").to_string();
+        let mut row = Obj::new();
+        row.insert("id".into(), json!(id));
+        row.insert("title".into(), json!(title));
+        row.insert("handle".into(), body.get("handle").cloned().unwrap_or_else(|| json!(kebab_case(&title))));
+        row.insert("external_id".into(), body.get("external_id").cloned().unwrap_or(Value::Null));
+        row.insert("metadata".into(), body.get("metadata").cloned().unwrap_or(Value::Null));
+        wdb::insert(&mut tx, "product_collection", &row).await?;
+        tx.commit().await?;
+        Ok(id)
+    }
+    .await;
+    let id = match r.map_err(wdb::medusa_db_error) {
+        Ok(id) => id,
+        Err(e) => return e.into_response(),
+    };
+    events::emit(&state, vec![Event::new("product-collection.created", vec![id.clone()])]);
+    match retrieve_row(&state, &COLLECTIONS, &id, &raw.query(), &[]).await {
+        Ok(Some(v)) => single("collection", v),
+        Ok(None) => not_found(NotFound::Empty, &id),
+        Err(QueryError::Api(e)) => e.into_response(),
+        Err(QueryError::Unsupported) => unsupported_query().into_response(),
+    }
+}
+
+/// `deleteCollectionsWorkflow`: kolekce jen měkce, výrobků se nedotkne
+/// (`ProductCollection.products` nemá kaskádu — stejně jako Medusa).
+async fn collection_delete(State(state): State<Arc<AppState>>, Path(id): Path<String>) -> Response {
+    let r: ApiResult<bool> = async {
+        let mut tx = state.db.begin().await?;
+        let alive = wdb::get(&mut tx, "product_collection", &id).await?.is_some_and(|c| c.get("deleted_at").is_none_or(Value::is_null));
+        if !alive {
+            return Ok(false);
+        }
+        wdb::soft_delete_ids(&mut tx, "product_collection", std::slice::from_ref(&id)).await?;
+        tx.commit().await?;
+        Ok(true)
+    }
+    .await;
+    // Medusa smazání neexistující kolekce nehlásí — odpověď je stejná.
+    if let Err(e) = r {
+        return e.into_response();
+    }
+    events::emit(&state, vec![Event::new("product-collection.deleted", vec![id.clone()])]);
+    Json(json!({ "id": id, "object": "collection", "deleted": true })).into_response()
 }
 
 // ── kategorie ────────────────────────────────────────────────────────────────────

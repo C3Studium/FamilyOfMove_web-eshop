@@ -137,6 +137,45 @@
   margin-top: clamp(2.5rem, 5vh, 4rem);
 }
 
+/*
+ * Změna objednávky a „odesláno" ve stejně velkém okně jako kontakt (panel.tsx).
+ * Skutečný obsah a neviditelná kopie kontaktního formuláře leží v jedné buňce
+ * mřížky — řádek je vysoký jako ta vyšší z nich, tedy jako kontakt.
+ */
+.formStack {
+  display: grid;
+  flex: 1 0 auto;
+}
+
+.formStack > * {
+  min-width: 0;
+  grid-area: 1 / 1;
+}
+
+.sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Formulář změny objednávky vyplní výšku: zpráva roste, patička sedí dole jako u kontaktu. */
+.fill {
+  display: flex;
+  flex-direction: column;
+}
+
+.fill > .message {
+  flex: 1 0 auto;
+}
+
+.fill > .message .input {
+  flex: 1 0 auto;
+}
+
+.fill > .formFooter {
+  margin-top: auto;
+  padding-top: clamp(1rem, 2.4vh, 1.625rem);
+}
+
 .topics {
   margin: 0 0 clamp(1rem, 2.6vh, 1.75rem);
   padding: 0;
@@ -381,11 +420,24 @@
   gap: clamp(0.5rem, 1.2vh, 0.8125rem);
 }
 
+/* Sloupec popisků je široký jako nejdelší popisek („Prodávající“ se do pevných
+   5.25rem nevešel a přetékal přes text). Řádky ho sdílí přes subgrid, takže
+   hodnoty začínají všechny pod sebou. 12. 12. 2026 */
+.details {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+
+.details > div,
+.details > .faqLink {
+  grid-column: 1 / -1;
+}
+
 .details > div {
   display: grid;
   align-items: baseline;
   gap: clamp(0.5rem, 1vw, 0.8125rem);
-  grid-template-columns: 5.25rem minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  grid-template-columns: subgrid;
 }
 
 .details a,

@@ -163,7 +163,7 @@ async fn get_label(State(state): State<Arc<AppState>>, Path(id): Path<String>, r
             return Ok(Some(with(json!({ "available": false, "labels": [] }))));
         };
         let pdf = pdf_of(f).filter(|p| !p.is_empty());
-        let labels: Vec<Value> = f
+        let mut labels: Vec<Value> = f
             .get("labels")
             .and_then(Value::as_array)
             .into_iter()
@@ -172,6 +172,18 @@ async fn get_label(State(state): State<Arc<AppState>>, Path(id): Path<String>, r
             .enumerate()
             .map(|(i, l)| json!({ "url": l.get("url").and_then(Value::as_str).unwrap_or(""), "tracking_number": l.get("tracking_number").cloned().unwrap_or(Value::Null), "pdf_base64": if i == 0 { json!(pdf) } else { Value::Null } }))
             .collect();
+        // Dřívější odeslání smazala řádky štítků (viz `create_shipment`), PDF z podání
+        // ale v `data` zůstalo — štítek se ukáže z něj, s číslem zásilky.
+        if labels.is_empty() {
+            if let Some(p) = &pdf {
+                let d = f.get("data");
+                let code = d
+                    .and_then(|d| d.get("parcel_code"))
+                    .and_then(Value::as_str)
+                    .or_else(|| d.and_then(|d| d.get("parcel_codes")).and_then(Value::as_array).and_then(|a| a.first()).and_then(Value::as_str));
+                labels.push(json!({ "url": "", "tracking_number": code, "pdf_base64": p }));
+            }
+        }
         if labels.is_empty() {
             let record_only = f.get("data").and_then(|d| d.get("mode")).and_then(Value::as_str) == Some("manual");
             let reason = if record_only {

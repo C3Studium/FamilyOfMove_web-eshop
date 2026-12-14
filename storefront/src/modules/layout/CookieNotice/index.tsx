@@ -16,6 +16,7 @@ import {
   type ConsentChoice,
 } from "@lib/util/cookie-consent"
 
+import { useInStudio } from "@c3studium/valecms/edit"
 import PreferencesDialog from "./preferences-dialog"
 import { noticeVariants } from "./motion"
 import styles from "./style.module.scss"
@@ -52,9 +53,12 @@ export function useCookiesPageHref(): string {
  */
 export default function CookieNotice() {
   const pathname = usePathname() || "/"
+  // Náhled Studia (Upravit web, snímky stránek) načítá web v rámu na adrese stránky,
+  // ne na /studio — lišta pak překrývala, co editor upravuje (12. 12. 2026).
+  const inStudio = useInStudio()
 
   // Studio je aplikace pro redakci, ne stránka obchodu: nemá patičku, nic v něm neměříme.
-  if (pathname === "/studio" || pathname.startsWith("/studio/")) {
+  if (inStudio || pathname === "/studio" || pathname.startsWith("/studio/")) {
     return null
   }
 

@@ -754,6 +754,10 @@ async fn collect_pickup(state: &Arc<AppState>, order_id: &str, by: Option<String
             let ids: Vec<String> = to_ship.into_iter().map(|(i, _)| i).collect();
             crate::order_engine::fulfillment::create_shipment(db, order_id, fid, &ids, &[], by.clone()).await?;
             events.push(crate::order_engine::events::OrderEvent::ShipmentCreated { fulfillment_id: fid.clone(), order_id: order_id.to_string() });
+            // Zákazník si zboží převzal → plnění je doručené, ne jen „Odesláno“ (Studio
+            // u odběru ukazovalo štítek „Odesláno“; test 12. 12. 2026). Bez události
+            // DeliveryCreated: e-mail o převzetí už posílá fáze níž.
+            crate::order_engine::fulfillment::mark_delivered(db, order_id, fid).await?;
             if let Some((saved, _)) = transition_state(db, order_id, "shipped", by.clone(), None, false, None, true).await? {
                 let sid = saved.get("id").and_then(Value::as_str).unwrap_or("").to_string();
                 let (st, oid) = (state.clone(), order_id.to_string());
