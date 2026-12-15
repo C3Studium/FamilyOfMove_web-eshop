@@ -362,6 +362,50 @@ function getCart(id) {
   return cart
 }
 
+/* Aktivity: tvar jako `/store/activities/offer` Rust backendu; skupiny a ceny jako FoM 2026/27, tábory ukázkové. */
+const ACT_PRICES = { 1: { term: 2000, year: 4000 }, 2: { term: 3700, year: 7400 } }
+const ACT_PERIODS = [
+  { key: "h1", label: "1. pololetí (září–leden)", from: "2026-09-01", to: "2027-01-31" },
+  { key: "h2", label: "2. pololetí (únor–červen)", from: "2027-02-01", to: "2027-06-30" },
+  { key: "year", label: "Celý rok 2026/27", from: "2026-09-01", to: "2027-06-30" },
+]
+const actGroup = (id, name, from, to, free) => ({
+  id, name, age: "8–15 let", days: [2, 3], time: `${from}–${to}`, place: "Písek · ZŠ E. Beneše", venue: "ZŠ E. Beneše, Písek",
+  price: "od 2 000 Kč", free, prices: ACT_PRICES, terms_version: "2026-09-01",
+  slots: [
+    { id: `${id}_st`, day: 2, from, to, free },
+    { id: `${id}_ct`, day: 3, from, to, free },
+  ],
+})
+const ACT_CAMPS = {
+  acamp_stedronin: {
+    id: "acamp_stedronin", name: "Parkour camp Štědronín 2027", kind: "pobytový", from: "2027-07-17", to: "2027-07-24",
+    place: "Štědronín", address: "Tábořiště Štědronín-Plazy", age: "od 9 let", state: "open", price_amount: 7500, member_price: 7000,
+    deposit: 1000, daily_time: null, free: 34, includes: "Ubytování v chatkách, strava 5× denně, parkour každý den s certifikovanými trenéry, hry a výlety.",
+    required_docs: [{ key: "health", title: "Potvrzení o zdravotní způsobilosti", note: "od lékaře" }, { key: "integrity", title: "Prohlášení o bezinfekčnosti", note: "v den odjezdu" }],
+    cancellation_tiers: [{ days_before: 30, fee_percent: 20 }, { days_before: 7, fee_percent: 50 }], tshirt_sizes: ["128", "140", "152", "164", "S", "M", "L"],
+    terms_version: "2026-09-01", info_sections: [{ title: "Doprava", text: "Společný odjezd autobusem z Písku, nebo vlastní." }],
+  },
+  acamp_pisek: {
+    id: "acamp_pisek", name: "Příměstský tábor Písek", kind: "příměstský", from: "2027-08-02", to: "2027-08-06",
+    place: "Písek", address: "Hala FoM, Písek", age: "6–12 let", state: "open", price_amount: 3900, member_price: 3400,
+    deposit: null, daily_time: "8:00–16:00", free: 0, includes: "Parkour dopoledne i odpoledne, oběd a svačiny, pitný režim.",
+    required_docs: [{ key: "health", title: "Potvrzení o zdravotní způsobilosti", note: "od lékaře" }],
+    cancellation_tiers: [{ days_before: 14, fee_percent: 30 }], tshirt_sizes: [], terms_version: "2026-09-01", info_sections: [],
+  },
+}
+const actTerm = (c, short) => ({
+  id: c.id, name: c.name, short, from: c.from, to: c.to, kind: c.kind, age: c.age, place: c.place,
+  price: `${c.price_amount.toLocaleString("cs-CZ")} Kč`, price_amount: c.price_amount, deposit: c.deposit, state: c.state, free: c.free,
+})
+const ACT_OFFER = {
+  krouzky: { groups: [actGroup("agrp_zac", "Začátečníci", "16:00", "17:00", 6), actGroup("agrp_pok", "Pokročilí", "17:00", "18:00", 3)] },
+  tabory: {
+    terms: [actTerm(ACT_CAMPS.acamp_stedronin, "T1"), actTerm(ACT_CAMPS.acamp_pisek, "T2")],
+    months: [[2027, 7, "Červenec 2027"], [2027, 8, "Srpen 2027"]],
+  },
+}
+
 async function route(req, res, url) {
   const { pathname: path, searchParams: query } = url
   const method = req.method
@@ -521,6 +565,22 @@ async function route(req, res, url) {
     if (!order) throw httpError(404, "not_found", "Order not found")
     return send(res, 200, { order })
   }
+
+  /* Aktivity (kroužky, tábory) — ukázková nabídka pro průvodce přihláškou */
+  if (path === "/store/activities/offer") return send(res, 200, ACT_OFFER)
+  if ((m = path.match(/^\/store\/activities\/offer\/([^/]+)$/))) {
+    const id = decodeURIComponent(m[1])
+    const group = ACT_OFFER.krouzky.groups.find((g) => g.id === id)
+    if (group) return send(res, 200, { ...group, periods: ACT_PERIODS, season: { code: "2026/27" } })
+    const camp = ACT_CAMPS[id]
+    if (camp) return send(res, 200, camp)
+    throw httpError(404, "not_found", "Nabídka nenalezena")
+  }
+  if (path === "/store/activities/inquiries" && method === "POST") {
+    await readBody(req)
+    return send(res, 200, { inquiry: { id: `inq_${randomUUID().slice(0, 8)}`, no: `P-${Math.floor(1000 + Math.random() * 9000)}` } })
+  }
+  if (path.startsWith("/store/activities/")) throw httpError(401, "unauthorized", "Přihlas se prosím.")
 
   throw httpError(404, "not_found", `Ukázkový backend cestu ${method} ${path} nezná.`)
 }

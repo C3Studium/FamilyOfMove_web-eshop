@@ -101,7 +101,12 @@ export default function Quick() {
                 className={q.row}
                 data-key={tile.key}
                 aria-haspopup="dialog"
-                onClick={(e) => (tile.key === "krouzky" ? showActivity("krouzky", e.currentTarget) : setDetail(tile.key))}
+                onClick={(e) => {
+                  // Kroužky a Tábory mají velké okno s průvodcem; ostatní okno aktivity tady.
+                  const key: ActivityKey = tile.key
+                  if (key === "krouzky" || key === "tabory") showActivity(key, e.currentTarget)
+                  else setDetail(key)
+                }}
               >
                 <span className={q.thumb}>
                   <Image src={galleryUrl(block, index, tile.img)} alt="" fill sizes="96px" />

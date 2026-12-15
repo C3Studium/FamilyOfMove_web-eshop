@@ -3,23 +3,24 @@
 import Image from "next/image"
 import { useEffect, useRef, useState, type KeyboardEvent } from "react"
 
-import { getActivitiesOffer } from "@lib/data/activities"
-
 import {
   ACTIVITY,
   ACTIVITY_KEYS,
   WEEKDAYS,
   groupWhen,
+  liveFacts,
   monthGrid,
   signUpHref,
   termOn,
   termRange,
   type ActivityKey,
   type Group,
+  type Live,
   type Plan,
   type Term,
 } from "./activities"
 import ChromeLink from "./ChromeLink"
+import { loadLive } from "./liveOffer"
 import { useChrome } from "./context"
 import { useFocusTrap, usePresence } from "./hooks"
 
@@ -27,65 +28,17 @@ import a from "./activity.module.scss"
 
 type View = "list" | "cal"
 
-/** Živá nabídka z backendu (kroužky + tábory); načte se jednou za návštěvu. */
-type Live = {
-  krouzky?: { groups: Group[] }
-  tabory?: { terms: (Term & { state?: string; price_amount?: number; deposit?: number | null })[]; months: [number, number, string][] }
-  treninky?: { groups: Group[] }
-  komunita?: { terms: Term[]; months: [number, number, string][] }
-}
-let liveOffer: Promise<Live | null> | null = null
 function useLiveOffer(enabled: boolean) {
   const [live, setLive] = useState<Live | null>(null)
   useEffect(() => {
     if (!enabled) return
-    liveOffer ??= getActivitiesOffer()
-      .then((r) => (r.ok ? (r.data as Live) : null))
-      .catch(() => null)
     let on = true
-    void liveOffer.then((v) => on && setLive(v))
+    void loadLive().then((v) => on && setLive(v))
     return () => {
       on = false
     }
   }, [enabled])
   return live
-}
-
-const uniq = (xs: string[]) => xs.filter((x, i) => x && xs.indexOf(x) === i)
-
-/** Fakta a výhoda okna podle živé nabídky (místo ukázkových textů). */
-function liveFacts(key: ActivityKey, live: Live | null): { facts?: [string, string][]; perk?: string } {
-  if (key === "krouzky" && live?.krouzky?.groups.length) {
-    const g = live.krouzky.groups
-    const ages = uniq(g.map((x) => x.age))
-    return {
-      facts: [
-        ["Věk", ages.length ? ages.join(" · ") : "děti a mládež"],
-        ["Kdy", uniq(g.flatMap((x) => (x.days as number[]).map((d) => WEEKDAYS[d]))).join(" · ")],
-        ["Kde", uniq(g.map((x) => x.place.split(" · ")[0])).join(" · ")],
-        ["Cena", g[0].price],
-      ],
-    }
-  }
-  if (key === "tabory" && live?.tabory?.terms.length) {
-    const t = live.tabory.terms
-    const min = Math.min(...t.map((x) => x.price_amount ?? Infinity))
-    const dep = t.find((x) => x.deposit)?.deposit
-    return {
-      facts: [
-        ["Věk", uniq(t.map((x) => x.age)).join(" · ") || "děti"],
-        ["Kdy", live.tabory.months.map((m) => m[2]).join(" · ")],
-        ["Kde", uniq(t.map((x) => x.place)).join(" · ")],
-        ["Cena", Number.isFinite(min) ? `od ${min.toLocaleString("cs-CZ")} Kč` : t[0].price],
-      ],
-      perk: t.some((x) => x.state === "prereg")
-        ? "Předregistrace — zatím nic neplatíte"
-        : dep
-          ? `Záloha ${dep.toLocaleString("cs-CZ")} Kč drží místo`
-          : "Platí se až po potvrzení přihlášky",
-    }
-  }
-  return {}
 }
 
 const spots = (free: number | null, open = "volný vstup") =>
