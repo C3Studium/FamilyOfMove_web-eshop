@@ -171,3 +171,23 @@ $torn: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 4
     transition: none;
   }
 }
+
+// Telefon na šířku (568×320): kroky jako tenký řádek nad obsahem.
+@include h(phs) {
+  .steps {
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .step {
+    gap: 6px;
+  }
+
+  .num {
+    font-size: 18px;
+  }
+
+  .dash {
+    width: 12px;
+  }
+}

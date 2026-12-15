@@ -270,3 +270,86 @@
     }
   }
 }
+
+// ── telefon na šířku (568×320 … 932×430) ──
+// Hlavní věc přehledu jsou čtyři dlaždice (trénink, platby, pojišťovny,
+// objednávka) — vedle sebe v jednom řádku, aby byly vidět hned po otevření.
+// Lístek se slevou jako nízký pruh nad nimi.
+@include h(phs) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    > *,
+    > :nth-child(2n) {
+      border-bottom: 0;
+      border-right: 1.5px solid $l3;
+    }
+
+    > :last-child {
+      border-right: 0;
+    }
+  }
+
+  .tile {
+    gap: 4px;
+    padding: 10px 12px 12px;
+
+    p {
+      font-size: 12px;
+      line-height: 1.3;
+    }
+  }
+
+  .v {
+    font-size: 22px;
+  }
+
+  .vs {
+    font-size: 19px;
+  }
+
+  .live {
+    right: 10px;
+    top: 10px;
+  }
+
+  .perk {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    margin-bottom: 12px;
+    padding: 8px 14px;
+    rotate: -0.3deg;
+
+    b {
+      font-size: 22px;
+    }
+
+    span {
+      font-size: 12.5px;
+      line-height: 1.3;
+    }
+
+    > a {
+      justify-self: end;
+    }
+  }
+
+  .todo li {
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    padding: 10px 0;
+
+    > :nth-child(3) {
+      grid-column: auto;
+    }
+  }
+
+  .onb {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 28px;
+
+    .note {
+      padding: 16px 20px;
+      font-size: 19px;
+    }
+  }
+}

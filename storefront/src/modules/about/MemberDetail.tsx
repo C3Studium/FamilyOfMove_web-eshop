@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
 
 import { useContactEmails } from "@lib/context/contact-emails"
@@ -76,6 +77,11 @@ export default function MemberDetail({
       <button type="button" className={a.back} onClick={onClose}>
         {ABOUT.zpet}
       </button>
+      {/* Fotka člena nad údaji — jen telefon naležato (jinde `display: none`,
+          líné načtení ji pak ani nestáhne). */}
+      <div className={a.pic} key={`p${member.id}`} aria-hidden="true">
+        <Image src={member.img} alt="" fill sizes="(max-height: 520px) 90vw, 1px" style={{ objectPosition: member.op }} />
+      </div>
       {/* Klíč = člen: při listování se obsah znovu rozjede (pruhy, nástup). */}
       <div className={a.info} key={member.id}>
         <small>

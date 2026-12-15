@@ -143,8 +143,42 @@ $edge: clamp(24px, 3vw, 56px);
     @include split-layout;
   }
 
+  // Telefon naležato: text (nadpis, popis, tlačítka) NAD filmem — ve sloupci
+  // pod ním by byl až za celou obrazovkou filmu.
   @include h(phs) {
     @include stack-layout;
+
+    display: flex;
+    flex-direction: column;
+
+    .copy {
+      order: -1;
+      padding: 18px 8px 22px;
+    }
+
+    .kick {
+      margin-bottom: 12px;
+    }
+
+    .sub {
+      max-width: 56ch;
+      margin: 10px 0 18px;
+    }
+
+    .act {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 26px;
+    }
+
+    .cta {
+      padding: 14px 22px;
+    }
+
+    .trust {
+      margin-top: 14px;
+    }
   }
 }
 
@@ -186,9 +220,10 @@ $edge: clamp(24px, 3vw, 56px);
     min-height: 0;
   }
 
+  // Film celý mezi horní lištou a spodním docem.
   @include h(phs) {
-    height: calc(100svh - 2 * #{$pad});
-    min-height: 280px;
+    height: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 2 * #{$pad});
+    min-height: 220px;
   }
 }
 

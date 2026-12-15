@@ -38,6 +38,7 @@ import { itemFieldPath, itemText, type CopyBlock } from "@lib/util/site-copy"
 import { isCustomAmountVoucher, voucherConfig, voucherFromLabel } from "@lib/util/voucher-amount"
 import type { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { CartIcon } from "@modules/layout/FomChrome/icons"
 import { usePriceReference } from "@modules/products/ProductPage/product/details/Cta/Price/use-price-reference"
 import Image from "next/image"
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
@@ -461,6 +462,8 @@ function ProductCard({ product, view, countryCode, texts, index, reveal, onRevea
               <span className={s.plus} aria-hidden="true">
                 {state === "ok" ? "✓" : "+"}
               </span>
+              {/* Jen telefon na šířku (tlačítko na fotce); jinde skrytá. */}
+              <CartIcon className={s.cartIc} />
               <span {...(addLabelKey ? ed(addLabelKey) : {})} aria-live="polite">
                 {addLabel}
               </span>

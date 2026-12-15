@@ -344,3 +344,190 @@
     }
   }
 }
+
+// ── telefon na šířku (568×320 … 932×430) ──
+// Karty dětí vedle sebe a nižší; detail dítěte: přepínač dětí jako jeden
+// vodorovný pás, jméno v jednom řádku, údaje ve dvou sloupcích. Lístek
+// přidat / upravit přes celou obrazovku, pole ve třech sloupcích a tlačítko
+// v posledním řádku vedle nich — vejde se bez posouvání (nebo skoro).
+@include h(phs) {
+  .kids {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+  }
+
+  .kc {
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+
+    > span:first-child {
+      width: 56px !important;
+      height: 66px !important;
+
+      span {
+        font-size: 32px;
+      }
+    }
+
+    h3 {
+      font-size: 24px;
+    }
+
+    dl {
+      margin: 6px 0;
+      font-size: 12px;
+    }
+  }
+
+  .add {
+    min-height: 100px;
+    padding: 14px;
+
+    b {
+      font-size: 30px;
+    }
+  }
+
+  .tabs {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    button,
+    a {
+      flex: none;
+      min-height: 36px;
+      padding: 5px 12px 5px 6px;
+      white-space: nowrap;
+      font-size: 12.5px;
+      // Stín aktivní karty by se v posuvném pásu ořízl.
+      &[aria-current="page"] {
+        box-shadow: inset 0 -4px 0 $acid;
+      }
+    }
+
+    button {
+      padding-left: 12px;
+    }
+  }
+
+  .big {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+
+    > span:first-child {
+      width: 48px !important;
+      height: 56px !important;
+
+      span {
+        font-size: 28px !important;
+      }
+    }
+
+    h2 {
+      font-size: 38px;
+    }
+
+    p {
+      margin-top: 4px;
+      font-size: 12.5px;
+    }
+
+    .mk {
+      margin-top: 2px;
+      font-size: 17px;
+    }
+  }
+
+  .det {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 24px;
+
+    > div {
+      padding-bottom: 18px;
+    }
+  }
+
+  .full {
+    padding-top: 16px;
+  }
+
+  .ok {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 18px;
+  }
+
+  // lístek přidat / upravit — celá obrazovka
+  .sheet {
+    justify-items: stretch;
+  }
+
+  .panel {
+    width: 100%;
+    height: 100%;
+    padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+    clip-path: none;
+
+    h3 {
+      display: inline-block;
+      margin: 0 14px 0 0;
+      padding-right: 0;
+      font-size: 34px;
+      line-height: 44px;
+      vertical-align: middle;
+    }
+
+    h3 + p {
+      display: inline-block;
+      vertical-align: middle;
+      font-size: 17px !important;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 14px;
+      align-items: end;
+      margin-top: 10px;
+
+      > * + * {
+        margin-top: 0;
+      }
+
+      // Mřížka polí se rozpustí do mřížky formuláře, tlačítko dojede vedle
+      // posledního pole. Všechna pole úzká, ať se vejdou tři vedle sebe.
+      > :first-child {
+        display: contents;
+
+        > * {
+          grid-column: auto;
+        }
+      }
+
+      textarea {
+        min-height: 44px;
+        height: 44px;
+      }
+
+      > button {
+        grid-column: span 2;
+        min-height: 44px;
+        padding: 10px 20px;
+      }
+    }
+  }
+
+  .x {
+    right: 12px;
+    top: 12px;
+  }
+}

@@ -106,6 +106,24 @@
       background: var(--fom-acid);
     }
   }
+
+  // Telefon naležato: stejný čtverec s ✕ jako okna chromu.
+  @include h(phs) {
+    width: 40px;
+    height: 40px;
+    font-family: var(--fom-font-body);
+    font-size: 15px;
+    line-height: 1;
+
+    // Znak „×" (malý) za „✕" jako všude v chromu — jen tady, jinde beze změny.
+    span {
+      display: none;
+    }
+
+    &::before {
+      content: "✕";
+    }
+  }
 }
 
 .lede {
@@ -276,5 +294,22 @@
 @media print {
   .backdrop {
     display: none !important;
+  }
+}
+
+// Nižší notebook / monitor: stejný „✕" jako ostatní okna (čtverec zůstává 44 px).
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  .close {
+    font-family: var(--fom-font-body);
+    font-size: 15px;
+    line-height: 1;
+
+    span {
+      display: none;
+    }
+
+    &::before {
+      content: "✕";
+    }
   }
 }

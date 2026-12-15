@@ -54,7 +54,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     padding: clamp(28px, 3.4vw, 56px) clamp(24px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
   }
   @include phone-landscape {
-    padding: 18px max(20px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom))
+    padding: 8px max(20px, env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom))
       max(20px, env(safe-area-inset-left));
   }
 }
@@ -238,12 +238,19 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     width: auto;
     min-width: 320px;
   }
+  // Telefon na šířku: lišta dole nese jen cenu, pokračuje se tímhle tlačítkem.
   @include phone-landscape {
-    display: none;
+    display: flex;
+    flex: 1 1 260px;
+    width: auto;
+    min-width: 0;
+    max-width: 380px;
+    margin-left: auto;
 
     [data-step="review"] & {
-      display: flex;
+      flex-basis: 100%;
       width: 100%;
+      max-width: none;
     }
   }
 }
@@ -684,8 +691,28 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
   @include wide {
     display: none;
   }
+  // Telefon na šířku: jen cena v levém dolním rohu, bez tlačítka (to je
+  // pod formulářem). Lišta nic nezakrývá — klepnutí jdou skrz.
   @include phone-landscape {
     display: flex;
+    right: auto;
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    gap: 0;
+    padding: 6px 18px 7px 12px;
+    pointer-events: none;
+
+    small {
+      font-size: 8.5px;
+    }
+
+    b {
+      font-size: 19px;
+      line-height: 1;
+    }
+
+    .mGo {
+      display: none;
+    }
   }
   @include reduced-motion {
     animation: none;
@@ -720,5 +747,144 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
   &:focus-visible {
     outline: 2px solid var(--fom-paper);
     outline-offset: 2px;
+  }
+}
+
+/* ── telefon na šířku (568×320): zhuštěné kroky a hlavičky ─────────────── */
+
+@include h(phs) {
+  .vacation {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+  }
+
+  .step {
+    padding-bottom: 16px;
+  }
+
+  .sh {
+    gap: 6px 10px;
+    margin-bottom: 4px;
+
+    i {
+      font-size: 13px;
+    }
+
+    h2 {
+      font-size: 26px;
+    }
+  }
+
+  .sub2 {
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .stepnav {
+    gap: 8px 16px;
+    padding-top: 10px;
+  }
+
+  .go {
+    min-height: 48px;
+    padding: 0 18px;
+    letter-spacing: 0.2em;
+  }
+
+  .sumbox h2 {
+    padding-bottom: 8px;
+    font-size: 26px;
+  }
+}
+
+/* Telefon naležato: cenovka vlevo dole leží přes pole formuláře — při psaní
+   (pole má fokus) ustoupí, ať nezakrývá, co člověk vyplňuje. */
+@include h(phs) {
+  .mbar {
+    transition: opacity 0.2s;
+  }
+
+  :global(body:has(input:focus, select:focus, textarea:focus)) .mbar {
+    opacity: 0;
+  }
+}
+
+/* ── větší telefon na šířku (≥800 px, např. 844×390, 932×430) ─────────────
+   Formulář vlevo (pole pořád ve dvou sloupcích po ~240 px), souhrn vpravo
+   lepí a posouvá se sám. Celkem je vidět v souhrnu → cenovka dole odpadá. */
+@include h(phl) {
+  .grid2 {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 290px);
+    gap: 28px;
+  }
+
+  .side {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100svh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .mbar {
+    display: none;
+  }
+
+  .navGo {
+    flex-basis: 240px;
+  }
+
+  // Tlačítko v úzkém souhrnu: popisek na jeden řádek.
+  .side .go {
+    gap: 12px;
+    padding: 0 16px;
+    letter-spacing: 0.14em;
+  }
+
+  .sumbox h2 {
+    padding-bottom: 6px;
+    font-size: 22px;
+  }
+
+  .mini {
+    max-height: 128px;
+    padding: 4px 0;
+
+    li {
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 10px;
+      padding: 4px 0;
+    }
+  }
+
+  .th {
+    width: 34px;
+    height: 40px;
+  }
+
+  .rows {
+    padding: 6px 0 2px;
+
+    > div {
+      padding: 2px 0;
+      font-size: 12px;
+    }
+  }
+
+  .total {
+    margin-top: 4px;
+    padding: 8px 0 10px;
+
+    b {
+      font-size: 28px;
+    }
+  }
+
+  .discount,
+  .meta {
+    margin-top: 10px;
   }
 }

@@ -136,6 +136,33 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
     top: 22px;
     right: 48px;
   }
+
+  // Telefon naležato: stejný čtverec s ✕ jako menu, hledání a rychlý vstup.
+  @include h(phs) {
+    top: 12px;
+    right: max(16px, env(safe-area-inset-right));
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    min-height: 0;
+    padding: 0;
+    border: 1.5px solid var(--fom-dark-ink);
+    color: var(--fom-dark-ink);
+    font-size: 15px;
+    letter-spacing: 0;
+
+    &:hover {
+      background: var(--fom-dark-ink);
+      color: var(--fom-dark-bg);
+    }
+  }
+}
+
+.closeText {
+  @include h(phs) {
+    display: none;
+  }
 }
 
 .link {
@@ -445,5 +472,53 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
 
   to {
     clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ── Nižší notebook / monitor (1280×720 … 1576×908) ─────────────────────
+   Jako telefon naležato: nadpis menší, méně vzduchu nahoře, otázky blíž
+   k sobě — seznam i odpověď jsou vidět hned; zavírání = čtverec s ✕ (44 px). */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  .inner {
+    row-gap: 24px;
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .left h2 {
+    margin-bottom: 18px;
+    font-size: clamp(34px, 3vw, 46px);
+  }
+
+  .hint {
+    margin: -8px 0 16px;
+  }
+
+  .row {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .close {
+    top: 16px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    min-height: 0;
+    padding: 0;
+    border: 1.5px solid var(--fom-dark-ink);
+    color: var(--fom-dark-ink);
+    font-size: 15px;
+    letter-spacing: 0;
+
+    &:hover {
+      background: var(--fom-dark-ink);
+      color: var(--fom-dark-bg);
+    }
+  }
+
+  .closeText {
+    display: none;
   }
 }

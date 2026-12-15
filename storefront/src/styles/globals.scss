@@ -111,6 +111,13 @@
   @include md-h {
     --fom-nav: #{up(72px)};
   }
+  /* Telefon naležato (≥480 × ≤520): okno má 320–430 px na výšku, hlavička
+     a lišta dole by s 75 + 64 px snědly skoro polovinu. Kompaktní lišta jako
+     záložky iOS v nízkém okně: ikona a popisek vedle sebe. */
+  @include phs-h {
+    --fom-nav: 52px;
+    --fom-dock: 42px;
+  }
 }
 
 body {

@@ -15,6 +15,7 @@ import { isCustomAmountVoucher } from "@lib/util/voucher-amount"
 import type { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { ChromeContext } from "@modules/layout/FomChrome/context"
+import { CartIcon } from "@modules/layout/FomChrome/icons"
 import BundleActions from "@modules/products/components/bundle-actions"
 import MadeToOrderPanel from "@modules/products/components/made-to-order"
 import {
@@ -212,6 +213,9 @@ export default function BuyBox(props: BuyBoxProps) {
         : !inStock && !missing.length
           ? availabilityLabel["sold-out"]
           : t("pridat", "Do košíku")
+
+  /* Výchozí „Do košíku" (ne Přidáno / Přidáváme / Vyprodáno) — jen ten má krátkou podobu. */
+  const plainAdd = addState.kind !== "added" && addState.kind !== "adding" && (inStock || missing.length > 0)
 
   return (
     <div className={s.box}>
@@ -461,10 +465,13 @@ export default function BuyBox(props: BuyBoxProps) {
                   onFocus={() => onHot(true)}
                   onBlur={() => onHot(false)}
                 >
-                  <span>{addLabel}</span>
+                  <span className={plainAdd ? s.addLong : undefined}>{addLabel}</span>
+                  {/* Telefon na šířku: krátce „Přidat" s košíkem; jinde skryté. */}
+                  {plainAdd && <span className={s.addShort}>{t("pridat.kratce", "Přidat")}</span>}
                   <span className={s.pl} aria-hidden="true">
                     {addState.kind === "added" ? "✓" : "+"}
                   </span>
+                  {plainAdd && <CartIcon className={s.addIc} />}
                 </button>
                 <Save
                   variantId={selectedVariant?.id}

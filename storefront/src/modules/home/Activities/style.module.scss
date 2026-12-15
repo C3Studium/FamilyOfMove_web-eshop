@@ -362,12 +362,107 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     }
 
     .rail {
-      margin-top: 12px;
+      margin-top: 4px;
     }
 
+    .track {
+      padding-top: 30px;
+      padding-bottom: 14px;
+    }
+
+    // Celá karta (i s otevřeným lístkem) mezi horní lištou a spodním docem:
+    // karta naležato — fotka vlevo, lístek vpravo na celou výšku karty,
+    // ne přes spodek (otevřený by vyjel nad kartu).
     .card {
-      width: min(40vw, 280px);
-      height: min(84svh, 340px);
+      width: min(76vw, 560px);
+      height: clamp(176px, calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 44px), 300px);
+    }
+
+    .ph {
+      right: 44%;
+      bottom: 0;
+    }
+
+    .strip {
+      bottom: 0;
+      width: 12%;
+      padding: 10px 0;
+    }
+
+    .no {
+      font-size: 15px;
+    }
+
+    .note {
+      left: 50%;
+      right: -1%;
+      top: 4%;
+      bottom: auto;
+      width: auto;
+      gap: 3px;
+      padding: 14px 12px 10px 14px;
+    }
+
+    .tape {
+      width: 48px;
+      height: 15px;
+    }
+
+    .start {
+      left: 8%;
+      top: -22px;
+      padding: 7px 11px 8px;
+      font-size: 15px;
+    }
+
+    // Údaje (věk · kdy · kde) do řádku, ať se otevřený lístek vejde do karty.
+    .spec {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px 10px;
+      padding: 0 0 6px;
+
+      > span {
+        gap: 4px;
+        font-size: 8px;
+      }
+
+      svg {
+        width: 11px;
+        height: 11px;
+      }
+    }
+
+    .mp {
+      margin-bottom: 6px;
+      padding: 4px 7px 3px;
+      font-size: 12px;
+    }
+
+    .need {
+      font-size: 16px;
+    }
+
+    .ds {
+      font-size: 11.5px;
+      line-height: 1.35;
+    }
+
+    .go {
+      height: 28px;
+      margin-top: 4px;
+      padding: 0 5px 0 11px;
+      font-size: 8.5px;
+
+      i {
+        width: 19px;
+        height: 19px;
+      }
+
+      svg {
+        width: 10px;
+        height: 10px;
+      }
     }
   }
 

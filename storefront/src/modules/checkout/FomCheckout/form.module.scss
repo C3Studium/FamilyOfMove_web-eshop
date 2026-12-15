@@ -781,3 +781,28 @@ $box-bg: rgb(var(--fom-card-rgb) / 0.4);
   min-height: 0;
   border: 0;
 }
+
+// Telefon na šířku (568×320): nižší pole a mezery, ať je vidět víc formuláře.
+@include h(phs) {
+  .form {
+    gap: 12px;
+  }
+
+  .fs {
+    gap: 10px 14px;
+  }
+
+  .fd {
+    gap: 4px;
+
+    input,
+    select {
+      min-height: 44px;
+      padding: 9px 12px;
+    }
+
+    textarea {
+      min-height: 72px;
+    }
+  }
+}

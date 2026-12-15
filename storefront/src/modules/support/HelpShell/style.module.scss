@@ -29,7 +29,7 @@
   }
 
   @include h(phs) {
-    padding: 14px 20px 60px;
+    padding: 6px 20px 60px;
   }
 
 }
@@ -97,6 +97,7 @@
 
   @include h(phs) {
     margin-inline: -20px;
+    margin-bottom: 12px;
   }
 }
 
@@ -129,6 +130,7 @@
   }
 
   @include h(phs) {
+    gap: 18px;
     padding-inline: 20px;
   }
 }
@@ -226,6 +228,20 @@
   @include reduced-motion {
     span::before {
       transition: none;
+    }
+  }
+
+  // Telefon naležato: nízká jednořádková lišta (posun do strany), ať je
+  // pod ní hned vidět obsah záložky.
+  @include h(phs) {
+    gap: 6px;
+    min-height: 36px;
+    padding: 9px 0 7px;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+
+    b {
+      font-size: 14px;
     }
   }
 }

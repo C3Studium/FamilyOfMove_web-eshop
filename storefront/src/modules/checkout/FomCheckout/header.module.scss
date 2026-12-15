@@ -124,3 +124,23 @@
     }
   }
 }
+
+// Telefon na šířku: lišta nízká, popisky menší, ať se „Zpět do košíku" vejde.
+@include h(phs) {
+  .head {
+    min-height: 48px;
+    padding-top: 4px;
+    // Vpravo u kraje visí štítek postupu stránky — „Zpět do košíku" před ním.
+    padding-right: max(48px, env(safe-area-inset-right));
+    padding-bottom: 4px;
+  }
+
+  .secure {
+    font-size: 9.5px;
+  }
+
+  .back {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+}

@@ -908,3 +908,87 @@ $torn-r: polygon(0 0, 100% 0, 97% 12%, 100% 26%, 98% 41%, 100% 58%, 97% 73%, 100
     }
   }
 }
+
+/* ── Nižší notebook / monitor (1280×720 … 1576×908) ─────────────────────
+   Stejně jako telefon naležato a průvodci (stepper.module.scss): hlavička
+   okna (fotka · název · popis) nesmí zabrat skoro celou výšku — menší název,
+   fakta v jedné řadě, štíhlé „Přihlásit se", rozvrh je vidět hned. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  .sheet {
+    max-height: calc(100% - 32px);
+  }
+
+  .top {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    min-height: 0;
+  }
+
+  .no {
+    font-size: clamp(56px, 6vw, 84px);
+  }
+
+  .body {
+    padding: 22px 32px 20px;
+  }
+
+  .kicker {
+    font-size: 17px;
+  }
+
+  .title {
+    font-size: clamp(34px, 3.2vw, 46px);
+  }
+
+  .lead {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .desc {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 12px;
+
+    div {
+      padding: 7px 10px 7px 0;
+    }
+
+    dd {
+      font-size: 14px;
+    }
+  }
+
+  .cta {
+    min-height: 48px;
+    margin-top: 14px;
+    padding: 8px 18px;
+    box-shadow: 4px 4px 0 var(--fom-black);
+    font-size: 24px;
+  }
+
+  .perk {
+    margin-top: 8px;
+    font-size: 16px;
+  }
+
+  .sched {
+    padding: 16px 32px 22px;
+  }
+
+  .schedHead {
+    margin-bottom: 10px;
+
+    h3 {
+      font-size: 26px;
+    }
+  }
+
+  .tab {
+    min-height: 36px;
+  }
+}

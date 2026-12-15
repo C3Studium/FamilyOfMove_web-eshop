@@ -42,6 +42,8 @@ const CROSSES: [number, number][] = [
   [0.06, 0.42],
   [0.9, 0.86],
 ]
+/** Telefon na šířku (`h(phs)` v _breakpoints.scss): film stojí na jednom záběru, nadpis leží na něm. */
+const PHONE_LANDSCAPE = "(min-width: 480px) and (max-height: 520px) and (orientation: landscape)"
 const NOTE_1 = tornNote(70)
 const NOTE_2 = tornNote(71)
 
@@ -98,10 +100,19 @@ export default function Hero({ block, slides, categories, title, headline, refs,
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const [marks, setMarks] = useState<Marks>({ W: 0, H: 0, arrow: null })
+  const [phone, setPhone] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE_LANDSCAPE)
+    const on = () => setPhone(mq.matches)
+    on()
+    mq.addEventListener("change", on)
+    return () => mq.removeEventListener("change", on)
+  }, [])
 
   const count = slides.length
   const multi = count > 1
-  const live = heavy && !reduced
+  const live = heavy && !reduced && !phone
   const isIn = gateGo && entered
   const paused = hovered || focused || !visible
 

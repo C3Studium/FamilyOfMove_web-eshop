@@ -75,6 +75,63 @@
   padding: 16px 20px calc(30px + env(safe-area-inset-bottom));
 }
 
+// Telefon naležato (568×320): odkazy vlevo přes celou výšku od horního okraje,
+// vpravo sloupec s „Menu" + ✕, lístkem a „Můj účet" — vše bez posouvání.
+// Menu (ne hledání) přesně 100vw × 100svh.
+@include h(phs) {
+  .menu {
+    inset: 0 auto auto 0;
+    width: 100vw;
+    height: 100svh;
+  }
+
+  .menu .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 210px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "big top"
+      "big memo"
+      "big foot";
+    column-gap: 28px;
+    max-width: none;
+    height: 100%;
+    min-height: 0;
+    padding: 10px max(20px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+
+    > :first-child {
+      grid-area: top;
+      margin-bottom: 0;
+    }
+  }
+
+  .menu .big {
+    grid-area: big;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .menu .memo {
+    grid-area: memo;
+    align-self: center;
+    justify-self: start;
+    max-width: 100%;
+    margin-top: 0;
+    padding: 12px 14px;
+    font-size: 21px;
+  }
+
+  .menu .foot {
+    grid-area: foot;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 0;
+    padding-top: 0;
+    text-align: center;
+  }
+}
+
 .big {
   display: flex;
   flex-direction: column;
@@ -136,7 +193,8 @@
     }
 
     @include h(phs) {
-      font-size: clamp(34px, 11svh, 52px);
+      padding: 6px 0;
+      font-size: clamp(30px, 12svh, 50px);
     }
 
     @include reduced-motion {
@@ -586,5 +644,17 @@
     font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
+  }
+}
+
+// Větší telefony naležato: výrobky v hledání v jedné řadě po šesti (jako od
+// h(sm)), aby se vešly pod hledací pole bez dlouhého posouvání.
+@include h(phl) {
+  .featGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .menu .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
   }
 }

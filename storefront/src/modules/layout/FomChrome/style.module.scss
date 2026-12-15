@@ -59,6 +59,14 @@
       background: var(--fom-acid);
     }
   }
+
+  // Telefon naležato: jeden rozměr ✕ pro všechna okna (rychlý vstup, okno
+  // aktivity, FAQ, cookies, kontakt mají také 40 × 40).
+  @include h(phs) {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+  }
 }
 
 .k {

@@ -321,3 +321,90 @@
   border: 1.5px solid $l3;
   background: $card;
 }
+
+// ── telefon na šířku (568×320 … 932×430) ──
+// Souhrn „K úhradě" jako nízký pruh, řádky předpisů jako tabulka (číslo,
+// popis, částka, akce v jednom řádku), „Zaplaceno do" jedno dítě na řádek,
+// platební údaje vedle QR kódu.
+@include h(phs) {
+  .sum {
+    flex-wrap: nowrap;
+    gap: 14px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+
+    b {
+      font-size: 26px;
+    }
+  }
+
+  .cov {
+    gap: 10px;
+  }
+
+  .cv {
+    grid-template-columns: 150px minmax(0, 1fr) 150px;
+    gap: 8px 14px;
+  }
+
+  .mo span {
+    height: 26px;
+    padding-left: 4px;
+    font-size: 8px;
+  }
+
+  .till b {
+    font-size: 19px;
+  }
+
+  .tr {
+    grid-template-columns: 80px minmax(0, 1fr) 90px auto;
+    gap: 6px 12px;
+    padding: 10px 0;
+
+    .no {
+      display: block;
+    }
+
+    .r {
+      grid-column: auto;
+      justify-content: flex-end;
+    }
+  }
+
+  .hd {
+    display: grid;
+    padding: 6px 0;
+  }
+
+  .am {
+    font-size: 18px;
+  }
+
+  .bank {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+    margin: 4px 0 14px;
+    padding: 14px 16px;
+
+    h3 {
+      margin-bottom: 6px;
+      font-size: 24px;
+    }
+
+    dl > div {
+      grid-template-columns: 90px minmax(0, 1fr) auto;
+      gap: 10px;
+      padding: 6px 0;
+    }
+
+    p {
+      margin-top: 8px;
+    }
+  }
+
+  .qr {
+    width: 140px;
+    height: 140px;
+  }
+}

@@ -148,8 +148,12 @@ export default function FaqDrawer() {
         data-lenis-prevent
       >
         <div ref={innerRef} className={q.inner}>
-          <button type="button" className={q.close} onClick={() => hide()} tabIndex={tab}>
-            Zavřít <span aria-hidden="true">✕</span>
+          {/* Naležato na telefonu jen čtverec s ✕ jako ostatní okna (faq.module.scss). */}
+          <button type="button" className={q.close} aria-label="Zavřít" onClick={() => hide()} tabIndex={tab}>
+            <span className={q.closeText} aria-hidden="true">
+              Zavřít
+            </span>{" "}
+            <span aria-hidden="true">✕</span>
           </button>
           <svg className={q.link} aria-hidden="true" focusable="false">
             <path ref={pathRef} />

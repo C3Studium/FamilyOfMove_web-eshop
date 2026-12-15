@@ -8,8 +8,15 @@
 }
 
 .overlay {
+  // `--wf-*` (barvy původní šablony) na tomhle webu nikdo nedefinuje — bez nich
+  // bylo okno průhledné. Výchozí hodnoty z palety Family of Move, jen pro okno.
+  --wf-surface: var(--fom-paper);
+  --wf-line: rgb(var(--fom-ink-rgb) / 0.2);
+  --wf-ink: var(--fom-ink);
+
   position: fixed;
   z-index: 960;
+  color: var(--fom-ink);
   inset: 0;
   display: grid;
   padding: clamp(0.625rem, 1.8vh, 2rem) clamp(0.875rem, 2.5vw, 2.625rem);
@@ -22,6 +29,8 @@
   height: 100%;
   padding: 0;
   border: 0;
+  // Ztmavení stránky pod oknem (jinak by pod rozmazáním zůstala plně jasná).
+  background: rgb(10 9 8 / 0.45);
   cursor: default;
 }
 
@@ -759,4 +768,348 @@
 
 .topics {
   margin-bottom: clamp(.625rem, 1.6vh, 1rem);
+}
+
+/* ── Telefon naležato (568×320 … 932×430) ─────────────────────────────
+   Okno přes celou obrazovku ve vzhledu Family of Move: papír, inkoust, čtverec
+   s „✕" vpravo nahoře jako ostatní okna chromu. Pod hlavičkou dva sloupce —
+   vlevo kontakt (lepí se nahoře), vpravo formulář — a jedna posuvná plocha
+   pro oba; formulář sám se neposouvá, nápověda „Posuňte…" zmizí. */
+@include phs-h {
+  .overlay {
+    padding: 0;
+  }
+
+  .panel {
+    width: 100vw;
+    height: 100svh;
+    max-height: 100svh;
+    border: 0;
+    background: var(--fom-paper);
+    color: var(--fom-ink);
+    font: 400 14px/1.4 var(--fom-font-body);
+    zoom: 1;
+  }
+
+  .panelHeader {
+    min-height: 0;
+    padding: 8px max(16px, env(safe-area-inset-right)) 8px max(20px, env(safe-area-inset-left));
+    border-bottom: 2px solid var(--fom-ink);
+  }
+
+  .panelMeta {
+    gap: 18px;
+    color: var(--fom-mute);
+    font: 600 11px/1.2 var(--fom-font-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .panelMeta > span:first-child {
+    display: inline;
+  }
+
+  .availability i {
+    background: var(--fom-acid);
+  }
+
+  .close {
+    position: static;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    padding: 0;
+    border: 1.5px solid currentColor;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: 400 15px/1 var(--fom-font-body);
+  }
+
+  .close i {
+    display: none;
+  }
+
+  .close::before {
+    content: "✕";
+  }
+
+  .panelBody {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.6fr);
+    align-items: start;
+    gap: 0 clamp(20px, 3.5vw, 40px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left));
+  }
+
+  // Kontakt vlevo, při posouvání zůstává nahoře.
+  .visualPanel {
+    position: sticky;
+    top: 0;
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    margin: 0;
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  .mapFrame {
+    display: none;
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+    padding: 14px 0 0;
+    border: 0;
+    border-top: 1px solid rgb(var(--fom-ink-rgb) / 0.2);
+    background: none;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  .details > div {
+    display: block;
+
+    span {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--fom-mute);
+      font: 600 10px/1.2 var(--fom-font-body);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    a {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .details .faqLink {
+    margin-top: 2px;
+    padding-top: 10px;
+    font-weight: 600;
+  }
+
+  .formPanel {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    overflow: visible;
+    padding: 14px 0 18px;
+    border: 0;
+  }
+
+  .scrollCue {
+    display: none;
+  }
+
+  .eyebrow {
+    color: var(--fom-mute);
+    font: 600 10px/1.2 var(--fom-font-body);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .title h2 {
+    max-width: none;
+    margin: 4px 0 0;
+    font: 400 clamp(24px, 8svh, 34px) / 0.95 var(--fom-font-display);
+    text-transform: uppercase;
+  }
+
+  .title h2 em {
+    display: inline;
+    margin-left: 0.25em;
+    font: 400 0.7em / 1 var(--fom-font-brush);
+    text-transform: none;
+  }
+
+  .form {
+    margin-top: 14px;
+  }
+
+  .topics {
+    margin-bottom: 12px;
+  }
+
+  .topics legend {
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .topics > div {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border: 1.5px solid var(--fom-ink);
+
+    // Nejužší (568–699 px): úzký sloupec, „Obecný dotaz" by se uřízl — 2 × 2.
+    @media (max-width: 699.98px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .topics button {
+    height: 34px;
+    min-width: 0;
+    padding: 0 6px;
+    color: var(--fom-ink);
+    font: 600 12px/1 var(--fom-font-body);
+    white-space: nowrap;
+  }
+
+  .topics button[aria-pressed="true"] {
+    background: var(--fom-acid);
+  }
+
+  .topics button.topicActive {
+    outline: 2px solid var(--fom-ink);
+    outline-offset: -2px;
+  }
+
+  .topicIndicator {
+    background: var(--fom-acid);
+  }
+
+  .fieldGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+  }
+
+  .field {
+    gap: 4px;
+    border-bottom: 1.5px solid var(--fom-ink);
+
+    > label {
+      font-weight: 600;
+      font-size: 12px;
+    }
+
+    > label i {
+      color: var(--fom-mute);
+      font-weight: 400;
+    }
+  }
+
+  .input {
+    padding-bottom: 6px;
+    font-size: 15px;
+  }
+
+  .message {
+    margin-top: 12px;
+  }
+
+  .message .input {
+    height: 4.5rem;
+  }
+
+  .formFooter {
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 12px;
+    gap: 10px 16px;
+  }
+
+  .formFooter > p {
+    flex: 1 1 14rem;
+    color: var(--fom-mute);
+    font-size: 12px;
+  }
+
+  .panel .submitButton {
+    height: 44px;
+    border: 1.5px solid var(--fom-ink);
+  }
+
+  .successPanel {
+    margin-top: 18px;
+  }
+}
+
+// Křížek ve čtverci zavírání. Prázdné `i` kreslilo jen plochu barvy podkladu,
+// která s `--wf-surface` = papír zmizela — na všech šířkách tedy „✕" jako
+// v ostatních oknech chromu.
+.close {
+  color: var(--fom-ink);
+  font: 400 15px/1 var(--fom-font-body);
+}
+
+.close i {
+  display: none;
+}
+
+.close::before {
+  content: "✕";
+}
+
+/* ── Nižší notebook / monitor (1280×720 … 1576×908) ─────────────────────
+   Celý formulář včetně „Odeslat" se vejde bez posouvání sloupce: kratší pole
+   zprávy, méně vzduchu; okno nejvýš na výšku obrazovky bez 32 px. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  .overlay {
+    padding-block: 16px;
+  }
+
+  .panel {
+    max-height: calc(100svh - 32px);
+  }
+
+  .close {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--fom-ink);
+  }
+
+  .formPanel {
+    padding-block: 18px;
+  }
+
+  .title h2 {
+    margin-top: 4px;
+  }
+
+  .form {
+    margin-top: 14px;
+  }
+
+  .topics {
+    margin-bottom: 12px;
+  }
+
+  .topics button {
+    height: 2.5rem;
+  }
+
+  .fieldGrid {
+    gap: 12px 28px;
+  }
+
+  .message {
+    margin-top: 12px;
+  }
+
+  .message .input {
+    height: clamp(4.5rem, 12svh, 7rem);
+  }
+
+  .formFooter {
+    margin-top: 12px;
+  }
+
+  .panel .submitButton {
+    height: 48px;
+  }
 }

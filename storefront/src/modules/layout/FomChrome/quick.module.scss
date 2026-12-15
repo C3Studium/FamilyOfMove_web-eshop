@@ -340,3 +340,88 @@ $torn: polygon(
     transform: translateX(3px);
   }
 }
+
+/* ── Telefon naležato (568×320) ─────────────────────────────── */
+// List přes celou výšku okna (hlavička i lišta pod ním) a tři aktivity vedle
+// sebe jako karty — celý výběr i ✕ jsou vidět bez posouvání.
+@include h(phs) {
+  .panel {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    max-height: none;
+    border: 0;
+    box-shadow: none;
+    padding: 14px max(16px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    clip-path: none;
+  }
+
+  .grab {
+    display: none;
+  }
+
+  .head {
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .note {
+    font-size: 16px;
+  }
+
+  .list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    li + li {
+      border-top: 0;
+    }
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) 18px;
+    grid-template-rows: auto auto;
+    gap: 8px 6px;
+    align-items: end;
+    padding: 0;
+
+    &::before {
+      inset: -6px;
+    }
+  }
+
+  .thumb {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    height: min(42svh, 160px);
+  }
+
+  .name {
+    font-size: 22px;
+  }
+
+  .text small {
+    white-space: normal;
+  }
+
+  .arrow {
+    align-self: end;
+    padding-bottom: 2px;
+  }
+}
+
+// Větší telefony naležato (844×390, 932×430): fotky vyšší, ať list nezůstane
+// v dolní třetině prázdný.
+@include h(phl) {
+  .thumb {
+    height: min(48svh, 220px);
+  }
+}

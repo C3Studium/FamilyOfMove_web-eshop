@@ -107,3 +107,25 @@
   background: $red !important;
   color: #fff !important;
 }
+
+// ── telefon na šířku (568×320 … 932×430) ──
+// Dva sloupce jako na tabletu: osobní údaje vlevo, heslo a avatar vpravo.
+@include h(phs) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 24px;
+
+    form > * + * {
+      margin-top: 10px;
+    }
+  }
+
+  .avs > button[aria-pressed] {
+    width: 46px;
+    height: 46px;
+  }
+
+  .danger {
+    padding: 12px 14px;
+  }
+}

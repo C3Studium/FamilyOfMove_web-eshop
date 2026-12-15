@@ -924,3 +924,192 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     font-size: 16px;
   }
 }
+
+// Krátký popisek a ikona košíku v tlačítku — jen telefon na šířku (níže).
+.addShort,
+.addIc { display: none; }
+.addLong {}
+
+/* ── telefon na šířku ────────────────────────────────────────────────────────
+ * Nákup sedí v pravém sloupci pod názvem a musí se s ním vejít do jednoho
+ * okna: cena malým lístkem, volby bez rámečku, tlačítka 40 px, „Přidat"
+ * s košíkem. Ostatní (rychlý nákup, doprava, podmínky) zůstává pod tím.
+ * Na konci souboru, aby přebilo pravidla výše. */
+@include h(phs) {
+  .h2 { @include fom.visually-hidden; }
+
+  // Cena vlevo, vedle ní „vč. DPH" a poznámky k ceně; volby a tlačítka pod tím
+  // přes celou šířku.
+  .box {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
+    align-items: center;
+
+    > * { grid-column: 1 / -1; }
+  }
+
+  .sum { display: contents; }
+
+  .sum > .price {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .sum > p {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    font-size: 11px;
+  }
+
+  .sum > p > b,
+  .sum > p > b + span:not(:last-child) { display: none; }
+
+  .box > .priceNotes {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+  }
+
+  .price {
+    max-width: none;
+    padding: 6px 10px 5px;
+    box-shadow: none;
+    transform: rotate(-2deg);
+
+    &::before { display: none; }
+
+    small { display: none; }
+    b { font-size: 22px; }
+  }
+
+  .was { font-size: 11px; }
+
+  .priceNotes {
+    margin-top: 0;
+    font-size: 10.5px;
+    line-height: 1.35;
+
+    p { margin-top: 2px; }
+  }
+
+  // Volba a její záhlaví na jednom řádku: tlačítka vlevo, „Tabulka
+  // velikostí" / název barvy vpravo (popisek volby nese skupina tlačítek).
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    align-items: center;
+    padding-top: 8px;
+
+    > * { grid-column: 1 / -1; }
+
+    > .optBox { grid-column: 1; grid-row: 1; }
+
+    > header {
+      grid-column: 2;
+      grid-row: 1;
+      margin-bottom: 0;
+      font-size: 9px;
+
+      > span:first-child:not(.current) { @include fom.visually-hidden; }
+
+      button {
+        min-height: 0 !important; // globální 44px pro dotyk; podtržený odkaz v záhlaví
+        font-size: 8.5px;
+      }
+    }
+  }
+
+  .current { font-size: 11px; }
+
+  .optBox {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .sw {
+    gap: 2px;
+
+    button {
+      width: 34px;
+      height: 34px;
+      min-height: 0 !important; // globální 44px pro dotyk; tečky stojí těsně
+      &::before { inset: 5px; }
+    }
+  }
+
+  .sz {
+    grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 4px;
+
+    button {
+      height: 32px;
+      min-height: 0 !important; // dtto
+      font-size: 12px;
+    }
+  }
+
+  .fit { display: none; }
+
+  .buy {
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .qty {
+    height: 44px;
+
+    button { width: 30px; }
+    output { min-width: 20px; font-size: 14px; }
+  }
+
+  .add {
+    justify-content: center;
+    gap: 10px;
+    height: 44px;
+    padding: 0 14px;
+    letter-spacing: 0.18em;
+
+    // Výplň po najetí / přidání žlutá značky (ne míček), bez druhé vrstvy.
+    &::before { background: var(--fom-acid); }
+    &::after { display: none; }
+
+    &[data-ok],
+    &:focus-visible { border-color: var(--fom-acid); }
+  }
+
+  .addLong { display: none; }
+  .addShort { display: inline; }
+
+  .add .addIc {
+    display: block;
+    order: -1;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  // Ikona košíku nahrazuje „+" (✓ po přidání zůstává).
+  .addIc ~ .pl,
+  .pl:has(+ .addIc) { display: none; }
+
+  .save {
+    width: 44px;
+    height: 44px;
+
+    svg { width: 18px; height: 18px; }
+  }
+
+  .buynow {
+    min-height: 44px;
+    margin-top: 6px;
+    padding: 8px 14px;
+  }
+}

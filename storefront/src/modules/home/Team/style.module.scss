@@ -143,6 +143,11 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     max-height: none;
     padding: 56px 24px 64px;
   }
+
+  @include h(phl) {
+    padding-top: 34px;
+    padding-bottom: 40px;
+  }
 }
 
 // Paralaxa drobností (proměnné píše useTeamWall).
@@ -511,12 +516,31 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     padding-top: 0;
   }
 
+  // Telefon naležato: mřížka 2 × 2 stejných fotek naležato (4 : 3) — každá
+  // je nižší než prostor mezi lištami, i na 932 × 430.
   @include phone-land {
     display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-self: start;
+    align-items: start;
     height: auto;
-    gap: 30px 18px;
-    padding-top: 96px;
+    gap: 34px 22px;
+    padding-top: 88px;
+    padding-bottom: 14px;
+  }
+
+  // Větší telefon naležato (≥800 px): nadpis vlevo VEDLE mřížky (ne nad ní),
+  // takže se do okna vejde nadpis i celá řada fotek s lístečky. Sloupec =
+  // menší z: výška mezi lištami − pásky a lísteček (na 4 : 3), a šířka bez
+  // sloupce nadpisu (216 px).
+  @include h(phl) {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, min(calc((100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 64px) * 4 / 3), calc((100% - 242px) / 2)))
+    );
+    justify-content: end;
+    gap: 34px 26px;
+    padding-top: 6px;
   }
 }
 
@@ -535,6 +559,12 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
 
   @include phone-land {
     left: 0;
+  }
+
+  // Sloupec vlevo vedle mřížky (viz .board): nadpis na dva řádky.
+  @include h(phl) {
+    top: 18px;
+    max-width: 200px;
   }
 
   h2 {
@@ -566,6 +596,18 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
       width: 24px;
       height: 3px;
       background: var(--fom-ball);
+    }
+
+    // Úzký sloupec vedle mřížky: podtitul na jeden řádek.
+    @include h(phl) {
+      gap: 8px;
+      white-space: nowrap;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+
+      &::before {
+        width: 18px;
+      }
     }
   }
 }
@@ -690,6 +732,12 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
 
   @include phone-land {
     @include ph-flow;
+
+    // 2 × 2: všechny fotky stejně velké, pořadí jako na telefonu.
+    &[data-slot] {
+      grid-column: auto;
+      aspect-ratio: 4 / 3;
+    }
   }
 
   // Nástup: fotka přiletí jako hozená na stůl (natočená, větší), dopadne,
@@ -846,6 +894,19 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
 
   @include phone-land {
     display: block;
+    left: -6px;
+    bottom: -12px;
+    max-width: calc(100% + 6px);
+    padding: 6px 10px 7px;
+
+    b {
+      font-size: 18px;
+    }
+
+    s {
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
+    }
   }
 
   &.y {

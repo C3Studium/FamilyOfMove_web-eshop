@@ -1276,3 +1276,311 @@ $torn-left: polygon(
     translate: calc(var(--dx) * var(--k)) calc(var(--dy) * var(--k));
   }
 }
+
+// ── Telefon naležato: detail člena ─────────────────────────────────────────
+// Fotka nad údaji, menší písmo a staty, detail se posouvá; zavírací ✕ okna
+// (`.x` v hlavičce) zůstává pevně vpravo nahoře nad detailem — stejné
+// tlačítko jako u řady karet. „Zpět na tým" vlevo nahoře vrací na řadu.
+.pic {
+  display: none;
+}
+
+@include h(phs) {
+  .layer[data-detail] {
+    .top {
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .titles {
+      visibility: hidden;
+    }
+
+    .x {
+      width: 44px;
+      height: 44px;
+      background: var(--fom-dark-card);
+      pointer-events: auto;
+    }
+  }
+
+  .detail {
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .back {
+    min-height: 44px;
+  }
+
+  .pic {
+    position: relative;
+    display: block;
+    height: clamp(150px, 56svh, 240px);
+    margin: 12px 0 0;
+    overflow: hidden;
+    background: var(--fom-dark-bg);
+    clip-path: polygon(0 2%, 30% 0, 62% 2.5%, 100% 0, 99.4% 52%, 100% 100%, 64% 97.5%, 28% 100%, 0 98%, 0.6% 46%);
+    animation: aboutFade 0.6s var(--fom-ease) backwards;
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  .info {
+    margin-top: 14px;
+
+    h3 {
+      margin-top: 8px;
+      font-size: 40px;
+    }
+  }
+
+  .full {
+    margin-top: 6px;
+  }
+
+  .role {
+    margin-top: 10px;
+    padding: 6px 10px 5px;
+    font-size: 12px;
+  }
+
+  .facts {
+    margin-top: 16px;
+
+    > div {
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+
+    dd {
+      margin-top: 5px;
+      font-size: 14px;
+    }
+  }
+
+  .stack {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 22px;
+    margin-top: 18px;
+  }
+
+  .bars {
+    gap: 9px;
+  }
+
+  .bar {
+    grid-template-columns: 84px minmax(0, 1fr) 24px;
+    gap: 10px;
+
+    i {
+      gap: 3px;
+      height: 10px;
+    }
+
+    em {
+      font-size: 15px;
+    }
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 0;
+    padding-left: 16px;
+    border-left: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.14);
+
+    a {
+      min-height: 32px;
+      gap: 8px;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
+  }
+
+  .bio {
+    margin-top: 16px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+
+  .mnav {
+    margin-top: 16px;
+  }
+}
+
+// Větší telefon naležato, kde je detail přes celou šířku (800–899 px; od
+// 900 px je to panel vpravo): fotka vlevo vedle údajů, ne nudle přes celou
+// šířku — jméno, staty i fotka jsou vidět najednou. Fotka při posunu stojí.
+@include h(phl) {
+  @media (max-width: 899.98px) {
+    .detail {
+      display: grid;
+      grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+      align-content: start;
+      align-items: start;
+      column-gap: 28px;
+    }
+
+    .back {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+
+    .pic {
+      position: sticky;
+      top: 0;
+      height: calc(100svh - 100px);
+      margin-top: 12px;
+    }
+
+    .info {
+      margin-top: 12px;
+      padding-right: 52px;
+    }
+  }
+}
+
+// ── Nižší notebook / monitor (900+ px na šířku, 521–1000 px na výšku) ─────
+// Stejně jako u telefonu naležato: hlavička a spodní lišta okna jen tak
+// velké, aby karty a detail člena byly vidět celé. Hlavička = štítek vedle
+// nadpisu v jednom řádku, nadpis 34–46 px, ✕ 44 px; spodní lišta nižší.
+// ✕ okna zůstává vpravo nahoře i nad otevřeným detailem (jako na telefonu).
+// Detail: menší mezery a písmo, aby se jméno, staty i bio vešly na výšku.
+@mixin short-desk {
+  @media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+    @content;
+  }
+}
+
+@include short-desk {
+  .top {
+    align-items: center;
+    padding: 14px 24px 0;
+  }
+
+  .titles {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    small {
+      order: 2;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 5.2svh, 46px);
+    }
+  }
+
+  .brush {
+    position: static;
+    order: 3;
+    font-size: 20px;
+  }
+
+  .x {
+    width: 44px;
+    height: 44px;
+  }
+
+  .bottom {
+    padding: 0 24px 12px;
+  }
+
+  .count {
+    font-size: 24px;
+
+    i {
+      font-size: 14px;
+    }
+  }
+
+  .now b {
+    font-size: 18px;
+  }
+
+  .pager button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .layer[data-detail] {
+    .top {
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .x {
+      background: var(--fom-dark-card);
+      pointer-events: auto;
+    }
+  }
+
+  .detail {
+    padding: 22px 84px 24px 52px;
+  }
+
+  .info {
+    margin-top: 14px;
+
+    h3 {
+      margin-top: 8px;
+      font-size: clamp(44px, 7svh, 72px);
+    }
+  }
+
+  .role {
+    margin-top: 10px;
+  }
+
+  .facts {
+    margin-top: 18px;
+
+    > div {
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    dd {
+      margin-top: 6px;
+    }
+  }
+
+  .stack {
+    margin-top: 20px;
+  }
+
+  .bars {
+    gap: 12px;
+  }
+
+  .bar {
+    i {
+      height: 14px;
+    }
+
+    em {
+      font-size: 20px;
+    }
+  }
+
+  .links a {
+    min-height: 34px;
+  }
+
+  .bio {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .mnav {
+    margin-top: 18px;
+  }
+}

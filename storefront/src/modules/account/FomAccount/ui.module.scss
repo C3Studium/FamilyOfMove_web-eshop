@@ -915,3 +915,133 @@
 .qr {
   display: block;
 }
+
+// ── telefon na šířku (568×320 … 932×430) ──
+// Nadpis sekce, značka a akce v jednom nízkém řádku, menší mezery mezi bloky,
+// dva sloupce tam, kde je jinak jeden pod druhým; pole 16 px (iOS nepřibližuje)
+// a ~44 px vysoká.
+@include h(phs) {
+  .phead {
+    align-items: center;
+    gap: 8px 18px;
+    margin-bottom: 12px;
+
+    h1 {
+      flex: none;
+      font-size: 36px;
+      line-height: 0.9;
+    }
+
+    .mkr {
+      margin-bottom: 0;
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    // Na nejužším telefonu (568–799) se nadpis, značka i akce do řádku
+    // nevejdou — značka je ozdoba, ustoupí akcím.
+    @include below-px(800px) {
+      &:has(.acts) .mkr {
+        display: none;
+      }
+    }
+  }
+
+  .acts {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-left: auto;
+
+    .cta {
+      gap: 14px;
+      min-height: 40px;
+      padding: 10px 16px;
+      letter-spacing: 0.24em;
+      white-space: nowrap;
+    }
+  }
+
+  .blk {
+    padding-bottom: 18px;
+
+    & + & {
+      padding-top: 16px;
+    }
+  }
+
+  .sh {
+    margin-bottom: 6px;
+
+    i {
+      font-size: 13px;
+    }
+
+    h2 {
+      font-size: 24px;
+    }
+
+    small {
+      font-size: 12px;
+    }
+  }
+
+  .two {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .empty {
+    padding: 8px 0;
+
+    .note {
+      padding: 14px 18px;
+      font-size: 18px;
+    }
+  }
+
+  .emptyRow {
+    margin-top: 14px;
+  }
+
+  .cta {
+    padding: 12px 20px;
+  }
+
+  .steps3 li {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    padding: 10px 0;
+
+    > :nth-child(3) {
+      grid-column: auto;
+    }
+  }
+
+  .steps3 li > b {
+    font-size: 32px;
+  }
+
+  .fs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+
+  .fd {
+    gap: 4px;
+
+    input,
+    textarea,
+    select {
+      min-height: 44px;
+      padding: 10px 12px;
+      font-size: 16px;
+    }
+
+    textarea {
+      min-height: 72px;
+    }
+  }
+
+  .mkr {
+    font-size: 18px;
+  }
+}

@@ -865,3 +865,44 @@
     transition: none !important;
   }
 }
+
+/* Telefon naležato: všech šest zdí v jedné řadě (4 + 2 nechávaly díru
+   a druhá řada se nevešla do výšky okna). Menší čísla i popisky. */
+@include h(phs) {
+  .panel {
+    row-gap: 6px;
+    padding-top: 28px;
+    padding-bottom: 36px;
+  }
+
+  .walls {
+    padding-top: 30px;
+  }
+
+  .wrow {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  /* Šířka podle obsahu (nejdelší slovo popisku), zbytek rozdělí řada. */
+  .wall {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: calc(var(--rise, 40px) * 0.7 + 12px) 7px 10px;
+  }
+
+  .num {
+    font-size: clamp(28px, 6svh + 8px, 40px);
+  }
+
+  .label {
+    margin-top: 5px;
+    font-size: 8.5px;
+    letter-spacing: 0.05em;
+  }
+
+  .order {
+    display: none;
+  }
+}

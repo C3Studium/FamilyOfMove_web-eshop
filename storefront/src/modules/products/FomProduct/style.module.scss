@@ -686,3 +686,123 @@ $sticky: calc(var(--fom-nav) + 20px);
     translate: -50% 0;
   }
 }
+
+/* ── telefon na šířku ────────────────────────────────────────────────────────
+ * Jedno okno: vlevo fotka (výška okna bez lišt), vpravo druh, název, krátký
+ * popis a nákup. Pod tím na celou šířku proč, detaily a doprava (FAQ).
+ * Levý sloupec se rozpustí (`display: contents`), aby jeho části mohly do
+ * mřížky zvlášť. Plovoucí lišta „Do košíku" pryč — košík je ve spodní liště.
+ * Na konci souboru, aby přebilo two-layout výše. */
+$phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
+
+@include h(phs) {
+  .pdp {
+    padding: 10px var(--pad) 36px;
+    overflow-x: clip;
+  }
+
+  .pdp .cols {
+    grid-template-columns: calc(#{$phs-photo} * 0.8) minmax(0, 1fr);
+    grid-template-rows: repeat(6, auto) 1fr;
+    column-gap: clamp(16px, 3vw, 32px);
+    row-gap: 0;
+  }
+
+  .pdp .lft { display: contents; }
+
+  .pdp .cols .crumbs { display: none; }
+
+  .pdp .cols .kick {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 0 4px;
+    font-size: 9.5px;
+  }
+
+  .pdp .cols .title {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: clamp(24px, 4.4vw, 38px);
+  }
+
+  .pdp .cols .variant {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  .pdp .cols .desc {
+    grid-column: 2;
+    grid-row: 4;
+    display: -webkit-box;
+    max-width: 60ch;
+    margin: 6px 0 0;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.35;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  // Hodnocení na řádku s variantou, vpravo.
+  .pdp .cols .rating {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: end;
+    justify-self: end;
+    gap: 6px;
+    margin-top: 0;
+    font-size: 11px;
+  }
+
+  // Název na jednom řádku, dokud se vejde.
+  .pdp .cols .ln {
+    display: inline-block;
+    margin-right: 0.22em;
+    vertical-align: top;
+  }
+
+  .pdp .middle {
+    grid-column: 1;
+    grid-row: 1 / 8;
+  }
+
+  .pdp .rgt {
+    grid-column: 2;
+    grid-row: 6;
+    position: relative;
+    top: auto;
+    margin-top: 8px;
+
+    &::before { display: none; }
+  }
+
+  .pdp .cols .why {
+    grid-column: 1 / -1;
+    grid-row: 8;
+    max-width: none;
+    margin: 28px 0 0;
+    flex-flow: row wrap;
+    gap: 6px 24px;
+    font-size: 13px;
+  }
+
+  .pdp .cols .faqWrap {
+    grid-column: 1 / -1;
+    grid-row: 9;
+    max-width: none;
+    margin-top: 18px;
+  }
+
+  .mbar { display: none; }
+}
+
+// Širší telefon na šířku: pravý sloupec nejvýš 600 px, ať se nákup a
+// hodnocení nerozjedou do šířky okna.
+@include h(phl) {
+  .pdp .cols {
+    grid-template-columns: calc(#{$phs-photo} * 0.8) minmax(0, 600px);
+  }
+}

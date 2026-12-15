@@ -640,3 +640,27 @@ $torn: polygon(
     max-width: none;
   }
 }
+
+// Telefon naležato: skupiny odkazů (E-shop · Pomoc · Family of Move) ve třech
+// sloupcích vedle sebe; úvod a newsletter dál přes celou šířku.
+@include h(phs) {
+  .top {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+
+  .lead,
+  .nl {
+    grid-column: 1 / -1;
+  }
+
+  .col {
+    h4 {
+      margin-bottom: 14px;
+    }
+
+    ul {
+      gap: 9px;
+    }
+  }
+}

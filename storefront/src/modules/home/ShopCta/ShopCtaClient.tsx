@@ -301,7 +301,7 @@ export default function ShopCtaClient({
     const visIo = new IntersectionObserver((es) => setVisible(!!es[0]?.isIntersecting), { threshold: 0.05 })
     const inIo = new IntersectionObserver(
       (es) => {
-        if (es[0]?.isIntersecting) {
+        if (es.some((e) => e.isIntersecting)) {
           setEntered(true)
           inIo.disconnect()
         }
@@ -311,6 +311,9 @@ export default function ShopCtaClient({
     nearIo.observe(stage)
     visIo.observe(stage)
     inIo.observe(stage)
+    // Telefon naležato má text NAD filmem — nástup spustí i text sám.
+    // Jinde je text pod filmem nebo v něm, takže film přijde na řadu dřív.
+    if (copyRef.current) inIo.observe(copyRef.current)
     return () => {
       nearIo.disconnect()
       visIo.disconnect()

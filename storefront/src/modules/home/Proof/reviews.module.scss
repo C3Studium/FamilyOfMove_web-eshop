@@ -6,6 +6,17 @@
 
 @include p.doodles;
 
+// Telefon naležato od 640 px šířky (667×375, 740×360, 844×390, 932×430):
+// těsnější karta, tlačítko „Celá recenze" ve spodní řadě. 568×320 ne —
+// tam se tlačítko mezi razítko a šipky nevejde.
+@mixin roomy {
+  @include h(phs) {
+    @media (min-width: 640px) {
+      @content;
+    }
+  }
+}
+
 // Olivová karta je stejná v obou režimech — světlé písmo na ní taky.
 .reviews {
   @include fom.fixed-palette;
@@ -71,6 +82,14 @@
     padding-top: 16px;
   }
 
+  @include h(phs) {
+    padding-top: 22px;
+  }
+
+  @include roomy {
+    padding-top: 16px;
+  }
+
   &[data-swipe] {
     @include fine-pointer {
       cursor: grab;
@@ -133,6 +152,10 @@
 
   @include h(lt) {
     margin-bottom: 8px;
+  }
+
+  @include roomy {
+    margin-bottom: 6px;
   }
 }
 
@@ -252,10 +275,23 @@
     margin-top: 10px;
   }
 
+  // Telefon naležato: žádné pevné místo — karta je vysoká podle recenze
+  // (krátká = nízká karta bez prázdna, dlouhá = karta naroste o text).
+  // Box má výšku obsahu, takže useFitText nechá největší písmo (--t: 0).
   @include h(phs) {
-    --q-max: 22px;
-    --q-min: 15px;
-    height: 190px;
+    --q-max: 20px;
+    --q-min: 20px;
+    --x-max: 14px;
+    --x-min: 14px;
+    height: auto;
+    margin-top: 10px;
+  }
+
+  @include roomy {
+    --x-max: 13px;
+    --x-min: 13px;
+    margin-top: 6px;
+    margin-bottom: 10px;
   }
 }
 
@@ -424,6 +460,23 @@
     margin-bottom: 12px;
   }
 
+  @include h(phs) {
+    min-height: 40px;
+    margin: 10px 0 12px;
+    padding: 7px 12px;
+  }
+
+  // Širší telefon naležato: tlačítko do spodní řady mezi razítko a šipky —
+  // karta je o řádek nižší a i dlouhá recenze se vejde mezi lišty.
+  @include roomy {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 7px;
+    margin: 0;
+    translate: -50% 0;
+  }
+
   @include fine-pointer {
     min-height: 0;
 
@@ -450,6 +503,11 @@
     padding-bottom: 7px;
   }
 
+  @include h(phs) {
+    padding-top: 8px;
+    padding-bottom: 7px;
+  }
+
   b {
     display: block;
     font-weight: 400;
@@ -462,6 +520,10 @@
 
     @include h(lt) {
       font-size: 26px;
+    }
+
+    @include h(phs) {
+      font-size: 24px;
     }
   }
 

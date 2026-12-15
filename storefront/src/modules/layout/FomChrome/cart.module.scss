@@ -86,25 +86,42 @@
   }
 }
 
+// Zavírání jako všude v chromu (menu, hledání, rychlý vstup): čtverec s obrysem a „✕".
 .x {
-  min-height: 32px;
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  place-items: center;
   padding: 0;
-  border: 0;
-  border-bottom: 2px solid var(--fom-ball);
+  border: 1.5px solid var(--fom-ink);
   background: none;
   color: var(--fom-ink);
+  font: 400 15px/1 var(--fom-font-body);
   cursor: pointer;
+  transition: background-color 0.25s var(--fom-out);
 
   &:focus-visible {
     outline: 2px solid var(--fom-ball);
-    outline-offset: 3px;
+    outline-offset: 2px;
   }
 
-  @include fom.label(0.2em);
-
-  & {
-    font-weight: 600;
+  @include fine-pointer {
+    &:hover {
+      @include fom.fixed-palette;
+      color: var(--fom-ink);
+      background: var(--fom-acid);
+    }
   }
+
+  @include h(phs) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.sr {
+  @include fom.visually-hidden;
 }
 
 /* ── řádky ────────────────────────────────────────────────── */
@@ -511,5 +528,48 @@
 
   & {
     font-weight: 500;
+  }
+}
+
+/* ── Nižší notebook / monitor (1280×720 … 1576×908) ─────────────────────
+   Hlavička a patka šuplíku štíhlejší (jako telefon naležato), aby řádky
+   košíku nebyly zmáčknuté mezi nimi: nadpis 30 px, ✕ 44 px, „K pokladně"
+   48 px, méně vzduchu kolem součtů. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  .dh {
+    padding: 14px 28px 12px;
+
+    h3 {
+      font-size: 30px;
+    }
+  }
+
+  .df {
+    padding: 12px 28px 14px;
+
+    .more {
+      margin-top: 8px;
+    }
+  }
+
+  .row {
+    margin-bottom: 4px;
+  }
+
+  .total {
+    margin: 6px 0 10px;
+
+    b {
+      font-size: 26px;
+    }
+  }
+
+  .cta {
+    min-height: 48px;
+    padding: 12px 22px;
+  }
+
+  .meta {
+    margin-top: 8px;
   }
 }

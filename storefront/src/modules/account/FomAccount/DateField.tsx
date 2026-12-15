@@ -108,11 +108,15 @@ export default function DateField({ id, label, hint, value, onChange, invalid, s
       const ph = pop.current?.offsetHeight ?? 340
       const room = document.documentElement.clientHeight - r.bottom
       const up = room < ph + 16 && r.top > ph + 16
+      const width = Math.max(280, Math.min(320, r.width))
+      // Pole u pravého okraje (telefon na šířku, tři pole vedle sebe) — kalendář
+      // nesmí vyjet z obrazovky, zarovná se doprava.
+      const left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - width - 8))
       setAt({
         position: "absolute",
-        left: r.left - hr.left + sx,
+        left: left - hr.left + sx,
         top: (up ? r.top - ph - 8 : r.bottom + 8) - hr.top + sy,
-        width: Math.max(280, Math.min(320, r.width)),
+        width,
       })
     }
     place()

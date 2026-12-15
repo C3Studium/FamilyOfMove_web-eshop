@@ -345,6 +345,42 @@
 
   @include h(phs) {
     display: grid;
+    align-items: stretch;
+    padding: 0 max(10px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px, env(safe-area-inset-left));
+    clip-path: polygon(0 4px, 15% 2px, 38% 4px, 50% 0, 73% 3px, 93% 1px, 100% 3px, 100% 100%, 0 100%);
+
+    // Ikona a popisek na jednom řádku, oba na stejné ose: popisek bez
+    // vnitřního prokladu (line-height 1 + text-box ořízne horní a spodní
+    // mezeru písma), takže střed verzálek = střed ikony. Horní 4 px jsou
+    // zubatá hrana lišty — obsah se centruje do zbylé plochy.
+    button {
+      flex-direction: row;
+      align-items: center;
+      gap: 7px;
+      height: 100%;
+      padding: 4px 0 0;
+    }
+
+    svg {
+      flex: none;
+      display: block;
+      width: 18px;
+      height: 18px;
+    }
+
+    span {
+      display: block;
+      line-height: 1;
+      overflow: visible;
+      text-box: trim-both cap alphabetic;
+      // Prostrkání za posledním písmenem by popisek opticky posunulo vlevo od ikony.
+      margin-right: -0.14em;
+    }
+
+    b {
+      top: 4px;
+      left: calc(50% - 8px);
+    }
   }
 
   @include reduced-motion {
@@ -363,6 +399,12 @@
     color: var(--fom-black);
     clip-path: polygon(3% 6%, 97% 0, 100% 94%, 0 100%);
     transform: rotate(-3deg);
+
+    @include h(phs) {
+      flex: none;
+      width: 32px;
+      height: 26px;
+    }
   }
 
   .dock & svg {
@@ -370,6 +412,11 @@
     height: 20px;
     fill: var(--fom-ink);
     stroke: none;
+
+    @include h(phs) {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   .dock & span {

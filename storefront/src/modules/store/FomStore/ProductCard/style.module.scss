@@ -640,3 +640,191 @@
     height: auto;
   }
 }
+
+// Ikona košíku v tlačítku — jen telefon na šířku (níže).
+.cartIc { display: none; }
+
+/* ── telefon na šířku ────────────────────────────────────────────────────────
+ * Úzká karta ve třech/čtyřech sloupcích: čtvercová fotka na jednom papírovém
+ * podkladu, cenovka v rohu, košík přichycený k fotce vpravo dole, pod tím
+ * název a velikosti. Celá karta je odkaz (natažený odkaz názvu), kromě
+ * tlačítek. Na konci souboru, aby přebilo pravidla výše. */
+@include h(phs) {
+  .toneAcid,
+  .tonePaper,
+  .toneDark,
+  .toneStone,
+  .toneBall,
+  .toneSand { --bg: var(--fom-card); --tex: 0.22; }
+
+  .media { aspect-ratio: 1 / 1; }
+
+  .card:focus-within .media { transform: none; }
+
+  .bgp::after { font-size: 38cqi; }
+
+  .badges {
+    top: 10%;
+    left: -4px;
+    gap: 4px;
+  }
+
+  .badge {
+    padding: 4px 7px 3px;
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .ptag {
+    top: 9%;
+    right: -4px;
+    bottom: auto;
+    padding: 5px 8px 4px;
+    box-shadow: none;
+
+    b { font-size: clamp(15px, 9cqi, 20px); }
+
+    small {
+      margin-bottom: 0;
+      font-size: 7.5px;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  .was { font-size: 10px; }
+  .ptag .note { display: none; }
+
+  .info {
+    gap: 6px;
+    padding: 8px 0 0;
+  }
+
+  .k,
+  .d { display: none; }
+
+  .title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: clamp(12.5px, 7.4cqi, 15px);
+    line-height: 1.2;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    // Celá karta vede na výrobek.
+    a::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+    }
+  }
+
+  .dots {
+    position: relative;
+    z-index: 3;
+    gap: 6px;
+    margin-top: 0;
+  }
+
+  .dots { align-items: center; }
+
+  .dot {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    min-width: 0;
+    min-height: 0 !important; // globální 44px pro dotyk — cíl zvětšuje ::before
+  }
+
+  .dotBtn::before { inset: -8px -3px; }
+
+  .buyrow {
+    padding-top: 2px;
+    gap: 0;
+  }
+
+  .psz {
+    position: relative;
+    z-index: 3;
+    gap: 4px;
+
+    button {
+      flex: 0 1 30px;
+      height: 28px;
+      position: relative;
+      min-height: 0 !important; // dtto, cíl zvětšuje ::before
+      border-width: 1px;
+      font-size: 10.5px;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: -8px -2px;
+      }
+    }
+  }
+
+  .uni { align-self: flex-start; font-size: 9px; }
+
+  // Košík přichycený k fotce (fotka je čtverec, 100cqi vysoký).
+  .add {
+    position: absolute;
+    z-index: 4;
+    top: calc(100cqi - 44px - 6px);
+    right: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: var(--fom-acid);
+    color: var(--fom-ink);
+    box-shadow: 0 6px 12px -6px rgb(var(--fom-ink-rgb) / 0.55);
+
+    &::before { display: none; }
+
+    > span:last-child {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .cartIc {
+      display: block;
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transform: none;
+    }
+
+    &:disabled { background: var(--fom-card); opacity: 0.6; }
+  }
+
+  .plus { display: none; }
+
+  .ok {
+    background: var(--fom-ink);
+    color: var(--fom-acid);
+
+    .plus { display: block; margin: 0; }
+    .cartIc { display: none; }
+  }
+
+  .err { background: var(--fom-red); color: var(--fom-paper); }
+
+  // Odkaz na detail by vedl tam, kam celá karta.
+  .addLink { display: none; }
+}
+
+// Širší telefon na šířku: fotka o desetinu nižší, ať se karta s volbami
+// vejde mezi lišty.
+@include h(phl) {
+  .media { aspect-ratio: 10 / 9; }
+  .add { top: calc(90cqi - 44px - 6px); }
+}

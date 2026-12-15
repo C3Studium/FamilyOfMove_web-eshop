@@ -221,3 +221,33 @@
     outline-offset: -2px;
   }
 }
+
+// ── telefon na šířku (568×320 … 932×430) ──
+// Písmo 16 px i na 932 px (jinak iOS při psaní přibližuje), kalendář nižší —
+// dny bez čtvercového poměru, ať se vejde do nízkého okna.
+@include h(phs) {
+  .box {
+    min-height: 44px;
+  }
+
+  .box .seg {
+    font-size: 16px;
+  }
+
+  .pop {
+    padding: 10px;
+  }
+
+  .nav {
+    margin-bottom: 6px;
+  }
+
+  .wd {
+    padding: 2px 0 4px;
+  }
+
+  .day {
+    aspect-ratio: auto;
+    height: 30px;
+  }
+}

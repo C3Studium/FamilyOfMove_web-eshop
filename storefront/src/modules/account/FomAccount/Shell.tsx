@@ -275,9 +275,14 @@ export default function Shell({
     [area, ordersOnTheWay]
   )
 
-  // Aktivní sekce v pásu na telefonu — posunout do záběru.
+  // Aktivní sekce v pásu na telefonu — posunout do záběru. Posouvá se jen pás:
+  // scrollIntoView by hýbal i stránkou (na šířku ji posunul do strany).
   useEffect(() => {
-    document.querySelector<HTMLElement>(`.${s.nav} a[aria-current="page"]`)?.scrollIntoView({ block: "nearest", inline: "center" })
+    const a = document.querySelector<HTMLElement>(`.${s.nav} a[aria-current="page"]`)
+    const strip = a?.closest<HTMLElement>(`.${s.nav}`)
+    if (!a || !strip || strip.scrollWidth <= strip.clientWidth) return
+    const r = a.getBoundingClientRect()
+    strip.scrollLeft += r.left - strip.getBoundingClientRect().left - (strip.clientWidth - r.width) / 2
   }, [current])
 
   const name = `${user.first} ${user.last}`.trim() || user.email

@@ -462,3 +462,202 @@
     @include ui.note-kicker;
   }
 }
+
+/* ── telefon naležato (h(phs) + h(phl)) ──
+   Okno má 320–430 px na výšku: hledání by na začátku zabralo celou obrazovku
+   a kontakt s formulářem by nebyl vidět. Hledání je tu pevná lišta nad
+   spodní lištou (výsledky se otevírají nahoru), nahoře hned „Napiš nám"
+   s e-mailem a telefonem a formulář; „Osobně", spolek a tip až pod ním. */
+
+$bar-h: 52px;
+
+.hub {
+  @include h(phs) {
+    display: block;
+    margin-bottom: 0;
+  }
+}
+
+.hubTitle {
+  // Nadpis „Podpora" opakuje aktivní záložku 01 — zůstává pro čtečky.
+  @include h(phs) {
+    @include fom.visually-hidden;
+  }
+}
+
+.search {
+  @include h(phs) {
+    position: fixed;
+    z-index: 40;
+    left: 0;
+    right: 0;
+    bottom: var(--nav-bottom-clearance, calc(var(--fom-dock) + env(safe-area-inset-bottom, 0px)));
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: $bar-h;
+    // dole o kus víc: zubatý horní okraj spodní lišty zasahuje 7 px nahoru
+    padding: 0 max(20px, env(safe-area-inset-right, 0px)) 6px max(20px, env(safe-area-inset-left, 0px));
+    border-top: 1.5px solid var(--fom-ink);
+    background: var(--fom-paper);
+
+    > label {
+      @include fom.visually-hidden;
+    }
+
+    .sbox {
+      flex: 1 0 min(280px, 100%);
+      min-width: 0;
+
+      > svg {
+        left: 12px;
+        width: 17px;
+        height: 17px;
+      }
+    }
+
+    input {
+      min-height: 36px;
+      padding: 6px 12px 6px 38px;
+      box-shadow: 3px 3px 0 var(--fom-acid);
+      font-size: 16px; // < 16 px by iOS při fokusu přiblížil
+    }
+
+    .results {
+      top: auto;
+      bottom: calc(100% + 10px);
+      max-height: min(320px, 52svh);
+    }
+
+    .chips {
+      display: none;
+    }
+  }
+
+  @include h(phl) {
+    .chips {
+      display: flex;
+      flex: 0 1 auto;
+      flex-wrap: nowrap;
+      gap: 6px;
+      min-width: 0;
+      margin: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      button {
+        min-height: 36px;
+        padding: 4px 10px;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+// Konec stránky nesmí zůstat pod lištou hledání (přidává se k mezeře dole
+// pod spodní lištou, kterou drží rám).
+:global(body):has(.search) {
+  @include h(phs) {
+    padding-bottom: $bar-h;
+  }
+}
+
+.sh {
+  @include h(phs) {
+    gap: 4px 10px;
+    margin-bottom: 8px;
+
+    h2 {
+      font-size: 22px;
+    }
+
+    small {
+      font-size: 12px;
+    }
+  }
+
+  @include h(phl) {
+    h2 {
+      font-size: 26px;
+    }
+  }
+}
+
+.contact {
+  @include h(phs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
+
+    // Sloupec s kontakty se rozpustí do mřížky: e-mail a telefon vedle sebe
+    // nad formulářem, „Osobně", spolek a tip pod ním.
+    > :first-child,
+    .ways {
+      display: contents;
+    }
+
+    .ways > div {
+      order: 3;
+      padding: 10px 0;
+    }
+
+    // E-mail a telefon nahoře vedle sebe, každý na jednom řádku (kontakt ·
+    // poznámka; popisek jen pro čtečky — odkaz mailto/tel mluví sám) — aby
+    // byl na 568×320 hned vidět i začátek formuláře.
+    .ways > div:nth-child(-n + 2) {
+      order: 1;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 2px 10px;
+      padding: 4px 0 6px;
+
+      dt {
+        @include fom.visually-hidden;
+      }
+
+      dd {
+        line-height: 1.15;
+      }
+    }
+
+    > :last-child {
+      order: 2;
+      grid-column: 1 / -1;
+      margin: 10px 0 6px;
+    }
+
+    .tip {
+      order: 4;
+      grid-column: 1 / -1;
+      justify-self: start;
+      margin-top: 18px;
+    }
+  }
+
+  // Větší telefon naležato má místo i na popisky nad kontaktem.
+  @include h(phl) {
+    .ways > div:nth-child(-n + 2) dt {
+      position: static;
+      grid-column: 1 / -1;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+    }
+  }
+}
+
+.big {
+  @include h(phs) {
+    font-size: 18px;
+  }
+
+  @include h(phl) {
+    font-size: 22px;
+  }
+}

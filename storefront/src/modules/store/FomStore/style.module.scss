@@ -610,3 +610,101 @@
   opacity: 1;
   pointer-events: auto;
 }
+
+/* ── telefon na šířku ────────────────────────────────────────────────────────
+ * Nadpis leží na filmu (Hero/style.module.scss), tady zůstane jen pro
+ * čtečky; pod filmem úzká lišta (filtry, řazení) a mřížka. Na konci souboru,
+ * aby přebilo h(sm)/h(md) výše. */
+@include h(phs) {
+  .shop {
+    padding: 14px var(--pad) 40px;
+    scroll-margin-top: 0;
+  }
+
+  .crumbs,
+  .perks { display: none; }
+
+  // Nadpis pro čtečky, ne pro oko.
+  .shead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bar {
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-height: 0;
+    padding-bottom: 8px;
+    border-bottom-width: 1.5px;
+  }
+
+  .fbtn {
+    min-height: 36px;
+    padding: 6px 10px;
+  }
+
+  // Počet ukáže list filtrů; v úzké liště jen pro čtečky (aria-live zůstává).
+  .count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .chips {
+    order: 2;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .sort {
+    order: 3;
+
+    select {
+      min-height: 36px;
+      padding: 6px 32px 6px 10px;
+    }
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 12px;
+    padding-top: 18px;
+  }
+
+  .moreRow { padding-top: 28px; }
+}
+
+// Širší telefon na šířku (844–932): čtyři sloupce a v liště je místo i na počet.
+@include h(phl) {
+  .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  .shop .count {
+    order: 1;
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 10.5px;
+
+    b { font-size: 16px; }
+  }
+}
+
+// Telefon na šířku od 700 px (740×360): karty ve třech sloupcích by byly vyšší
+// než okno mezi lištami — čtyři.
+@include h(phs) {
+  @include from-px(700px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+}

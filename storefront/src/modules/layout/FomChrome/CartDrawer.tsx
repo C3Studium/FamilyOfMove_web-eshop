@@ -110,10 +110,14 @@ export default function CartDrawer() {
             ref={closeRef}
             type="button"
             className={c.x}
-            aria-label="Zavřít košík"
+            aria-label="Zavřít"
             onClick={() => hide()}
           >
-            <span {...editableItem(block, "panel.zavrit")}>{t("panel.zavrit")}</span>
+            {/* Čtverec s ✕ jako ostatní okna; text ze Studia zůstává (skrytý, editovatelný). */}
+            <span className={c.sr} {...editableItem(block, "panel.zavrit")}>
+              {t("panel.zavrit")}
+            </span>
+            <span aria-hidden="true">✕</span>
           </button>
         </div>
 

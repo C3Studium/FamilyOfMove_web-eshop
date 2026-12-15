@@ -30,9 +30,12 @@
     padding: 22px 0;
   }
 
+  // Telefon na šířku: výpis je levý sloupec vedle souhrnu (~320 px) —
+  // rozvržení jako na výšku (fotka | text + počet | cena), jen menší.
   @include h(phs) {
-    grid-template-columns: 90px minmax(0, 1fr) auto auto;
-    gap: 14px;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 12px 0;
   }
 
   @include reduced-motion {
@@ -98,7 +101,10 @@
   }
 
   @include h(phs) {
-    grid-row: auto;
+    grid-row: 1 / 3;
+    align-self: start;
+    width: 60px;
+    height: 70px;
   }
 
   @include reduced-fx {
@@ -138,8 +144,8 @@
   }
 
   @include h(phs) {
-    grid-column: auto;
-    grid-row: auto;
+    grid-column: 2;
+    grid-row: 1;
   }
 }
 
@@ -324,8 +330,13 @@
   }
 
   @include h(phs) {
-    grid-column: auto;
-    grid-row: auto;
+    grid-column: 2;
+    grid-row: 2;
+    height: 36px;
+
+    button {
+      width: 34px;
+    }
   }
 }
 
@@ -365,8 +376,10 @@
   }
 
   @include h(phs) {
-    grid-column: auto;
-    grid-row: auto;
+    grid-column: 3;
+    grid-row: 1 / 3;
+    align-self: start;
+    min-width: 0;
   }
 
   @include reduced-motion {
@@ -400,4 +413,25 @@
   padding: 14px 16px;
   border: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.27);
   background: rgb(var(--fom-card-rgb) / 0.5);
+}
+
+// Telefon na šířku: řádek nízký, ať se vedle souhrnu vejdou aspoň dva.
+@include h(phs) {
+  .name {
+    font-size: 14px;
+  }
+
+  .meta,
+  .stk {
+    margin-top: 2px;
+    font-size: 11.5px;
+  }
+
+  .acts {
+    margin-top: 0;
+  }
+
+  .tot b {
+    font-size: 22px;
+  }
 }

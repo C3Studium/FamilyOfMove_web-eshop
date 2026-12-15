@@ -528,3 +528,144 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
+// ── telefon na šířku (568×320 … 932×430) ──
+// Karty dětí nižší a vedle sebe, průvodce žádostí kompaktní (kroky v jednom
+// řádku, volby po třech, tlačítka hned pod nimi), žádosti jako tabulka.
+@include h(phs) {
+  .lead {
+    max-width: none;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .claim {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px;
+  }
+
+  // Karta dítěte nižší: jméno a tlačítko „Vyřídit" nahoře vedle sebe,
+  // stav a částka pod nimi, pruh čerpání dole přes celou šířku.
+  .clc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 14px;
+
+    header {
+      grid-area: 1 / 1;
+
+      b {
+        font-size: 20px;
+      }
+    }
+
+    > button {
+      grid-area: 1 / 2;
+      margin: 0;
+    }
+
+    > span {
+      grid-area: 2 / 1;
+      justify-self: start;
+      margin: 0;
+    }
+
+    p {
+      grid-area: 2 / 2;
+      gap: 8px;
+      margin: 0;
+    }
+  }
+
+  .bar {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+  }
+
+  .wiz {
+    padding: 12px 14px;
+  }
+
+  .ws {
+    flex-wrap: nowrap;
+    margin-bottom: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+
+    > span:not(.wsOn) em {
+      display: none;
+    }
+
+    > i {
+      flex: none;
+      width: 16px;
+    }
+  }
+
+  .chs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .ch {
+    padding: 10px 12px;
+  }
+
+  .nav {
+    margin-top: 12px;
+    padding-top: 10px;
+
+    > :last-child {
+      margin-left: auto;
+    }
+  }
+
+  .upl {
+    margin-top: 8px;
+    padding: 10px 12px;
+  }
+
+  .done {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 24px;
+  }
+
+  .acts {
+    margin-top: 12px;
+  }
+
+  .doc {
+    padding: 18px 20px 20px;
+  }
+
+  .req {
+    grid-template-columns: minmax(0, 1fr) 110px 150px 110px;
+    gap: 6px 12px;
+    padding: 10px 0;
+
+    > :nth-child(2) {
+      display: block;
+    }
+
+    > :last-child {
+      grid-column: auto;
+      text-align: right;
+    }
+  }
+
+  .ins {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 8px;
+
+    > div {
+      padding: 10px 12px;
+    }
+  }
+
+  .amt {
+    margin-top: 6px;
+    font-size: 22px;
+  }
+}

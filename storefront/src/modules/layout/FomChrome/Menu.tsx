@@ -46,7 +46,7 @@ export default function Menu() {
     <div
       ref={ref}
       id="fom-menu"
-      className={m.full}
+      className={`${m.full} ${m.menu}`}
       role="dialog"
       aria-modal="true"
       aria-label={t("menu.nadpis")}
