@@ -1,0 +1,242 @@
+[
+  {
+    "code": "111",
+    "short": "VZP",
+    "name": "Všeobecná zdravotní pojišťovna ČR",
+    "year": 2026,
+    "benefits": [
+      {
+        "title": "Pohybové aktivity a dentální hygiena (děti)",
+        "for": ["krouzek"],
+        "amount_kc": 2000,
+        "age": "0–18 let (věk se posuzuje ke dni podání)",
+        "conditions": "Pravidelná dlouhodobá pohybová aktivita v oddílu, spolku, klubu, DDM nebo škole (kurzovné, členské příspěvky). Doklad zaplacený od 1. 1. 2026, při podání nejvýš 6 měsíců starý; musí být z něj jasné, o jakou aktivitu jde. Až 2 žádosti do celkem 2 000 Kč (lze kombinovat s dentální hygienou). Bez podmínky preventivní prohlídky. Tábory, sportovní tábory ani příměstské tábory se NEPROPLÁCEJÍ.",
+        "source": "https://www.vzp.cz/pojistenci/vyhody-a-prispevky/odmena-za-prevenci/pohyb-a-dentalni-hygiena/deti"
+      }
+    ],
+    "page_url": "https://www.vzp.cz/pojistenci/vyhody-a-prispevky/odmena-za-prevenci/pohyb-a-dentalni-hygiena/deti",
+    "form_url": "https://media.vzpstatic.cz/media/Default/formulare/potvrzeni-o-uhrade-pravidelne-pohybove-sportovni-aktivity.pdf",
+    "form_title": "Potvrzení o úhradě pravidelné pohybové/sportovní aktivity (vzor, nepovinný)",
+    "own_form": false,
+    "how": "Rodič podá žádost jen online v aplikaci nebo na webu Moje VZP (dítě si přidá do svého účtu) a nahraje doklad o zaplacení kroužku; vzorové potvrzení VZP je dobrovolné, stačí náš doklad.",
+    "deadline": "Online v Moje VZP do 31. 12. 2026; doklad nejvýš 6 měsíců starý.",
+    "notes": "Na tábory VZP nepřispívá (výslovně vyloučeny i příměstské tábory). Obecná pravidla dokladu: název dokladu, předmět (aktivita), datum, cena, IČ a název organizátora, jméno dítěte. Pro rok 2027 VZP ohlásila, že příspěvek 2 000 Kč pro děti zůstává (https://www.vzp.cz/o-nas/aktuality/fond-prevence-vzp-2027-pro-klienty-je-pripraveno-temer-2-6-miliardy-korun). Obecné podmínky: https://www.vzp.cz/pojistenci/vyhody-a-prispevky/podminky",
+    "verified": true
+  },
+  {
+    "code": "201",
+    "short": "VoZP",
+    "name": "Vojenská zdravotní pojišťovna ČR",
+    "year": 2026,
+    "benefits": [
+      {
+        "title": "Pohybové aktivity pro děti",
+        "for": ["krouzek"],
+        "amount_kc": 1000,
+        "age": "do dovršení 18 let",
+        "conditions": "Pravidelná pohybová/sportovní aktivita (kurzovné, oddílové a členské příspěvky, permanentka; nebo aspoň 10 jednorázových vstupů v rámci 90 dnů). Jednou za rok. Parkour jen pod odborným vedením (volný vstup do parkour/trampolínové haly ne). Bez plavání (má vlastní příspěvek). Ročně lze čerpat 3 různé příspěvky z preventivních programů.",
+        "source": "https://www.vozp.cz/prispevek/pohybove-aktivity-pro-deti"
+      },
+      {
+        "title": "Sportovní a ozdravné pobyty",
+        "for": ["tabor", "primestsky"],
+        "amount_kc": 1000,
+        "age": "od 4 let do dovršení 18 let",
+        "conditions": "Letní pohybově zaměřený pobyt v termínu 22. 6.–31. 8. 2026, nejméně 5 po sobě jdoucích dnů. Pobytový tábor s aktivním pohybem v přírodě nebo sportovně zaměřený tábor; příměstský tábor jen se sportovním zaměřením. Jednou za rok. Potvrzení musí podepsat a orazítkovat organizátor.",
+        "source": "https://www.vozp.cz/prispevek/sportovni-a-ozdravne-pobyty"
+      }
+    ],
+    "page_url": "https://www.vozp.cz/prispevky-na-prevenci-pro-deti",
+    "form_url": "https://www.vozp.cz/assets/formul%C3%A1%C5%99e_prevence/potvrzeni-sportovni-ozdravny-pobyt.pdf",
+    "form_title": "Potvrzení – sportovní/ozdravný pobyt (vyplní a orazítkuje organizátor); žádost: https://www.vozp.cz/assets/formul%C3%A1%C5%99e_prevence/zadost-o-prispevek-preventivni-programy.pdf",
+    "own_form": true,
+    "how": "Kroužek: rodič nahraje náš doklad o zaplacení do Klientského portálu nebo aplikace Zdraví na klik (nebo pošle žádost s originálem dokladu poštou/na pobočku). Tábor: organizátor vyplní, podepíše a orazítkuje formulář VoZP o absolvování a zaplacení pobytu.",
+    "deadline": "Do 90 dnů od data dokladu (u tábora od konce pobytu); elektronicky nejpozději 31. 12. 2026, papírově 30. 11. 2026. Od 1. 12. jen elektronicky.",
+    "notes": "Termíny podání ověřeny na https://www.vozp.cz/ (2026). Stránky jednotlivých příspěvků neuvádějí rok výslovně, ale termín pobytu 22. 6.–31. 8. 2026 ano.",
+    "verified": true
+  },
+  {
+    "code": "205",
+    "short": "ČPZP",
+    "name": "Česká průmyslová zdravotní pojišťovna",
+    "year": 2026,
+    "benefits": [
+      {
+        "title": "Sportovní kroužky",
+        "for": ["krouzek"],
+        "amount_kc": 700,
+        "age": "od 3 let (dětská skupina do 17 let včetně)",
+        "conditions": "Pravidelná dlouhodobá sportovní aktivita (kroužek, kurz, členství v oddílu; permanentka od 13 let). Od 1. 4. 2026 neplatí pro jednorázové a krátkodobé akce do 14 dnů (týdenní tábor, příměstský tábor o prázdninách). Doklad z roku 2026 s konkrétní aktivitou a částkou, podat do 3 měsíců od vystavení. Bez razítka a podpisu je nutné přiložit výpis z účtu.",
+        "source": "https://www.cpzp.cz/preventivni-program/56"
+      },
+      {
+        "title": "Letní tábory",
+        "for": ["tabor", "primestsky"],
+        "amount_kc": 1500,
+        "age": "od 3 let (do 17 let včetně)",
+        "conditions": "Tábor o letních prázdninách 2026 v ČR, nejméně 4 po sobě jdoucí kalendářní dny; příměstský tábor se počítá. Žádá se až po skončení tábora; formulář nebo doklad musí být vystaven po skončení pobytu.",
+        "source": "https://www.cpzp.cz/preventivni-program/3"
+      }
+    ],
+    "page_url": "https://www.cpzp.cz/preventivni-programy/1",
+    "form_url": "https://www.cpzp.cz/cdn/file/brbBejYFz43BHHinUiO6I1Zp0HZh7F8b.pdf",
+    "form_title": "Potvrzení o účasti na organizovaném pobytu",
+    "own_form": false,
+    "how": "Rodič požádá v aplikaci Zdraví v mobilu, přes Elektronickou přepážku, na pobočce, poštou nebo datovou schránkou; ke kroužku přiloží náš doklad, k táboru formulář ČPZP od organizátora nebo náš doklad vystavený po táboře s termínem tábora.",
+    "deadline": "Kroužky: do 3 měsíců od vystavení dokladu, nejpozději 30. 11. 2026. Letní tábory: nejpozději 30. 9. 2026.",
+    "notes": "Formulář ČPZP k táboru není povinný – lze nahradit dokladem vystaveným po skončení tábora s uvedeným termínem. Doklad musí mít jméno a datum narození dítěte, účel, cenu, datum, stav úhrady a IČO/název/adresu vystavitele. Dětem ČPZP přispívá celkem až 1 500 Kč ročně na preventivní programy; zda se tábor počítá do tohoto limitu, neověřeno. Žádost se přikládá s OP rodiče, kartičkou pojištěnce nebo rodným listem dítěte a dokladem o čísle účtu.",
+    "verified": true
+  },
+  {
+    "code": "207",
+    "short": "OZP",
+    "name": "Oborová zdravotní pojišťovna zaměstnanců bank, pojišťoven a stavebnictví",
+    "year": 2026,
+    "benefits": [
+      {
+        "title": "Kupon na sportovní aktivity pro děti od 6 do 14 let",
+        "for": ["krouzek"],
+        "amount_kc": 1000,
+        "age": "6–14 let (+364 dní)",
+        "conditions": "Proplácí 50 % dokladu, max. 1 000 Kč, jednou za rok. Pravidelná aktivita nebo členství trvající aspoň 3 měsíce. Dítě musí mít preventivní prohlídku u pediatra za poslední 2 roky. Ručně psaný doklad bez razítka neplatí. Kupon platil jen 15. 1.–30. 4. 2026 (nebo do vyčerpání peněz).",
+        "source": "https://www.ozp.cz/benefity/kupon-na-sportovni-aktivity"
+      },
+      {
+        "title": "Sportovní aktivity (program za kredity VITAKARTA)",
+        "for": ["krouzek"],
+        "amount_kc": null,
+        "age": "neověřeno",
+        "conditions": "Výše podle nasbíraných kreditů (1 kredit = 1 Kč), max. 10 000 Kč ročně. Kroužky, oddíly, členské příspěvky, permanentky. Účtenka nejvýš 3 měsíce stará. Preventivní prohlídka za poslední 2 roky, žádný dluh u OZP.",
+        "source": "https://www.ozp.cz/benefity/volnycas"
+      },
+      {
+        "title": "Ozdravné a sportovní pobyty a tábory (program za kredity VITAKARTA)",
+        "for": ["tabor", "primestsky"],
+        "amount_kc": null,
+        "age": "neověřeno",
+        "conditions": "Výše podle nasbíraných kreditů (1 kredit = 1 Kč), max. 10 000 Kč ročně. Tábory, sportovní soustředění, škola v přírodě a příměstské sportovní tábory. Účtenka nejvýš 3 měsíce stará. Preventivní prohlídka za poslední 2 roky.",
+        "source": "https://www.ozp.cz/benefity/programy-za-kredity"
+      }
+    ],
+    "page_url": "https://www.ozp.cz/benefity/programy-za-kredity",
+    "form_url": "https://www.ozp.cz/web/files/formulare/zadost_o_kredit_zakladni_kupony.pdf",
+    "form_title": "Žádost o čerpání příspěvku – základní kupony (jen pro kupon 6–14 let na pobočce/poštou)",
+    "own_form": false,
+    "how": "Rodič požádá v aplikaci VITAKARTA (BONUSY → Katalog benefitů), vymění kredity a nahraje náš doklad o zaplacení; kupon pro děti 6–14 let šel podat i na pobočce nebo poštou s formulářem OZP.",
+    "deadline": "Kupon 6–14 let: 15. 1.–30. 4. 2026. Programy za kredity: průběžně do vyčerpání peněz, účtenka nejvýš 3 měsíce stará; konec roku neověřeno.",
+    "notes": "Pevná částka na tábor u OZP není – jen podle kreditů ve VITAKARTĚ. Formulář organizátora OZP nemá. Obecné podmínky: https://www.ozp.cz/web/files/zdrav_prog/podminky_cerpani_preventivnich_programu_ozp.pdf. Věkové limity programů za kredity a přesný konec příjmu žádostí za rok 2026 neověřeno.",
+    "verified": false
+  },
+  {
+    "code": "209",
+    "short": "ZPŠ",
+    "name": "Zaměstnanecká pojišťovna Škoda",
+    "year": 2026,
+    "benefits": [
+      {
+        "title": "Příspěvek SPORT junior",
+        "for": ["krouzek", "tabor"],
+        "amount_kc": 800,
+        "age": "do 18 let",
+        "conditions": "Jeden příspěvek do 800 Kč na pohybové aktivity, sportovní kroužky, ochranné pomůcky, sportovní prohlídky NEBO sportovní tábory – vybírá se, na co se použije. Doklad nejvýš 3 měsíce starý, z roku 2026; jméno dítěte, částka, datum, účel a razítko nebo název vystavitele. Zda se počítá i příměstský tábor, neověřeno. Uživatelé aplikace Karta mého srdce mají mít vyšší příspěvek – výše neověřena.",
+        "source": "https://www.zpskoda.cz/sport"
+      }
+    ],
+    "page_url": "https://www.zpskoda.cz/sport",
+    "form_url": "https://www.zpskoda.cz/sites/default/files/docs/2026/01/form26_programy_interactive.pdf",
+    "form_title": "Žádost o příspěvek na zdravotní programy pro rok 2026 (vyplňuje rodič)",
+    "own_form": false,
+    "how": "Rodič požádá v aplikaci Karta mého srdce, nebo vyplní žádost ZPŠ a s naším dokladem ji pošle e-mailem, poštou (Husova 302, Mladá Boleslav), datovou schránkou či odevzdá na pobočce.",
+    "deadline": "SPORT junior: 2. 2.–1. 12. 2026; doklad nejvýš 3 měsíce starý.",
+    "notes": "Formulář organizátora ZPŠ nemá – stačí náš doklad. Některé články uvádějí čerpání 2× ročně; podle podmínek jsou příspěvky jednorázové – neověřeno. Podmínky: https://www.zpskoda.cz/podminky-proplaceni-nalezitosti-dokladu",
+    "verified": true
+  },
+  {
+    "code": "211",
+    "short": "ZPMV",
+    "name": "Zdravotní pojišťovna ministerstva vnitra ČR",
+    "year": 2026,
+    "benefits": [
+      {
+        "title": "Sportovní pohybové aktivity pro děti",
+        "for": ["krouzek"],
+        "amount_kc": 1000,
+        "age": "od 2 let (rok narození 2024 a starší) do 18 let",
+        "conditions": "Sportovní kroužky a kurzy, organizované cvičení, oddílové příspěvky. Ne jednotlivé lekce, vstupné, startovné. Z dokladu musí být jasné, jaký sport. Lze čerpat postupně do maxima. Dětem ZP MV přispívá v programu 1 celkem až 1 500 Kč na více položek. Podat do 3 měsíců od úhrady.",
+        "source": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/sportovni-pohybove-aktivity-pro-deti"
+      },
+      {
+        "title": "Dětské sportovní léto (letní tábory)",
+        "for": ["tabor"],
+        "amount_kc": 500,
+        "age": "6–15 let",
+        "conditions": "Pohybově zaměřený letní tábor v červenci a srpnu 2026. Minimální délka (podle médií 4 po sobě jdoucí dny) a to, zda platí i příměstský tábor, neověřeno na webu ZP MV. Nepohybové tábory (jazykové, umělecké, šachové) ne.",
+        "source": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/1-preventivni-vysetreni-a-podpora-pohybu"
+      },
+      {
+        "title": "Ozdravný nebo sportovní pobyt pro děti",
+        "for": ["tabor"],
+        "amount_kc": 500,
+        "age": "neověřeno (dítě)",
+        "conditions": "Škola/školka v přírodě, sportovní soustředění, lyžák; nejméně 4 dny včetně přenocování (příměstský tábor tedy pravděpodobně ne). Lze i v zahraničí. Formulář organizátora nahrazuje doklad.",
+        "source": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/ozdravny-nebo-sportovni-pobyt-pro-deti"
+      }
+    ],
+    "page_url": "https://www.zpmvcr.cz/pojistenci/prispevky-z-fondu-prevence/1-preventivni-vysetreni-a-podpora-pohybu",
+    "form_url": "https://www.zpmvcr.cz/system/files/dokumenty/2026-01/Formular_R_PobytyProDeti_2026.pdf",
+    "form_title": "Potvrzení o účasti a úhradě – Pobyty pro děti (vyplní organizátor; volba „pohybově zaměřený pobyt v červenci a srpnu / letní tábor“)",
+    "own_form": true,
+    "how": "Rodič podá žádost jen elektronicky přes portál eKomunikace ZP MV (nebo datovou schránkou); ke kroužku přiloží náš doklad, k táboru formulář ZP MV vyplněný a podepsaný organizátorem.",
+    "deadline": "Do 3 měsíců od úhrady (u pobytu od konce pobytu); elektronicky nejpozději 31. 12. 2026; příjem může skončit dřív při vyčerpání peněz.",
+    "notes": "Formulář žádosti: https://www.zpmvcr.cz/system/files/dokumenty/2026-10/Formular_R_ZadostPrispevekFP_2026%20%286%29.pdf. Portál: https://eforms.zpmvcr.cz/eforms/ekomunikace. Částka 500 Kč pro Dětské sportovní léto potvrzena i v letáku https://www.zpmvcr.cz/sites/www.zpmvcr.cz/files/casopis/Letak_FP_2026_1Q_web.pdf. Samostatná stránka „Dětské sportovní léto“ na webu nenalezena.",
+    "verified": true
+  },
+  {
+    "code": "213",
+    "short": "RBP",
+    "name": "RBP, zdravotní pojišťovna",
+    "year": 2026,
+    "benefits": [
+      {
+        "title": "Registrovaní sportovci",
+        "for": ["krouzek"],
+        "amount_kc": 500,
+        "age": "od 3 let",
+        "conditions": "Sportovní lékařská prohlídka nebo registrační a členské poplatky; přednost má registrace u sportovního svazu, potvrzení o členství v klubu jen individuálně, pokud je klub členem svazu.",
+        "source": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/?tab=1"
+      },
+      {
+        "title": "Balíček pro uživatele my213 (permanentka na sportovní kroužky aj.)",
+        "for": ["krouzek"],
+        "amount_kc": 1000,
+        "age": "do 18 let (neověřeno)",
+        "conditions": "50 % ceny permanentky na plavání, sportovní kroužky, pravidelný trénink nebo fitness; jen při podání výhradně přes aplikaci my213. Finanční příspěvky z preventivních programů mají společný limit 1 000 Kč.",
+        "source": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/?tab=1"
+      },
+      {
+        "title": "Příměstský sportovní tábor",
+        "for": ["primestsky"],
+        "amount_kc": 1500,
+        "age": "od 3 let do ukončení povinné školní docházky",
+        "conditions": "Termín 27. 6.–31. 8. 2026, nejméně 5 po sobě jdoucích dnů, pořádá MŠ, škola nebo sportovní či zájmová organizace. Potvrzení na formuláři RBP.",
+        "source": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/?tab=1"
+      },
+      {
+        "title": "Letní prázdninový pobyt",
+        "for": ["tabor"],
+        "amount_kc": 1500,
+        "age": "od 3 let do ukončení základní školy",
+        "conditions": "Termín 27. 6.–31. 8. 2026 v ČR nebo SR, nejméně 7 dnů, pořádá MŠ, škola nebo sportovní či zájmová organizace. Potvrzení na formuláři RBP.",
+        "source": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/?tab=1"
+      }
+    ],
+    "page_url": "https://www.rbp213.cz/preventivni-a-bonusovy-program/a-5357/?tab=1",
+    "form_url": "https://www.rbp213.cz/systemfiles/file/17760846221763973865tiskopis-potvrzen-p-m-stsk-ho-sportovn-ho-t-bora-1-.pdf",
+    "form_title": "Tiskopis – potvrzení příměstského sportovního tábora (vyplní organizátor); pobytový tábor: https://www.rbp213.cz/systemfiles/file/17760845861763973865tiskopis-potvrzen-pr-zdninov-ho-pobytu-1-.pdf",
+    "own_form": true,
+    "how": "Rodič podá žádost v aplikaci my213, na pobočce nebo poštou se žádostí RBP; k táboru přiloží formulář RBP vyplněný organizátorem, ke kroužku doklad o členství/registraci.",
+    "deadline": "Tábory do 3 měsíců od konce tábora; všechny příspěvky 2026 nejpozději 30. 11. 2026.",
+    "notes": "Žádost: https://www.rbp213.cz/systemfiles/file/1782304891-dost-o-hradu-preventivn-p-e.pdf. Termín 30. 11. 2026: https://www.rbp213.cz/prispevky-z-preventivnich-a-bonusovych-programu-lze-uplatnit-do-30-listopadu-2026/a-6153/. Obecný příspěvek na kroužky dětí RBP nemá (jen registrovaní sportovci 500 Kč a 50 % permanentky přes my213). Zda tábory patří do bonusových programů nad limit 1 000 Kč, neověřeno.",
+    "verified": true
+  }
+]

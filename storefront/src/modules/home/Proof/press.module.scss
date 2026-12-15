@@ -217,6 +217,11 @@
   color: var(--fom-ball);
   background: var(--fom-ink);
   @include fom.label(0.2em);
+
+  // Tmavý vzhled: štítek je světlý — žlutá na něm nejde číst.
+  :global(html[data-theme="dark"]) & {
+    color: var(--fom-black);
+  }
 }
 
 /* Desktop s předávkami: blok blíž k oku, myš ho natočí (`--mx`, `--my` na panelu). */

@@ -1,13 +1,14 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useSearchParams } from "next/navigation"
+import { useParams, useSearchParams } from "next/navigation"
 import { Toaster, toast } from "@medusajs/ui"
 import {
   verifyCustomerEmail,
   resendVerification,
   retrieveCustomer,
 } from "@lib/data/customer"
+import { readDraft } from "@modules/layout/FomChrome/draft"
 import AuthPortal from "../components/auth-portal"
 import { useTexty } from "@lib/context/texty"
 import {
@@ -31,6 +32,18 @@ export default function VerifyEmailPage() {
   const searchParams = useSearchParams()
   const token = searchParams.get("token") || ""
   const email = searchParams.get("email") || ""
+  const { countryCode } = useParams<{ countryCode?: string }>() ?? {}
+  /* Registrace z průvodce kroužků / táborů: po ověření zpátky do rozepsané přihlášky. */
+  const [resume, setResume] = useState<string | null>(null)
+  useEffect(() => {
+    if (status !== "success") return
+    const d = readDraft()
+    if (!d) return
+    const to = `/${countryCode ?? "cz"}#aktivita-${d.which}`
+    setResume(to)
+    const t = window.setTimeout(() => window.location.assign(to), 1800)
+    return () => window.clearTimeout(t)
+  }, [status, countryCode])
 
   const handleVerify = async () => {
     if (!token || !email) {
@@ -132,6 +145,11 @@ export default function VerifyEmailPage() {
             ? texty["account.templates_23"]
             : "Zkuste to ještě jednou, nebo si nechte poslat nový odkaz."}
         </SupportNotice>
+        {resume && (
+          <SupportButton type="button" onClick={() => window.location.assign(resume)}>
+            Pokračovat v přihlášce →
+          </SupportButton>
+        )}
         {status === "error" && token && email && (
           <SupportButton type="button" onClick={handleVerify}>
             Ověřit odkaz znovu

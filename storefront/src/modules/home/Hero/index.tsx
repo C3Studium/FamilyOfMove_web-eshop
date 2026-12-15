@@ -19,7 +19,7 @@
  * - `title`     → „Rychlý vstup" (na telefonu jen poslední slovo, „vstup")
  * - `headline`  → titulek pro vracejícího se návštěvníka („Kam dnes?")
  * - `items[]` podle `label` `01`…`05`: `value` = název dlaždice, `note` = drobný řádek
- *   (cíle dlaždic drží kód: okna aktivit `#aktivita-…`, #tym, /aktuality, /store)
+ *   (cíle dlaždic drží kód: okna aktivit `#aktivita-…`, /aktuality, /store)
  * - `items[]` `klavesy` → „klávesy" (nápověda 1–5), `naposledy` → štítek „Naposledy"
  * - `gallery[0–4]` → fotky dlaždic ve stejném pořadí
  *
@@ -32,7 +32,7 @@ import type { CopyBlocks } from "@lib/util/site-copy"
 import { button } from "@lib/util/site-copy"
 
 import HeroClient from "./HeroClient"
-import { HERO_ALT, HERO_IMAGE, TILES } from "./data"
+import { HERO_ALT, HERO_IMAGE, TILES, staleTile } from "./data"
 import { heroShapes } from "./torn"
 
 export default function HomeHero({ copy }: { copy: CopyBlocks }) {
@@ -43,7 +43,8 @@ export default function HomeHero({ copy }: { copy: CopyBlocks }) {
   const photo = hero?.image?.url ? sameOriginMedia(hero.image.url) : HERO_IMAGE
   const photoAlt = hero?.image?.alt?.trim() || HERO_ALT
   const tilePhotos = TILES.map((t, i) => {
-    const url = rail?.gallery?.[i]?.url
+    const old = staleTile(t.k, rail?.items?.find((item) => item.label === `0${i + 1}`)?.value)
+    const url = old ? null : rail?.gallery?.[i]?.url
     return url ? sameOriginMedia(url) : `/fom/home/hero/${t.k}.jpg`
   })
 

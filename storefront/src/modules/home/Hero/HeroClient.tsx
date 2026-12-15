@@ -28,7 +28,7 @@ import type { CSSProperties, MouseEvent, PointerEvent, ReactNode } from "react"
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 
 import { useChapter, useChapterOff } from "../Scroll/context"
-import { FOCUS_MS, HERO_COPY, RAIL_COPY, TILES, type TileKey } from "./data"
+import { FOCUS_MS, HERO_COPY, RAIL_COPY, TILES, staleTile, type TileKey } from "./data"
 import { createFilm, type Film } from "./film"
 import { coverSampler, makeGlitch, type Glitch } from "./glitch"
 import { tapeIn, tapeOut } from "./tape"
@@ -145,7 +145,8 @@ export default function HeroClient({ hero, rail, ticker, cta, photo, photoAlt, t
       TILES.map((t, i) => {
         const label = `0${i + 1}`
         const index = rail?.items?.findIndex((item) => item.label === label) ?? -1
-        const item = index >= 0 ? rail?.items?.[index] : undefined
+        const found = index >= 0 ? rail?.items?.[index] : undefined
+        const item = staleTile(t.k, found?.value) ? undefined : found
         return {
           k: t.k,
           name: item?.value?.trim() || t.t,

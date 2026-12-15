@@ -10,10 +10,12 @@
 pub mod admin;
 pub mod docs;
 pub mod emails;
+pub mod forms;
 pub mod extras;
 pub mod history;
 pub mod io;
 pub mod jobs;
+pub mod library;
 pub mod money;
 pub mod notify;
 pub mod payments;
@@ -123,6 +125,7 @@ pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
         .merge(registrations::routes(Router::new()))
         .merge(money::routes(Router::new()))
         .merge(docs::routes(Router::new()))
+        .merge(library::routes(Router::new()))
         .merge(io::routes(Router::new()))
         .merge(trials::admin_routes(Router::new()))
         .merge(extras::admin_routes(Router::new()))

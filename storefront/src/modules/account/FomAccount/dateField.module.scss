@@ -1,0 +1,223 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "./kit" as *;
+@use "../../../styles/fom/brand" as fom;
+
+// Pole data (DateField): rámeček jako ostatní pole, uvnitř den · měsíc · rok,
+// pod ním kalendář. Selektory mají dvě třídy, aby přebily `.fd input`.
+
+.anchor {
+  position: relative;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 6px 0 14px;
+  border: 1.5px solid $l3;
+  background: $boxbg;
+  color: $ink;
+  transition: border-color 0.25s, box-shadow 0.25s;
+
+  &:focus-within,
+  &[data-open] {
+    border-color: $ink;
+    box-shadow: 4px 4px 0 $acid;
+  }
+
+  [data-invalid] & {
+    border-color: $red;
+  }
+}
+
+.part {
+  display: inline-flex;
+  align-items: center;
+}
+
+.box .seg {
+  width: 3.2ch;
+  min-height: 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-align: center;
+  font: 500 16px $fb;
+  font-variant-numeric: tabular-nums;
+
+  @include wide {
+    font-size: 15px;
+  }
+
+  &[data-k="yy"] {
+    width: 5.2ch;
+  }
+
+  &:focus {
+    border: 0;
+    box-shadow: none;
+    background: rgb(var(--fom-acid-rgb, 255 230 0) / 0.45);
+  }
+
+  &::placeholder {
+    color: $t3;
+    letter-spacing: 0.04em;
+  }
+}
+
+.dot {
+  padding: 0 2px;
+  color: $t3;
+}
+
+.open {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: $ink;
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+  }
+
+  &:hover,
+  [data-open] > & {
+    background: $acid;
+    color: var(--fom-black);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: 1px;
+  }
+}
+
+// ── kalendář ──
+
+// Vykresluje se portálem do dialogu / body; polohu dává inline style.
+.pop {
+  @include fom.fixed-palette;
+
+  position: absolute;
+  z-index: 200;
+  padding: 14px;
+  font-family: $fb;
+  border: 1.5px solid $ink;
+  background: var(--fom-paper);
+  color: $ink;
+  box-shadow: 6px 6px 0 $acid, 0 18px 40px rgb(0 0 0 / 0.3);
+  animation: pop 0.2s $out both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+
+  button {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid $l3;
+    background: none;
+    color: $ink;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      border-color: $ink;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  select {
+    flex: 1;
+    min-width: 0;
+    min-height: 34px;
+    padding: 4px 24px 4px 8px;
+    border: 1.5px solid $l3;
+    border-radius: 0;
+    outline: none;
+    appearance: none;
+    background: $boxbg linear-gradient(45deg, transparent 50%, $ink 50%) no-repeat calc(100% - 14px) 55% / 5px 5px;
+    color: $ink;
+    font: 500 14px $fb;
+    cursor: pointer;
+
+    &:focus {
+      border-color: $ink;
+    }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.wd {
+  padding: 4px 0 6px;
+  color: $t3;
+  font: 700 10px $fb;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.day {
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+  color: $ink;
+  font: 500 14px $fb;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+
+  &[data-today] {
+    box-shadow: inset 0 0 0 1.5px $l4;
+  }
+
+  &:hover:not(:disabled) {
+    background: rgb(var(--fom-ink-rgb) / 0.08);
+  }
+
+  &[aria-pressed="true"] {
+    background: $acid;
+    color: var(--fom-black);
+    font-weight: 700;
+  }
+
+  &:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $ink;
+    outline-offset: -2px;
+  }
+}

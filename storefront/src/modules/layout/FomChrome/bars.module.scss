@@ -375,5 +375,10 @@
   .dock & span {
     color: var(--fom-acid);
     opacity: 1;
+
+    // Tmavý vzhled: lišta je světlá — žlutý popisek by zmizel, jako ostatní.
+    :global(html[data-theme="dark"]) & {
+      color: inherit;
+    }
   }
 }

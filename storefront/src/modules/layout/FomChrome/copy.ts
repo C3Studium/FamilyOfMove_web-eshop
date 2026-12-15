@@ -16,7 +16,7 @@
  */
 
 export const NAV = {
-  tag: ["Parkour", "Komunita", "Tábory", "Tréninky", "Akce"],
+  tag: ["Parkour", "Komunita", "Tábory", "Tréninky", "Workshopy"],
   /* Odkazy uprostřed hlavičky (3. 12. 2026: bez Galerie a FAQ — FAQ má lištu dole). */
   "odkaz.aktivity": "Aktivity",
   "odkaz.o-nas": "O nás",
@@ -63,9 +63,10 @@ export const QUICK = {
   title: "Aktivity",
   note: "kam dneska?",
   tiles: [
-    // Klient (3. 12. 2026): jen kroužky a tábory; každá otevře okno aktivity.
+    // Kroužky, tábory a workshopy (15. 12. 2026); každá otevře průvodce.
     { key: "krouzky", name: "Kroužky", sub: "Písek · Praha · zápis otevřen", img: "/fom/chrome/krouzky.jpg" },
     { key: "tabory", name: "Tábory", sub: "Léto 2027 · zbývá 40 míst", img: "/fom/chrome/tabory.jpg" },
+    { key: "akce", name: "Workshopy", sub: "Pro veřejnost · školy · firmy", img: "/fom/home/hero/workshopy.jpg" },
   ],
 } as const
 
@@ -167,7 +168,7 @@ export const SEARCH_PAGES: { kicker: string; text: string; href: string; keyword
   { kicker: "Tábory", text: "Letní tábory 2027 — termíny a ceny", href: "#aktivita-tabory", keywords: "tábor tabor léto 2027 kemp" },
   { kicker: "Tréninky", text: "Otevřené tréninky — první zdarma", href: "#aktivita-treninky", keywords: "trénink tréninky open zkusit zdarma dospělí" },
   { kicker: "Komunita", text: "Jamy a výlety s partou", href: "#aktivita-komunita", keywords: "komunita jam jamy výlet parta" },
-  { kicker: "Akce", text: "Workshopy a vystoupení pro školy a firmy", href: "#aktivita-akce", keywords: "akce workshop vystoupení škola firma teambuilding poptávka" },
+  { kicker: "Workshopy", text: "Naše workshopy i program na míru pro školy a firmy", href: "#aktivita-akce", keywords: "akce workshop vystoupení škola firma teambuilding poptávka" },
   { kicker: "O nás", text: "Náš tým od roku 2012", href: "#tym", keywords: "tým trenéři klan" },
   { kicker: "Galerie", text: "Fotky, čísla a recenze", href: "#proof", keywords: "fotky galerie recenze" },
   { kicker: "Aktuality", text: "Novinky, akce a články", href: "/aktuality", keywords: "novinky blog jam akce článek" },

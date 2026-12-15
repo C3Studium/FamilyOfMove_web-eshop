@@ -555,6 +555,11 @@
 
   &[data-plny] b {
     color: var(--fom-acid);
+
+    // Tmavý motiv: tah je světlý (inkoust se obrací) — žlutá na papíře nejde číst.
+    :global(html[data-theme="dark"]) & {
+      color: inherit;
+    }
   }
 
   &:focus-visible {
@@ -607,6 +612,11 @@
   color: var(--fom-black);
   white-space: nowrap;
   clip-path: polygon(2% 4%, 98% 0, 100% 92%, 0 100%);
+
+  // `.nav a { color: inherit }` je silnější — v tmavém vzhledu by na žluté byl světlý text.
+  .nav & {
+    color: var(--fom-black);
+  }
   transform: rotate(-1.5deg);
 
   svg {

@@ -15,13 +15,15 @@
  * Bez účtu nebo s časy ze dvou skupin → poptávka „kroužek" (Studio → Poptávky),
  * trenér dítě zapíše po telefonu. Backend drží přihlášku vždy v jedné skupině.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { createChild, getActivityOffer, register, sendInquiry } from "@lib/data/activities"
 import { FieldGrid, Field, ui } from "@modules/account/FomAccount/ui"
 
 import type { Live } from "./activities"
 import ChromeLink from "./ChromeLink"
+import { InsurerCalc, Reasons } from "./PlanExtras"
+import TrainingPlan from "./TrainingPlan"
 import { loadLive } from "./liveOffer"
 import {
   Bar,
@@ -37,12 +39,16 @@ import {
   Shell,
   checkKid,
   childOf,
+  clearDraft,
+  readDraft,
+  saveDraft,
   k,
   kc,
   kidName,
   loadAccount,
   useKidForm,
   type Account,
+  type AuthHooks,
 } from "./Stepper"
 
 type Slot = { id: string; day: number; from: string; to: string; free: number | null }
@@ -106,6 +112,8 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
   const [plan, setPlan] = useState<Plan | null>(null)
   const [period, setPeriod] = useState<string>("")
   const [days, setDays] = useState<1 | 2 | null>(null)
+  /** Skupina podle rodiče (začátečníci / pokročilí) — jen doporučení časů. */
+  const [level, setLevel] = useState<string>("")
   const [picked, setPicked] = useState<string[]>([])
   const [done, setDone] = useState<Sent | null>(null)
   const [busy, setBusy] = useState(false)
@@ -118,7 +126,24 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
     setStep(INTRO)
     setDone(null)
     setErr("")
+    // Návrat po registraci (ověřovací e-mail) nebo rozepsaná přihláška → stejný krok.
+    const d = readDraft("krouzky")
+    if (d) {
+      const x = d.extra as { plan?: Plan | null; period?: string; days?: 1 | 2 | null; level?: string; picked?: string[] }
+      setPlan(x.plan ?? null)
+      setPeriod(x.period ?? "")
+      setDays(x.days ?? null)
+      setLevel(x.level ?? "")
+      setPicked(x.picked ?? [])
+      f.setV((p) => ({ ...p, ...d.form }))
+      setStep(d.step)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active])
+
+  useEffect(() => {
+    if (done) clearDraft()
+  }, [done])
 
   const account = data?.account ?? null
   const groups = data?.groups ?? []
@@ -130,7 +155,28 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
         .sort((a, b) => a.day - b.day || a.from.localeCompare(b.from)),
     [groups]
   )
+  /* Skupiny od nejdřívějšího času: dřív začátečníci, později pokročilí. */
+  const levels = useMemo(
+    () => [...groups].sort((a, b) => (a.slots.map((x) => x.from).sort()[0] ?? "").localeCompare(b.slots.map((x) => x.from).sort()[0] ?? "")),
+    [groups]
+  )
+  const levelGroup = levels.find((g) => g.id === level) ?? null
+  const levelIndex = (id: string) => levels.findIndex((g) => g.id === id)
+  /* Časy: doporučená skupina napřed, ostatní za ní (vybrat jdou taky). */
+  const shown = levelGroup ? [...picks].sort((a, b) => Number(b.group.id === level) - Number(a.group.id === level) || a.day - b.day || a.from.localeCompare(b.from)) : picks
   const chosen = picks.filter((p) => picked.includes(p.id))
+  const offLevel = levelGroup ? chosen.filter((c) => c.group.id !== level) : []
+  /** „St a Čt 16:00–17:00" — kdy skupina trénuje. */
+  const groupWhen = (g: Group) => {
+    const ds = Array.from(new Set(g.slots.map((x) => x.day))).sort((a, b) => a - b)
+    const ts = Array.from(new Set(g.slots.map((x) => `${x.from}–${x.to}`)))
+    return `${ds.map((d) => DAY[d]).join(" a ")} ${ts.join(", ")}`
+  }
+  const levelHint = (g: Group) => (levelIndex(g.id) === 0 ? "Parkour zatím nezkoušel(a) nebo chodí první rok." : "Už má základy — pády, skoky a přeskoky.")
+  /* Rodič vybral jinou skupinu, než do které dítě zařadil — vysvětlit, co to znamená. */
+  const offUp = offLevel.find((c) => levelIndex(c.group.id) > levelIndex(level))
+  const offDown = offLevel.find((c) => levelIndex(c.group.id) < levelIndex(level))
+  const levelLine = levelGroup ? `Skupina podle rodiče: ${levelGroup.name}${offLevel.length ? ` (vybraný čas patří skupině ${offLevel.map((c) => c.group.name).join(" + ")})` : ""}.` : ""
   const mixed = new Set(chosen.map((p) => p.group.id)).size > 1
   const termPeriods = (data?.periods ?? []).filter((p) => p.key !== "year")
   const yearPeriod = (data?.periods ?? []).find((p) => p.key === "year")
@@ -138,6 +184,19 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
   const guest = !account
   const asInquiry = guest || mixed
   const periodKey = plan === "year" ? "year" : period || termPeriods[0]?.key || "h1"
+  /* Kolik tréninků plán zhruba obsahuje (1× týdně, bez prázdnin) — pro kartu plánu. */
+  const sessionsIn = (p?: Period) => {
+    if (!p?.from || !p?.to) return null
+    const weeks = Math.floor((+new Date(`${p.to}T12:00`) - +new Date(`${p.from}T12:00`)) / (7 * 864e5))
+    return weeks > 4 ? weeks - (p.key === "year" ? 5 : 2) : null
+  }
+  const yearSave = prices["1"]?.term != null && prices["1"]?.year != null ? 2 * prices["1"].term - prices["1"].year : 0
+  const toMin = (t: string) => {
+    const [h, m] = t.split(":").map(Number)
+    return h * 60 + (m || 0)
+  }
+  const slot0 = groups[0]?.slots[0]
+  const slotMinutes = slot0 ? toMin(slot0.to) - toMin(slot0.from) : null
   const periodLabel = plan === "year" ? (yearPeriod?.label ?? "Celý rok") : (termPeriods.find((p) => p.key === period)?.label ?? "Pololetí")
   const when = chosen.map((c) => `${DAY_LONG[c.day]} ${c.from}–${c.to} (${c.group.name})`).join(" + ")
   const ready = !!data && groups.length > 0
@@ -154,7 +213,7 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
   const canNext = [
     true,
     !!plan && (plan === "year" || !termPeriods.length || !!period),
-    !!days,
+    !!days && (levels.length < 2 || !!level),
     chosen.length === days,
     true,
     true,
@@ -192,10 +251,11 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
         const lines = [
           `Přihláška na kroužek — ${plan === "year" ? "celý rok" : "pololetí"} (${periodLabel}), ${days}× týdně.`,
           `Čas: ${when}.`,
+          levelLine,
           `Dítě: ${name}${f.v.born || kid?.born ? `, nar. ${f.v.born || kid?.born}` : ""}.`,
           price != null ? `Cena podle ceníku: ${kc(price)}.` : "",
           mixed ? "Časy jsou ze dvou skupin — potvrdit po telefonu." : "",
-          guest ? "Rodič nemá účet — prosí o zavolání." : "",
+          guest ? "Rodič nemá účet — poslat vyplněnou přihlášku v PDF, změny jen zprávou nebo po telefonu." : "",
           `Souhlasy: fotky ${f.v.photo ? "ano" : "ne"}, odchod sám ${f.v.alone ? "ano" : "ne"}, kontakt rodičům ${f.v.share ? "ano" : "ne"}, podmínky ano.`,
           f.v.note.trim() ? `Poznámka: ${f.v.note.trim()}` : "",
         ].filter(Boolean)
@@ -208,6 +268,23 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
           wish_date: chosen.map((c) => `${DAY[c.day]} ${c.from}`).join(" + "),
           message: lines.join("\n"),
           website: f.v.website,
+          application: guest
+            ? {
+                child: { name, born: f.v.born, insurer: f.v.insurer },
+                parent: { name: f.v.parent.trim(), email: f.v.email.trim(), phone: f.v.phone.trim() },
+                club: {
+                  title: "Kroužek parkouru",
+                  group: Array.from(new Set(chosen.map((c) => c.group.name))).join(" + "),
+                  slots: chosen.map((c) => `${DAY_LONG[c.day]} ${c.from}–${c.to}`).join(" + "),
+                  venue: Array.from(new Set(chosen.map((c) => c.group.venue || c.group.place))).join(", "),
+                  period: periodLabel,
+                  season: data?.season ?? "",
+                  choice: chosen.length > 1 ? "both" : chosen[0]?.day === 2 ? "wed" : chosen[0]?.day === 3 ? "thu" : null,
+                },
+                consents: { photo: f.v.photo, alone: f.v.alone, share: f.v.share, terms: true },
+                note: f.v.note.trim(),
+              }
+            : undefined,
         })
         if (!r.ok) return setErr(r.error)
         setDone({ kind: "inq", no: r.data.inquiry?.no ?? "" })
@@ -234,7 +311,7 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
         slot_ids: chosen.map((c) => c.id),
         plan,
         period: periodKey,
-        note: f.v.note,
+        note: [levelLine && offLevel.length ? levelLine : "", f.v.note].filter(Boolean).join("\n"),
         terms_version: g.terms_version ?? null,
         consents: { photo: f.v.photo, alone: f.v.alone, share: f.v.share },
       })
@@ -243,6 +320,17 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
     } finally {
       setBusy(false)
     }
+  }
+
+  const auth: AuthHooks = {
+    save: () => saveDraft("krouzky", KID, { plan, period, days, level, picked }, f),
+    onAuthed: async () => {
+      const acc = await loadAccount()
+      if (!acc) return false
+      setData((d) => d && { ...d, account: acc })
+      if (f.v.first.trim()) f.setV((p) => ({ ...p, child: "new" }))
+      return true
+    },
   }
 
   const next = () => {
@@ -320,7 +408,12 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
         </Done>
       ) : step === INTRO ? (
         <div key="intro" className={k.pane} data-dir={dir}>
-          <Intro which="krouzky" live={data?.live ?? null} perkHref="/zkusebni-trenink" />
+          <Intro
+            which="krouzky"
+            live={data?.live ?? null}
+            perkHref="/zkusebni-trenink"
+            cta={{ label: ready ? "Přihlásit se" : failed || data ? "Zatím bez termínů" : "Načítám termíny…", onClick: () => go(PLAN), disabled: !ready }}
+          />
           {failed && (
             <p className={k.warn} role="status">
               Termíny se teď nepodařilo načíst. Zkus to prosím za chvíli, nebo nám <ChromeLink to="/podpora?aktivita=krouzky#napis-nam">napiš</ChromeLink>.
@@ -337,11 +430,22 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
       ) : (
         <div key={step} className={k.pane} data-dir={dir}>
           {step === PLAN && (
-            <Pane kicker={kicker(PLAN)} title="Jak chceš platit?" note="Cena je za jedno dítě. Celý rok vyjde levněji.">
+            <Pane kicker={kicker(PLAN)} title="Jak chceš platit?" note={yearSave > 0 ? `Vyber jednu z možností. Cena je za jedno dítě, celý rok vyjde o ${kc(yearSave)} levněji než dvě pololetí.` : "Vyber jednu z možností. Cena je za jedno dítě."}>
+              <div className={k.planGrid}>
+              <div>
               <div className={k.cards} data-count="2">
                 {(["term", "year"] as Plan[]).map((p, i) => {
                   const lo = prices["1"]?.[p]
                   const hi = prices["2"]?.[p]
+                  const n = sessionsIn(p === "year" ? yearPeriod : (termPeriods.find((x) => x.key === period) ?? termPeriods[0]))
+                  const termLo = prices["1"]?.term
+                  const save = p === "year" && lo != null && termLo != null ? 2 * termLo - lo : 0
+                  const points = [
+                    n ? `cca ${n} tréninků při 1× týdně` : null,
+                    n && lo != null ? `${kc(Math.round(lo / n))} za jeden trénink` : null,
+                    p === "year" ? (save > 0 ? `ušetříš ${kc(save)} proti dvěma pololetím` : "místo ve skupině na celý rok") : "platíš dvakrát za rok",
+                    "zameškaný trénink si nahradíš",
+                  ].filter(Boolean) as string[]
                   return (
                     <Card
                       key={p}
@@ -353,7 +457,13 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
                       sub={p === "term" ? "září–leden nebo únor–červen" : yearPeriod ? yearPeriod.label : "září–červen"}
                       price={lo != null ? `od ${kc(lo)}` : "cena po domluvě"}
                       foot={hi != null ? `2× týdně ${kc(hi)}` : undefined}
-                      img={i ? "/fom/home/aktivity/krouzky.jpg" : undefined}
+                      meta={
+                        <span className={k.cardPoints}>
+                          {points.map((x) => (
+                            <span key={x}>{x}</span>
+                          ))}
+                        </span>
+                      }
                     />
                   )
                 })}
@@ -367,11 +477,38 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
                   ))}
                 </div>
               )}
+              <InsurerCalc
+                price={prices["1"]?.[plan ?? "year"] ?? null}
+                label={plan === "term" ? "Pololetí 1× týdně" : "Celý rok 1× týdně"}
+              />
+              </div>
+              <TrainingPlan minutes={slotMinutes} coach={groups[0]?.coach} place={groups[0]?.venue || groups[0]?.place} />
+              </div>
+              <Reasons />
             </Pane>
           )}
 
           {step === DAYS && (
-            <Pane kicker={kicker(DAYS)} title="Kolikrát týdně?" note="Trénujeme ve středu a ve čtvrtek. Dny se dají později změnit v účtu nebo po telefonu.">
+            <Pane
+              kicker={kicker(DAYS)}
+              title={levels.length > 1 ? "Do jaké skupiny patří?" : "Kolikrát týdně?"}
+              note={levels.length > 1 ? "Podle toho ti v dalším kroku nabídneme časy. Nevíš? Vyber začátečníky — trenér to na prvním tréninku ověří." : "Trénujeme ve středu a ve čtvrtek. Počet dní jde později změnit."}
+            >
+              {levels.length > 1 && (
+                <div className={k.levels} role="radiogroup" aria-label="Skupina">
+                  {levels.map((g) => (
+                    <button key={g.id} type="button" role="radio" aria-checked={level === g.id} className={k.level} onClick={() => setLevel(g.id)}>
+                      <span className={k.levelName}>{g.name}</span>
+                      <span className={k.levelHint}>{levelHint(g)}</span>
+                      <span className={k.levelWhen}>
+                        {groupWhen(g)}
+                        {g.age ? ` · ${g.age}` : ""}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              {levels.length > 1 && <h3 className={k.subhead}>Kolikrát týdně?</h3>}
               <div className={k.cards} data-count="2">
                 {([1, 2] as const).map((n, i) => (
                   <Card
@@ -381,7 +518,7 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
                     on={days === n}
                     onClick={() => chooseDays(n)}
                     big={n === 1 ? "1× týdně" : "2× týdně"}
-                    sub={n === 1 ? "středa nebo čtvrtek" : "středa i čtvrtek"}
+                    sub={(n === 1 ? "středa nebo čtvrtek" : "středa i čtvrtek") + (levelGroup ? ` · ${Array.from(new Set(levelGroup.slots.map((x) => x.from))).join(", ")}` : "")}
                     price={plan ? (kc(prices[String(n)]?.[plan]) ?? "cena po domluvě") : undefined}
                     foot={plan === "year" ? "za celý rok" : "za pololetí"}
                   />
@@ -396,17 +533,25 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
               title={days === 2 ? "Vyber čas na oba dny" : "Vyber den a čas"}
               note={
                 days === 2
-                  ? "Jeden trénink ve středu a jeden ve čtvrtek. Čas můžeš později upravit v účtu nebo po telefonu."
-                  : "Vyber jeden trénink. Ostatní se zamknou, dokud výběr nezrušíš."
+                  ? "Vyber jeden trénink ve středu a jeden ve čtvrtek. Den i čas jde později změnit."
+                  : "Vyber jeden trénink. Den i čas jde později změnit."
               }
             >
+              {levelGroup && <h3 className={k.subhead}>Časy skupiny {levelGroup.name}</h3>}
               <div className={k.slots}>
-                {picks.map((p, i) => {
+                {shown.map((p, i) => {
+                  const other = !!levelGroup && p.group.id !== level
+                  const first = other && !shown.slice(0, i).some((x) => x.group.id !== level)
                   const on = picked.includes(p.id)
                   const off = locked(p)
                   return (
+                    <Fragment key={p.id}>
+                    {first && (
+                      <h3 className={k.subhead} data-wide>
+                        Další časy · jiná skupina
+                      </h3>
+                    )}
                     <button
-                      key={p.id}
                       type="button"
                       className={k.slot}
                       aria-pressed={on}
@@ -414,6 +559,7 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
                       data-on={on || undefined}
                       data-off={off || undefined}
                       data-full={p.free === 0 || undefined}
+                      data-other={other || undefined}
                       style={{ "--tilt": `${(i % 2 ? 1 : -1) * (0.6 + (i % 3) * 0.3)}deg` } as React.CSSProperties}
                       onClick={() => toggle(p)}
                     >
@@ -432,9 +578,20 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
                         </span>
                       )}
                     </button>
+                    </Fragment>
                   )
                 })}
               </div>
+              {offUp && levelGroup && (
+                <p className={k.warn} role="status">
+                  <b>Vybral(a) jsi čas skupiny {offUp.group.name}</b> ({DAY_LONG[offUp.day]} {offUp.from}–{offUp.to}). Ta je pro děti, které už základy mají — dítě jsi zařadil(a) do skupiny {levelGroup.name}. Přihlásit se tam můžete; trenér na prvním tréninku ověří, jestli mu tempo sedí, a kdyby ne, nabídne čas skupiny {levelGroup.name}.
+                </p>
+              )}
+              {offDown && levelGroup && (
+                <p className={k.warn} role="status">
+                  <b>Vybral(a) jsi čas skupiny {offDown.group.name}</b> ({DAY_LONG[offDown.day]} {offDown.from}–{offDown.to}). Tam se začíná od základů, takže dítě, které už je umí, se bude chvíli opakovat. Pokud vám jiný čas nesedí, nevadí — trenér mu přidá těžší varianty.
+                </p>
+              )}
               {mixed && (
                 <p className={k.warn} role="status">
                   Každý čas patří jiné skupině ({chosen.map((c) => c.group.name).join(" + ")}). Takovou kombinaci potvrdí trenér po telefonu — přihlášku pošleme jako žádost.
@@ -447,9 +604,9 @@ export default function KrouzkyStepper({ active, onClose }: { active: boolean; o
             <Pane
               kicker={kicker(KID)}
               title="Kdo bude chodit?"
-              note={guest ? "Účet nemusíš mít. Vyplň kontakt a trenér ti zavolá, potvrdí místo a pošle platbu." : "Vyber dítě z účtu, nebo přidej nové."}
+              note={guest ? "Účet mít nemusíš — přihláška platí stejně a pošleme ti ji vyplněnou v PDF. Bez účtu ale změny (den, čas) řešíme jen zprávou nebo po telefonu." : "Vyber dítě z účtu, nebo přidej nové."}
             >
-              <KidStep f={f} account={account} call="Nemám účet — zavolejte mi a přihlášku dokončíme po telefonu" />
+              <KidStep f={f} account={account} call="Nemám účet — přihlášku mi pošlete vyplněnou, změny vyřešíme zprávou nebo po telefonu" auth={auth} />
             </Pane>
           )}
 

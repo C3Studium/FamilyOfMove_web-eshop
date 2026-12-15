@@ -283,7 +283,8 @@
     justify-content: center;
     min-height: 0;
     padding: 0 0.22em;
-    color: var(--fom-card);
+    // Světlý název přes fotku v obou vzhledech (`--fom-card` se v tmavém obrací).
+    color: var(--fom-light);
     font-size: clamp(16px, calc((100cqh - 40px) / 3.7), 24px);
     line-height: 1.15;
     letter-spacing: 0.03em;

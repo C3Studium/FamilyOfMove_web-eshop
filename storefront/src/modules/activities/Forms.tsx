@@ -22,6 +22,7 @@ import { useForm, mailOk } from "@modules/account/FomAccount/useForm"
 import { Arrow, Field, FieldGrid, cx, ui } from "@modules/account/FomAccount/ui"
 
 import s from "./forms.module.scss"
+import DateField, { bornView, todayIso } from "@modules/account/FomAccount/DateField"
 
 const fmtKc = (n?: number | null) => (n == null ? "—" : `${n.toLocaleString("cs-CZ")} Kč`)
 const DAY = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"]
@@ -227,7 +228,7 @@ export function SignupForm({
             <>
               <Field id="sFirst" label="Jméno" value={f.v.first} onChange={f.set("first")} invalid={f.err.first} shake={f.shake} error="Doplň jméno." />
               <Field id="sLast" label="Příjmení" value={f.v.last} onChange={f.set("last")} invalid={f.err.last} shake={f.shake} error="Doplň příjmení." />
-              <Field id="sBorn" type="date" label="Datum narození" value={f.v.born} onChange={f.set("born")} invalid={f.err.born} shake={f.shake} error="Vyplň datum narození." />
+              <DateField id="sBorn" label="Datum narození" view={bornView()} max={todayIso()} value={f.v.born} onChange={f.set("born")} invalid={f.err.born} shake={f.shake} error="Vyplň datum narození." />
               <Field id="sIns" label="Zdravotní pojišťovna" value={f.v.insurer} onChange={f.set("insurer") as never} invalid={f.err.insurer} shake={f.shake} error="Vyber pojišťovnu." options={[{ value: "", label: "Vyber…" }, ...ins]} />
             </>
           )}
@@ -416,7 +417,7 @@ export function TrialForm({ groups, preselect }: { groups: { id: string; name: s
         <h3>Kdo přijde</h3>
         <FieldGrid>
           <Field id="tChild" label="Jméno dítěte" value={f.v.child} onChange={f.set("child")} invalid={f.err.child} shake={f.shake} error="Doplň jméno." />
-          <Field id="tBorn" type="date" label="Datum narození" hint="nepovinné" value={f.v.born} onChange={f.set("born")} />
+          <DateField id="tBorn" label="Datum narození" hint="nepovinné" view={bornView()} max={todayIso()} value={f.v.born} onChange={f.set("born")} />
           <Field id="tParent" label="Rodič" value={f.v.parent} onChange={f.set("parent")} invalid={f.err.parent} shake={f.shake} error="Doplň jméno." />
           <Field id="tPhone" type="tel" label="Telefon" value={f.v.phone} onChange={f.set("phone")} invalid={f.err.phone} shake={f.shake} error="Doplň telefon." />
           <Field id="tMail" type="email" wide label="E-mail" value={f.v.email} onChange={f.set("email")} invalid={f.err.email} shake={f.shake} error="Zkontroluj e-mail." />

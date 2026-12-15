@@ -45,7 +45,9 @@ pub async fn daily(st: &AppState) -> Result<Value, ApiError> {
     let next_term = next_term(st).await?;
     let camp_info = super::extras::send_camp_info(st).await?;
     let digest = digest(st).await?;
-    Ok(json!({ "sessions": sessions, "reminders": reminders, "next_term": next_term, "camp_info": camp_info, "digest": digest }))
+    // Workbot: kontrola příspěvků pojišťoven jednou za měsíc (chyba nezastaví ostatní joby).
+    let insurers = super::library::monthly(st).await.unwrap_or_else(|e| json!(format!("{e:?}")));
+    Ok(json!({ "sessions": sessions, "reminders": reminders, "next_term": next_term, "camp_info": camp_info, "digest": digest, "insurers": insurers }))
 }
 
 /// Upomínky: `reminder_days_before` dní před splatností a po splatnosti v dnech `overdue_days`.

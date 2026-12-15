@@ -23,7 +23,7 @@ import { Field, FieldGrid, ui } from "@modules/account/FomAccount/ui"
 import { termRange, type Live, type LiveTerm } from "./activities"
 import ChromeLink from "./ChromeLink"
 import { loadLive } from "./liveOffer"
-import { Bar, Card, Chk, Done, Empty, Intro, KidStep, Pane, Shell, checkKid, childOf, isMember, k, kc, kidName, loadAccount, useKidForm, type Account } from "./Stepper"
+import { Bar, Card, Chk, Done, Empty, Intro, KidStep, Pane, Shell, checkKid, childOf, clearDraft, isMember, readDraft, saveDraft, k, kc, kidName, loadAccount, useKidForm, type Account, type AuthHooks } from "./Stepper"
 
 type Camp = {
   id: string
@@ -107,7 +107,19 @@ export default function TaboryStepper({ active, onClose }: { active: boolean; on
     setStep(0)
     setDone(null)
     setErr("")
+    // Návrat po registraci (ověřovací e-mail) nebo rozepsaná přihláška → stejný krok.
+    const d = readDraft("tabory")
+    if (d) {
+      setTermId(String((d.extra as { termId?: string }).termId ?? ""))
+      f.setV((p) => ({ ...p, ...d.form }))
+      setStep(d.step)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active])
+
+  useEffect(() => {
+    if (done) clearDraft()
+  }, [done])
 
   const account = data?.account ?? null
   const guest = !account
@@ -137,6 +149,17 @@ export default function TaboryStepper({ active, onClose }: { active: boolean; on
     [step]
   )
 
+  const auth: AuthHooks = {
+    save: () => saveDraft("tabory", step, { termId }, f),
+    onAuthed: async () => {
+      const acc = await loadAccount()
+      if (!acc) return false
+      setData((d) => d && { ...d, account: acc })
+      if (f.v.first.trim()) f.setV((p) => ({ ...p, child: "new" }))
+      return true
+    },
+  }
+
   const checkDetails = () =>
     f.check({
       swimmer: !f.v.swimmer,
@@ -156,7 +179,7 @@ export default function TaboryStepper({ active, onClose }: { active: boolean; on
           `Přihláška na tábor — ${term.name}, ${termRange(term)}, ${term.place}.`,
           `Dítě: ${name}${f.v.born ? `, nar. ${f.v.born}` : ""}.`,
           price != null ? `Cena podle ceníku: ${kc(price)}.` : "",
-          "Rodič nemá účet — prosí o zavolání.",
+          "Rodič nemá účet — poslat vyplněnou přihlášku v PDF, změny jen zprávou nebo po telefonu.",
           `Souhlasy: fotky ${f.v.photo ? "ano" : "ne"}, kontakt rodičům ${f.v.share ? "ano" : "ne"}, podmínky ano.`,
           f.v.note.trim() ? `Poznámka: ${f.v.note.trim()}` : "",
         ].filter(Boolean)
@@ -170,6 +193,29 @@ export default function TaboryStepper({ active, onClose }: { active: boolean; on
           place: term.place,
           message: lines.join("\n"),
           website: f.v.website,
+          application: {
+            child: { name, born: f.v.born, address: f.v.address, insurer: f.v.insurer, swimmer: f.v.swimmer, tshirt: f.v.tshirt },
+            parent: { name: f.v.parent.trim(), email: f.v.email.trim(), phone: f.v.phone.trim() },
+            parents: [
+              { name: f.v.parent.trim(), phone: f.v.parentPhone || f.v.phone.trim(), email: f.v.email.trim() },
+              ...(f.v.parent2.trim() ? [{ name: f.v.parent2.trim(), phone: f.v.parent2phone, email: null }] : []),
+            ],
+            contacts: f.v.contact.trim() ? [{ name: f.v.contact, rel: "", tel: f.v.contactTel }] : [],
+            pickup: { alone: f.v.pickupAlone, persons: f.v.pickupPersons.trim() ? f.v.pickupPersons.split(",").map((x) => ({ name: x.trim(), rel: "" })) : [] },
+            health: { allergies: f.v.allergies, medication: f.v.medication, restrictions: f.v.restrictions, diet: f.v.diet, note: f.v.healthNote },
+            camp: {
+              title: term.name,
+              kind: camp?.kind === "day" ? "day" : "residential",
+              from: camp?.from ?? null,
+              to: camp?.to ?? null,
+              place: term.place,
+              daily_time: camp?.daily_time ?? "",
+              docs: (camp?.required_docs ?? []).map((d) => ({ label: d.note ? `${d.title} — ${d.note}` : d.title, done: false })),
+              tiers: (camp?.cancellation_tiers ?? []).map((t) => `${t.days_before} a méně dní před začátkem: ${t.fee_percent} % ceny`),
+            },
+            consents: { photo: f.v.photo, share: f.v.share, terms: true },
+            note: f.v.note.trim(),
+          },
         })
         if (!r.ok) return setErr(r.error)
         setDone({ kind: "inq", no: r.data.inquiry?.no ?? "" })
@@ -260,7 +306,11 @@ export default function TaboryStepper({ active, onClose }: { active: boolean; on
         <CampDone done={done} camp={camp} account={!!account} onClose={onClose} />
       ) : at === "intro" ? (
         <div key="intro" className={k.pane} data-dir={dir}>
-          <Intro which="tabory" live={data?.live ?? null} />
+          <Intro
+            which="tabory"
+            live={data?.live ?? null}
+            cta={{ label: ready ? "Vybrat termín" : failed || data ? "Zatím bez turnusů" : "Načítám turnusy…", onClick: () => go(1), disabled: !ready }}
+          />
           {failed && (
             <p className={k.warn} role="status">
               Turnusy se teď nepodařilo načíst. Zkus to prosím za chvíli, nebo nám <ChromeLink to="/podpora?aktivita=tabory#napis-nam">napiš</ChromeLink>.
@@ -289,11 +339,12 @@ export default function TaboryStepper({ active, onClose }: { active: boolean; on
                       on={termId === t.id}
                       off={t.free === 0}
                       onClick={() => setTermId(t.id)}
+                      label={t.kind}
                       big={termRange(t)}
                       sub={t.name}
                       meta={
                         <>
-                          {[t.kind, t.place, t.age].filter(Boolean).join(" · ")}
+                          {[t.place, t.age].filter(Boolean).join(" · ")}
                           {c?.daily_time ? <br /> : null}
                           {c?.daily_time ? `denně ${c.daily_time}` : null}
                         </>
@@ -348,9 +399,9 @@ export default function TaboryStepper({ active, onClose }: { active: boolean; on
             <Pane
               kicker={kicker}
               title="Kdo pojede?"
-              note={guest ? "Účet nemusíš mít. Vyplň kontakt a vedoucí ti zavolá, potvrdí místo a pošle zálohu." : "Vyber dítě z účtu, nebo přidej nové. Děti z kroužku mají členskou cenu."}
+              note={guest ? "Účet mít nemusíš — přihláška platí stejně a pošleme ti ji vyplněnou v PDF. Bez účtu ale změny řešíme jen zprávou nebo po telefonu." : "Vyber dítě z účtu, nebo přidej nové. Děti z kroužku mají členskou cenu."}
             >
-              <KidStep f={f} account={account} call="Nemám účet — zavolejte mi a přihlášku dokončíme po telefonu" />
+              <KidStep f={f} account={account} call="Nemám účet — přihlášku mi pošlete vyplněnou, změny vyřešíme zprávou nebo po telefonu" auth={auth} />
             </Pane>
           )}
 

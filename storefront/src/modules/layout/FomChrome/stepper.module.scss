@@ -52,6 +52,33 @@ $torn: polygon(
   }
 }
 
+// Pouliční scéna (street-scene) mezi podkladem a obsahem; světlé čáry na tmě.
+.sceneSet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: sceneIn 0.9s ease 0s backwards;
+
+  &[data-tone="dark"] {
+    @include fom.dark-theme;
+  }
+}
+
+// Plátno scény má z-index −1 a position fixed — tady uvnitř okna nad podkladem.
+.sceneSet .street {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes sceneIn {
+  from {
+    opacity: 0;
+  }
+}
+
 .sheet {
   position: relative;
   display: grid;
@@ -120,6 +147,20 @@ $torn: polygon(
       font-size: 38px;
     }
   }
+}
+
+// Po úvodu je hlavní věcí otázka kroku, ne název aktivity: nadpis se zmenší
+// a štětcová poznámka zmizí (hierarchie: krok > aktivita).
+.sheet[data-compact] .titles h2 {
+  font-size: 34px;
+
+  @include h(sm) {
+    font-size: clamp(36px, 3vw, 52px);
+  }
+}
+
+.sheet[data-compact] .brush {
+  display: none;
 }
 
 .brush {
@@ -284,6 +325,10 @@ $torn: polygon(
   margin: 0 auto;
   animation: paneIn 0.55s $out both;
 
+  @include h(xxl) {
+    max-width: 1480px;
+  }
+
   &[data-dir="-1"] {
     animation-name: paneBack;
   }
@@ -389,17 +434,8 @@ $torn: polygon(
     padding: 40px 32px 30px;
   }
 
-  &[data-tone="yellow"] {
-    background: var(--fom-acid);
-    color: var(--fom-black);
-  }
-
-  &[data-tone="black"] {
-    background: #111;
-    color: #f4f0e8;
-    outline: 1.5px solid rgb(244 240 232 / 0.25);
-    outline-offset: -10px;
-  }
+  /* Barva = stav: bílá nevybraná, žlutá vybraná (tón karty se nepoužívá,
+     žlutá karta by vypadala jako už vybraná). */
 
   @include fine-pointer {
     &:hover {
@@ -416,12 +452,41 @@ $torn: polygon(
   &[data-on] {
     rotate: 0deg;
     translate: 0 -6px;
-    box-shadow: inset 0 0 0 4px var(--fom-ball);
+    background: var(--fom-acid);
+    color: var(--fom-black);
   }
 
   &[data-full]:not([data-on]) {
-    opacity: 0.6;
+    background: #c9c5bd;
+    opacity: 0.75;
+    filter: grayscale(1);
   }
+}
+
+.cardLabel {
+  position: relative;
+  justify-self: start;
+  margin-bottom: 4px;
+  padding: 7px 12px 6px;
+  background: var(--fom-black);
+  color: var(--fom-acid);
+
+  @include fom.label(0.2em);
+
+  .layer & {
+    font-size: 12px;
+  }
+
+  [data-on] > & {
+    background: var(--fom-black);
+    color: var(--fom-acid);
+  }
+}
+
+/* Dlouhé názvy (Teambuilding, Workshop pro třídu) — menší nadpis, ať se vejde. */
+.cards[data-small] .cardBig {
+  font-size: clamp(30px, 2.8vw, 46px);
+  overflow-wrap: anywhere;
 }
 
 .cardMeta {
@@ -504,9 +569,9 @@ $torn: polygon(
   @include fom.label(0.2em);
 
   [data-on] > & {
-    border-color: var(--fom-ball);
-    background: var(--fom-ball);
-    color: var(--fom-black);
+    border-color: var(--fom-black);
+    background: var(--fom-black);
+    color: var(--fom-acid);
   }
 }
 
@@ -534,6 +599,101 @@ $torn: polygon(
   &:focus-visible {
     outline: 2px solid var(--fom-acid);
     outline-offset: 3px;
+  }
+}
+
+/* ── skupina (úroveň) ─────────────────────────────────────────── */
+
+.levels {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 8px;
+
+  @include h(sm) {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+}
+
+.level {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 18px 20px 18px 54px;
+  border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.28);
+  background: none;
+  color: var(--fom-dark-ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+
+  /* kolečko výběru */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 20px;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.5);
+    border-radius: 50%;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: rgb(var(--fom-dark-ink-rgb) / 0.6);
+    }
+  }
+
+  &[aria-checked="true"] {
+    border-color: var(--fom-acid);
+    background: rgb(var(--fom-acid-rgb) / 0.1);
+
+    &::before {
+      border-color: var(--fom-acid);
+      background: radial-gradient(circle, var(--fom-acid) 0 5px, transparent 6px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 3px;
+  }
+}
+
+.levelName {
+  font-family: var(--fom-font-display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.levelHint {
+  font-size: 15px;
+  line-height: 1.4;
+  color: rgb(var(--fom-dark-ink-rgb) / 0.75);
+}
+
+.levelWhen {
+  margin-top: 4px;
+
+  @include fom.label(0.14em);
+
+  color: var(--fom-acid);
+}
+
+.subhead {
+  margin: 18px 0 0;
+
+  @include fom.label(0.18em);
+
+  color: rgb(var(--fom-dark-ink-rgb) / 0.6);
+
+  &[data-wide] {
+    grid-column: 1 / -1;
+    margin-top: 10px;
   }
 }
 
@@ -594,6 +754,11 @@ $torn: polygon(
     translate: 0 -6px;
     background: var(--fom-acid);
     color: var(--fom-black);
+  }
+
+  /* jiná skupina: jde vybrat, jen ustoupí */
+  &[data-other]:not([data-on]) {
+    opacity: 0.62;
   }
 
   &[data-off] {
@@ -733,6 +898,308 @@ $torn: polygon(
   font-size: 15px;
 }
 
+/* Pole proti listu: světlý list → tmavá pole, tmavý list → světlá pole.
+   Tokeny se přepnou přímo na poli, takže šipka selectu, zástupný text
+   i DateField (`[role=group]`) jdou s ním. */
+.form,
+.summary {
+  --in-bg: #1b1b1a;
+  --in-ink-rgb: 241 237 228;
+
+  :global(html[data-theme="dark"]) & {
+    @include fom.dark-theme;
+
+    --fom-ink-rgb: var(--fom-dark-ink-rgb);
+    --fom-card-rgb: 40 40 38;
+    --in-bg: #f1ede4;
+    --in-ink-rgb: 17 17 17;
+
+    background: var(--fom-dark-card);
+  }
+}
+
+.form :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
+.auth :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select),
+.form [role="group"] {
+  --fom-ink-rgb: var(--in-ink-rgb);
+  --fom-ink: rgb(var(--in-ink-rgb));
+
+  border-color: transparent;
+  background-color: var(--in-bg);
+  color: var(--fom-ink);
+  caret-color: var(--fom-acid);
+
+  &::placeholder {
+    color: rgb(var(--in-ink-rgb) / 0.62);
+    opacity: 1;
+  }
+
+  &:focus,
+  &:focus-within {
+    border-color: var(--fom-acid);
+  }
+
+  /* Automatické vyplnění prohlížeče jinak pole přebarví na šedomodrou. */
+  &:-webkit-autofill,
+  &:-webkit-autofill:hover,
+  &:-webkit-autofill:focus {
+    -webkit-text-fill-color: rgb(var(--in-ink-rgb));
+    box-shadow: 0 0 0 100px var(--in-bg) inset;
+    transition: background-color 9999s;
+  }
+
+  &:-webkit-autofill:focus {
+    box-shadow:
+      0 0 0 100px var(--in-bg) inset,
+      4px 4px 0 var(--fom-acid);
+  }
+}
+
+/* „Ukázat / Skrýt" heslo uvnitř pole: barva pole, s obrysem — ne šedý drobný text. */
+:is(.form, .auth) div:has(> input) > button[aria-pressed] {
+  min-height: 30px;
+  right: 8px;
+  padding: 0 10px;
+  border: 1.5px solid rgb(var(--in-ink-rgb) / 0.55);
+  color: rgb(var(--in-ink-rgb));
+  font-size: 10.5px;
+
+  @include fine-pointer {
+    &:hover {
+      border-color: var(--fom-acid);
+      background: var(--fom-acid);
+      color: var(--fom-black);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-acid);
+    outline-offset: 2px;
+  }
+}
+
+/* Políčka uvnitř DateField nesou barvu rámečku, ne vlastní. */
+.form [role="group"] input:not([type="checkbox"]) {
+  background: none;
+
+  &:focus {
+    background: rgb(var(--fom-acid-rgb) / 0.45);
+  }
+}
+
+.form [data-invalid] :is(input:not([type="checkbox"]), select, textarea, [role="group"]) {
+  border-color: #e0483f;
+}
+
+/* Zaškrtávátka na papíře: čitelná, ne šedý drobný text. */
+.form label:has(> input[type="checkbox"]) {
+  color: var(--fom-ink);
+  font-size: 15px;
+  line-height: 1.45;
+
+  @include h(sm) {
+    font-size: 16px;
+  }
+}
+
+/* „Nemám účet — zavolejte mi": jasná volba v rámečku. */
+.call {
+  padding: 14px 16px;
+  border: 2px solid var(--fom-ink);
+  background: rgb(var(--fom-card-rgb) / 0.55);
+
+  label {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  &:has(input:checked) {
+    background: rgb(var(--fom-acid-rgb) / 0.35);
+  }
+
+  &:has([data-invalid]) {
+    border-color: #b8312f;
+  }
+}
+
+/* ── krok Dítě: host vlevo formulář, vpravo účet ──────────────────── */
+
+.kidGrid {
+  display: grid;
+  gap: 26px;
+  align-items: start;
+
+  @media (min-width: 1024px) and (orientation: landscape) {
+    grid-template-columns: minmax(0, 1.3fr) minmax(330px, 1fr);
+    gap: clamp(26px, 3vw, 48px);
+  }
+}
+
+// Účet je vedlejší nabídka vedle formuláře (hlavní úkol kroku): tichý tmavý
+// panel s obrysem, žádná žlutá plocha.
+.auth {
+  @include fom.dark-theme;
+
+  --fom-ink-rgb: var(--fom-dark-ink-rgb);
+  --fom-card-rgb: 40 40 38;
+  --in-bg: #f1ede4;
+  --in-ink-rgb: 17 17 17;
+
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding: 24px 20px 22px;
+  border: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.22);
+  background: rgb(var(--fom-dark-ink-rgb) / 0.04);
+  color: var(--fom-dark-ink);
+
+  @include h(sm) {
+    padding: 28px 26px 24px;
+  }
+
+  @media (min-width: 1024px) and (orientation: landscape) {
+    position: sticky;
+    top: 12px;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  label:has(> input[type="checkbox"]) {
+    color: var(--fom-dark-ink);
+    font-size: 14px;
+  }
+}
+
+.authKick {
+  color: var(--fom-dark-mute);
+  font-style: normal;
+
+  @include fom.label(0.22em);
+}
+
+.authTitle {
+  margin: 0;
+  font-family: var(--fom-font-display);
+  font-size: clamp(26px, 2.2vw, 34px);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.authLede {
+  margin: 0;
+  color: var(--fom-dark-mute);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+
+.authPick {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.authMain,
+.authAlt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 22px;
+  cursor: pointer;
+
+  @include fom.label(0.18em);
+
+  .layer & {
+    font-size: 14px;
+  }
+}
+
+.authMain {
+  border: 0;
+  background: var(--fom-dark-ink);
+  color: var(--fom-dark-bg);
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  @include fine-pointer {
+    &:not(:disabled):hover {
+      opacity: 0.88;
+    }
+  }
+}
+
+.authAlt {
+  border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.5);
+  background: none;
+  color: var(--fom-dark-ink);
+
+  @include fine-pointer {
+    &:hover {
+      background: rgb(var(--fom-dark-ink-rgb) / 0.08);
+    }
+  }
+}
+
+.authTabs {
+  display: flex;
+  border-bottom: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.3);
+
+  button {
+    flex: 1;
+    padding: 12px 8px;
+    border: 0;
+    background: none;
+    color: var(--fom-dark-ink);
+    cursor: pointer;
+    opacity: 0.55;
+
+    @include fom.label(0.18em);
+
+    .layer & {
+      font-size: 12px;
+    }
+
+    &[aria-selected="true"] {
+      box-shadow: inset 0 -2px 0 var(--fom-acid);
+      opacity: 1;
+    }
+  }
+}
+
+.authForm {
+  display: grid;
+  gap: 14px;
+}
+
+.authUses {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+
+  b {
+    word-break: break-all;
+  }
+}
+
+.authForgot {
+  justify-self: start;
+  font-size: 14px;
+}
+
+.authNote {
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.8;
+}
+
 .kids {
   display: flex;
   flex-wrap: wrap;
@@ -786,11 +1253,20 @@ $torn: polygon(
   gap: 14px;
   padding: 14px 16px;
   padding-bottom: max(14px, env(safe-area-inset-bottom));
-  border-top: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.2);
-  background: rgb(var(--fom-dark-bg-rgb) / 0.94);
+  border-top: 2px solid var(--fom-acid);
+  background:
+    linear-gradient(rgb(var(--fom-dark-ink-rgb) / 0.07), rgb(var(--fom-dark-ink-rgb) / 0.07)),
+    rgb(var(--fom-dark-bg-rgb));
+  box-shadow: 0 -18px 40px rgb(0 0 0 / 0.45);
 
+  /* obsah lišty drží šířku obsahu kroku, ne celé obrazovky */
   @include h(sm) {
-    padding: 16px 28px;
+    gap: 24px;
+    padding: 18px max(28px, calc((100% - 1240px) / 2));
+  }
+
+  @include h(xxl) {
+    padding-inline: max(28px, calc((100% - 1480px) / 2));
   }
 }
 
@@ -809,11 +1285,12 @@ $torn: polygon(
   justify-content: center;
   gap: 4px 12px;
   min-width: 0;
-  color: var(--fom-dark-mute);
-  font-size: 14px;
+  color: rgb(var(--fom-dark-ink-rgb) / 0.85);
+  font-size: 16px;
 
+  // Cena je souhrn (vedlejší), žlutá patří hlavnímu tlačítku Pokračovat.
   b {
-    color: var(--fom-acid);
+    color: var(--fom-dark-ink);
     font-family: var(--fom-font-display);
     font-size: 26px;
     font-weight: 400;
@@ -833,11 +1310,6 @@ $torn: polygon(
   padding: 0 22px;
   text-decoration: none;
   white-space: nowrap;
-
-  @include below(sm) {
-    padding: 0 14px;
-    letter-spacing: 0.12em;
-  }
   cursor: pointer;
   transition:
     background-color 0.25s,
@@ -846,6 +1318,17 @@ $torn: polygon(
 
   @include fom.label(0.2em);
 
+  @include h(sm) {
+    min-height: 60px;
+    padding: 0 32px;
+    font-size: 15px;
+  }
+
+  @include below(sm) {
+    padding: 0 14px;
+    letter-spacing: 0.12em;
+  }
+
   &:focus-visible {
     outline: 2px solid var(--fom-acid);
     outline-offset: 3px;
@@ -853,9 +1336,16 @@ $torn: polygon(
 }
 
 .back {
-  border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.35);
+  border: 2px solid rgb(var(--fom-dark-ink-rgb) / 0.7);
   background: none;
   color: var(--fom-dark-ink);
+
+  @include fine-pointer {
+    &:hover {
+      background: var(--fom-dark-ink);
+      color: var(--fom-black);
+    }
+  }
 }
 
 .next {
@@ -865,9 +1355,11 @@ $torn: polygon(
   border: 0;
   background: var(--fom-acid);
   color: var(--fom-black);
+  box-shadow: 5px 5px 0 rgb(var(--fom-dark-ink-rgb) / 0.9);
 
   &:disabled {
-    opacity: 0.35;
+    opacity: 0.5;
+    box-shadow: none;
     cursor: not-allowed;
   }
 
@@ -949,29 +1441,37 @@ $torn: polygon(
   }
 }
 
-/* ── 01 Úvod: text vlevo, fotka / video vpravo ────────────────── */
+/* ── 01 Úvod: fotka vlevo, text a velké CTA vpravo (jako detail v „O nás") ── */
 
-$torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 1% 46%, 3.4% 31%, 0.8% 17%);
+$torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%, 97.6% 90%, 100% 100%, 0 100%);
 
 .intro {
   display: grid;
-  gap: 24px;
+  gap: 26px;
+  max-width: 1240px;
+  margin: 0 auto;
 
   @include h(md) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 44px;
-    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(36px, 3.6vw, 64px);
+    align-items: center;
+    padding-block: clamp(8px, 2vw, 32px);
+  }
+
+  @include h(xxl) {
+    max-width: 1480px;
   }
 }
 
 .introText {
   display: flex;
   flex-direction: column;
+  max-width: 600px;
 
   h3 {
     margin: 0;
     font-family: var(--fom-font-display);
-    font-size: clamp(30px, 3.4vw, 52px);
+    font-size: clamp(32px, 3.4vw, 56px);
     font-weight: 400;
     line-height: 0.95;
     text-transform: uppercase;
@@ -979,7 +1479,7 @@ $torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 
 }
 
 .introKicker {
-  margin: 0 0 10px;
+  margin: 0 0 16px;
   color: var(--fom-acid);
   font-family: var(--fom-font-brush);
   font-size: 22px;
@@ -989,21 +1489,20 @@ $torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 
 }
 
 .introDesc {
-  max-width: 620px;
-  margin: 14px 0 0;
+  margin: 20px 0 0;
   color: var(--fom-dark-mute);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
 }
 
 .facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 22px 0 0;
+  margin: 30px 0 0;
   border-top: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.6);
 
   div {
-    padding: 10px 12px 10px 0;
+    padding: 12px 12px 12px 0;
     border-bottom: 1px dashed rgb(var(--fom-dark-ink-rgb) / 0.25);
   }
 
@@ -1014,10 +1513,72 @@ $torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 
   }
 
   dd {
-    margin: 4px 0 0;
+    margin: 6px 0 0;
     font-size: 15px;
     font-weight: 700;
     line-height: 1.3;
+  }
+}
+
+// Velké „Přihlásit se": žlutá deska s tvrdým stínem (jako dřívější okno aktivity).
+.introCta {
+  @include fom.fixed-palette;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin-top: 32px;
+  min-height: 72px;
+  padding: 10px 24px;
+  border: 1.5px solid var(--fom-black);
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  box-shadow: 6px 6px 0 rgb(var(--fom-acid-rgb) / 0.35);
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    transform 0.25s $out,
+    box-shadow 0.25s $out,
+    opacity 0.25s;
+
+  // `.layer button { font: inherit }` je silnější než samotná třída.
+  .layer & {
+    font-family: var(--fom-font-display);
+    font-size: clamp(28px, 2.6vw, 38px);
+    line-height: 1;
+  }
+
+  span:last-child {
+    transition: transform 0.5s $out;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 4px;
+  }
+
+  &:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 rgb(var(--fom-acid-rgb) / 0.35);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: progress;
+  }
+
+  @include fine-pointer {
+    &:not(:disabled):hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 rgb(var(--fom-acid-rgb) / 0.45);
+    }
+
+    &:not(:disabled):hover span:last-child {
+      transform: translateX(6px);
+    }
   }
 }
 
@@ -1040,8 +1601,9 @@ $torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 18px;
-  margin-top: auto;
-  padding-top: 26px;
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px dashed rgb(var(--fom-dark-ink-rgb) / 0.25);
 
   > span {
     color: var(--fom-dark-mute);
@@ -1085,7 +1647,6 @@ $torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 
 
 .introPic {
   position: relative;
-  order: -1;
   margin: 0;
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -1109,12 +1670,15 @@ $torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 
   }
 
   @include h(md) {
-    order: 0;
-    min-height: 460px;
-    aspect-ratio: auto;
-    clip-path: $torn-l;
+    order: -1;
+    justify-self: end;
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 1 / 1;
+    clip-path: $torn-r;
   }
 }
+
 
 .introNo {
   position: absolute;
@@ -1126,6 +1690,186 @@ $torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 
   font-size: clamp(64px, 10vw, 130px);
   line-height: 0.85;
   opacity: 0.92;
+}
+
+/* Úvod: co si dítě odnese (tři body pod popisem). */
+.gains {
+  display: grid;
+  gap: 10px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+
+  @include h(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 2px 10px;
+    align-content: start;
+    padding: 12px 12px 12px 0;
+    border-top: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.2);
+
+    @include h(sm) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  i {
+    grid-row: span 2;
+    width: 24px;
+    color: var(--fom-acid);
+    font-style: normal;
+    font-size: 22px;
+    line-height: 1;
+
+    @include h(sm) {
+      grid-row: auto;
+    }
+  }
+
+  b {
+    font-family: var(--fom-font-display);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  small {
+    color: var(--fom-dark-mute);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+}
+
+/* Úvod: připíchnutá poznámka přes fotku (jako poznámky v čárové scéně). */
+.introNote {
+  position: absolute;
+  top: 26px;
+  right: 34px;
+  z-index: 2;
+  display: grid;
+  gap: 4px;
+  max-width: 200px;
+  padding: 18px 18px 14px;
+  background: #3a3733;
+  color: #f4f0e8;
+  font-family: var(--fom-font-brush);
+  font-size: 22px;
+  line-height: 1.1;
+  box-shadow: 0 12px 24px -10px rgb(0 0 0 / 0.75);
+  rotate: 4deg;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 30%;
+    width: 70px;
+    height: 20px;
+    background: rgb(var(--fom-acid-rgb) / 0.85);
+    rotate: -6deg;
+  }
+
+  small {
+    font-family: var(--fom-font-body);
+    opacity: 0.7;
+
+    @include fom.label(0.2em);
+
+    font-size: 10.5px;
+  }
+}
+
+/* Úvod: razítko s volnými místy (živá data). */
+.introStamp {
+  position: absolute;
+  right: 34px;
+  bottom: 26px;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  width: 112px;
+  height: 112px;
+  border: 2.5px solid var(--fom-acid);
+  border-radius: 50%;
+  color: var(--fom-acid);
+  background: rgb(0 0 0 / 0.55);
+  text-align: center;
+  rotate: -12deg;
+
+  @include fom.label(0.12em);
+
+  font-size: 10.5px;
+  line-height: 1.2;
+
+  b {
+    font-family: var(--fom-font-display);
+    font-weight: 400;
+    font-size: 44px;
+    letter-spacing: 0;
+    line-height: 0.9;
+  }
+}
+
+/* Úvod: „Jak začít" — tři kroky přes celou šířku pod fotkou a textem. */
+.introStart {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+
+  @include h(sm) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include h(md) {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1.5px dashed rgb(var(--fom-dark-ink-rgb) / 0.3);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  li:first-child {
+    border: 1.5px solid var(--fom-acid);
+  }
+
+  li + li::before {
+    content: "→";
+    position: absolute;
+    top: 50%;
+    left: -13px;
+    color: var(--fom-acid);
+    font-weight: 400;
+    translate: 0 -50%;
+
+    @media (max-width: 599px) {
+      display: none;
+    }
+  }
+
+  i {
+    color: var(--fom-acid);
+    font-family: var(--fom-font-display);
+    font-size: 30px;
+    font-style: normal;
+    line-height: 0.8;
+  }
 }
 
 /* ── tábory: podrobnosti turnusu, údaje, dokumenty ───────────── */
@@ -1318,5 +2062,78 @@ $torn-l: polygon(3% 0, 100% 0, 100% 100%, 0 100%, 2.4% 88%, 0.6% 74%, 3.2% 60%, 
     border-color: var(--fom-ink);
     background: var(--fom-acid);
     color: var(--fom-black);
+  }
+}
+
+/* Plán kroužku: karty vlevo, schéma tréninku vpravo (na šířku). */
+.planGrid {
+  display: grid;
+  gap: 30px;
+
+  > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 1200px) and (orientation: landscape) {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 440px);
+    gap: 48px;
+    align-items: stretch;
+
+    // Levý sloupec (karty + pojišťovna) dosáhne výšky postranního tréninku:
+    // karty se natáhnou, cena a tlačítko sednou ke spodnímu okraji karty.
+    > :first-child {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cards {
+      flex: 1;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cardPrice {
+      margin-top: auto;
+      padding-top: 18px;
+    }
+
+    .cardTick {
+      align-self: flex-start;
+    }
+
+    // Vyšší karta: body čitelnější a s větším rozestupem, ať nezůstane díra.
+    .cardPoints {
+      gap: 10px;
+      margin-top: 14px;
+      font-size: 16.5px;
+    }
+  }
+}
+
+.cardPoints {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 4px;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  line-height: 1.35;
+
+  > span {
+    position: relative;
+    padding-left: 16px;
+  }
+
+  > span::before {
+    content: "";
+    position: absolute;
+    top: 0.5em;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    background: currentColor;
   }
 }

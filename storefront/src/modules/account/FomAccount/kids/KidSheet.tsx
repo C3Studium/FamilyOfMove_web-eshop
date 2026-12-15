@@ -9,6 +9,7 @@ import { Arrow, Field, FieldGrid, cx, ui } from "../ui"
 import type { AccountArea } from "../useArea"
 import { useForm } from "../useForm"
 import s from "./kids.module.scss"
+import DateField, { bornView } from "../DateField"
 
 /**
  * Lístek z boku: přidat dítě / upravit dítě. Nové dítě čeká, až ho trenér
@@ -121,7 +122,7 @@ export default function KidSheet({
           <FieldGrid>
             <Field id="kFirst" label="Jméno" autoComplete="off" value={f.v.first} onChange={f.set("first")} invalid={f.err.first} shake={f.shake} error="Doplň jméno." />
             <Field id="kLast" label="Příjmení" autoComplete="off" value={f.v.last} onChange={f.set("last")} invalid={f.err.last} shake={f.shake} error="Doplň příjmení." />
-            <Field id="kBorn" type="date" label="Datum narození" max={iso(a.today)} value={f.v.born} onChange={f.set("born")} invalid={f.err.born} shake={f.shake} error="Vyplň datum (4–18 let)." />
+            <DateField id="kBorn" label="Datum narození" view={bornView()} max={iso(a.today)} value={f.v.born} onChange={f.set("born")} invalid={f.err.born} shake={f.shake} error="Vyplň datum (4–18 let)." />
             <Field
               id="kIns"
               label="Pojišťovna"

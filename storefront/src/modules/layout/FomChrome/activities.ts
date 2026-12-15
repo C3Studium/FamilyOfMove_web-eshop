@@ -76,6 +76,12 @@ export type ActivityInfo = {
   cta: string
   perk: string
   plan: Plan
+  /** Připíchnutá poznámka přes fotku v úvodu průvodce: [štítek, text]. */
+  note?: [label: string, text: string]
+  /** „Co si dítě odnese" v úvodu: [název, popis]. */
+  gains?: [title: string, text: string][]
+  /** „Jak začít" — kroky pod úvodem. */
+  start?: string[]
 }
 
 const GROUPS: Group[] = [
@@ -135,6 +141,13 @@ export const ACTIVITY: Record<ActivityKey, ActivityInfo> = {
     cta: "Přihlásit se",
     perk: "První trénink zdarma",
     plan: { kind: "weekly", title: "Skupiny", groups: GROUPS },
+    note: ["Fakt", "Padat se učí taky"],
+    gains: [
+      ["Odvaha", "umí spadnout, zvednout se a zkusit to znovu"],
+      ["Koordinace", "tělo poslouchá — ve škole, na kole i na hřišti"],
+      ["Parta", "skupina kamarádů, na kterou se těší každý týden"],
+    ],
+    start: ["Přijď na první trénink zdarma", "Vyber plán, dny a čas — zabere to pár minut", "Trénuj každý týden, změny vyřešíš v účtu"],
   },
   tabory: {
     key: "tabory",
@@ -215,9 +228,9 @@ export const ACTIVITY: Record<ActivityKey, ActivityInfo> = {
   akce: {
     key: "akce",
     no: "05",
-    title: "Akce",
-    kicker: "školy · firmy · festivaly",
-    lead: "Workshop nebo vystoupení pro školu i firmu.",
+    title: "Workshopy",
+    kicker: "pro veřejnost · školy · firmy",
+    lead: "Naše workshopy i program na míru pro školu, firmu nebo festival.",
     desc: "Přivezeme trenéry, žíněnky i překážky a za hodinu naučíme třídu bezpečně padat a skákat. Na festival nebo firemní den připravíme vystoupení na míru. Termín a cenu domluvíme podle místa a počtu lidí.",
     img: "/fom/home/aktivity/akce.jpg",
     alt: "Parkourové vystoupení na akci",
@@ -228,7 +241,7 @@ export const ACTIVITY: Record<ActivityKey, ActivityInfo> = {
       ["Kde", "přijedeme k vám"],
       ["Cena", "na poptávku"],
     ],
-    cta: "Poptat akci",
+    cta: "Vybrat workshop",
     perk: "Odpovíme do dvou pracovních dnů",
     plan: { kind: "offer", title: "Co přivezeme", offers: OFFERS },
   },
@@ -318,11 +331,12 @@ export type Live = {
 const uniq = (xs: string[]) => xs.filter((x, i) => x && xs.indexOf(x) === i)
 
 /** Fakta a výhoda okna podle živé nabídky (místo ukázkových textů). */
-export function liveFacts(key: ActivityKey, live: Live | null): { facts?: [string, string][]; perk?: string } {
+export function liveFacts(key: ActivityKey, live: Live | null): { facts?: [string, string][]; perk?: string; free?: number } {
   if (key === "krouzky" && live?.krouzky?.groups.length) {
     const g = live.krouzky.groups
     const ages = uniq(g.map((x) => x.age))
     return {
+      free: g.reduce((a, x) => a + (typeof x.free === "number" && x.free > 0 ? x.free : 0), 0),
       facts: [
         ["Věk", ages.length ? ages.join(" · ") : "děti a mládež"],
         ["Kdy", uniq(g.flatMap((x) => (x.days as number[]).map((d) => WEEKDAYS[d]))).join(" · ")],

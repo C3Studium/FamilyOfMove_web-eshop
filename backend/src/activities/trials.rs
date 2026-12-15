@@ -159,14 +159,27 @@ async fn inquiry_create(State(st): St, body: Bytes) -> Response {
             return Err(ApiError::Invalid("Zpráva je moc dlouhá.".into()));
         }
         let kind = match t("kind").as_deref() { Some("camp") => "camp", Some("club") => "club", Some("other") => "other", _ => "workshop" };
+        // Vyplněná přihláška bez účtu (kroužek / tábor) → PDF pro rodiče.
+        let application = match b.get("application") {
+            Some(Value::Object(o)) if matches!(kind, "club" | "camp") => {
+                if serde_json::to_string(o).map(|x| x.len()).unwrap_or(0) > 20_000 {
+                    return Err(ApiError::Invalid("Přihláška je moc dlouhá.".into()));
+                }
+                let mut a = Value::Object(o.clone());
+                a["kind"] = json!(kind);
+                a.as_object_mut().map(|m| m.remove("blank"));
+                Some(a)
+            }
+            _ => None,
+        };
         let id = ids::entity_id("ainq");
         let no = format!("PP-{}-{:04}", today().year(), super::next_number(db, "PP", today().year()).await?);
         sqlx::query(
-            "insert into act_inquiry (id, no, kind, name, email, phone, organization, wish_date, people, place, message)
-             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
+            "insert into act_inquiry (id, no, kind, name, email, phone, organization, wish_date, people, place, message, application)
+             values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
         )
         .bind(&id).bind(&no).bind(kind).bind(t("name")).bind(&email).bind(t("phone").unwrap_or_default()).bind(t("organization")).bind(t("wish_date"))
-        .bind(b.get("people").and_then(Value::as_i64).map(|n| n as i32)).bind(t("place")).bind(&message)
+        .bind(b.get("people").and_then(Value::as_i64).map(|n| n as i32)).bind(t("place")).bind(&message).bind(&application)
         .execute(db)
         .await
         .map_err(db_err)?;
@@ -174,7 +187,14 @@ async fn inquiry_create(State(st): St, body: Bytes) -> Response {
         let vars = [("cislo", no.clone()), ("co", what.to_string()),
             ("kontakt", format!("{} {} {} · {}", t("name").unwrap_or_default(), email, t("phone").unwrap_or_default(), t("organization").unwrap_or_default())),
             ("zprava", if message.is_empty() { String::new() } else { format!(" · {message}") })];
-        super::notify::guest_mail(&st, &email, &t("name").unwrap_or_default(), &format!("act-inq:{id}"), "act-inquiry", &vars, &format!("Poptávka — {what}"), &t("wish_date").unwrap_or_default(), &t("place").unwrap_or_default()).await;
+        let (subject, mut text) = super::emails::compose(db, "act-inquiry", &vars).await;
+        if application.is_some() {
+            let file = format!("prihlaska-{}.pdf", super::docs::slug(&no));
+            if let Ok(link) = super::file_link_ttl("pdf", json!({ "t": "inquiry", "id": id }), &file, "30d") {
+                text.push_str(&format!("\n\nVyplněná přihláška v PDF (odkaz platí 30 dní): {}\nVytiskněte ji, podepište a doneste na první trénink nebo k nástupu na tábor. Změny (den, čas) řešíme zprávou nebo po telefonu.", link["url"].as_str().unwrap_or_default()));
+            }
+        }
+        super::notify::guest(&st, &email, &t("name").unwrap_or_default(), &format!("act-inq:{id}"), &subject, &format!("Poptávka — {what}"), &t("wish_date").unwrap_or_default(), &t("place").unwrap_or_default(), &text).await;
         super::notify::admin_mail(&st, "act-admin-inquiry", &vars).await;
         Ok(json!({ "inquiry": { "id": id, "no": no } }))
     }

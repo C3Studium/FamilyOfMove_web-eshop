@@ -29,12 +29,18 @@ export const RAIL_COPY = {
 export const TILES = [
   { k: "krouzky", t: "Kroužky", st: "12 měst · zápis na jaro otevřen", href: "#aktivita-krouzky" },
   { k: "tabory", t: "Tábory", st: "Léto 2027 · zbývá 14 míst", href: "#aktivita-tabory" },
-  { k: "onas", t: "O nás", st: "14 let pohybu · trenéři · místa", href: "#tym" },
+  { k: "workshopy", t: "Workshopy", st: "Pro veřejnost · školy · firmy", href: "#aktivita-akce" },
   { k: "novinky", t: "Novinky", st: "Nový článek · 24. 11.", href: "/aktuality" },
   { k: "eshop", t: "E-shop", st: "Nová kolekce · mikiny a trička", href: "/store" },
 ] as const
 
 export type TileKey = (typeof TILES)[number]["k"]
+
+/**
+ * Dlaždice 03 bývala „O nás" — text a fotka ze Studia pro ni by teď
+ * přepsaly Workshopy, proto se takový starý záznam přeskočí.
+ */
+export const staleTile = (k: string, value?: string | null) => k === "workshopy" && /o\s*n[aá]s/i.test(value ?? "")
 
 export const TICKER_WORDS = [
   "Real people",

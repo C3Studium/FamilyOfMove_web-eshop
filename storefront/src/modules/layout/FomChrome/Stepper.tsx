@@ -9,21 +9,26 @@
  * z `Pane`, `Card` a `KidStep`.
  */
 import Image from "next/image"
-import { useEffect, useRef, type KeyboardEvent, type ReactNode, type RefObject } from "react"
+import { useParams, useRouter } from "next/navigation"
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react"
 
 import { getActivitiesAccount, type ApiKid } from "@lib/data/activities"
-import { retrieveCustomer } from "@lib/data/customer"
+import { login, retrieveCustomer, signup } from "@lib/data/customer"
 import { mailOk, useForm } from "@modules/account/FomAccount/useForm"
-import { Field, FieldGrid, cx, ui } from "@modules/account/FomAccount/ui"
+import DateField, { bornView, todayIso } from "@modules/account/FomAccount/DateField"
+import { Field, FieldGrid, Meter, cx, strength, ui } from "@modules/account/FomAccount/ui"
 
 import { ACTIVITY, ACTIVITY_KEYS, liveFacts, signUpHref, type ActivityKey, type Live } from "./activities"
+import StreetScene from "@modules/street-scene"
+import { ACTIVITY_ITEMS, activityWords } from "@modules/street-scene/words"
 import ChromeLink from "./ChromeLink"
 import { useChrome } from "./context"
+import { clearDraft, readDraft, saveDraft, type Draft } from "./draft"
 import { useFocusTrap, usePresence } from "./hooks"
 
 import k from "./stepper.module.scss"
 
-export { k }
+export { k, clearDraft, readDraft, saveDraft, type Draft }
 
 export const DAY_LONG = ["pondělí", "úterý", "středa", "čtvrtek", "pátek", "sobota", "neděle"]
 export const DAY = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"]
@@ -131,19 +136,34 @@ export function Chk({ f, name, children }: { f: KidForm; name: BoolKey; children
   )
 }
 
-/** Krok „Dítě": dítě z účtu nebo nové; bez účtu rodič + dítě + „zavolejte mi". */
-export function KidStep({ f, account, call }: { f: KidForm; account: Account; call: string }) {
+/** Co průvodce udělá, když se host v kroku „Dítě" přihlásí nebo zaregistruje. */
+export type AuthHooks = {
+  /** Uloží rozepsanou přihlášku (před registrací — pro návrat z ověřovacího e-mailu). */
+  save: () => void
+  /** Znovu načte účet; průvodce zůstane na stejném kroku. */
+  onAuthed: () => Promise<boolean>
+}
+
+/** Krok „Dítě": dítě z účtu nebo nové; bez účtu rodič + dítě + „zavolejte mi", vedle registrace / přihlášení. */
+export function KidStep({ f, account, call, auth }: { f: KidForm; account: Account; call: string; auth?: AuthHooks }) {
+  const guest = !account
+  const form = <KidFields f={f} account={account} call={call} />
+  if (!guest || !auth) return form
+  return (
+    <div className={k.kidGrid}>
+      {form}
+      <AuthAside f={f} auth={auth} />
+    </div>
+  )
+}
+
+function KidFields({ f, account, call }: { f: KidForm; account: Account; call: string }) {
   const guest = !account
   const kids = account?.kids ?? []
   const child = childOf(f, account)
   const ins = (account?.insurers ?? []).map((i) => ({ value: i.code, label: `${i.code} · ${i.short}` }))
   return (
     <div className={k.form}>
-      {guest && (
-        <p className={k.acct}>
-          Máš účet? <ChromeLink to="/account">Přihlas se</ChromeLink> — děti a platby pak najdeš na jednom místě.
-        </p>
-      )}
       {!guest && kids.length > 0 && (
         <div className={k.kids} role="radiogroup" aria-label="Dítě">
           {[...kids.map((x) => ({ id: x.id, name: `${x.first} ${x.last}`, sub: x.group || "z účtu" })), { id: "new", name: "+ Nové dítě", sub: "přidat do účtu" }].map((x) => (
@@ -166,7 +186,7 @@ export function KidStep({ f, account, call }: { f: KidForm; account: Account; ca
           <>
             <Field id="kFirst" label="Jméno dítěte" value={f.v.first} onChange={f.set("first")} invalid={f.err.first} shake={f.shake} error="Doplň jméno." />
             <Field id="kLast" label="Příjmení" value={f.v.last} onChange={f.set("last")} invalid={f.err.last} shake={f.shake} error="Doplň příjmení." />
-            <Field id="kBorn" type="date" label="Datum narození" value={f.v.born} onChange={f.set("born")} invalid={f.err.born} shake={f.shake} error="Vyplň datum narození." />
+            <DateField id="kBorn" label="Datum narození" view={bornView()} max={todayIso()} value={f.v.born} onChange={f.set("born")} invalid={f.err.born} shake={f.shake} error="Vyplň datum narození." />
             {!guest && (
               <Field id="kIns" label="Zdravotní pojišťovna" value={f.v.insurer} onChange={f.set("insurer") as never} invalid={f.err.insurer} shake={f.shake} error="Vyber pojišťovnu." options={[{ value: "", label: "Vyber…" }, ...ins]} />
             )}
@@ -175,11 +195,202 @@ export function KidStep({ f, account, call }: { f: KidForm; account: Account; ca
       </FieldGrid>
       <input className={k.hp} tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.v.website} onChange={f.set("website")} name="website" />
       {guest && (
-        <Chk f={f} name="call">
-          {call}
-        </Chk>
+        <div className={k.call}>
+          <Chk f={f} name="call">
+            {call}
+          </Chk>
+        </div>
       )}
     </div>
+  )
+}
+
+const PW_HINT = ["Aspoň 8 znaků, číslo a velké písmeno.", "Slabé — přidej číslo nebo velké písmeno.", "Ujde to.", "Dobré heslo.", "Silné heslo"]
+
+/**
+ * Vedle formuláře hosta: založit účet (stačí heslo — jméno, e-mail a telefon
+ * se vezmou z formuláře vlevo) nebo se přihlásit. Na širokém displeji rovnou
+ * otevřené, na telefonu dvě tlačítka. Po úspěchu průvodce načte účet a zůstane
+ * na stejném kroku se vším, co bylo vyplněné.
+ */
+function AuthAside({ f, auth }: { f: KidForm; auth: AuthHooks }) {
+  const router = useRouter()
+  const { countryCode } = useParams<{ countryCode?: string }>() ?? {}
+  const [mode, setMode] = useState<"reg" | "login" | null>(null)
+  const [pw, setPw] = useState("")
+  const [mail, setMail] = useState("")
+  const [terms, setTerms] = useState(false)
+  const [eye, setEye] = useState(false)
+  const [bad, setBad] = useState<{ pw?: boolean; terms?: boolean; mail?: boolean }>({})
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState("")
+  const st = strength(pw)
+
+  useEffect(() => {
+    if (window.matchMedia("(min-width: 1024px) and (orientation: landscape)").matches) setMode("reg")
+  }, [])
+
+  const pick = (m: "reg" | "login") => {
+    setMode(m)
+    setError("")
+    setBad({})
+    if (m === "login" && !mail) setMail(f.v.email)
+  }
+
+  const finish = async () => {
+    const ok = await auth.onAuthed()
+    router.refresh()
+    if (!ok) setError("Účet je hotový, ale nepodařilo se ho načíst. Zavři okno a otevři přihlášku znovu — údaje zůstanou.")
+  }
+
+  const register = async () => {
+    setError("")
+    const [first, ...rest] = f.v.parent.trim().split(/\s+/)
+    const last = rest.join(" ")
+    const phone = f.v.phone.replace(/\D/g, "").replace(/^420/, "")
+    const okLeft = f.check({ parent: !first || !last, email: !mailOk(f.v.email), phone: phone.length !== 9 } as never)
+    const nextBad = { pw: st < 2 || pw.length < 8, terms: !terms }
+    setBad(nextBad)
+    if (!okLeft) return setError("Doplň vlevo jméno a příjmení rodiče, e-mail a telefon — z nich účet založíme.")
+    if (nextBad.pw || nextBad.terms) return
+    setBusy(true)
+    try {
+      auth.save()
+      const fd = new FormData()
+      fd.set("first_name", first)
+      fd.set("last_name", last)
+      fd.set("email", f.v.email.trim())
+      fd.set("phone", f.v.phone.trim())
+      fd.set("password", pw)
+      fd.set("country_code", countryCode ?? "")
+      const res = await signup(null, fd)
+      if (typeof res === "string" && res) return setError(res)
+      await finish()
+    } catch {
+      setError("Účet se nepodařilo založit. Zkus to prosím znovu.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const signIn = async () => {
+    setError("")
+    const nextBad = { mail: !mailOk(mail), pw: pw.length < 6 }
+    setBad(nextBad)
+    if (nextBad.mail || nextBad.pw) return
+    setBusy(true)
+    try {
+      const fd = new FormData()
+      fd.set("email", mail.trim())
+      fd.set("password", pw)
+      const res = await login(null, fd)
+      if (typeof res === "string" && res) return setError(res)
+      await finish()
+    } catch {
+      setError("Přihlášení se nepovedlo. Zkus to prosím znovu.")
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const pwField = (
+    <Field
+      id={mode === "reg" ? "aNewPw" : "aPw"}
+      type={eye ? "text" : "password"}
+      label="Heslo"
+      autoComplete={mode === "reg" ? "new-password" : "current-password"}
+      placeholder={mode === "reg" ? "aspoň 8 znaků" : "••••••••"}
+      value={pw}
+      onChange={(e) => setPw(e.target.value)}
+      invalid={bad.pw}
+      error={mode === "reg" ? "Heslo je moc slabé." : "Heslo má aspoň 6 znaků."}
+      addon={
+        <button type="button" onClick={() => setEye((x) => !x)} aria-pressed={eye}>
+          {eye ? "Skrýt" : "Ukázat"}
+        </button>
+      }
+      below={
+        mode === "reg" ? (
+          <>
+            <Meter value={pw} />
+            <small>{PW_HINT[st]}</small>
+          </>
+        ) : undefined
+      }
+    />
+  )
+
+  return (
+    <aside className={k.auth} aria-label="Účet rodiče">
+      <i className={k.authKick}>Se účtem rychleji</i>
+      <h4 className={k.authTitle}>{mode === "login" ? "Přihlas se" : "Založ si účet"}</h4>
+      <p className={k.authLede}>S účtem si den a čas tréninku změníš sám, kdykoli. Platby, omluvenky i potvrzení pro pojišťovnu máš na jednom místě.</p>
+
+      {!mode && (
+        <div className={k.authPick}>
+          <button type="button" className={k.authMain} onClick={() => pick("reg")}>
+            Založit účet →
+          </button>
+          <button type="button" className={k.authAlt} onClick={() => pick("login")}>
+            Mám účet — přihlásit se
+          </button>
+        </div>
+      )}
+
+      {mode && (
+        <>
+          <div className={k.authTabs} role="tablist" aria-label="Účet">
+            <button type="button" role="tab" aria-selected={mode === "reg"} onClick={() => pick("reg")}>
+              Nový účet
+            </button>
+            <button type="button" role="tab" aria-selected={mode === "login"} onClick={() => pick("login")}>
+              Přihlášení
+            </button>
+          </div>
+          <form
+            noValidate
+            className={k.authForm}
+            onSubmit={(e) => {
+              e.preventDefault()
+              void (mode === "reg" ? register() : signIn())
+            }}
+          >
+            {mode === "reg" ? (
+              <>
+                <p className={k.authUses}>
+                  Jméno, e-mail a telefon vezmeme z formuláře{f.v.email ? <> — účet bude na <b>{f.v.email}</b></> : null}.
+                </p>
+                {pwField}
+                <label className={cx(ui.chk, bad.terms && ui.chkErr)} data-invalid={bad.terms || undefined}>
+                  <input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} />
+                  <i />
+                  <span>
+                    Souhlasím s <ChromeLink to="/smluvni-podminky">podmínkami</ChromeLink> a beru na vědomí <ChromeLink to="/ochrana-osobnich-udaju">zpracování údajů</ChromeLink>.
+                  </span>
+                </label>
+              </>
+            ) : (
+              <>
+                <Field id="aMail" type="email" label="E-mail" autoComplete="email" value={mail} onChange={(e) => setMail(e.target.value)} invalid={bad.mail} error="Zadej platný e-mail." />
+                {pwField}
+                <ChromeLink to="/account?v=heslo" className={k.authForgot}>
+                  Zapomenuté heslo?
+                </ChromeLink>
+              </>
+            )}
+            {error && (
+              <p className={ui.formErr} role="alert">
+                {error}
+              </p>
+            )}
+            <button type="submit" className={k.authMain} disabled={busy}>
+              {busy ? (mode === "reg" ? "Zakládám účet…" : "Přihlašuji…") : mode === "reg" ? "Založit účet a pokračovat →" : "Přihlásit a pokračovat →"}
+            </button>
+            {mode === "reg" && <small className={k.authNote}>Pošleme ti e-mail k ověření adresy. Přihlášku můžeš dokončit hned, údaje tu zůstanou.</small>}
+          </form>
+        </>
+      )}
+    </aside>
   )
 }
 
@@ -217,6 +428,17 @@ export function Shell({
   const ref = useRef<HTMLDivElement>(null)
   useFocusTrap(ref, active)
 
+  /* Pouliční scéna za průvodcem: tatáž jako za stránkou (street-scene), role
+     „modal" — scéna stránky pod oknem se mezitím zastaví, kreslí jen jedna.
+     Připojí se až po nástupu okna (jako O nás), jinak by nástup cukl. */
+  const [sceneOn, setSceneOn] = useState(false)
+  useEffect(() => {
+    if (!active) return setSceneOn(false)
+    const t = window.setTimeout(() => setSceneOn(true), 480)
+    return () => window.clearTimeout(t)
+  }, [active])
+  const sceneKey = /tabory/.test(id) ? "tabory" : /workshop/.test(id) ? "workshopy" : "krouzky"
+
   useEffect(() => {
     if (!active) return
     const t = window.setTimeout(() => ref.current?.querySelector<HTMLElement>("[data-first]")?.focus({ preventScroll: true }), 80)
@@ -233,7 +455,19 @@ export function Shell({
   return (
     <div className={k.layer} data-on={on || undefined}>
       <div className={k.backdrop} aria-hidden="true" />
-      <div ref={ref} className={k.sheet} role="dialog" aria-modal="true" aria-labelledby={id} onKeyDown={onKey}>
+      {sceneOn ? (
+        <div className={k.sceneSet} data-tone="dark" aria-hidden="true">
+          <StreetScene
+            className={k.street}
+            role="modal"
+            words={activityWords(sceneKey)}
+            items={ACTIVITY_ITEMS}
+            opacity={{ light: 0.3, dark: 0.26 }}
+            life={0.4}
+          />
+        </div>
+      ) : null}
+      <div ref={ref} className={k.sheet} data-compact={(labels && step > 0) || undefined} role="dialog" aria-modal="true" aria-labelledby={id} onKeyDown={onKey}>
         <header className={k.top}>
           <div className={k.titles}>
             <small>{kicker}</small>
@@ -326,6 +560,7 @@ export function Card({
   foot,
   img,
   tick,
+  label,
 }: {
   tone: "cream" | "yellow" | "black"
   tilt: number
@@ -339,6 +574,8 @@ export function Card({
   foot?: string
   img?: string
   tick?: string
+  /** Štítek nad nadpisem (druh tábora…). */
+  label?: string
 }) {
   return (
     <button
@@ -357,6 +594,7 @@ export function Card({
         </span>
       )}
       <span className={k.tape} aria-hidden="true" />
+      {label && <span className={k.cardLabel}>{label}</span>}
       <span className={k.cardBig}>{big}</span>
       <span className={k.cardSub}>{sub}</span>
       {meta && <span className={k.cardMeta}>{meta}</span>}
@@ -379,7 +617,18 @@ export function Empty({ children }: { children: ReactNode }) {
  * Úvod aktivity: vlevo text a fakta (jako dřívější okno aktivity), vpravo
  * fotka, nebo video, má-li ho aktivita v `ACTIVITY[…].video`. Bez 3D.
  */
-export function Intro({ which, live, perkHref }: { which: ActivityKey; live: Live | null; perkHref?: string }) {
+export function Intro({
+  which,
+  live,
+  perkHref,
+  cta,
+}: {
+  which: ActivityKey
+  live: Live | null
+  perkHref?: string
+  /** Velké žluté „Přihlásit se" přímo v textu — lišta dole na vysokém okně není vidět. */
+  cta: { label: string; onClick: () => void; disabled?: boolean }
+}) {
   const { href } = useChrome()
   const info = ACTIVITY[which]
   const lf = liveFacts(which, live)
@@ -406,6 +655,10 @@ export function Intro({ which, live, perkHref }: { which: ActivityKey; live: Liv
             </div>
           ))}
         </dl>
+        <button type="button" className={k.introCta} onClick={cta.onClick} disabled={cta.disabled}>
+          <span>{cta.label}</span>
+          <span aria-hidden="true">→</span>
+        </button>
         {perkHref ? (
           <ChromeLink to={perkHref} className={k.introPerk}>
             {perk} →
@@ -413,6 +666,17 @@ export function Intro({ which, live, perkHref }: { which: ActivityKey; live: Liv
         ) : (
           <p className={k.introPerk}>{perk}</p>
         )}
+        {info.gains ? (
+          <ul className={k.gains} aria-label="Co si dítě odnese">
+            {info.gains.map(([t, d], i) => (
+              <li key={t}>
+                <i aria-hidden="true">{["✦", "↯", "☺"][i % 3]}</i>
+                <b>{t}</b>
+                <small>{d}</small>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         <nav className={k.others} aria-label="Další aktivity">
           <span>Další aktivity</span>
           <ul>
@@ -436,7 +700,29 @@ export function Intro({ which, live, perkHref }: { which: ActivityKey; live: Liv
         <span className={k.introNo} aria-hidden="true">
           {info.no}
         </span>
+        {info.note ? (
+          <span className={k.introNote}>
+            <small>{info.note[0]}</small>
+            {info.note[1]}
+          </span>
+        ) : null}
+        {lf.free ? (
+          <span className={k.introStamp}>
+            <b>{lf.free}</b>
+            {lf.free === 1 ? "volné místo" : lf.free < 5 ? "volná místa" : "volných míst"}
+          </span>
+        ) : null}
       </figure>
+      {info.start ? (
+        <ol className={k.introStart} aria-label="Jak začít">
+          {info.start.map((x, i) => (
+            <li key={x}>
+              <i>{String(i + 1).padStart(2, "0")}</i>
+              {x}
+            </li>
+          ))}
+        </ol>
+      ) : null}
     </section>
   )
 }

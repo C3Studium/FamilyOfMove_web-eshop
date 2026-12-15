@@ -17,7 +17,7 @@ import { useFocusTrap, usePresence } from "./hooks"
 import q from "./quick.module.scss"
 
 /**
- * Rychlý vstup „Aktivity" — kroužky a tábory. Řádek otevře okno aktivity
+ * Rychlý vstup „Aktivity" — kroužky, tábory a workshopy. Řádek otevře okno aktivity
  * (ActivityDialog: fotka, popis, přihláška, rozvrh); lístek se mezitím schová
  * a vrátí se po „← Aktivity" nebo Escape.
  *
@@ -45,10 +45,15 @@ export default function Quick() {
 
   /* Kotva lístku: levý okraj odkazu „Aktivity" v hlavičce, je-li vidět. */
   const [anchor, setAnchor] = useState<number | null>(null)
+  /* Horní hrana lístku: skutečný spodek hlavičky (při posunu je nižší než `--fom-nav`). */
+  const [top, setTop] = useState<number | null>(null)
   useLayoutEffect(() => {
     if (!isOpen) return
     const link = document.querySelector<HTMLElement>("[data-quick-anchor]")
     setAnchor(link?.offsetParent ? Math.round(link.getBoundingClientRect().left) : null)
+    const bar = link?.closest("header") ?? document.querySelector<HTMLElement>("header")
+    const bottom = bar?.getBoundingClientRect().bottom
+    setTop(bottom && bottom > 0 ? Math.round(bottom) : null)
   }, [isOpen])
 
   const back = () => {
@@ -65,7 +70,7 @@ export default function Quick() {
       data-on={on || undefined}
       data-detail={(isOpen && detail) || undefined}
       data-anchor={anchor !== null || undefined}
-      style={anchor !== null ? ({ "--qx": `${anchor - 18}px` } as CSSProperties) : undefined}
+      style={{ ...(anchor !== null ? { "--qx": `${anchor - 18}px` } : {}), ...(top !== null ? { "--qy": `${top}px` } : {}) } as CSSProperties}
     >
       <div className={q.scrim} onClick={() => (detail ? back() : hide({ focus: false }))} aria-hidden="true" />
       <div
@@ -104,7 +109,7 @@ export default function Quick() {
                 onClick={(e) => {
                   // Kroužky a Tábory mají velké okno s průvodcem; ostatní okno aktivity tady.
                   const key: ActivityKey = tile.key
-                  if (key === "krouzky" || key === "tabory") showActivity(key, e.currentTarget)
+                  if (key === "krouzky" || key === "tabory" || key === "akce") showActivity(key, e.currentTarget)
                   else setDetail(key)
                 }}
               >

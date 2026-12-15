@@ -561,28 +561,28 @@ $torn-left: polygon(
     top: 6%;
     right: 5%;
     padding: 7px 12px 6px;
+    // Rozměr jen podle textu: v 3D vrstvě karty (translateZ) některé
+    // prohlížeče při přejezdu natáhly štítek přes půl karty (15. 12. 2026).
+    width: max-content;
+    height: max-content;
     background: var(--fom-acid);
     color: #111;
     white-space: nowrap;
     opacity: 0;
-    translate: 0 -8px;
     pointer-events: none;
-    transition:
-      opacity 0.25s,
-      translate 0.35s var(--fom-out);
+    backface-visibility: hidden;
+    transition: opacity 0.25s;
 
     @include fom.label(0.2em);
   }
 
   .card[data-lead] &:focus-visible::after {
     opacity: 1;
-    translate: 0 0;
   }
 
   @include fine-pointer {
     .card[data-lead] &:hover::after {
       opacity: 1;
-      translate: 0 0;
     }
   }
 }

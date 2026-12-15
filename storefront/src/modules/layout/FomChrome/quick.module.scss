@@ -75,12 +75,12 @@ $torn: polygon(
   }
 
   @include drop {
-    top: calc(var(--fom-nav) + 8px);
+    top: calc(var(--qy, var(--fom-nav)) + 4px);
     right: 12px;
     bottom: auto;
     left: auto;
     width: 420px;
-    max-height: calc(100% - var(--fom-nav) - 24px);
+    max-height: calc(100% - var(--qy, var(--fom-nav)) - 20px);
     padding: 18px 18px 14px;
     border: 1.5px solid var(--fom-ink);
     box-shadow: var(--fom-shadow-hard);

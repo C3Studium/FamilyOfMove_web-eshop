@@ -26,6 +26,7 @@ type St = State<Arc<AppState>>;
 
 pub fn routes(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     r.route("/admin/activities/groups/{id}/attendance-sheet", post(group_sheet))
+        .route("/admin/activities/groups/{id}/roster", post(group_roster))
         .route("/admin/activities/sessions/{id}/attendance-sheet", post(session_sheet))
         .route("/admin/activities/sessions/{id}/checklist-pdf", post(checklist_pdf))
         .route("/admin/activities/documents/{id}", get(document_link))
@@ -312,44 +313,38 @@ async fn insurance_doc(s_: &AppState, d: &Value) -> Result<Value, ApiError> {
     }))
 }
 
+pub fn yes(v: &Value) -> &'static str {
+    if v.as_bool().unwrap_or(false) || v == "yes" { "ano" } else if v == "partly" { "částečně" } else { "ne" }
+}
+
 async fn receipt_doc(s_: &AppState, d: &Value) -> Result<Value, ApiError> {
     let db = super::act_db(s_);
     let (orgv, st) = org(db).await?;
     let c = json_query(db, &format!("{} and x.id = $1", super::money::CHARGE_ROW_SQL), &[s(&d["charge_id"])]).await?.into_iter().next()
         .ok_or_else(|| ApiError::NotFound("Předpis dokladu nenalezen.".into()))?;
     let parent = parent_of(s_, &s(&c["customer_id"])).await;
-    Ok(json!({
-        "org": orgv,
-        "number": d["number"],
-        "kicker": "Doklad o přijetí platby",
-        "title": s(&c["title"]),
-        "subtitle": [s(&c["subtitle"])],
-        "blocks": [
-            { "type": "fields", "columns": 2, "items": [
-                { "label": "Přijato od", "value": s(&parent["name"]) }, { "label": "Za dítě", "value": s(&c["child"]) },
-                { "label": "Částka", "value": super::store::fmt_kc(num(&c["amount_minor"])) }, { "label": "Způsob úhrady", "value": method_cs(&s(&c["paid_method"])) },
-                { "label": "Datum úhrady", "value": date_cs_v(&c["paid_at"]) }, { "label": "Předpis / VS", "value": format!("{} / {}", s(&c["no"]), s(&c["vs"])) } ] },
-            { "type": "text", "text": s(&st["vat_note"]), "muted": true },
-            { "type": "signatures", "items": [signer(&st)] }
-        ],
-    }))
+    let address: Option<String> = sqlx::query_scalar("select nullif(trim(concat_ws(', ', application->'child'->>'address', application->'child'->>'zip', application->'child'->>'city')), '') from act_registration where id = $1")
+        .bind(s(&c["registration_id"])).fetch_optional(db).await.ok().flatten().flatten();
+    let who = [s(&c["child"]), address.map(|a| format!("bydlištěm {a}")).unwrap_or_default()].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(", ");
+    let purpose = format!("{}{}{}", s(&c["title"]), if s(&c["subtitle"]).is_empty() { String::new() } else { format!(" — {}", s(&c["subtitle"])) }, if who.is_empty() { String::new() } else { format!(" ({who})") });
+    let r = json!({ "no": d["number"], "date": c["paid_at"], "amount_minor": num(&c["amount_minor"]), "from": s(&parent["name"]), "method": method_cs(&s(&c["paid_method"])),
+                    "purpose": purpose, "ref": format!("{} / VS {}", s(&c["no"]), s(&c["vs"])) });
+    Ok(super::forms::receipt(&orgv, &st, &r))
 }
 
-fn yes(v: &Value) -> &'static str {
-    if v.as_bool().unwrap_or(false) || v == "yes" { "ano" } else if v == "partly" { "částečně" } else { "ne" }
-}
-
+/// Normalizovaná přihláška (vstup `forms::application`) z `act_registration`.
 async fn registration_doc(s_: &AppState, d: &Value) -> Result<Value, ApiError> {
     let db = super::act_db(s_);
     let (orgv, st) = org(db).await?;
     let rid = s(&d["registration_id"]);
     let r = json_query(
         db,
-        "select r.*, ch.first_name || ' ' || ch.last_name as child_name, ch.birth_date::text as born, ch.insurer_code, ch.health_note, ch.contacts,
+        "select r.*, ch.first_name || ' ' || ch.last_name as child_name, ch.birth_date::text as born, ch.insurer_code, i.short as insurer_short, ch.health_note, ch.contacts,
                 ch.consent_photo, ch.consent_alone, ch.consent_share, g.name as group_name, g.venue_name, cl.title as club_title, se.code as season,
-                c.title as camp_title, c.kind as camp_kind, c.starts_on::text as camp_from, c.ends_on::text as camp_to, c.place, c.address as camp_address,
-                c.daily_time, c.price_minor as camp_price, c.deposit_minor, c.balance_due_on::text as balance_due_on, c.required_docs, c.cancellation_tiers
-           from act_registration r join act_child ch on ch.id = r.child_id left join act_group g on g.id = r.group_id left join act_club cl on cl.id = g.club_id
+                c.title as camp_title, c.kind as camp_kind, c.starts_on::text as camp_from, c.ends_on::text as camp_to, c.place, c.daily_time, c.required_docs, c.cancellation_tiers,
+                (select array_agg(distinct gs.weekday) from act_group_slot gs where gs.id = any(r.slot_ids)) as weekdays
+           from act_registration r join act_child ch on ch.id = r.child_id left join act_insurer i on i.code = ch.insurer_code
+           left join act_group g on g.id = r.group_id left join act_club cl on cl.id = g.club_id
            left join act_season se on se.id = g.season_id left join act_camp c on c.id = r.camp_id where r.id = $1",
         &[rid.clone()],
     )
@@ -359,78 +354,150 @@ async fn registration_doc(s_: &AppState, d: &Value) -> Result<Value, ApiError> {
     .ok_or_else(|| ApiError::NotFound(format!("Přihláška {rid} nenalezena.")))?;
     let parent = parent_of(s_, &s(&r["customer_id"])).await;
     let charges = json_query(db, "select no, vs, amount_minor, due_on::text as due_on, title from act_charge where registration_id = $1 and state <> 'void' order by created_at", &[rid.clone()]).await?;
-    let pay_rows: Vec<Value> = charges.iter().map(|c| json!([s(&c["no"]), s(&c["title"]), s(&c["vs"]), date_cs_v(&c["due_on"]), { "text": super::store::fmt_kc(num(&c["amount_minor"])), "bold": true }])).collect();
-    let account = format!("Účet {}{}", s(&st["bank_account"]), if s(&st["bank_name"]).is_empty() { String::new() } else { format!(" ({})", s(&st["bank_name"])) });
-    let created = date_cs_v(&r["created_at"]);
-    let is_camp = r["kind"] == "camp";
-    let mut blocks = vec![json!({ "type": "heading", "text": "Dítě" })];
+    let payments: Vec<Value> = charges.iter().map(|c| json!([s(&c["no"]), s(&c["title"]), s(&c["vs"]), date_cs_v(&c["due_on"]), { "text": super::store::fmt_kc(num(&c["amount_minor"])), "bold": true }])).collect();
     let app = &r["application"];
-    if is_camp {
+    let insurer = [s(&r["insurer_code"]), s(&r["insurer_short"])].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" · ");
+    let mut a = json!({
+        "no": r["no"], "created": r["created_at"], "terms_version": r["terms_version"], "payments": payments, "note": app["note"],
+        "parent": { "name": parent["name"], "email": parent["email"], "phone": parent["phone"] },
+        "consents": { "photo": r["consent_photo"], "alone": r["consent_alone"], "share": r["consent_share"] },
+    });
+    if r["kind"] == "camp" {
         let ch = &app["child"];
-        blocks.push(json!({ "type": "fields", "columns": 3, "items": [
-            { "label": "Jméno", "value": s(&r["child_name"]) }, { "label": "Datum narození", "value": date_cs_v(&r["born"]) },
-            { "label": "Zdravotní pojišťovna", "value": s(&ch["insurer"]).to_string() + &if s(&ch["insurer"]).is_empty() { s(&r["insurer_code"]) } else { String::new() } },
-            { "label": "Adresa", "value": s(&ch["address"]) }, { "label": "Plavec", "value": yes(&ch["swimmer"]) }, { "label": "Tričko", "value": s(&ch["tshirt"]) } ] }));
-        blocks.push(json!({ "type": "heading", "text": "Rodiče a kontakty" }));
-        let mut people: Vec<Value> = app["parents"].as_array().cloned().unwrap_or_default().iter().map(|p| json!([s(&p["name"]), "rodič", s(&p["phone"]), s(&p["email"])])).collect();
-        people.extend(app["contacts"].as_array().cloned().unwrap_or_default().iter().map(|p| json!([s(&p["name"]), s(&p["rel"]), s(&p["tel"]), ""])));
-        if people.is_empty() {
-            people.push(json!([s(&parent["name"]), "rodič", s(&parent["phone"]), s(&parent["email"])]));
-        }
-        blocks.push(json!({ "type": "table", "columns": [{ "label": "Jméno", "weight": 3 }, { "label": "Vztah", "weight": 1.5 }, { "label": "Telefon", "weight": 2 }, { "label": "E-mail", "weight": 3 }], "rows": people }));
-        if r["camp_kind"] == "day" {
-            let persons = app["pickup"]["persons"].as_array().cloned().unwrap_or_default().iter().map(|p| format!("{} ({})", s(&p["name"]), s(&p["rel"]))).collect::<Vec<_>>().join(", ");
-            blocks.push(json!({ "type": "fields", "columns": 2, "items": [{ "label": "Odchází samo", "value": yes(&app["pickup"]["alone"]) }, { "label": "Vyzvedávají", "value": persons }] }));
-        }
-        let h = &app["health"];
-        blocks.push(json!({ "type": "heading", "text": "Zdraví" }));
-        blocks.push(json!({ "type": "fields", "columns": 2, "items": [
-            { "label": "Alergie", "value": s(&h["allergies"]) }, { "label": "Léky", "value": s(&h["medication"]) },
-            { "label": "Omezení", "value": s(&h["restrictions"]) }, { "label": "Strava", "value": s(&h["diet"]) },
-            { "label": "Poznámka", "value": s(&h["note"]) }, { "label": "Číslo pojištěnce", "value": if s(&r["insured_no"]).is_empty() { String::new() } else { "uvedeno v přihlášce (vidí jen vedoucí)".into() } } ] }));
-        let docs: Vec<Value> = r["required_docs"].as_array().cloned().unwrap_or_default().iter().map(|x| json!({ "label": format!("{}{}", s(&x["title"]), if s(&x["note"]).is_empty() { String::new() } else { format!(" — {}", s(&x["note"])) }), "done": app["docs"][s(&x["key"])].as_bool().unwrap_or(false) })).collect();
-        if !docs.is_empty() {
-            blocks.push(json!({ "type": "heading", "text": "Dokumenty s sebou" }));
-            blocks.push(json!({ "type": "checklist", "items": docs }));
-        }
+        let docs: Vec<Value> = r["required_docs"].as_array().cloned().unwrap_or_default().iter()
+            .map(|x| json!({ "label": format!("{}{}", s(&x["title"]), if s(&x["note"]).is_empty() { String::new() } else { format!(" — {}", s(&x["note"])) }), "done": app["docs"][s(&x["key"])].as_bool().unwrap_or(false) })).collect();
         let tiers: Vec<String> = r["cancellation_tiers"].as_array().cloned().unwrap_or_default().iter().map(|t| format!("{} a méně dní před začátkem: {} % ceny", num(&t["days_before"]), num(&t["fee_percent"]))).collect();
-        if !tiers.is_empty() {
-            blocks.push(json!({ "type": "text", "text": format!("Storno podmínky: {}.", tiers.join("; ")), "muted": true }));
-        }
-        let cons = &app["consents"];
-        blocks.push(json!({ "type": "fields", "columns": 2, "items": [
-            { "label": "Souhlas s podmínkami", "value": yes(&cons["terms"]) }, { "label": "Zpracování údajů o zdraví", "value": yes(&cons["health_processing"]) },
-            { "label": "Fotografie", "value": yes(&cons["photo"]) }, { "label": "Poznámka", "value": s(&app["note"]) } ] }));
+        a["kind"] = json!("camp");
+        a["child"] = json!({ "name": r["child_name"], "born": r["born"], "address": ch["address"], "city": ch["city"], "zip": ch["zip"], "insurer": if s(&ch["insurer"]).is_empty() { insurer.clone() } else { s(&ch["insurer"]) },
+                             "swimmer": super::docs::yes(&ch["swimmer"]), "tshirt": ch["tshirt"] });
+        a["parents"] = app["parents"].clone();
+        a["contacts"] = app["contacts"].clone();
+        a["pickup"] = app["pickup"].clone();
+        a["health"] = app["health"].clone();
+        a["consents"]["photo"] = if app["consents"]["photo"].is_null() { r["consent_photo"].clone() } else { app["consents"]["photo"].clone() };
+        a["camp"] = json!({ "title": r["camp_title"], "kind": if r["camp_kind"] == "day" { "day" } else { "residential" }, "from": r["camp_from"], "to": r["camp_to"], "place": r["place"], "daily_time": r["daily_time"], "docs": docs, "tiers": tiers });
     } else {
-        let contacts = r["contacts"].as_array().cloned().unwrap_or_default().iter().map(|k| format!("{} ({}) {}", s(&k["name"]), s(&k["rel"]), s(&k["tel"]))).collect::<Vec<_>>().join(", ");
         let slots: Vec<String> = r["slot_ids"].as_array().cloned().unwrap_or_default().iter().map(s).collect();
-        blocks.push(json!({ "type": "fields", "columns": 3, "items": [
-            { "label": "Jméno", "value": s(&r["child_name"]) }, { "label": "Datum narození", "value": date_cs_v(&r["born"]) }, { "label": "Zdravotní pojišťovna", "value": s(&r["insurer_code"]) },
-            { "label": "Zdraví", "value": s(&r["health_note"]) }, { "label": "Kontakty v nouzi", "value": contacts } ] }));
-        blocks.push(json!({ "type": "heading", "text": "Kroužek" }));
-        blocks.push(json!({ "type": "fields", "columns": 2, "items": [
-            { "label": "Skupina", "value": format!("{} · {}", s(&r["club_title"]), s(&r["group_name"])) }, { "label": "Termíny", "value": super::money::slots_text(db, &slots).await? },
-            { "label": "Místo", "value": s(&r["venue_name"]) }, { "label": "Období", "value": format!("{} · sezóna {}", period_label(&s(&r["period"])), s(&r["season"])) } ] }));
-        blocks.push(json!({ "type": "fields", "columns": 3, "items": [
-            { "label": "Fotografie", "value": yes(&r["consent_photo"]) }, { "label": "Odchází samo", "value": yes(&r["consent_alone"]) }, { "label": "Sdílení kontaktu", "value": yes(&r["consent_share"]) } ] }));
+        let wd: Vec<i64> = r["weekdays"].as_array().cloned().unwrap_or_default().iter().filter_map(Value::as_i64).collect();
+        let choice = if wd.len() >= 2 { "both" } else if wd == [3] { "wed" } else if wd == [4] { "thu" } else { "" };
+        a["kind"] = json!("club");
+        a["child"] = json!({ "name": r["child_name"], "born": r["born"], "insurer": insurer, "health": r["health_note"], "address": app["child"]["address"], "city": app["child"]["city"], "zip": app["child"]["zip"], "phone": app["child"]["phone"] });
+        a["club"] = json!({ "title": r["club_title"], "group": r["group_name"], "slots": super::money::slots_text(db, &slots).await?, "venue": r["venue_name"],
+                            "period": period_label(&s(&r["period"])), "season": r["season"], "choice": choice });
     }
-    blocks.push(json!({ "type": "heading", "text": "Zákonný zástupce" }));
-    blocks.push(json!({ "type": "fields", "columns": 3, "items": [{ "label": "Jméno", "value": s(&parent["name"]) }, { "label": "E-mail", "value": s(&parent["email"]) }, { "label": "Telefon", "value": s(&parent["phone"]) }] }));
-    blocks.push(json!({ "type": "heading", "text": "Platba" }));
-    if pay_rows.is_empty() {
-        blocks.push(json!({ "type": "text", "text": "Platební údaje pošleme po potvrzení přihlášky.", "muted": true }));
-    } else {
-        blocks.push(json!({ "type": "table", "columns": [{ "label": "Předpis", "weight": 2 }, { "label": "Za", "weight": 4 }, { "label": "VS", "weight": 2 }, { "label": "Splatnost", "weight": 2 }, { "label": "Částka", "weight": 2, "align": "right" }], "rows": pay_rows }));
-        blocks.push(json!({ "type": "text", "text": account, "muted": true }));
+    Ok(super::forms::application(&orgv, &st, &a))
+}
+
+/// Přihláška z poptávky bez účtu (`act_inquiry.application`) — vyplněné PDF pro rodiče.
+pub async fn inquiry_doc(db: &PgPool, id: &str) -> Result<Value, ApiError> {
+    let (orgv, st) = org(db).await?;
+    let q = json_query(db, "select no, application, created_at from act_inquiry where id = $1", &[id.to_string()]).await?.into_iter().next()
+        .ok_or_else(|| ApiError::NotFound(format!("Poptávka {id} nenalezena.")))?;
+    let mut a = q["application"].clone();
+    if !a.is_object() {
+        return Err(ApiError::NotFound("K poptávce není vyplněná přihláška.".into()));
     }
-    blocks.push(json!({ "type": "signatures", "items": [{ "label": "Podpis zákonného zástupce", "name": parent["name"] }, { "label": "Datum" }] }));
-    let (kicker, title, sub) = if is_camp {
-        let dates = match (parse_date(&r["camp_from"]), parse_date(&r["camp_to"])) { (Some(a), Some(b)) => super::money::date_range_cs(a, b), _ => String::new() };
-        ("Přihláška na tábor", s(&r["camp_title"]), vec![format!("{dates} · {} {}", s(&r["place"]), s(&r["daily_time"])).trim().to_string(), format!("Přihlášeno {created}")])
-    } else {
-        ("Přihláška na kroužek", format!("{} · {}", s(&r["club_title"]), s(&r["group_name"])), vec![format!("Sezóna {} · přihlášeno {created}", s(&r["season"]))])
-    };
-    Ok(json!({ "org": orgv, "number": r["no"], "kicker": kicker, "title": title, "subtitle": sub, "blocks": blocks, "footer": format!("Verze podmínek: {}", if s(&r["terms_version"]).is_empty() { "—".to_string() } else { s(&r["terms_version"]) }) }))
+    a["no"] = q["no"].clone();
+    a["created"] = q["created_at"].clone();
+    Ok(super::forms::application(&orgv, &st, &a))
+}
+
+/// Seznam dětí skupiny (kontakty rodičů, položka, cena, platba, přihláška).
+async fn roster_doc(s_: &AppState, group_id: &str) -> Result<Value, ApiError> {
+    let db = super::act_db(s_);
+    let (orgv, _) = org(db).await?;
+    let g = sqlx::query("select g.name, cl.title as club, s.code from act_group g join act_club cl on cl.id = g.club_id join act_season s on s.id = g.season_id where g.id = $1")
+        .bind(group_id).fetch_optional(db).await.map_err(db_err)?.ok_or_else(|| ApiError::NotFound(format!("Skupina {group_id} nenalezena.")))?;
+    let regs = json_query(
+        db,
+        "select r.customer_id, r.state, r.period, r.price_minor, ch.first_name || ' ' || ch.last_name as child, ch.birth_date::text as born,
+                r.application->'child'->>'address' as address, r.application->'child'->>'city' as city, r.application->'child'->>'zip' as zip,
+                exists (select 1 from act_charge x where x.registration_id = r.id and x.state = 'paid') and not exists (select 1 from act_charge x where x.registration_id = r.id and x.state = 'open') as paid
+           from act_registration r join act_child ch on ch.id = r.child_id
+          where r.group_id = $1 and r.deleted_at is null and r.state in ('submitted','prereg','confirmed')
+          order by ch.last_name, ch.first_name",
+        &[group_id.to_string()],
+    )
+    .await?;
+    let ids: Vec<String> = regs.iter().map(|r| s(&r["customer_id"])).collect();
+    let parents = super::parents(&s_.db, &ids).await.unwrap_or_default();
+    let rows: Vec<Value> = regs
+        .iter()
+        .map(|r| {
+            let p = parents.get(&s(&r["customer_id"])).cloned().unwrap_or(json!({}));
+            let name = s(&p["name"]);
+            let (first, last) = name.split_once(' ').map(|(a, b)| (a.to_string(), b.to_string())).unwrap_or((name.clone(), String::new()));
+            json!({ "child": r["child"], "born": r["born"], "parent_first": first, "parent_last": last, "address": r["address"], "city": r["city"], "zip": r["zip"],
+                    "email": p["email"], "phone": p["phone"], "item": period_label(&s(&r["period"])), "cost": super::store::fmt_kc(num(&r["price_minor"])),
+                    "paid": r["paid"], "form": r["state"] == "confirmed" })
+        })
+        .collect();
+    Ok(super::forms::roster(&orgv, &format!("{} · {}", g.get::<String, _>("club"), g.get::<String, _>("name")), vec![format!("Sezóna {} · {} dětí", g.get::<String, _>("code"), rows.len())], &rows))
+}
+
+/// Vzor dokumentu pro Studio (Dokumenty): `filled` = ukázková data, jinak prázdný k tisku.
+pub async fn sample_doc(s_: &AppState, kind: &str, filled: bool) -> Result<Value, ApiError> {
+    let db = super::act_db(s_);
+    let (orgv, st) = org(db).await?;
+    Ok(match kind {
+        "club_application" | "camp_application" | "daycamp_application" => super::forms::application(&orgv, &st, &super::forms::demo_application(kind, !filled)),
+        "receipt" => {
+            let mut r = super::forms::demo_receipt();
+            if !filled {
+                r = json!({ "no": null, "date": "", "amount_minor": 0 });
+            }
+            super::forms::receipt(&orgv, &st, &r)
+        }
+        "roster" => super::forms::roster(&orgv, if filled { "Parkour Písek · Středa 16:00" } else { "Skupina" }, vec![if filled { "Sezóna 2026/27 · ukázka".into() } else { String::new() }], &super::forms::demo_roster(!filled)),
+        "insurance_confirmation" => insurance_sample(&orgv, &st, filled),
+        "attendance" => attendance_sample(&orgv, filled),
+        k => return Err(ApiError::NotFound(format!("Neznámá šablona {k}."))),
+    })
+}
+
+fn insurance_sample(orgv: &Value, st: &Value, filled: bool) -> Value {
+    let v = |x: &str| if filled { x.to_string() } else { String::new() };
+    json!({
+        "org": orgv, "number": if filled { json!("PO-2026-0031") } else { Value::Null },
+        "kicker": "Pro zdravotní pojišťovnu", "title": "Potvrzení o úhradě pohybové aktivity dítěte",
+        "subtitle": [if filled { "Vystaveno 2. 10. 2026" } else { "" }],
+        "blocks": [
+            { "type": "fields", "columns": 2, "lines": true, "items": [
+                { "label": "Dítě", "value": v("Štěpán Marek") }, { "label": "Datum narození", "value": v("12. 4. 2016") },
+                { "label": "Zdravotní pojišťovna", "value": v("111 · VZP") }, { "label": "Druh aktivity", "value": v("pravidelná pohybová aktivita — kroužek") },
+                { "label": "Aktivita", "value": v("Parkour Písek — Středa 16:00") }, { "label": "Období", "value": v("1. 9. 2026 – 31. 1. 2027") } ] },
+            { "type": "heading", "text": "Úhrady" },
+            { "type": "table", "fill_to": if filled { 0 } else { 3 }, "columns": [{ "label": "Datum úhrady", "weight": 2 }, { "label": "Za", "weight": 5 }, { "label": "Způsob", "weight": 2 }, { "label": "Doklad", "weight": 3.5 }, { "label": "Částka", "weight": 2, "align": "right" }],
+              "rows": if filled { json!([["31. 8. 2026", "Kroužek parkour — 1. pololetí", "převodem", "PK-2026-0042-1 · VS 2026042", { "text": "2 000 Kč", "bold": true }]]) } else { json!([]) } },
+            { "type": "amount", "label": "Celkem uhrazeno", "value": if filled { "2 000 Kč" } else { "" }, "note": s(&st["vat_note"]) },
+            { "type": "text", "text": format!("Potvrzujeme, že za dítě byla spolku {} uhrazena výše uvedená částka za pravidelnou pohybovou aktivitu. {}", s(&orgv["name"]), s(&st["coach_qualification"])) },
+            { "type": "signatures", "items": [signer(st), { "label": "Razítko" }] }
+        ],
+    })
+}
+
+fn attendance_sample(orgv: &Value, filled: bool) -> Value {
+    let dates = ["7. 10.", "14. 10.", "21. 10.", "4. 11.", "11. 11.", "18. 11.", "25. 11.", "2. 12.", "9. 12.", "16. 12."];
+    let mut cols = vec![json!({ "label": "Jméno", "weight": 6 })];
+    cols.extend(dates.iter().map(|d| json!({ "label": d, "weight": 1.3, "mark": true })));
+    cols.push(json!({ "label": "Účast", "weight": 1.6, "align": "right" }));
+    let kids = ["Štěpán Marek", "Ema Novotná", "Tobiáš Kříž", "Adéla Šimková", "Jakub Dvořák"];
+    let pat = ["PPPPAPPPOP", "PPPPPPPPPP", "PAPPPOPPPA", "PPOPPPPAPP", "PPPPPPOPPP"];
+    let rows: Vec<Value> = if filled {
+        kids.iter().zip(pat).map(|(k, p)| {
+            let mut r = vec![json!({ "text": k, "bold": true })];
+            r.extend(p.chars().map(|c| json!(c.to_string())));
+            let pres = p.chars().filter(|c| *c == 'P').count();
+            r.push(json!(format!("{} %", pres * 10)));
+            Value::Array(r)
+        }).collect()
+    } else { vec![] };
+    json!({
+        "orientation": "landscape", "org": orgv, "kicker": "Prezenční listina kroužku", "title": if filled { "Parkour Písek · Středa 16:00" } else { "Skupina" },
+        "subtitle": [if filled { "Sezóna 2026/27 · 1. pololetí · středa 16:00–17:00 · Sokolovna Písek" } else { "" }],
+        "blocks": [{ "type": "table", "zebra": true, "fill_to": if filled { 0 } else { 25 }, "columns": cols, "rows": rows }, { "type": "signatures", "items": [{ "label": "Trenér" }, { "label": "Datum" }] }],
+        "legend": "P (fajfka) = přítomen · A = nepřítomen · O = omluven · prázdné = nezapsáno.",
+    })
 }
 
 /// Vstup vykreslovače pro doklad `act_document`.
@@ -460,6 +527,9 @@ pub async fn render(s_: &AppState, p: &Value) -> Result<Vec<u8>, ApiError> {
         "checklist" => checklist_doc(db, &s(&p["session_id"])).await?,
         "document" => document_doc(s_, &s(&p["id"])).await?.0,
         "statement" => super::extras::statement_doc(s_, &s(&p["customer"]), p["year"].as_i64().unwrap_or(2026) as i32).await?,
+        "roster" => roster_doc(s_, &s(&p["group_id"])).await?,
+        "inquiry" => inquiry_doc(db, &s(&p["id"])).await?,
+        "sample" => sample_doc(s_, &s(&p["kind"]), p["filled"].as_bool().unwrap_or(true)).await?,
         "camp_info" => super::extras::camp_info_doc(db, &s(&p["registration_id"])).await?,
         t => return Err(ApiError::NotFound(format!("Neznámý doklad {t}."))),
     };
@@ -479,6 +549,17 @@ async fn group_sheet(State(s_): St, Extension(ctx): Extension<ActCtx>, Path(id):
         let name: String = sqlx::query_scalar("select name from act_group where id = $1").bind(&id).fetch_optional(db).await.map_err(db_err)?.unwrap_or_default();
         let file = format!("prezencni-listina-{}-{}.pdf", slug(&name), month.clone().unwrap_or_else(|| period.clone()));
         super::file_link("pdf", json!({ "t": "grid", "group_id": id, "period": period, "month": month }), &file)
+    }
+    .await;
+    match r { Ok(v) => ok(v), Err(e) => err(e) }
+}
+
+async fn group_roster(State(s_): St, Extension(ctx): Extension<ActCtx>, Path(id): Path<String>) -> Response {
+    let r: Result<Value, ApiError> = async {
+        let db = super::act_db(&s_);
+        may_group(db, &ctx, &id).await?;
+        let name: String = sqlx::query_scalar("select name from act_group where id = $1").bind(&id).fetch_optional(db).await.map_err(db_err)?.unwrap_or_default();
+        super::file_link("pdf", json!({ "t": "roster", "group_id": id }), &format!("seznam-deti-{}.pdf", slug(&name)))
     }
     .await;
     match r { Ok(v) => ok(v), Err(e) => err(e) }
@@ -524,5 +605,36 @@ mod tests {
         assert_eq!(slug("Začátečníci"), "zacatecnici");
         assert_eq!(slug("PT-2027-0004"), "pt-2027-0004");
         assert_eq!(slug("Parkour camp Štědronín 2027"), "parkour-camp-stedronin-2027");
+    }
+}
+
+#[cfg(test)]
+mod samples {
+    use super::*;
+
+    /// `DOC_SAMPLES=<složka> cargo test dump_samples -- --ignored` → vstupy vykreslovače (JSON).
+    #[test]
+    #[ignore]
+    fn dump_samples() {
+        let dir = std::env::var("DOC_SAMPLES").expect("DOC_SAMPLES");
+        let st = json!({ "org_name": "Family of move, z.s.", "org_ico": "06262112", "org_address": "Otavská 1072/2, 397 01 Písek", "org_email": "info@familyofmove.cz",
+                         "org_phone": "+420 737 602 195", "org_web": "www.familyofmove.cz", "bank_account": "2501267570/2010", "bank_name": "Fio banka",
+                         "vat_note": "Nejsme plátci DPH.", "signer_name": "Martin Mužík", "signer_role": "předseda spolku",
+                         "coach_qualification": "Trenéři mají kvalifikaci trenéra parkouru." });
+        let orgv = json!({ "name": "Family of move, z.s.", "lines": ["Otavská 1072/2, 397 01 Písek · IČO 06262112", "info@familyofmove.cz · +420 737 602 195 · www.familyofmove.cz"] });
+        let mut out = vec![];
+        for kind in ["club_application", "camp_application", "daycamp_application"] {
+            for filled in [true, false] {
+                out.push((format!("{kind}-{}", if filled { "vzor" } else { "prazdny" }), super::super::forms::application(&orgv, &st, &super::super::forms::demo_application(kind, !filled))));
+            }
+        }
+        out.push(("receipt-vzor".into(), super::super::forms::receipt(&orgv, &st, &super::super::forms::demo_receipt())));
+        out.push(("roster-vzor".into(), super::super::forms::roster(&orgv, "Parkour Písek · Středa 16:00", vec!["Sezóna 2026/27 · 4 děti".into()], &super::super::forms::demo_roster(false))));
+        out.push(("insurance-vzor".into(), insurance_sample(&orgv, &st, true)));
+        out.push(("attendance-vzor".into(), attendance_sample(&orgv, true)));
+        std::fs::create_dir_all(&dir).unwrap();
+        for (name, v) in out {
+            std::fs::write(format!("{dir}/{name}.json"), serde_json::to_string_pretty(&v).unwrap()).unwrap();
+        }
     }
 }

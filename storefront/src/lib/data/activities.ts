@@ -87,6 +87,8 @@ export async function bookTrial(input: {
 }
 export async function sendInquiry(input: {
   kind?: "workshop" | "camp" | "club" | "other"; name: string; email: string; phone?: string; organization?: string; wish_date?: string; people?: number; place?: string; message?: string; website?: string
+  /** Vyplněná přihláška bez účtu (kroužek / tábor) — backend z ní udělá PDF pro rodiče. */
+  application?: Record<string, unknown>
 }) {
   return call<{ inquiry: { id: string; no: string } | null }>("/inquiries", "POST", input, false)
 }
