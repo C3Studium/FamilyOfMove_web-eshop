@@ -144,6 +144,8 @@ export default function ReviewForm({ productId, texts }: { productId: string; te
             className={s.rfForm}
             inert={!open}
             noValidate
+            /* Chyba zmizí, jakmile to člověk začne opravovat. */
+            onInput={() => setStatus(null)}
             onSubmit={(event) => {
               event.preventDefault()
               void submit()
@@ -159,7 +161,10 @@ export default function ReviewForm({ productId, texts }: { productId: string; te
                     aria-label={`${n} z 5 hvězd`}
                     aria-pressed={rating === n}
                     data-on={rating >= n || undefined}
-                    onClick={() => setRating(n)}
+                    onClick={() => {
+                      setRating(n)
+                      setStatus(null)
+                    }}
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                       <path d="M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2 6.1 20.5l1.4-6.6-5-4.5 6.6-.7z" />

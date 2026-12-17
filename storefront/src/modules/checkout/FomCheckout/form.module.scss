@@ -891,3 +891,24 @@ $box-bg: rgb(var(--fom-card-rgb) / 0.4);
     padding: 8px 12px;
   }
 }
+
+// Tablet naležato: sloupec formuláře je úzký — do PSČ se vešly tři číslice
+// a do telefonu půlka čísla. E-mail, telefon a ulice mají vlastní řádek.
+@include tablet-land {
+  .fs {
+    > .fd:has(input[name="email"]),
+    > .fd:has(> input[name="shipping_address.phone"]),
+    > .fd:has(input[name$="address_1"]) {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
+
+    > .fd:has(input[name$="postal_code"]) {
+      grid-column: span 2;
+    }
+
+    > .fd:has(input[name$=".city"]) {
+      grid-column: span 4;
+    }
+  }
+}
