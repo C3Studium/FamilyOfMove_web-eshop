@@ -5,6 +5,10 @@
  * Režim, proč, snímky z hlídače, výsledek testu, co je registrované a v jaké
  * úrovni. Tlačítka přepnou režim (cookie + obnovení), „auto" vrátí detekci.
  * Pro ladění na skutečném stroji klienta; běžný návštěvník ho nikdy nevidí.
+ *
+ * Zapíná ho prostředí: `NEXT_PUBLIC_CMS_FX_HUD=1` (dosazuje se při buildu). Bez
+ * ní se nekreslí nic a `?fx=hud` nic nedělá. Stejný panel i proměnnou má ValeCMS
+ * (`@c3studium/valecms/fx`) — po jeho vydání tenhle soubor nahradí.
  */
 import { useEffect, useState } from "react"
 
@@ -12,13 +16,19 @@ import { clearCookie, frameStats, getFx, listFx, MODES, onFx, onRegistry, type F
 import { onRest } from "./rest"
 
 const KEY = "fom_fx_hud"
+const ALLOWED = /^(1|true)$/i.test((process.env.NEXT_PUBLIC_CMS_FX_HUD || "").trim())
 
 export default function FxHud() {
+  // Klid slabších počítačů hlídat na každé stránce, i s vypnutým panelem
+  // (tahle komponenta je v kořenovém layoutu).
+  useEffect(() => onRest(() => undefined), [])
+
+  return ALLOWED ? <Panel /> : null
+}
+
+function Panel() {
   const [on, setOn] = useState(false)
   const [, force] = useState(0)
-
-  // Klid slabších počítačů hlídat na každé stránce (panel je v kořenovém layoutu).
-  useEffect(() => onRest(() => undefined), [])
 
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("fx")

@@ -6,9 +6,10 @@ import { useEffect, useRef, useState } from "react"
 
 import { createBall, type Pt } from "@/motion/ball"
 import { markFocus, mayIdle, scrolling } from "@/motion/glitch"
+import { pointerDepth } from "@/motion/pointer-depth"
 import { holdScroll } from "@/motion/scrollWall"
 import { sfx } from "@/motion/sound/engine"
-import { follow, tick as clock, type Lane, type TickHandle } from "@/motion/ticker"
+import { tick as clock, type Lane, type TickHandle } from "@/motion/ticker"
 
 import { fxPool } from "../fxPool"
 import { PAN_DWELL } from "../Scroll/Pan"
@@ -801,8 +802,8 @@ export function useTeamWall({
       loopSide()
     }
 
-    /* ---- paralaxa ---- */
-    if (!reduced) {
+    /* ---- paralaxa ---- (jen silný stroj: přepočet desítek prvků při každém pohybu myši) */
+    if (heavy && !reduced) {
       const par: { el: HTMLElement | SVGElement; dp: number; rt: number }[] = []
       const list = [
         ...Array.from(board.querySelectorAll<HTMLElement>("[data-par]")),
@@ -825,47 +826,29 @@ export function useTeamWall({
           : 8 + ((k * 37) % 14)
         par.push({ el, dp, rt: (((k * 53) % 9) - 4) * 0.25 })
       })
-      const P = { x: 0, y: 0, tx: 0, ty: 0 }
-      let raf: TickHandle | null = null
-      const apply = () => {
-        par.forEach(({ el, dp, rt }) => {
-          el.style.setProperty("--px", `${(P.x * dp * 2).toFixed(2)}px`)
-          el.style.setProperty("--py", `${(P.y * dp * 1.4).toFixed(2)}px`)
-          if (rt)
-            el.style.setProperty("--pr", `${(P.x * rt * 2).toFixed(2)}deg`)
+      const stopPar = pointerDepth(
+        wall,
+        (x, y) =>
+          par.forEach(({ el, dp, rt }) => {
+            el.style.translate = `${(x * dp).toFixed(2)}px ${(y * dp * 0.7).toFixed(2)}px`
+            if (rt) el.style.rotate = `${(x * rt).toFixed(2)}deg`
+          }),
+        { ease: 0.06, active: () => desk.matches && fine.matches }
+      )
+      const reset = () =>
+        par.forEach(({ el }) => {
+          el.style.translate = ""
+          el.style.rotate = ""
         })
+      const onDesk = () => {
+        if (!desk.matches) reset()
       }
-      const tick = (_now: number, dt: number) => {
-        raf = null
-        const f = follow(0.06, dt)
-        P.x += (P.tx - P.x) * f
-        P.y += (P.ty - P.y) * f
-        apply()
-        if (Math.abs(P.tx - P.x) > 0.0005 || Math.abs(P.ty - P.y) > 0.0005)
-          raf = frame(tick)
-      }
-      const kick = () => {
-        if (!raf) raf = frame(tick)
-      }
-      on(wall, "pointermove", (e: PointerEvent) => {
-        if (!desk.matches || !fine.matches) return
-        const r = wall.getBoundingClientRect()
-        P.tx = (e.clientX - r.left) / r.width - 0.5
-        P.ty = (e.clientY - r.top) / r.height - 0.5
-        kick()
+      desk.addEventListener("change", onDesk)
+      cleanups.push(() => {
+        stopPar()
+        reset()
+        desk.removeEventListener("change", onDesk)
       })
-      on(wall, "pointerleave", () => {
-        P.tx = 0
-        P.ty = 0
-        kick()
-      })
-      const reset = () => {
-        if (desk.matches) return
-        P.x = P.y = P.tx = P.ty = 0
-        apply()
-      }
-      desk.addEventListener("change", reset)
-      cleanups.push(() => desk.removeEventListener("change", reset))
     }
 
     /* ---- míček ---- */

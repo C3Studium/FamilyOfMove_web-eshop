@@ -956,7 +956,7 @@ $edge: clamp(24px, 3vw, 56px);
 /* ── 4. 12. 2026: vstup po sobě a umělá hloubka ──────────────────────────
    Pořadí: štítek → nadpis (.ln) → popis → tlačítko → výhody, pak fotka
    (--en ze scrollu), cenovky (--d 1,05 / 1,25 s) a nakonec slovo ESHOP
-   v plátně (film.revealWord). Hloubka: --px/--py (−1…1) ze ShopCtaClient —
+   v plátně (film.revealWord). Hloubka (transform ze ShopCtaClient):
    list se lehce natočí za myší, vrstvy nad plátnem se posunou o různý kus
    (cenovky nejvíc, text míň), uvnitř plátna to dělá film.setDepth. */
 .kick,
@@ -987,28 +987,21 @@ $edge: clamp(24px, 3vw, 56px);
   }
 }
 
+// transform listu, textu, značek a obalů cenovek píše ShopCtaClient
 .sheet {
-  @include fine-pointer {
-    transform:
-      perspective(1800px)
-      rotateY(calc(var(--px, 0) * 1.6deg))
-      rotateX(calc(var(--py, 0) * -1.2deg));
-    transform-origin: 50% 50%;
+  isolation: isolate;
+}
+
+// Obal cenovky: posouvá ji myš; cenovka sama má transform na najetí a translate na vstup.
+.tagLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
   }
-}
-
-.copy {
-  translate: calc(var(--px, 0) * 12px) calc(var(--py, 0) * 7px);
-}
-
-.tag {
-  margin-left: calc(var(--px, 0) * 26px * var(--z, 1));
-  margin-top: calc(var(--py, 0) * 14px * var(--z, 1));
-}
-
-.reel,
-.idx {
-  translate: calc(var(--px, 0) * -5px) calc(var(--py, 0) * -3px);
 }
 
 @include reduced-motion {

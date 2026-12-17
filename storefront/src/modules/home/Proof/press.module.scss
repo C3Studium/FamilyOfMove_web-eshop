@@ -224,11 +224,9 @@
   }
 }
 
-/* Desktop s předávkami: blok blíž k oku, myš ho natočí (`--mx`, `--my` na panelu). */
+/* Desktop s předávkami: blok blíž k oku, myš ho natočí (useWallTilt). */
 :global([data-paste-in][data-pin]) .press {
-  transform: perspective(1500px) rotateX(calc(var(--my, 0) * -3deg)) rotateY(calc(var(--mx, 0) * 4deg))
-    translate3d(calc(var(--mx, 0) * -14px), calc(var(--my, 0) * -9px), 50px);
-  transition: transform 1s var(--fom-out);
+  transform: perspective(1500px) translate3d(0, 0, 50px);
 }
 
 

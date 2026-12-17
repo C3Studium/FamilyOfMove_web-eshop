@@ -15,9 +15,10 @@ $bar: rgb(var(--fom-ink-rgb) / 0.13);
   animation: shine 1.6s linear infinite;
 
   :global(html[data-theme="dark"]) & {
+    // inkoust je v tmavém vzhledu světlý, papír tmavý — lesk proto z inkoustu
     background:
-      linear-gradient(100deg, transparent 30%, rgb(var(--fom-paper-rgb) / 0.1) 50%, transparent 70%) 0 0 / 220% 100%,
-      rgb(var(--fom-paper-rgb) / 0.13);
+      linear-gradient(100deg, transparent 30%, rgb(var(--fom-ink-rgb) / 0.1) 50%, transparent 70%) 0 0 / 220% 100%,
+      $bar;
   }
 
   @include reduced-motion {

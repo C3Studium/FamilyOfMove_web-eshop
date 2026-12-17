@@ -19,8 +19,8 @@
  *   tlacitko.index.aktivity
  *     „Všechny aktivity →" (výchozí odkaz /podpora)
  *
- * Prázdné CMS = texty a karty z prototypu. Přání ručním písmem („Chci partu")
- * a text tlačítka po najetí („Přidat se") patří k aktivitě podle názvu.
+ * Prázdné CMS = texty a karty z prototypu. Text tlačítka
+ * po najetí („Přidat se") patří k aktivitě podle názvu.
  */
 
 import type { CopyBlocks } from "@lib/util/site-copy"

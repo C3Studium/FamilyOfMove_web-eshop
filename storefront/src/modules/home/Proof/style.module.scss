@@ -838,16 +838,13 @@
     display: none;
   }
 
-  // Hloubka: tři bloky v různé vzdálenosti, myš je natočí (`--mx`, `--my`).
+  // Hloubka: tři bloky v různé vzdálenosti, myš je natočí (useWallTilt).
   .walls {
-    transform: perspective(1500px) rotateX(calc(var(--my, 0) * 2.5deg)) rotateY(calc(var(--mx, 0) * -3.5deg))
-      translate3d(calc(var(--mx, 0) * -6px), calc(var(--my, 0) * -4px), 0);
-    transition: transform 1s var(--fom-out);
+    transform: perspective(1500px) translate3d(0, 0, 0);
   }
 
   .head {
-    transform: perspective(1500px) translate3d(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -6px), 30px);
-    transition: transform 1s var(--fom-out);
+    transform: perspective(1500px) translate3d(0, 0, 30px);
   }
 }
 

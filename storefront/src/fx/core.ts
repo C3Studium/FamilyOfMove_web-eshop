@@ -24,7 +24,8 @@
  *      nedrží 60, režim klesne o stupeň — hned, bez obnovení stránky — a zapíše
  *      se do cookie na den, při opravdu pomalém běhu na 14 dní (silný stroj nejvýš na `default`).
  *   `?fx=high|default|lite|static` vynutí režim (cookie), `?fx=auto` ho vrátí
- *   detekci, `?fx=hud` ukáže panel s režimem a snímky.
+ *   detekci, `?fx=hud` ukáže panel s režimem a snímky (jen s
+ *   `NEXT_PUBLIC_CMS_FX_HUD=1`).
  */
 
 export type FxMode = "high" | "default" | "lite" | "static"

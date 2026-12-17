@@ -67,7 +67,9 @@ export default function ProofClient({ cisla, psali, sponzori, recenze, stats, cl
   const headRef = useRef<HTMLDivElement>(null)
 
   useProofScene(refs, stats, s as unknown as Parameters<typeof useProofScene>[2], { go, reduced, heavy })
-  useWallTilt(refs.panel, pin)
+  // Natočení za myší jen na silném stroji: proměnná na panelu přepočítá celou zeď
+  // při každém pohybu (slabý notebook: 21 snímků a kurzor nestíhal, 17. 12. 2026).
+  useWallTilt(refs.panel, { walls: refs.walls, head: headRef, press: pressRef, reviews: reviewsRef }, pin && heavy)
   /* Desktop: sekce se plácají na zeď jedna po druhé, jak se scrolluje (useProofBeats). */
   useProofBeats(
     { panel: refs.panel, press: pressRef, reviews: reviewsRef, wrow: refs.wrow, head: headRef, fly: refs.fly },

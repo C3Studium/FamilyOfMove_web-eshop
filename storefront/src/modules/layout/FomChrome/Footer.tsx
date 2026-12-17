@@ -1,7 +1,6 @@
 "use client"
 
 import { editable } from "@c3studium/valecms/edit"
-import { cancelFrame, frame } from "framer-motion"
 import { type CSSProperties, type FormEvent, useEffect, useRef, useState } from "react"
 
 import { subscribeToNewsletter } from "@lib/data/newsletter"
@@ -12,6 +11,8 @@ import { itemText } from "@lib/util/site-copy"
 import { editableItem } from "@modules/common/components/cms-text"
 import { formatPdfSize } from "@modules/layout/Footer/legal-downloads"
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
+import { useFxMode } from "@/fx/react"
+import { pointerDepth } from "@/motion/pointer-depth"
 import { sfx } from "@/motion/sound/engine"
 import StreetScene from "@modules/street-scene"
 import { SCENE_WORDS } from "@modules/street-scene/words"
@@ -290,46 +291,33 @@ function FamilyWord({ on, shown }: { on: boolean; shown: boolean }) {
       window.clearTimeout(end)
     }
   }, [on, reduced])
-  /* Umělá hloubka: nápis se nakloní za myší (--fx/--fy −1…1), „MOVE" stojí
-     blíž než „FAMILY OF", stín pod písmeny (vytažení) jde proti směru. */
+  /* Umělá hloubka: obě slova se nakloní za myší, „MOVE" stojí blíž než
+     „FAMILY OF". Jen `transform` (příjezd nápisu jede přes translate/rotate). */
   const bigRef = useRef<HTMLDivElement>(null)
+  const familyRef = useRef<HTMLSpanElement>(null)
+  const moveRef = useRef<HTMLSpanElement>(null)
+  // slabší počítač nápis nenaklání
+  const strong = useFxMode() === "high"
   useEffect(() => {
-    const el = bigRef.current
-    if (!el || !shown || reduced || !matchMedia("(pointer: fine)").matches) return
-    // snímek framer-motion: čtení (rozměr) a zápis (proměnné) v jeho fázích,
-    // jednou za snímek, bez vlastního requestAnimationFrame
-    let queued = false
-    let mx = 0
-    let my = 0
-    let fx = 0
-    let fy = 0
-    const measure = () => {
-      const r = el.getBoundingClientRect()
-      fx = Math.max(-1, Math.min(1, ((mx - r.left) / Math.max(1, r.width)) * 2 - 1))
-      fy = Math.max(-1, Math.min(1, ((my - r.top) / Math.max(1, r.height)) * 2 - 1))
-    }
-    const paint = () => {
-      queued = false
-      el.style.setProperty("--fx", fx.toFixed(3))
-      el.style.setProperty("--fy", fy.toFixed(3))
-    }
-    const onMove = (e: PointerEvent) => {
-      mx = e.clientX
-      my = e.clientY
-      if (queued) return
-      queued = true
-      frame.read(measure)
-      frame.render(paint)
-    }
-    window.addEventListener("pointermove", onMove, { passive: true })
+    const big = bigRef.current
+    const words = [familyRef.current, moveRef.current]
+    if (!big || !shown || reduced || !strong || !matchMedia("(pointer: fine)").matches) return
+    const stop = pointerDepth(
+      big,
+      (x, y) =>
+        words.forEach((el, k) => {
+          if (el)
+            el.style.transform = `rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(y * -5).toFixed(2)}deg) translateZ(${k * 46}px)`
+        }),
+      { from: window, ease: 0.12 }
+    )
     return () => {
-      cancelFrame(measure)
-      cancelFrame(paint)
-      window.removeEventListener("pointermove", onMove)
-      el.style.removeProperty("--fx")
-      el.style.removeProperty("--fy")
+      stop()
+      words.forEach((el) => {
+        if (el) el.style.transform = ""
+      })
     }
-  }, [shown, reduced])
+  }, [shown, reduced, strong])
   const echo = ECHO[i]
   const line = `${echo} `.repeat(6)
   return (
@@ -345,8 +333,8 @@ function FamilyWord({ on, shown }: { on: boolean; shown: boolean }) {
         ))}
       </div>
       <div ref={bigRef} className={f.big} data-in={shown || undefined} aria-hidden="true">
-        <span>FAMILY OF </span>
-        <span className={f.word} data-text="MOVE" data-g={glitch || undefined}>
+        <span ref={familyRef}>FAMILY OF </span>
+        <span ref={moveRef} className={f.word} data-text="MOVE" data-g={glitch || undefined}>
           MOVE
         </span>
       </div>

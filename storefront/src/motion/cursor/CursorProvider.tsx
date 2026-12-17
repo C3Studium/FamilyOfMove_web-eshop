@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef } fr
 
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import { getLenis } from "@lib/helpers/lenis"
+import { getFx, onFx } from "@/fx/core"
 import { tick as clock } from "@/motion/ticker"
 import { frame } from "framer-motion"
 import { usePageScrollY } from "@/motion/page-scroll"
@@ -45,6 +46,12 @@ import styles from "./Cursor.module.scss"
  * Posuvník poslouchá `useScroll` z framer-motion, žádná vlastní smyčka.
  * Všechny konstanty jsou „na snímek při 60 Hz" a přepočítávají se podle času
  * snímku, takže na 60 i 144 Hz se kurzor chová stejně.
+ *
+ * ## Slabší počítač (režim pod `high`)
+ *
+ * Tečku a čmáranici kreslí systémový kurzor (obrázek v styles/globals.scss,
+ * `html[data-fom-pointer="system"]`): nezaostává, ani když stránka počítá.
+ * Stránka hýbe jen lístkem, a jen když je vidět — pouhý pohyb myši nestojí nic.
  *
  * ## Kdy je vypnutý
  *
@@ -156,6 +163,8 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     let visible = false
     let scrolledAt = -Infinity
     let down = false
+    /** Ukazatel kreslí systém, stránka jen lístek (slabší počítač). */
+    let system = false
     let current: Resolved | null = null
     /** Poslední pás na tažení — tažení může z pásu sjet, `data-drag` zůstává. */
     let dragEl: Element | null = null
@@ -208,7 +217,8 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
 
     const pop = () => {
       if (reducedRef.current) return
-      sc.querySelectorAll("path").forEach((p, i) =>
+      // čmáranici na slabším počítači kreslí systémový kurzor, tahle je schovaná
+      if (!system) sc.querySelectorAll("path").forEach((p, i) =>
         p.animate([{ strokeDashoffset: 180 }, { strokeDashoffset: 0 }], {
           duration: 420 + i * 80,
           easing: "cubic-bezier(.5,0,.2,1)",
@@ -224,6 +234,8 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
       )
     }
 
+    const noteOn = (r: Resolved | null) => r?.variant === "link" || r?.variant === "label" || r?.variant === "drag"
+
     const apply = (next: Resolved | null) => {
       if (next === current) return
       const prev = current
@@ -237,8 +249,14 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
         const text = next.label || WORDS[(Math.random() * WORDS.length) | 0]
         if (word.textContent !== text) word.textContent = text
         if (prev?.variant !== st) pop()
+        // lístek byl schovaný a stál: naskočí u ukazatele, ne tam, kde naposled zmizel
+        if (system && !noteOn(prev)) {
+          n.x = last.x = m.x
+          n.y = last.y = m.y
+          v.x = v.y = swing = swingV = 0
+        }
       }
-      loop.wake()
+      if (!system || noteOn(next)) loop.wake()
     }
 
     /* ── smyčka (pruh „smooth") ───────────────────────────────────────── */
@@ -274,8 +292,10 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
         spin = (spin + Math.hypot(v.x, v.y) * 0.6 * f) % 360
       }
 
-      dot.style.transform = `translate3d(${m.x}px,${m.y}px,0)`
-      sc.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0) rotate(${spin.toFixed(1)}deg)`
+      if (!system) {
+        dot.style.transform = `translate3d(${m.x}px,${m.y}px,0)`
+        sc.style.transform = `translate3d(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px,0) rotate(${spin.toFixed(1)}deg)`
+      }
       nt.style.transform = `translate3d(${n.x.toFixed(1)}px,${n.y.toFixed(1)}px,0) rotate(${swing.toFixed(2)}deg)`
       root.toggleAttribute("data-dragging", dragging)
 
@@ -311,7 +331,7 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
         v.x = v.y = swing = swingV = 0
         show(true)
       }
-      loop.wake()
+      if (!system || noteOn(current)) loop.wake()
     }
     const onOver = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return
@@ -490,6 +510,15 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
+    const setPointer = () => {
+      system = getFx().mode !== "high"
+      if (system) html.setAttribute("data-fom-pointer", "system")
+      else html.removeAttribute("data-fom-pointer")
+      if (visible) loop.wake()
+    }
+    setPointer()
+    const offFx = onFx(setPointer)
+
     setEnabled(query.matches)
     const onQuery = () => setEnabled(query.matches)
     query.addEventListener("change", onQuery)
@@ -497,6 +526,8 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     return () => {
       query.removeEventListener("change", onQuery)
       offScroll()
+      offFx()
+      html.removeAttribute("data-fom-pointer")
       window.clearTimeout(settle)
       window.clearTimeout(recheckT)
       setEnabled(false)

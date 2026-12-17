@@ -665,7 +665,7 @@ p {
 html[data-fom-cursor] {
   &,
   & * {
-    cursor: none !important;
+    cursor: var(--fom-cursor, none) !important;
   }
 
   & :is(input, textarea, [contenteditable=""], [contenteditable="true"]) {
@@ -673,7 +673,7 @@ html[data-fom-cursor] {
   }
 
   & :is(input[type="button"], input[type="submit"], input[type="reset"], input[type="checkbox"], input[type="radio"], input[type="range"], input[type="color"], input[type="file"]) {
-    cursor: none !important;
+    cursor: var(--fom-cursor, none) !important;
   }
 
   // Cizí okna (mapa výdejních míst, platební brána) kurzor neznají.
@@ -687,6 +687,24 @@ html[data-fom-cursor] {
   &::-webkit-scrollbar {
     width: 0;
     height: 0;
+  }
+}
+
+// Slabší počítač (data-fom-pointer="system", staví CursorProvider): tečka
+// s čmáranicí jako obrázek systémového kurzoru. Hýbe s ním Windows / macOS, ne
+// stránka, takže nezaostává, ani když stránka zrovna počítá (klient 17. 12. 2026).
+// Obrázek má nejvýš 32 px — větší Chrome u kraje okna vymění za šipku.
+html[data-fom-pointer="system"] {
+  --fom-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-2 -2 64 64' fill='none' stroke-linecap='round'%3E%3Cpath d='M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17 8 31 8c7 0 12 2 16 6' stroke='%23efebe4' stroke-opacity='.7' stroke-width='7'/%3E%3Cpath d='M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17 8 31 8c7 0 12 2 16 6' stroke='%23111111' stroke-width='3.4'/%3E%3Ccircle cx='30' cy='30' r='6.5' fill='%23111111' stroke='%23efebe4' stroke-width='3'/%3E%3C/svg%3E") 16 16, auto;
+  --fom-cursor-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-2 -2 64 64' fill='none' stroke-linecap='round'%3E%3Cpath d='M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17 8 31 8c7 0 12 2 16 6' stroke='%23fdf202' stroke-opacity='.85' stroke-width='10'/%3E%3Cpath d='M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17 8 31 8c7 0 12 2 16 6' stroke='%23111111' stroke-width='4'/%3E%3Ccircle cx='30' cy='30' r='6.5' fill='%23111111' stroke='%23efebe4' stroke-width='3'/%3E%3C/svg%3E") 16 16, pointer;
+
+  &[data-theme="dark"] {
+    --fom-cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-2 -2 64 64' fill='none' stroke-linecap='round'%3E%3Cpath d='M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17 8 31 8c7 0 12 2 16 6' stroke='%23141311' stroke-opacity='.7' stroke-width='7'/%3E%3Cpath d='M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17 8 31 8c7 0 12 2 16 6' stroke='%23ece7de' stroke-width='3.4'/%3E%3Ccircle cx='30' cy='30' r='6.5' fill='%23ece7de' stroke='%23141311' stroke-width='3'/%3E%3C/svg%3E") 16 16, auto;
+    --fom-cursor-hot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-2 -2 64 64' fill='none' stroke-linecap='round'%3E%3Cpath d='M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17 8 31 8c7 0 12 2 16 6' stroke='%23fdf202' stroke-opacity='.85' stroke-width='10'/%3E%3Cpath d='M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17 8 31 8c7 0 12 2 16 6' stroke='%23ece7de' stroke-width='4'/%3E%3Ccircle cx='30' cy='30' r='6.5' fill='%23ece7de' stroke='%23141311' stroke-width='3'/%3E%3C/svg%3E") 16 16, pointer;
+  }
+
+  & :is(a[href], button, [role="button"], [role="link"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="menuitem"], [role="option"], summary, label[for], select, [onclick], [data-cursor-variant="drag"], [data-cursor-bar]):not(:disabled, [aria-disabled="true"], [data-cursor="off"]) {
+    --fom-cursor: var(--fom-cursor-hot);
   }
 }
 

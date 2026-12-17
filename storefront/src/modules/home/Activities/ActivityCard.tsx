@@ -147,7 +147,10 @@ export default function ActivityCard({
             </span>
           </span>
         )}
-        {a.need && <span className={s.need}>{a.need}</span>}
+        {/* Název znovu ručním písmem; čtečkám ho říká už nadpis karty (`h3`). */}
+        <span className={s.name} aria-hidden="true">
+          {a.title}
+        </span>
         {a.desc && (
           <span className={s.ds} {...descAttrs}>
             {a.desc}

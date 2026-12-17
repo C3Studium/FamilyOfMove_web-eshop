@@ -158,10 +158,8 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   }
 }
 
-// Paralaxa drobností (proměnné píše useTeamWall).
+// Paralaxa drobností (translate a rotate píše useTeamWall přímo prvku).
 .par {
-  translate: var(--px, 0px) var(--py, 0px);
-  rotate: var(--pr, 0deg);
   // vlastní vrstva: paralaxa jen posouvá hotový obraz — drsné tahy (SVG filtr)
   // a stíny s blur() se nepřekreslují v každém snímku
   will-change: translate, rotate;
@@ -478,7 +476,8 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   }
 
   &.jit {
-    translate: calc(var(--px, 0px) + var(--jx, 3px)) var(--py, 0px);
+    // translate patří paralaxe
+    transform: translateX(var(--jx, 3px)) rotate(180deg);
   }
 }
 
@@ -1531,9 +1530,8 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   }
 
   to {
+    // konec bez translate/rotate = kam ho právě posunula paralaxa
     opacity: 1;
-    translate: var(--px, 0px) var(--py, 0px);
-    rotate: var(--pr, 0deg);
   }
 }
 

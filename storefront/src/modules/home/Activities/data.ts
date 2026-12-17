@@ -14,8 +14,6 @@ export type SpecKind = "age" | "when" | "where"
 export type Activity = {
   no: string
   title: string
-  /** Přání ručním písmem („Chci pravidelně trénovat"); prázdné = řádek se nevykreslí. */
-  need: string
   desc: string
   specs: { kind: SpecKind; text: string }[]
   price: string
@@ -49,7 +47,6 @@ export const FALLBACK: Fallback[] = [
   {
     key: "krouzky",
     aliases: ["krouzky", "krouzek"],
-    need: "Chci pravidelně trénovat",
     title: "Kroužky",
     desc: "Pravidelné tréninky s trenérem po celý rok.",
     img: "/fom/home/aktivity/krouzky.jpg",
@@ -64,7 +61,6 @@ export const FALLBACK: Fallback[] = [
   {
     key: "kempy",
     aliases: ["kempy", "kemp", "tabory", "tabor"],
-    need: "Chci něco na léto",
     title: "Kempy",
     desc: "Týden pohybu, přírody a nové party.",
     img: "/fom/home/aktivity/kempy.jpg",
@@ -79,7 +75,6 @@ export const FALLBACK: Fallback[] = [
   {
     key: "treninky",
     aliases: ["treninky", "trenink"],
-    need: "Chci si to jen zkusit",
     title: "Tréninky",
     desc: "Přijď si to zkusit, bez přihlášky.",
     img: "/fom/home/aktivity/treninky.jpg",
@@ -94,7 +89,6 @@ export const FALLBACK: Fallback[] = [
   {
     key: "komunita",
     aliases: ["komunita", "jamy", "jam"],
-    need: "Chci partu",
     title: "Komunita",
     desc: "Jamy a výlety s parkourovou partou.",
     img: "/fom/home/aktivity/komunita.jpg",
@@ -109,7 +103,6 @@ export const FALLBACK: Fallback[] = [
   {
     key: "akce",
     aliases: ["akce", "workshopy", "workshop", "vystoupeni"],
-    need: "Chci parkour na akci",
     title: "Akce",
     desc: "Workshop nebo vystoupení pro školu i firmu.",
     img: "/fom/home/aktivity/akce.jpg",
@@ -172,9 +165,9 @@ const pad = (n: number) => (n < 9 ? `0${n + 1}` : String(n + 1))
  * Karty: položky bloku `index.aktivity-karty`, jinak prototyp.
  *
  * Položka: label = název, value = krátký popis, note = údaje („věk | kdy | kde | cena"),
- * lead = odkaz. Fotky = galerie bloku v pořadí karet. Přání ručním písmem a text
- * tlačítka po najetí patří k aktivitě podle názvu (kroužky, kempy/tábory, tréninky,
- * komunita, akce); nová aktivita je má prázdné / „Více".
+ * lead = odkaz. Fotky = galerie bloku v pořadí karet. Text tlačítka po najetí
+ * patří k aktivitě podle názvu (kroužky, kempy/tábory, tréninky, komunita, akce);
+ * nová aktivita má „Více".
  */
 export function resolveActivities(block: CopyBlock | undefined): Activity[] {
   const items = (block?.items || []).filter((item) => item.label?.trim())
@@ -183,7 +176,6 @@ export function resolveActivities(block: CopyBlock | undefined): Activity[] {
     return FALLBACK.map((item, index) => ({
       no: pad(index),
       title: item.title,
-      need: item.need,
       desc: item.desc,
       specs: SPEC_ORDER.map((kind) => ({ kind, text: item.spec[kind] })),
       price: item.price,
@@ -215,7 +207,6 @@ export function resolveActivities(block: CopyBlock | undefined): Activity[] {
     return {
       no: pad(position),
       title,
-      need: base?.need || "",
       desc: item.value?.trim() || base?.desc || "",
       specs: meta.specs,
       price: meta.price,

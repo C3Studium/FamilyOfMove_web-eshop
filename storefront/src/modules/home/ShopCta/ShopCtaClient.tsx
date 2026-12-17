@@ -12,9 +12,9 @@ import {
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useGate } from "@/motion/LoadProvider"
 import { useHeavyFx } from "@/providers/PerformanceProvider"
-import { follow, tick as clock } from "@/motion/ticker"
 import { cancelFrame, frame } from "framer-motion"
 import { usePageScrollY } from "@/motion/page-scroll"
+import { pointerDepth } from "@/motion/pointer-depth"
 import { offsetWithin, trackGeo } from "@/motion/scroll-geometry"
 import { useChapter } from "../Scroll/context"
 import { getImageProps } from "next/image"
@@ -88,7 +88,11 @@ export default function ShopCtaClient({
   const copyRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const tagRef = useRef<HTMLAnchorElement>(null)
-  const timecodeRef = useRef<HTMLDivElement>(null)
+  /** Vrstvy hloubky: obal každé cenovky a značky filmu (REC, 05 / E-SHOP, čas, čísla záběrů). */
+  const tag1Ref = useRef<HTMLDivElement>(null)
+  const tag2Ref = useRef<HTMLDivElement>(null)
+  const farRefs = useRef<(HTMLElement | null)[]>([])
+  const timecodeRef = useRef<HTMLSpanElement>(null)
   const filmRef = useRef<Film | null>(null)
   const stackRef = useRef(true)
   const tagInPending = useRef(false)
@@ -356,14 +360,16 @@ export default function ShopCtaClient({
 
   /* ── umělá hloubka (jako karty „O nás"): list se lehce natočí za myší,
      vrstvy se posunou každá jinak — pozadí, fotka, slovo a postava v plátně
-     (film.setDepth), cenovky a text v DOM (--px/--py). Poloha sekce v okně
-     dává slovu ESHOP paralaxu. Jen myš a plný výkon. ─────────────────── */
+     (film.setDepth), text, značky a cenovky přes refy (jen `transform`).
+     Poloha sekce v okně dává slovu ESHOP paralaxu. Jen myš a plný výkon. ── */
   useEffect(() => {
     const sheet = sheetRef.current
     if (!sheet || !live) return
-    const d = { tx: 0, ty: 0, x: 0, y: 0 }
-    const clamp1 = (v: number) => Math.max(-1, Math.min(1, v))
-    // pruh „smooth" společných hodin (motion/ticker); spí, když list stojí
+    const t = { x: 0, y: 0 }
+    const move = (el: HTMLElement | null | undefined, x: number, y: number) => {
+      if (el) el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`
+    }
+    const layers = () => [copyRef.current, tag1Ref.current, tag2Ref.current, ...farRefs.current]
     /* Střed listu v okně ze sdílené geometrie (viz `--en` výše), ne obdélník ve snímku. */
     let vh = document.documentElement.clientHeight || 1
     let rel = 0
@@ -376,43 +382,34 @@ export default function ShopCtaClient({
           sh = g.height
         })
       : null
-    const step = (_now: number, dt: number) => {
+    const film = () => {
       const top = inner && viewTop ? viewTop.get() + rel : sheet.getBoundingClientRect().top
-      const sc = clamp1((top + sh / 2 - vh / 2) / vh)
-      const f = follow(0.1, dt)
-      d.x += (d.tx - d.x) * f
-      d.y += (d.ty - d.y) * f
-      sheet.style.setProperty("--px", d.x.toFixed(4))
-      sheet.style.setProperty("--py", d.y.toFixed(4))
-      filmRef.current?.setDepth(d.tx, d.ty, sc)
-      return Math.abs(d.tx - d.x) + Math.abs(d.ty - d.y) > 0.002
+      filmRef.current?.setDepth(t.x, t.y, Math.max(-1, Math.min(1, (top + sh / 2 - vh / 2) / vh)))
     }
-    const loop = clock(step, { lane: "smooth" })
-    const kick = () => loop.wake()
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return
-      const r = sheet.getBoundingClientRect()
-      d.tx = clamp1(((e.clientX - r.left) / Math.max(1, r.width)) * 2 - 1)
-      d.ty = clamp1(((e.clientY - r.top) / Math.max(1, r.height)) * 2 - 1)
-      kick()
-    }
-    const onLeave = () => {
-      d.tx = 0
-      d.ty = 0
-      kick()
-    }
-    kick()
-    sheet.addEventListener("pointermove", onMove)
-    sheet.addEventListener("pointerleave", onLeave)
-    const offScroll = pageY.on("change", kick)
+    const stop = pointerDepth(sheet, (x, y, toX, toY) => {
+      // plátno si dojezd dělá samo, dostává cíl
+      t.x = toX
+      t.y = toY
+      sheet.style.transform = `perspective(1800px) rotateY(${(x * 1.6).toFixed(3)}deg) rotateX(${(y * -1.2).toFixed(3)}deg)`
+      move(copyRef.current, x * 12, y * 7)
+      move(tag1Ref.current, x * 26, y * 14)
+      move(tag2Ref.current, x * 18.2, y * 9.8)
+      farRefs.current.forEach((el) => move(el, x * -5, y * -3))
+      film()
+    })
+    // scroll posouvá jen slovo v plátně — vrstev v DOM se netýká
+    const onScroll = () => frame.update(film)
+    onScroll()
+    const offScroll = pageY.on("change", onScroll)
     return () => {
-      loop.stop()
-      sheet.removeEventListener("pointermove", onMove)
-      sheet.removeEventListener("pointerleave", onLeave)
+      stop()
+      cancelFrame(film)
       offScroll()
       offGeo?.()
-      sheet.style.removeProperty("--px")
-      sheet.style.removeProperty("--py")
+      sheet.style.transform = ""
+      layers().forEach((el) => {
+        if (el) el.style.transform = ""
+      })
     }
   }, [live, near, filmSlides, pageY, viewTop, chapterInner])
 
@@ -461,6 +458,9 @@ export default function ShopCtaClient({
   const slide = slides[tagIdx] ?? slides[0]
   const lastOn = cur === count - 1
   const label = ctaLabel
+  const far = (i: number) => (el: HTMLElement | null) => {
+    farRefs.current[i] = el
+  }
 
   const sheetStyle = { "--tear": TEAR, "--rim": RIM } as CSSProperties
   const ctaStyle = { "--ctaT": CTA_TOP, "--ctaR": CTA_UNDER } as CSSProperties
@@ -530,19 +530,19 @@ export default function ShopCtaClient({
           )}
         </svg>
 
-        <div className={cx(s.reel, s.reelTl)} aria-hidden="true">
+        <div ref={far(0)} className={cx(s.reel, s.reelTl)} aria-hidden="true">
           <i className={s.rec} />
           REC · FoM merch
         </div>
-        <div className={cx(s.reel, s.reelTr)} aria-hidden="true">
+        <div ref={far(1)} className={cx(s.reel, s.reelTr)} aria-hidden="true">
           05 / E-SHOP
         </div>
-        <div ref={timecodeRef} className={cx(s.reel, s.reelBr)} aria-hidden="true">
-          00:00:00:00
+        <div ref={far(2)} className={cx(s.reel, s.reelBr)} aria-hidden="true">
+          <span ref={timecodeRef}>00:00:00:00</span>
         </div>
 
         {multi && (
-          <div className={s.idx} role="group" aria-label="Produkty">
+          <div ref={far(3)} className={s.idx} role="group" aria-label="Produkty">
             <button type="button" className={s.arrow} aria-label="Předchozí" onClick={() => goTo(cur - 1)}>
               ←
             </button>
@@ -577,43 +577,47 @@ export default function ShopCtaClient({
         </div>
         <p className={s.srOnly}>E-SHOP</p>
 
-        {slide && (
+        <div ref={tag1Ref} className={s.tagLayer}>
+          {slide && (
+            <LocalizedClientLink
+              ref={tagRef}
+              href={slide.href}
+              className={cx(s.tag, s.tag1)}
+              data-cursor="koukni"
+              style={{ "--r": "3deg", "--d": "0.6s", "--nc": NOTE_1 } as CSSProperties}
+            >
+              <small className={s.tagSmall}>{slide.k}</small>
+              <b className={s.tagName}>{slide.n}</b>
+              <span className={s.price}>{slide.p}</span>
+              <span className={s.buy}>Koupit →</span>
+            </LocalizedClientLink>
+          )}
+        </div>
+        <div ref={tag2Ref} className={s.tagLayer}>
           <LocalizedClientLink
-            ref={tagRef}
-            href={slide.href}
-            className={cx(s.tag, s.tag1)}
+            href="/store"
+            className={cx(s.tag, s.tag2, s.tagY, !lastOn && s.tagOff)}
             data-cursor="koukni"
-            style={{ "--r": "3deg", "--d": "0.6s", "--nc": NOTE_1, "--z": 1 } as CSSProperties}
+            style={{ "--r": "-4deg", "--d": "0.72s", "--nc": NOTE_2 } as CSSProperties}
+            aria-hidden={!lastOn || undefined}
+            tabIndex={lastOn ? undefined : -1}
           >
-            <small className={s.tagSmall}>{slide.k}</small>
-            <b className={s.tagName}>{slide.n}</b>
-            <span className={s.price}>{slide.p}</span>
-            <span className={s.buy}>Koupit →</span>
+            <small className={s.tagSmall} {...ed("tag2.small")}>
+              {t("tag2.small", "Taky v e-shopu")}
+            </small>
+            <b className={s.tagName} {...ed("tag2.title")}>
+              {tag2Title.map((line, i) => (
+                <span key={i}>
+                  {i > 0 && <br />}
+                  {line.trim()}
+                </span>
+              ))}
+            </b>
+            <span className={s.price} {...ed("tag2.price")}>
+              {t("tag2.price", "od 49 Kč")}
+            </span>
           </LocalizedClientLink>
-        )}
-        <LocalizedClientLink
-          href="/store"
-          className={cx(s.tag, s.tag2, s.tagY, !lastOn && s.tagOff)}
-          data-cursor="koukni"
-          style={{ "--r": "-4deg", "--d": "0.72s", "--nc": NOTE_2, "--z": 0.7 } as CSSProperties}
-          aria-hidden={!lastOn || undefined}
-          tabIndex={lastOn ? undefined : -1}
-        >
-          <small className={s.tagSmall} {...ed("tag2.small")}>
-            {t("tag2.small", "Taky v e-shopu")}
-          </small>
-          <b className={s.tagName} {...ed("tag2.title")}>
-            {tag2Title.map((line, i) => (
-              <span key={i}>
-                {i > 0 && <br />}
-                {line.trim()}
-              </span>
-            ))}
-          </b>
-          <span className={s.price} {...ed("tag2.price")}>
-            {t("tag2.price", "od 49 Kč")}
-          </span>
-        </LocalizedClientLink>
+        </div>
       </div>
 
       <div ref={copyRef} className={s.copy}>

@@ -686,9 +686,7 @@
   }
 }
 
-/* Desktop s předávkami: nejblíž k oku, myš ji natočí nejvíc (`--mx`, `--my` na panelu). */
+/* Desktop s předávkami: nejblíž k oku, myš ji natočí nejvíc (useWallTilt). */
 :global([data-paste-in][data-pin]) .reviews {
-  transform: perspective(1500px) rotateX(calc(var(--my, 0) * -4deg)) rotateY(calc(var(--mx, 0) * 5deg))
-    translate3d(calc(var(--mx, 0) * -20px), calc(var(--my, 0) * -12px), 80px);
-  transition: transform 1s var(--fom-out);
+  transform: perspective(1500px) translate3d(0, 0, 80px);
 }

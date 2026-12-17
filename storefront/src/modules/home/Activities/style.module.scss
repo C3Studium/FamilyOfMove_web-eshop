@@ -306,12 +306,12 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
       height: 16px;
     }
 
-    .need {
-      font-size: 16px;
+    .name {
+      font-size: 14px;
     }
 
     .ds {
-      font-size: 12.5px;
+      font-size: 11px;
       line-height: 1.35;
     }
 
@@ -414,7 +414,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
       left: 8%;
       top: -22px;
       padding: 7px 11px 8px;
-      font-size: 16px;
+      font-size: 14px;
     }
 
     // Údaje (věk · kdy · kde) do řádku, ať se otevřený lístek vejde do karty.
@@ -441,8 +441,8 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
       font-size: 12.5px;
     }
 
-    .need {
-      font-size: 16px;
+    .name {
+      font-size: 14px;
     }
 
     .ds {
@@ -1054,7 +1054,9 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   }
 }
 
-// přilepený lístek: přání + jedna věta + akce
+// přilepený lístek: název + jedna věta + akce
+// Písmo lístku je schválně drobnější než běžný text stránky a roste s šířkou okna
+// (klient 17. 12. 2026); nízký laptop a telefon na šířku mají vlastní míry výš.
 .note {
   position: absolute;
   z-index: 6;
@@ -1115,6 +1117,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     @include fom.label(0.1em);
 
     & {
+      font-size: clamp(9px, 0.55vw, 13px);
       line-height: 1.2;
     }
   }
@@ -1137,18 +1140,19 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   background: var(--fom-acid);
   color: var(--fom-black);
   font-family: var(--fom-font-display);
-  font-size: 16px;
+  font-size: clamp(13px, 0.72vw, 18px);
   line-height: 1;
   letter-spacing: 0.04em;
   transform: rotate(-1.5deg);
 }
 
-.need {
+.name {
   display: block;
   color: var(--fom-ink);
   @include font(fom-brush);
 
   & {
+    font-size: clamp(15px, 1.05vw, 27px);
     line-height: 1.08;
   }
 }
@@ -1159,6 +1163,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   @include font(fom-body);
 
   & {
+    font-size: clamp(12px, 0.74vw, 19px);
     line-height: 1.4;
   }
 }
@@ -1169,15 +1174,19 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   display: flex;
   align-items: center;
   gap: 7px;
-  height: 34px;
-  margin-top: 6px;
-  padding: 0 6px 0 13px;
+  height: 30px;
+  margin-top: 4px;
+  padding: 0 5px 0 12px;
   border: 1.5px solid rgb(var(--fom-paper-rgb) / 0.6);
   border-radius: 17px;
   background: var(--fom-ink);
   color: var(--fom-paper);
   transition: background-color 0.3s, color 0.3s, border-color 0.3s;
   @include fom.label(0.16em);
+
+  & {
+    font-size: clamp(9px, 0.55vw, 13px);
+  }
 
   em {
     font-style: normal;
@@ -1192,8 +1201,8 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     color: var(--fom-ink);
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border-radius: 50%;
     background: var(--fom-acid);
     transition: transform 0.5s var(--fom-out), background-color 0.3s;
@@ -1225,6 +1234,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   @include font(fom-brush);
 
   & {
+    font-size: clamp(15px, 1.05vw, 27px);
     line-height: 1;
   }
 
@@ -1510,6 +1520,24 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
         filter: var(--sh);
         opacity: 0.78;
       }
+    }
+  }
+}
+
+// Otevření karty naskočí rovnou, hýbe se jen karta jako celek: má na sobě stín
+// (filter), takže každý mezisnímek uvnitř znamenal překreslit ji celou — a výška
+// údajů navíc přepočítat rozvržení. Kurzor u toho nestíhal (17. 12. 2026).
+@include fine-pointer {
+  .ph img,
+  .dim,
+  .note,
+  .det,
+  .di,
+  .go,
+  .go i,
+  .go svg {
+    @include reduced-fx {
+      transition: none;
     }
   }
 }

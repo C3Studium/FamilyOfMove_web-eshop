@@ -1,67 +1,48 @@
 "use client"
 
-import { cancelFrame, frame } from "framer-motion"
 import { type RefObject, useEffect } from "react"
 
+import { pointerDepth } from "@/motion/pointer-depth"
+
+type Block = RefObject<HTMLElement | null>
+
 /**
- * Myš nad zdí čísel → `--mx`, `--my` (−0,5…0,5) na panelu. Bloky zdi (zdi
- * s čísly, „Psali o nás", recenze, nadpis) z nich v CSS skládají natočení
- * a posun — každý v jiné hloubce, takže zeď působí vrstveně (3D).
- * Jen desktop s předávkami (`on`) a myš; plynulost dělá CSS přechod.
- *
- * Snímek framer-motion: rozměr panelu se čte ve fázi čtení, proměnné se
- * píšou ve fázi kreslení — jednou za snímek, ne v každé události myši.
+ * Myš nad zdí čísel natočí čtyři bloky (zdi s čísly, nadpis, „Psali o nás",
+ * recenze) — každý v jiné hloubce, takže zeď působí vrstveně (3D). Píše se
+ * přímo `transform` bloku; klidová poloha je v CSS. Takty (useProofBeats)
+ * animují jen `translate` / `rotate` / `scale`, o vlastnost se neperou.
+ * Jen desktop s předávkami (`on`) a myš.
  */
-export function useWallTilt(panelRef: RefObject<HTMLElement | null>, on: boolean) {
+export function useWallTilt(
+  panelRef: Block,
+  { walls, head, press, reviews }: { walls: Block; head: Block; press: Block; reviews: Block },
+  on: boolean
+) {
   useEffect(() => {
     const panel = panelRef.current
     if (!on || !panel) return
-    let queued = false
-    let px = 0
-    let py = 0
-    let inside = false
-    let mx = 0
-    let my = 0
-    const measure = () => {
-      if (!inside) {
-        mx = my = 0
-        return
-      }
-      const r = panel.getBoundingClientRect()
-      mx = (px - r.left) / (r.width || 1) - 0.5
-      my = (py - r.top) / (r.height || 1) - 0.5
-    }
-    const push = () => {
-      queued = false
-      panel.style.setProperty("--mx", mx.toFixed(3))
-      panel.style.setProperty("--my", my.toFixed(3))
-    }
-    const queue = () => {
-      if (queued) return
-      queued = true
-      frame.read(measure)
-      frame.render(push)
-    }
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return
-      px = e.clientX
-      py = e.clientY
-      inside = true
-      queue()
-    }
-    const leave = () => {
-      inside = false
-      queue()
-    }
-    panel.addEventListener("pointermove", move, { passive: true })
-    panel.addEventListener("pointerleave", leave)
+    /** Natočení (°) a posun (px) na kraji plochy, `z` = vzdálenost od oka. */
+    const blocks = [
+      { ref: walls, rx: 1.25, ry: -1.75, x: -3, y: -2, z: 0 },
+      { ref: head, rx: 0, ry: 0, x: -5, y: -3, z: 30 },
+      { ref: press, rx: -1.5, ry: 2, x: -7, y: -4.5, z: 50 },
+      { ref: reviews, rx: -2, ry: 2.5, x: -10, y: -6, z: 80 },
+    ]
+    const stop = pointerDepth(
+      panel,
+      (mx, my) => {
+        for (const b of blocks) {
+          if (!b.ref.current) continue
+          b.ref.current.style.transform =
+            `perspective(1500px) rotateX(${(my * b.rx).toFixed(3)}deg) rotateY(${(mx * b.ry).toFixed(3)}deg) ` +
+            `translate3d(${(mx * b.x).toFixed(2)}px, ${(my * b.y).toFixed(2)}px, ${b.z}px)`
+        }
+      },
+      { ease: 0.08 }
+    )
     return () => {
-      cancelFrame(measure)
-      cancelFrame(push)
-      panel.removeEventListener("pointermove", move)
-      panel.removeEventListener("pointerleave", leave)
-      panel.style.removeProperty("--mx")
-      panel.style.removeProperty("--my")
+      stop()
+      for (const b of blocks) if (b.ref.current) b.ref.current.style.transform = ""
     }
-  }, [panelRef, on])
+  }, [panelRef, walls, head, press, reviews, on])
 }

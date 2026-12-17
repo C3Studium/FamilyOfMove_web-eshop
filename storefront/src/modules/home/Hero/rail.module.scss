@@ -879,3 +879,22 @@
     }
   }
 }
+
+// ── Úsporný režim (data-fx="reduced"), myš ─────────────────────────────────
+// Najetí na dlaždici: hýbe se jen dlaždice jako celek, zbytek naskočí rovnou.
+// Má na sobě stín (filter), takže každý mezisnímek uvnitř (maska, natržený okraj,
+// zvětšení fotky) ji překreslil celou a kurzor u toho nestíhal (17. 12. 2026).
+.tile {
+  @include fine-pointer {
+    @include reduced-fx {
+      & * {
+        transition: none;
+      }
+
+      // světlý lem trhaného papíru a stín dvěma průchody místo šesti
+      &[data-on] {
+        filter: drop-shadow(0 0 1.5px rgb(246 242 232)) drop-shadow(0 8px 10px rgb(0 0 0 / 0.3));
+      }
+    }
+  }
+}

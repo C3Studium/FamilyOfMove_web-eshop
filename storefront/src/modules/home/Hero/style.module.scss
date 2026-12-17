@@ -138,35 +138,48 @@
   overflow: hidden;
 }
 
+// Kamera: přiblížení `$s` k bodu `$x` `$y` (%), zapsané jen do `transform`.
+// Přechod `transform-origin` počítal procesor snímek po snímku celých 2,8 s;
+// samotný `transform` přejíždí grafika. Výřez je stejný.
+@mixin cam($s, $x, $y) {
+  transform: translate(($x - 50) * (1 - $s) * 1%, ($y - 50) * (1 - $s) * 1%) scale($s);
+}
+
 // Výřez fotky pro široký arch (desktop, velký tablet, telefon na šířku).
 @mixin photo-wide {
   object-position: 62% 40%;
-  transform: scale(1.06);
-  transform-origin: 60% 40%;
+  @include cam(1.06, 60, 40);
 
   .stage[data-f="0"] & {
-    transform: scale(1.1);
-    transform-origin: 92% 78%;
+    @include cam(1.1, 92, 78);
   }
   .stage[data-f="1"] & {
-    transform: scale(1.08);
-    transform-origin: 18% 70%;
+    @include cam(1.08, 18, 70);
   }
   .stage[data-f="2"] & {
-    transform: scale(1.1);
-    transform-origin: 55% 18%;
+    @include cam(1.1, 55, 18);
   }
 }
 
 .photoImg {
   object-fit: cover;
   object-position: 46% 18%;
-  transform: scale(1.04);
-  transform-origin: 50% 30%;
-  transition: transform 2.8s var(--fom-ease), transform-origin 2.8s var(--fom-ease), filter 0.6s, opacity 0.3s;
+  @include cam(1.04, 50, 30);
+  transition: transform 2.8s var(--fom-ease), filter 0.6s, opacity 0.3s;
+
+  // ztlumení při najetí na dlaždici bez přechodu: prolínalo celou plochu s vrstvami nad ní
+  @include reduced-fx {
+    transition: transform 2.8s var(--fom-ease);
+  }
 
   .stage[data-dim] & {
     filter: brightness(0.72) saturate(0.75);
+
+    // pod fotkou je tmavá plocha: průhlednost ztlumí stejně a skládá ji grafika
+    @include reduced-fx {
+      filter: none;
+      opacity: 0.72;
+    }
   }
 
   .photo[data-live] & {
