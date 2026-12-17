@@ -1,0 +1,207 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+// Kostry záložek nápovědy (HelpSkeleton): tiché pruhy s pomalým leskem,
+// stejné jako kostry účtu. Sloupce drží třídy hotových stránek.
+
+$bar: rgb(var(--fom-ink-rgb) / 0.13);
+
+%b {
+  display: block;
+  max-width: 100%;
+  border-radius: 2px;
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(var(--fom-paper-rgb) / 0.45) 50%, transparent 70%) 0 0 / 220% 100%,
+    $bar;
+  animation: shine 1.6s linear infinite;
+
+  :global(html[data-theme="dark"]) & {
+    background:
+      linear-gradient(100deg, transparent 30%, rgb(var(--fom-paper-rgb) / 0.1) 50%, transparent 70%) 0 0 / 220% 100%,
+      rgb(var(--fom-paper-rgb) / 0.13);
+  }
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 120% 0, 0 0;
+  }
+
+  to {
+    background-position: -100% 0, 0 0;
+  }
+}
+
+.line {
+  @extend %b;
+  height: 12px;
+}
+
+.title {
+  @extend %b;
+  height: 24px;
+}
+
+.no {
+  @extend %b;
+  width: 30px;
+  height: 24px;
+}
+
+.field {
+  @extend %b;
+  height: 48px;
+}
+
+.area {
+  @extend %b;
+  height: 120px;
+}
+
+.chip {
+  @extend %b;
+  flex: none;
+  width: 96px;
+  height: 34px;
+
+  @include h(sm) {
+    width: 84%;
+    height: 22px;
+  }
+
+  @include v(lg) {
+    width: 84%;
+    height: 22px;
+  }
+
+  @include h(phs) {
+    width: 96px;
+    height: 34px;
+  }
+}
+
+// Štítky pod hledáním a shrnutí dokumentu pod nadpisem.
+.tag {
+  @extend %b;
+  height: 44px;
+
+  @include h(md) {
+    height: 34px;
+  }
+}
+
+.lead {
+  @extend %b;
+  width: min(62ch, 70%);
+  height: 18px;
+  margin-top: 22px;
+}
+
+.stack {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+
+  // Telefon naležato: nad formulářem jen e-mail a telefon, jako hotová stránka.
+  @include h(phs) {
+    > .question:nth-child(n + 3) {
+      display: none;
+    }
+  }
+}
+
+.question {
+  display: grid;
+  gap: 10px;
+  padding: 12px 0 18px;
+  border-bottom: 1px dashed rgb(var(--fom-ink-rgb) / 0.27);
+}
+
+.box {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
+}
+
+.chapter {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 44px;
+
+  > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+}
+
+// Obsah dokumentu: na telefonu jen řádek „Obsah", vedle textu celý sloupec.
+.toc {
+  display: grid;
+  gap: 18px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--fom-ink);
+
+  > :not(:first-child) {
+    display: none;
+  }
+
+  @include h(sm) {
+    border-bottom: 0;
+
+    > :not(:first-child) {
+      display: block;
+    }
+  }
+
+  @include v(lg) {
+    border-bottom: 0;
+
+    > :not(:first-child) {
+      display: block;
+    }
+  }
+
+  @include h(phs) {
+    border-bottom: 2px solid var(--fom-ink);
+
+    > :not(:first-child) {
+      display: none;
+    }
+  }
+}
+
+.cats {
+  display: flex;
+  gap: 8px;
+  overflow: hidden;
+
+  @include h(sm) {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @include v(lg) {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @include h(phs) {
+    flex-direction: row;
+    gap: 8px;
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

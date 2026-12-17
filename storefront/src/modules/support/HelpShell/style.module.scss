@@ -34,51 +34,47 @@
 
 }
 
-// Obsah pod lištou vjede (prototyp `.view.on` → `vin`, jako sekce účtu) a při
-// přepnutí záložky nejdřív odjede (`vout`, HelpFrame drží `data-leaving`,
-// dokud nedorazí nová cesta).
+// Obsah pod lištou se prolne a lehce zvedne (jako sekce účtu); při přepnutí
+// nejdřív pohasne (`vout`, HelpFrame drží `data-leaving`, dokud nedorazí nová
+// cesta). `data-soft` = střídá kostru: nadpis už stojí, jen se doplní obsah.
 .view {
-  animation: vin 0.7s var(--fom-out) backwards;
+  animation: vin 0.45s var(--fom-out) backwards;
+
+  &[data-soft] {
+    animation: vsoft 0.35s ease-out backwards;
+
+    h1,
+    h1 * {
+      animation: none;
+    }
+  }
+
+  &[data-leaving] {
+    animation: vout 0.16s ease-out forwards;
+    pointer-events: none;
+  }
 
   @include reduced-motion {
     animation: none;
   }
+}
 
-  &[data-leaving] {
-    animation: vout 0.3s var(--fom-ease) forwards;
-    pointer-events: none;
+@keyframes vin {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes vsoft {
+  from {
+    opacity: 0.45;
   }
 }
 
 @keyframes vout {
-  0% {
-    opacity: 1;
-    translate: 0 0;
-    clip-path: inset(0 0 0 0);
-  }
-
-  100% {
+  to {
     opacity: 0;
-    translate: 0 -12px;
-    clip-path: inset(0 0 10% 0);
-  }
-}
-
-@keyframes vin {
-  0% {
-    opacity: 0;
-    translate: 0 18px;
-    clip-path: inset(0 0 12% 0);
-  }
-
-  30% {
-    clip-path: inset(4% 0 0 0);
-  }
-
-  100% {
-    opacity: 1;
-    translate: 0 0;
-    clip-path: none;
   }
 }
 

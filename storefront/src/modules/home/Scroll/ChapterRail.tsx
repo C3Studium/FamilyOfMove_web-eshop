@@ -100,8 +100,10 @@ export default function ChapterRail({
   }
 
   if (items.length < 2) return null
+  // V úvodu se neukazuje: dole tam běží vlastní černý pás a řada by ležela přes něj.
+  const on = cur > 0
   return (
-    <nav className={s.rail} data-on={cur >= 0 || undefined} data-look={look} aria-label="Kapitoly stránky">
+    <nav className={s.rail} data-on={on || undefined} inert={!on} data-look={look} aria-label="Kapitoly stránky">
       <ol>
         {items.map((it, i) => (
           <li key={it.name + i}>
