@@ -19,18 +19,18 @@ $torn: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 4
   color: var(--fom-mute);
   font-family: var(--fom-font-body);
   font-weight: 600;
-  font-size: 9.5px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 
   @include h(sm) {
     gap: 14px;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.22em;
   }
   @include v(lg) {
     gap: 14px;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.22em;
   }
 }
@@ -61,7 +61,7 @@ $torn: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 4
 .num {
   font-family: var(--fom-font-display);
   font-weight: 400;
-  font-size: 22px;
+  font-size: 23px;
   line-height: 1;
   letter-spacing: 0.02em;
   color: rgb(var(--fom-ink-rgb) / 0.27);
@@ -149,7 +149,7 @@ $torn: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 4
     margin-left: 4px;
     font-family: var(--fom-font-body);
     font-weight: 700;
-    font-size: 12px;
+    font-size: 12.5px;
     vertical-align: 4px;
     color: var(--fom-ink);
   }
@@ -189,5 +189,20 @@ $torn: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 4
 
   .dash {
     width: 12px;
+  }
+}
+
+/* Tablet na šířku a víc: kroky drží pod přilepenou hlavičkou pokladny
+   (výška hlavičky = --fom-nav). Podklad papíru, aby pod nimi nepresvítal formulář. */
+@media (min-width: 900px) and (min-height: 521px) and (orientation: landscape) {
+  .steps {
+    position: sticky;
+    top: var(--fom-nav);
+    z-index: 15;
+    margin-top: calc(-1 * clamp(16px, 2.4svh, 28px));
+    padding-block: clamp(12px, 1.8svh, 20px);
+    background: var(--fom-paper);
+    box-shadow: 0 0 0 100vmax var(--fom-paper);
+    clip-path: inset(0 -100vmax);
   }
 }

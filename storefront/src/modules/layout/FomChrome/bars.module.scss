@@ -70,6 +70,15 @@
     :global(html[data-foot-in]) & {
       translate: none;
     }
+
+    // Klient 16. 12. 2026: telefon naležato lištu „Máš otázku?" ani její
+    // hledání nepotřebuje — nikde (FAQ je v menu přes Kontakt a podporu).
+    display: none;
+  }
+
+  // Klient 17. 12. 2026: tablet naležato taky ne — FAQ je v hlavičce.
+  @include tablet-land {
+    display: none;
   }
 }
 
@@ -99,7 +108,7 @@
     display: none;
     overflow: hidden;
     color: var(--fom-dark-mute);
-    font: 400 13px/1.2 var(--fom-font-body);
+    font: 400 12.5px/1.2 var(--fom-font-body);
     text-overflow: ellipsis;
     white-space: nowrap;
 
@@ -132,7 +141,7 @@
   min-height: 40px;
   padding: 0 20px;
   cursor: pointer;
-  font: 600 13px/1 var(--fom-font-body);
+  font: 600 12.5px/1 var(--fom-font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 
@@ -266,7 +275,8 @@
     transform: translateY(110%);
   }
 
-  button {
+  button,
+  a {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -280,6 +290,7 @@
     background: none;
     color: var(--fom-paper);
     cursor: pointer;
+    text-decoration: none;
     -webkit-tap-highlight-color: transparent;
 
     &:active svg {
@@ -292,7 +303,8 @@
     }
 
     &[aria-pressed="true"] span,
-    &[aria-expanded="true"] span {
+    &[aria-expanded="true"] span,
+    &[data-current] span {
       color: var(--fom-acid);
       opacity: 1;
     }
@@ -353,7 +365,8 @@
     // vnitřního prokladu (line-height 1 + text-box ořízne horní a spodní
     // mezeru písma), takže střed verzálek = střed ikony. Horní 4 px jsou
     // zubatá hrana lišty — obsah se centruje do zbylé plochy.
-    button {
+    button,
+    a {
       flex-direction: row;
       align-items: center;
       gap: 7px;

@@ -30,7 +30,7 @@
 .big {
   letter-spacing: -0.01em;
   text-transform: uppercase;
-  font: 400 clamp(64px, 9.6vw, 184px) / 0.82 $fa;
+  font: 400 clamp(68px, 9.6vw, 184px) / 0.82 $fa;
 
   > span {
     display: block;
@@ -102,7 +102,7 @@
   margin-top: 34px;
   padding: 18px 22px;
   --r: -2.5deg;
-  font: 400 19px/1.2 $fm;
+  font: 400 20px/1.2 $fm;
 
   @include wide {
     display: inline-block;
@@ -149,7 +149,7 @@
     text-decoration: none;
     text-transform: uppercase;
     transition: color 0.3s;
-    font: 400 22px/1 $fa;
+    font: 400 23px/1 $fa;
 
     &[aria-current="page"] {
       color: $ink;
@@ -176,7 +176,7 @@
 .title {
   margin-bottom: 6px;
   text-transform: uppercase;
-  font: 400 34px/1 $fa;
+  font: 400 33px/1 $fa;
 }
 
 .or {
@@ -214,7 +214,7 @@
     color: $ink;
     cursor: pointer;
     transition: border-color 0.25s, transform 0.35s $out;
-    font: 600 13px $fb;
+    font: 600 12.5px $fb;
 
     @include fine-pointer {
       &:hover {
@@ -239,7 +239,7 @@
   padding-top: 14px;
   border-top: 1px solid $l2;
   color: $t2;
-  font-size: 13px;
+  font-size: 12.5px;
 
   a {
     border-bottom: 2px solid $ball;
@@ -262,7 +262,7 @@
   font-size: 12.5px;
 
   b {
-    font: 400 15px $fm;
+    font: 400 16px $fm;
   }
 
   button {
@@ -273,7 +273,7 @@
     background: none;
     color: #111;
     cursor: pointer;
-    font: 700 9.5px $fb;
+    font: 700 10px $fb;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
@@ -288,7 +288,7 @@
     margin: 6px 0 18px;
     padding: 20px 24px;
     --r: -2deg;
-    font: 400 22px/1.2 $fm;
+    font: 400 23px/1.2 $fm;
     overflow-wrap: anywhere;
   }
 
@@ -296,7 +296,7 @@
     max-width: 36ch;
     margin: 0 auto;
     color: $t2;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 }
 
@@ -311,7 +311,7 @@
 
   h1 {
     text-transform: uppercase;
-    font: 400 clamp(84px, 15vw, 260px) / 0.8 $fa;
+    font: 400 clamp(87px, 15vw, 260px) / 0.8 $fa;
   }
 
   h1 > span {
@@ -345,7 +345,7 @@
   margin-top: 34px;
   padding: 20px 26px;
   --r: -2deg;
-  font: 400 22px/1.2 $fm;
+  font: 400 23px/1.2 $fm;
 }
 
 .byeRow {
@@ -374,12 +374,12 @@
   }
 
   .big {
-    font-size: clamp(44px, 8vw, 72px);
+    font-size: clamp(42px, 8vw, 68px);
   }
 
   .lede {
     margin-top: 8px;
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .perks,
@@ -401,7 +401,7 @@
     a {
       min-height: 40px;
       padding: 8px 0 10px;
-      font-size: 19px;
+      font-size: 20px;
     }
   }
 
@@ -443,7 +443,7 @@
     text-align: left;
 
     h1 {
-      font-size: clamp(52px, 9vw, 84px);
+      font-size: clamp(53px, 9vw, 87px);
     }
   }
 

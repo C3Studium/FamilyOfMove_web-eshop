@@ -652,7 +652,7 @@ span.empty {
     margin-bottom: 4px;
     color: var(--fom-mute);
     font-family: var(--fom-font-body);
-    font-size: 8.5px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -670,7 +670,7 @@ span.empty {
   --r: 4deg;
   top: 20%;
   max-width: 170px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* ── tlačítko Zvětšit ─────────────────────────────────────── */
@@ -729,9 +729,9 @@ span.empty {
 }
 
 /* ── telefon na šířku ────────────────────────────────────────────────────────
- * Fotka v levém sloupci vysoká jako okno bez lišt (šířku sloupce počítá
- * style.module.scss ze stejné výšky); další fotky se listují stranou,
- * náhledy ani lístky se nevejdou. Na konci souboru, aby přebilo strip-layout. */
+ * Fotka přes celý levý sloupec (45 % okna, šířku dává style.module.scss),
+ * poměr 4 : 5 drží; další fotky se listují stranou nebo klepnutím na menší
+ * náhledy pod ní. Lístky se nevejdou. Na konci souboru, aby přebilo strip-layout. */
 @include h(phs) {
   .galwrap .gal {
     gap: 8px;
@@ -741,7 +741,19 @@ span.empty {
 
   .galwrap .fig { flex: 0 0 100%; }
 
-  .galwrap .thumbs,
+  .galwrap .thumbs {
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .galwrap .thumb { width: clamp(44px, 7vw, 60px); }
+
+  .galwrap .cnt {
+    margin: 0 0 0 auto;
+    align-self: center;
+  }
+
   .galwrap .say,
   .galwrap .markNote { display: none; }
 

@@ -133,6 +133,14 @@ function ProductCard({ product, view, countryCode, texts, index, reveal, onRevea
   const timer = useRef(0)
   const [shown, setShown] = useState(false)
   const [state, setState] = useState<AddState>("idle")
+  /* Kostra karty: dokud nedorazí hlavní obrázek, třpytí se podklad (klient 17. 12. 2026). */
+  const [loaded, setLoaded] = useState(!view.image)
+  const onMainLoad = useCallback(() => setLoaded(true), [])
+  useEffect(() => {
+    if (loaded) return
+    const fallback = window.setTimeout(() => setLoaded(true), 8000)
+    return () => window.clearTimeout(fallback)
+  }, [loaded])
 
   const t = (label: string, fallback: string) => itemText(texts, label, fallback)
   const ed = (label: string) => {
@@ -283,7 +291,7 @@ function ProductCard({ product, view, countryCode, texts, index, reveal, onRevea
   const pic = view.image ? (
     view.photo ? null : (
       <>
-        <Image className={s.cut} src={view.image} alt="" fill sizes={IMAGE_SIZES} priority={priority} data-main />
+        <Image className={s.cut} src={view.image} alt="" fill sizes={IMAGE_SIZES} priority={priority} data-main onLoad={onMainLoad} />
         <Image className={cx(s.cut, s.gl)} src={view.image} alt="" fill sizes={IMAGE_SIZES} />
         <Image className={cx(s.cut, s.gl, s.glY)} src={view.image} alt="" fill sizes={IMAGE_SIZES} />
       </>
@@ -319,14 +327,16 @@ function ProductCard({ product, view, countryCode, texts, index, reveal, onRevea
         href={href}
         className={cx(s.media, TONE_CLASS[view.tone], view.tone === "dark" && s.dk)}
         style={mediaStyle}
+        data-loading={loaded ? undefined : true}
         aria-label={view.title}
         tabIndex={-1}
       >
         <i className={s.sh} aria-hidden="true" />
         <span className={s.bgp} data-n={view.n} aria-hidden="true">
+          <i className={s.skel} />
           {view.image && view.photo && (
             <span className={s.photo}>
-              <Image src={view.image} alt="" fill sizes={IMAGE_SIZES} priority={priority} data-main />
+              <Image src={view.image} alt="" fill sizes={IMAGE_SIZES} priority={priority} data-main onLoad={onMainLoad} />
             </span>
           )}
         </span>

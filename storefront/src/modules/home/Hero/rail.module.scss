@@ -63,7 +63,7 @@
   height: 30px;
   padding: 0 4px;
   border-bottom: 0;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -117,7 +117,7 @@
   position: relative;
   color: var(--fom-ink);
   font-family: var(--fom-font-stencil);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.08em;
   white-space: nowrap;
@@ -128,7 +128,7 @@
     0 0 11px rgb(var(--fom-dark-bg-rgb) / 0.12);
 
   @include tab {
-    font-size: 12px;
+    font-size: 12.5px;
     letter-spacing: 0.04em;
   }
   @include desk {
@@ -136,7 +136,7 @@
     letter-spacing: 0.06em;
   }
   @include land-phone {
-    font-size: 12px;
+    font-size: 12.5px;
     letter-spacing: 0.04em;
   }
 }
@@ -183,6 +183,11 @@
     display: flex;
   }
   @include land-phone {
+    display: none;
+  }
+
+  // Dotyk: klávesnice není, nápověda „klávesy 1–5" nedává smysl.
+  @include touch {
     display: none;
   }
 }
@@ -272,7 +277,7 @@
   }
   .no {
     color: var(--fom-acid);
-    font-size: 12px;
+    font-size: 12.5px;
     opacity: 1;
     text-shadow: none;
   }
@@ -436,7 +441,7 @@
     .no,
     &[data-k="eshop"] .no {
       color: var(--fom-ink);
-      font-size: 22px;
+      font-size: 23px;
       opacity: 0.84;
       text-shadow:
         0 0 1px rgb(var(--fom-dark-bg-rgb) / 0.6),
@@ -449,7 +454,7 @@
       display: block;
       padding: 0;
       color: var(--fom-ink);
-      font-size: clamp(26px, 2.4vw, 36px);
+      font-size: clamp(26px, 2.4vw, 37px);
       line-height: 1;
       letter-spacing: 0.01em;
       white-space: normal;
@@ -572,14 +577,14 @@
     }
     .no,
     &[data-k="eshop"] .no {
-      font-size: 17px;
+      font-size: 18px;
     }
     .ti,
     &[data-k="eshop"] .ti {
-      font-size: clamp(24px, 2.2vw, 30px);
+      font-size: clamp(23px, 2.2vw, 29px);
     }
     .st {
-      font-size: 10.5px;
+      font-size: 11px;
     }
     .go,
     &[data-k="eshop"] .go {
@@ -760,7 +765,7 @@
   padding: 4px 7px;
   background: var(--fom-ink);
   color: var(--fom-ball);
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;

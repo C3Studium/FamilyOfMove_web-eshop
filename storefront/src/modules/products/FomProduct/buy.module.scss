@@ -37,12 +37,12 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     min-width: 0;
     margin: 0;
     color: var(--fom-mute);
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   > p > b {
     color: var(--fom-ink);
-    font-size: 15px;
+    font-size: 16px;
   }
 
   em {
@@ -85,7 +85,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   b {
     display: block;
     font-family: var(--fom-font-display);
-    font-size: clamp(34px, 3.2vw, 48px);
+    font-size: clamp(33px, 3.2vw, 47px);
     font-weight: 400;
     line-height: 1;
     letter-spacing: 0.02em;
@@ -100,7 +100,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .was {
   display: block;
   color: var(--fom-mute);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -127,7 +127,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .priceNotes {
   margin-top: 12px;
   color: var(--fom-mute);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.45;
 
   p {
@@ -145,7 +145,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   margin-top: 16px;
   padding: 12px 14px;
   border: 1.5px solid var(--fom-red);
-  font-size: 13px;
+  font-size: 12.5px;
 
   small {
     display: block;
@@ -187,7 +187,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
       color: var(--fom-ink);
       cursor: pointer;
       font: inherit;
-      font-size: 9.5px;
+      font-size: 10px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
 
@@ -201,7 +201,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 
 .current {
   color: var(--fom-mute);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: none;
@@ -302,7 +302,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     color: var(--fom-ink);
     cursor: pointer;
     font-family: var(--fom-font-body);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     transition: border-color 0.2s, background 0.2s;
 
@@ -338,7 +338,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .errmsg {
   margin: 8px 0 0;
   color: var(--fom-red);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -379,7 +379,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 
   th {
     color: var(--fom-mute);
-    font-size: 9.5px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -395,7 +395,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .fit {
   margin: 10px 0 0;
   color: $text-2;
-  font-size: 13px;
+  font-size: 12.5px;
 
   b {
     margin-right: 4px;
@@ -408,7 +408,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .small {
   margin: 12px 0 0;
   color: $text-2;
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.45;
 
   a {
@@ -466,7 +466,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   output {
     min-width: 26px;
     text-align: center;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
@@ -490,7 +490,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   cursor: pointer;
   text-decoration: none;
   font-family: var(--fom-font-body);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -646,7 +646,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 
   b {
     display: block;
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
     letter-spacing: 0.3em;
     text-transform: uppercase;
@@ -718,7 +718,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   gap: 7px;
   margin-top: 20px;
   color: $text-2;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
 
   > span::before {
@@ -736,7 +736,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .notes {
   margin-top: 10px;
   color: var(--fom-mute);
-  font-size: 12px;
+  font-size: 12.5px;
 
   p {
     margin: 4px 0 0;
@@ -804,7 +804,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   p {
     margin: 8px 0 0;
     color: $text-2;
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   form {
@@ -868,7 +868,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .legacy {
   margin-top: 16px;
   color: $text-2;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.45;
 
   h3,
@@ -981,14 +981,14 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     &::before { display: none; }
 
     small { display: none; }
-    b { font-size: 22px; }
+    b { font-size: 23px; }
   }
 
   .was { font-size: 11px; }
 
   .priceNotes {
     margin-top: 0;
-    font-size: 10.5px;
+    font-size: 11px;
     line-height: 1.35;
 
     p { margin-top: 2px; }
@@ -1017,7 +1017,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 
       button {
         min-height: 0 !important; // globální 44px pro dotyk; podtržený odkaz v záhlaví
-        font-size: 8.5px;
+        font-size: 9px;
       }
     }
   }
@@ -1048,7 +1048,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     button {
       height: 32px;
       min-height: 0 !important; // dtto
-      font-size: 12px;
+      font-size: 12.5px;
     }
   }
 
@@ -1112,4 +1112,107 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     margin-top: 6px;
     padding: 8px 14px;
   }
+}
+
+/* Tablet naležato (900–1199 px): název výrobku je hned nad nákupem, nadpis
+   „Detail" se vizuálně schová (zůstává pro čtečku) a řádky se zhustí, ať je
+   „Přidat" na první obrazovce. */
+@media (min-width: 900px) and (max-width: 1199.98px) and (min-height: 521px) and (orientation: landscape),
+  (min-width: 1200px) and (min-height: 521px) and (max-height: 800px) and (orientation: landscape) {
+  .h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sum {
+    padding-top: 6px;
+    border-top: 2px solid var(--fom-ink);
+    padding-block-start: 16px;
+  }
+
+  .row {
+    padding-top: 12px;
+  }
+
+  .optBox {
+    padding: 10px;
+  }
+}
+
+/* Telefon na šířku: barva a velikost na jednom řádku a menší, aby se celý
+   nákup („Přidat" i „Koupit hned") vešel mezi horní a spodní lištu. */
+@include h(phs) {
+  .box > div:has(> .row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0 18px;
+  }
+
+  .row {
+    flex: 1 1 auto;
+    padding-top: 6px;
+
+    // Barva: jen tečky (název barvy je v podtitulku nad cenou).
+    &:has(.sw) {
+      flex: none;
+
+      > header { display: none; }
+    }
+
+    > header button { font-size: 9px; }
+  }
+
+  .sw {
+    gap: 0;
+
+    button {
+      width: 30px;
+      height: 30px;
+      &::before { inset: 5px; }
+    }
+  }
+
+  .sz {
+    grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+    gap: 3px;
+
+    button {
+      height: 30px;
+      font-size: 11px;
+    }
+  }
+
+  .buy { margin-top: 6px; }
+
+  .qty,
+  .add { height: 40px; }
+}
+
+@include h(phs) {
+  .row:not(:has(.sw)) {
+    flex: 1 1 0;
+    min-width: 170px;
+  }
+}
+
+/* Užší telefon na šířku: „Tabulka velikostí" pod velikosti, ať se S–XL
+   vejdou do jedné řady vedle barev. */
+@media (max-width: 759.98px) and (max-height: 520px) and (orientation: landscape) {
+  .row:not(:has(.sw)) {
+    min-width: 136px;
+
+    > header {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-self: end;
+      margin-top: 3px;
+    }
+  }
+
+  .sz { grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); }
 }

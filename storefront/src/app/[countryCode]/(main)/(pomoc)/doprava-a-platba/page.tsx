@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { legalMetadata } from "@modules/legal/LegalPage"
 import LegalView from "@modules/support/LegalView"
 import ShippingPrices from "@modules/legal/ShippingPrices"
+import PaymentLogos from "@modules/common/components/payment-logos"
 
 /*
  * Doprava a platba — text ze sloučeného registru (Studio + repo), ceny NE z textu: kapitola
@@ -24,7 +25,11 @@ export default async function Page(props: { params: Promise<{ countryCode: strin
       slug="doprava-a-platba"
       countryCode={countryCode}
       presentation={{ code: "SERVIS · 04", eyebrow: "Od provozovny k vám", accent: "Zabalíme a pošleme." }}
-      supplements={{ cenik: <ShippingPrices countryCode={countryCode} /> }}
+      supplements={{
+        cenik: <ShippingPrices countryCode={countryCode} />,
+        // Loga plateb pod kapitolou „Jak můžete zaplatit" (znění dokumentu se nemění).
+        "zpusoby-platby": <PaymentLogos label="Přijímáme" />,
+      }}
     />
   )
 }

@@ -51,6 +51,8 @@ export const NAV = {
   "ucet.profil": "Profil",
   "ucet.poznamka": "Tréninky, platby, potvrzení pro pojišťovnu",
   "dok.menu": "Menu",
+  "dok.aktuality": "Aktuality",
+  "zpet.ucet": "Můj účet",
   "dok.hledat": "Hledat",
   "dok.vstup": "Aktivity",
   "dok.kosik": "Košík",

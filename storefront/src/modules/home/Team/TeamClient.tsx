@@ -16,6 +16,8 @@ import { useChrome } from "@modules/layout/FomChrome/context"
 
 import Faint, { ROUGH_FILTER_ID } from "./Faint"
 import { MAP, SLOTS, torn, type Member } from "./data"
+import { usePhonePin } from "./usePhonePin"
+import { usePassRush } from "./rush"
 import { useTeamWall } from "./useTeamWall"
 import s from "./style.module.scss"
 
@@ -41,6 +43,7 @@ export default function TeamClient({ block, side, headline, small, members }: Pr
   const reduced = useSiteReducedMotion()
   const { on: heavy } = useHeavyFx("team-wall+ball", { kind: "2d", weight: "heavy" })
 
+  const rootRef = useRef<HTMLElement>(null)
   const wallRef = useRef<HTMLDivElement>(null)
   // Okno člena = okno „O nás" (3D prstenec), natočené na kliknutého člověka.
   // (TeamModal.tsx se tu už nepoužívá.) Nástěnka se pod ním zastaví sama —
@@ -59,6 +62,17 @@ export default function TeamClient({ block, side, headline, small, members }: Pr
     go,
   })
 
+  // telefon naležato: připnutá sekce, nástěnka se posouvá po dráze
+  usePhonePin(rootRef, wallRef)
+  // jinde (mřížka bez přišpendlení): za polovinou průchodu sekcí se nástup zrychlí
+  usePassRush(
+    rootRef,
+    wallRef,
+    () =>
+      window.matchMedia("(min-width: 480px) and (max-height: 520px) and (orientation: landscape)").matches ||
+      wallRef.current?.dataset.beats !== undefined
+  )
+
   const openMember = useCallback(
     (i: number) => {
       const m = shown[i]
@@ -75,7 +89,7 @@ export default function TeamClient({ block, side, headline, small, members }: Pr
   }, [entered])
 
   return (
-    <section id="tym" className={s.root} aria-labelledby="tym-title">
+    <section ref={rootRef} id="tym" className={s.root} aria-labelledby="tym-title">
       <svg width="0" height="0" className={s.defs} aria-hidden="true">
         <filter id={ROUGH_FILTER_ID}>
           <feTurbulence baseFrequency=".04" numOctaves={2} seed={4} />
@@ -93,8 +107,8 @@ export default function TeamClient({ block, side, headline, small, members }: Pr
         <div className={`${s.hname} ${s.par}`} data-hname aria-hidden="true" />
         <Faint />
 
-        <div className={s.inner}>
-          <div className={s.side}>
+        <div className={s.inner} data-pin-inner>
+          <div className={s.side} data-pin-side>
             <span className={`${s.v} ${s.par}`} data-side {...ed(block, block ? "title" : undefined)}>
               {side}
             </span>

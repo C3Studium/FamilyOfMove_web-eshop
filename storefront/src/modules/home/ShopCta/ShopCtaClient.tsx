@@ -13,7 +13,8 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { useGate } from "@/motion/LoadProvider"
 import { useHeavyFx } from "@/providers/PerformanceProvider"
 import { follow, tick as clock } from "@/motion/ticker"
-import { cancelFrame, frame, useScroll } from "framer-motion"
+import { cancelFrame, frame } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { offsetWithin, trackGeo } from "@/motion/scroll-geometry"
 import { useChapter } from "../Scroll/context"
 import { getImageProps } from "next/image"
@@ -230,7 +231,7 @@ export default function ShopCtaClient({
   handlers.current = { onSwap, onLayout }
 
   /** Posun stránky z framer-motion — jeden sdílený posluchač pro celý web. */
-  const { scrollY: pageY } = useScroll()
+  const pageY = usePageScrollY()
   /** Kapitola: horní hrana jejího obsahu v okně bez měření ve snímku (Scroll/context). */
   const chapter = useChapter()
   const viewTop = chapter?.viewTop

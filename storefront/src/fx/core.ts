@@ -7,10 +7,10 @@
  * Režimy (od nejbohatšího):
  *
  *   high     všechno v plné kvalitě (16 GB, i7 / Ryzen 7 / M1 a výš)
- *   default  odlehčená verze (8 GB, třída i5): interaktivní 3D zůstává, pozadí
+ *   default  odlehčená verze (8 GB, nebo třída i5): interaktivní 3D zůstává, pozadí
  *            jako snímek, filmy jako fotka, bez létajícího míčku, glitche jen
  *            při najetí, bez blur / blend / zrna — jako telefon, ale velká plocha
- *   lite     totéž + lehčí „mid" animace (4 GB, i3, špatná síť)
+ *   lite     totéž + lehčí „mid" animace (4 GB, i3, 8 GB a zároveň i5, špatná síť)
  *   static   žádný pohyb (jen ručně, `?fx=static`)
  *
  * Pravidla klienta (12. 12. 2026): plynulé věci stabilně 60 snímků, pozadí nikdy
@@ -22,7 +22,7 @@
  *   2. jinak detekce: GPU, jádra, paměť, krátký test výkonu ve volné chvíli,
  *   3. za běhu hlídač snímků (`reportFrame` z motion/ticker): když stroj
  *      nedrží 60, režim klesne o stupeň — hned, bez obnovení stránky — a zapíše
- *      se do cookie na den (silný stroj nejvýš na `default`).
+ *      se do cookie na den, při opravdu pomalém běhu na 14 dní (silný stroj nejvýš na `default`).
  *   `?fx=high|default|lite|static` vynutí režim (cookie), `?fx=auto` ho vrátí
  *   detekci, `?fx=hud` ukáže panel s režimem a snímky.
  */
@@ -37,7 +37,7 @@ export type FxSource = "boot" | "detect" | "monitor" | "user"
 export const MODES: readonly FxMode[] = ["high", "default", "lite", "static"]
 export const FX_COOKIE = "fom_fx"
 /** Zvýšit, když se změní detekce — stará cookie se pak zahodí a měří se znovu. */
-export const FX_VERSION = 4
+export const FX_VERSION = 5
 
 export type FxState = {
   mode: FxMode
@@ -89,12 +89,13 @@ export function readCookie(): { mode: FxMode; source: FxSource; floor?: FxMode }
 /**
  * Detekce a ruční volba platí půl roku. Snížení od hlídače jen den: zpomalení
  * bývá chvilkové (jiná záložka, aktualizace, přehrávání videa) a další den se
- * stroj změří znovu, místo aby zůstal na horší verzi navždy.
+ * stroj změří znovu, místo aby zůstal na horší verzi navždy. Když stroj nedal ani
+ * polovinu snímků (`sure`), chvilka to není — 14 dní, ať se neseká každý den znovu.
  */
-function writeCookie(mode: FxMode, source: FxSource) {
+function writeCookie(mode: FxMode, source: FxSource, sure = false) {
   try {
     const secure = location.protocol === "https:" ? "; Secure" : ""
-    const age = source === "monitor" ? 60 * 60 * 24 : 60 * 60 * 24 * 180
+    const age = 60 * 60 * 24 * (source !== "monitor" ? 180 : sure ? 14 : 1)
     const floor = state.floor ? `.${state.floor}` : ""
     document.cookie = `${FX_COOKIE}=${FX_VERSION}.${mode}.${source}${floor}; Path=/; Max-Age=${age}; SameSite=Lax${secure}`
   } catch {
@@ -118,21 +119,21 @@ function stamp() {
 }
 
 /** Nastavit režim. `persist` = zapsat do cookie (detekce, hlídač, ruční volba). */
-export function setFx(mode: FxMode, source: FxSource, reason: string, extra?: Partial<FxState>, persist = true) {
+export function setFx(mode: FxMode, source: FxSource, reason: string, extra?: Partial<FxState>, persist = true, sure = false) {
   const changed = mode !== state.mode
   state = { ...state, ...extra, mode, source, reason }
   stamp()
-  if (persist) writeCookie(mode, source)
+  if (persist) writeCookie(mode, source, sure)
   if (changed || source !== "boot") listeners.forEach((fn) => fn(state))
 }
 
 /** O stupeň níž — nejvýš na podlahu stroje (`lite`, silný stroj `default`); `static` jen ručně. */
-export function demoteFx(reason: string): FxMode {
+export function demoteFx(reason: string, sure = false): FxMode {
   if (state.source === "user") return state.mode
   const floor = rank(state.floor ?? "lite")
   if (rank(state.mode) >= floor) return state.mode
   const next = MODES[Math.min(floor, rank(state.mode) + 1)]
-  if (next !== state.mode) setFx(next, "monitor", reason)
+  if (next !== state.mode) setFx(next, "monitor", reason, undefined, true, sure)
   return next
 }
 
@@ -220,10 +221,12 @@ export function onRegistry(fn: () => void) {
  *
  * Cíl je stabilních 60: snímek nad 25 ms (pod 40 fps) je „pomalý". Okno ~1,5 s;
  * když je pomalých víc než pětina (nebo medián nad 20 ms) dvakrát za sebou,
- * režim klesne o stupeň. Po změně režimu 3 s klid (stránka se přestavuje).
+ * režim klesne o stupeň. Medián nad 30 ms (pod ~33 fps) je jasný hned: stačí jedno
+ * okno, na pomalém stroji by dvě trvala přes deset vteřin sekání. Po změně režimu 3 s klid (stránka se přestavuje).
  * Okno na pozadí / bez fokusu a načítání stránky se nepočítají.
  */
 const SLOW_MS = 25
+const CRAWL_MS = 30
 const WINDOW = 90
 const STRIKES = 2
 const LOAD_GRACE_MS = 4000
@@ -250,10 +253,12 @@ export function reportFrame(dt: number, now: number) {
   stats.windows++
   samples = []
   if (slow > 0.2 || p50 > 20) {
-    if (++strikes >= STRIKES) {
+    const crawl = p50 > CRAWL_MS
+    strikes += crawl ? STRIKES : 1
+    if (strikes >= STRIKES) {
       strikes = 0
       const before = state.mode
-      const after = demoteFx(`frames-${stats.fps}fps`)
+      const after = demoteFx(`frames-${stats.fps}fps`, crawl)
       if (after !== before) quietUntil = now + AFTER_CHANGE_MS
     }
   } else strikes = 0
@@ -363,7 +368,8 @@ export function badNetwork(): string | null {
  *
  *   high      paměť ≥ 16 GB (nebo neznámá) a rychlý test (i7 a výš)
  *   default   8 GB, nebo test třídy i5, nebo do 8 vláken
- *   lite      4 GB a méně, do 4 vláken, test třídy i3, nebo bez grafiky (software)
+ *   lite      8 GB a zároveň test třídy i5 (úvodní stránka tam v `default` nedala
+ *             30 snímků, v `lite` ano — 17. 12. 2026), 4 GB a méně, do 4 vláken, test třídy i3, nebo bez grafiky (software)
  *
  * Paměť: Chromium (Chrome, Edge, Vivaldi, Opera) ji dnes hlásí skutečně (až 32);
  * Firefox a Safari vůbec — tam rozhoduje test a počet vláken. 8 GB = vždy nižší
@@ -386,6 +392,7 @@ export function detect(): FxState {
   if ((mem > 0 && mem <= 4) || (cores > 0 && cores <= 4) || b > BENCH_SLOW)
     return { ...base, mode: "lite", reason: mem > 0 && mem <= 4 ? `mem-${mem}gb` : b > BENCH_SLOW ? "cpu-i3" : `cpu-${cores}t` }
   const fast = b <= BENCH_FAST
+  if (mem > 0 && mem < MEM_OK && !fast) return { ...base, mode: "lite", reason: `mem-${mem}gb-i5` }
   if (mem > 0 && mem < MEM_OK) return { ...base, mode: "default", reason: `mem-${mem}gb` }
   if (!fast) return { ...base, mode: "default", reason: "cpu-i5" }
   if (cores > 0 && cores <= 8) return { ...base, mode: "default", reason: `cpu-${cores}t` }

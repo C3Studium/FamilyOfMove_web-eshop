@@ -72,7 +72,7 @@ $sticky: calc(var(--fom-nav) + 20px);
 }
 
 .pdp {
-  --pad: clamp(16px, 2.4vw, 40px);
+  --pad: var(--fom-side, clamp(16px, 2.4vw, 40px));
   position: relative;
   padding: clamp(28px, 5vw, 80px) var(--pad) clamp(40px, 6vw, 90px);
   isolation: isolate;
@@ -209,7 +209,7 @@ $sticky: calc(var(--fom-nav) + 20px);
 
   & {
     @include h(md) {
-      font-size: clamp(52px, 5.4vw, 130px);
+      font-size: clamp(53px, 5.4vw, 125px);
     }
   }
 
@@ -341,7 +341,7 @@ $sticky: calc(var(--fom-nav) + 20px);
   align-items: center;
   gap: 10px;
   margin-top: 20px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
 
   a {
@@ -423,7 +423,7 @@ $sticky: calc(var(--fom-nav) + 20px);
     text-align: left;
     cursor: pointer;
     font-family: var(--fom-font-body);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     letter-spacing: 0.02em;
 
@@ -498,7 +498,7 @@ $sticky: calc(var(--fom-nav) + 20px);
     overflow: hidden;
     padding-left: 32px;
     color: rgb(var(--fom-ink-rgb) / 0.8);
-    font-size: 13px;
+    font-size: 12.5px;
 
     > :last-child {
       margin-bottom: 16px;
@@ -620,7 +620,7 @@ $sticky: calc(var(--fom-nav) + 20px);
 
   b {
     font-family: var(--fom-font-display);
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 400;
     letter-spacing: 0.02em;
   }
@@ -688,12 +688,13 @@ $sticky: calc(var(--fom-nav) + 20px);
 }
 
 /* ── telefon na šířku ────────────────────────────────────────────────────────
- * Jedno okno: vlevo fotka (výška okna bez lišt), vpravo druh, název, krátký
- * popis a nákup. Pod tím na celou šířku proč, detaily a doprava (FAQ).
+ * Vlevo velká fotka (45 % šířky okna, poměr 4 : 5 drží) a pod ní náhledy
+ * ostatních fotek (gallery.module.scss); vpravo za velkou mezerou druh, název,
+ * krátký popis a nákup. Pod tím na celou šířku proč, detaily a doprava (FAQ).
  * Levý sloupec se rozpustí (`display: contents`), aby jeho části mohly do
  * mřížky zvlášť. Plovoucí lišta „Do košíku" pryč — košík je ve spodní liště.
  * Na konci souboru, aby přebilo two-layout výše. */
-$phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
+$phs-photo: 45vw;
 
 @include h(phs) {
   .pdp {
@@ -702,9 +703,9 @@ $phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
   }
 
   .pdp .cols {
-    grid-template-columns: calc(#{$phs-photo} * 0.8) minmax(0, 1fr);
+    grid-template-columns: #{$phs-photo} minmax(0, 1fr);
     grid-template-rows: repeat(6, auto) 1fr;
-    column-gap: clamp(16px, 3vw, 32px);
+    column-gap: clamp(28px, 5.6vw, 56px);
     row-gap: 0;
   }
 
@@ -716,13 +717,13 @@ $phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
     grid-column: 2;
     grid-row: 1;
     margin: 0 0 4px;
-    font-size: 9.5px;
+    font-size: 10px;
   }
 
   .pdp .cols .title {
     grid-column: 2;
     grid-row: 2;
-    font-size: clamp(24px, 4.4vw, 38px);
+    font-size: clamp(23px, 4.4vw, 37px);
   }
 
   .pdp .cols .variant {
@@ -730,7 +731,7 @@ $phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
     grid-row: 3;
     justify-self: start;
     margin-top: 6px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .pdp .cols .desc {
@@ -740,7 +741,7 @@ $phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
     max-width: 60ch;
     margin: 6px 0 0;
     overflow: hidden;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.35;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -755,6 +756,13 @@ $phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
     gap: 6px;
     margin-top: 0;
     font-size: 11px;
+
+    // Nejužší telefon: pravý sloupec je moc úzký, hodnocení pod popis.
+    @media (max-width: 599px) {
+      grid-row: 5;
+      justify-self: start;
+      margin-top: 6px;
+    }
   }
 
   // Název na jednom řádku, dokud se vejde.
@@ -786,7 +794,7 @@ $phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
     margin: 28px 0 0;
     flex-flow: row wrap;
     gap: 6px 24px;
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .pdp .cols .faqWrap {
@@ -799,10 +807,181 @@ $phs-photo: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px);
   .mbar { display: none; }
 }
 
-// Širší telefon na šířku: pravý sloupec nejvýš 600 px, ať se nákup a
-// hodnocení nerozjedou do šířky okna.
+// Širší telefon na šířku: ještě větší mezera; pravý sloupec nejvýš 620 px,
+// ať se nákup a hodnocení nerozjedou do šířky okna.
 @include h(phl) {
   .pdp .cols {
-    grid-template-columns: calc(#{$phs-photo} * 0.8) minmax(0, 600px);
+    grid-template-columns: #{$phs-photo} minmax(0, 620px);
+    column-gap: clamp(40px, 6vw, 64px);
+  }
+}
+
+/* ── tablet naležato (900–1199 px, výška od 521 px) ───────────────────────────
+ * Dřív: název přes celou šířku a fotka s nákupem až pod ohybem (1024 × 768
+ * neukázal ani fotku, ani tlačítko). Teď jako telefon naležato: vlevo fotky,
+ * vpravo druh, název, popis, hodnocení a nákup; pod tím proč a detaily. */
+@media (min-width: 900px) and (max-width: 1199.98px) and (min-height: 521px) and (orientation: landscape) {
+  .pdp {
+    padding-top: clamp(20px, 3svh, 36px);
+    overflow-x: clip;
+  }
+
+  .pdp .cols {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 0.95fr);
+    grid-template-rows: repeat(6, auto) 1fr;
+    column-gap: clamp(32px, 4vw, 56px);
+    row-gap: 0;
+  }
+
+  .pdp .lft {
+    display: contents;
+  }
+
+  .pdp .cols .crumbs {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 10px;
+  }
+
+  .pdp .cols .kick {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0 0 6px;
+  }
+
+  .pdp .cols .title {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: clamp(42px, 4.8vw, 60px);
+  }
+
+  .pdp .cols .ln {
+    display: inline-block;
+    margin-right: 0.22em;
+    vertical-align: top;
+  }
+
+  .pdp .cols .variant {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: start;
+    margin-top: 10px;
+  }
+
+  .pdp .cols .rating {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: end;
+    justify-self: end;
+    margin-top: 0;
+  }
+
+  .pdp .cols .desc {
+    grid-column: 2;
+    grid-row: 5;
+    max-width: 52ch;
+    margin: 10px 0 0;
+  }
+
+  .pdp .middle {
+    grid-column: 1;
+    grid-row: 1 / 8;
+  }
+
+  .pdp .rgt {
+    grid-column: 2;
+    grid-row: 6;
+    position: relative;
+    top: auto;
+    margin-top: 18px;
+  }
+
+  .pdp .cols .why {
+    grid-column: 1 / -1;
+    grid-row: 8;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 8px 28px;
+    max-width: none;
+    margin: 40px 0 0;
+  }
+
+  .pdp .cols .faqWrap {
+    grid-column: 1 / -1;
+    grid-row: 9;
+    max-width: none;
+    margin-top: 20px;
+  }
+
+  .mbar {
+    display: none;
+  }
+}
+
+/* Tablet a nízký notebook naležato: víc vzduchu po stranách. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  .pdp {
+    --pad: clamp(40px, 4.6vw, 72px);
+  }
+}
+
+/* Užší telefon na šířku (568–759): popis až v detailech pod tím, aby se
+   nákup vešel nad spodní lištu; nejužší i bez hodnocení (je u recenzí). */
+@media (max-width: 759.98px) and (max-height: 520px) and (orientation: landscape) {
+  .pdp .cols .desc { display: none; }
+}
+
+@media (max-width: 639.98px) and (max-height: 520px) and (orientation: landscape) {
+  .pdp .cols .rating { display: none; }
+}
+
+/* ── tabulka velikostí jako vlastní sekce (klient 17. 12. 2026) ──────────────
+ * Tabulka přes celou šířku sekce (bez odsazení pod ikonou, jako ostatní
+ * odpovědi mají), vybraná velikost svítí žlutě. Čísla tabulková, „cm" menší. */
+.sizes {
+  width: calc(100% + 32px);
+  margin: 2px 0 18px -32px;
+  border-collapse: collapse;
+  color: var(--fom-ink);
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.14);
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+    transition: background-color 0.3s var(--fom-out);
+  }
+
+  thead th {
+    padding-block: 8px;
+    border-bottom: 1.5px solid var(--fom-ink);
+    color: rgb(var(--fom-ink-rgb) / 0.7);
+
+    @include fom.label(0.16em);
+  }
+
+  tbody th {
+    font-family: var(--fom-font-display);
+    font-size: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  small {
+    font-size: 11px;
+    color: rgb(var(--fom-ink-rgb) / 0.6);
+  }
+
+  tr[data-on] > * {
+    @include fom.fixed-palette;
+    background: var(--fom-acid);
+    color: var(--fom-black);
+
+    small {
+      color: inherit;
+    }
   }
 }

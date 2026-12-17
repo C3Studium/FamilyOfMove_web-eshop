@@ -24,7 +24,7 @@
   }
 
   @include h(xs) {
-    padding: clamp(24px, 3.4vw, 56px) clamp(18px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
+    padding: clamp(24px, 3.4vw, 56px) var(--fom-side, clamp(18px, 2.4vw, 40px)) clamp(70px, 8vw, 130px);
   }
 
   @include h(phs) {
@@ -166,7 +166,7 @@
     text-decoration: none;
     white-space: nowrap;
     transition: color 0.25s, padding 0.35s $out;
-    font: 600 11.5px $fb;
+    font: 600 11px $fb;
     letter-spacing: 0.16em;
     text-transform: uppercase;
 
@@ -207,7 +207,7 @@
       background: $ink;
       color: $paper;
       text-align: center;
-      font: 700 10.5px $fb;
+      font: 700 11px $fb;
       font-style: normal;
       letter-spacing: 0.04em;
     }
@@ -291,13 +291,13 @@
   margin-top: 26px;
   padding: 14px 16px;
   --r: -2deg;
-  font: 400 15px/1.2 $fm;
+  font: 400 16px/1.2 $fm;
 
   a {
     border-bottom: 2px solid $ball;
     color: $ink;
     text-decoration: none;
-    font: 600 12px $fb;
+    font: 600 12.5px $fb;
   }
 
   @include wide {
@@ -318,7 +318,7 @@
     max-width: 300px;
     padding: 12px 14px;
     color: $ink;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   &::after {
@@ -330,7 +330,7 @@
     margin-bottom: 8px;
     padding-right: 18px;
     color: $mute;
-    font: 700 8.5px $fb;
+    font: 700 9px $fb;
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
@@ -346,7 +346,7 @@
       background: none;
       color: $ink;
       cursor: pointer;
-      font: 700 8.5px $fb;
+      font: 700 9px $fb;
       letter-spacing: 0.18em;
       text-transform: uppercase;
     }
@@ -385,7 +385,7 @@
   background: none;
   color: $mute;
   cursor: pointer;
-  font: 700 13px/1 $fb;
+  font: 700 12.5px/1 $fb;
 }
 
 .seg {
@@ -417,24 +417,68 @@
   }
 }
 
+// Ikony sekcí a odkaz na podporu v seznamu patří jen levé liště naležato.
+.ico,
+.railOnly {
+  display: none;
+}
+
 // ── telefon na šířku (568×320 … 932×430) ──
 // Výšky je málo (hlavička 52 px nahoře, lišta 42 px dole), šířky dost: sekce
-// jako jeden nízký pás (~36 px) i na 932 px, kde by jinak naskočil levý
-// sloupec tabletu; „Odhlásit se" na konci pásu, ne na vlastním řádku. Obsah
-// sekce tak začíná hned pod pásem.
+// jako úzká lišta ikon vlevo (ikona + drobný popisek, cíl ≥ 44 px), obsah
+// vpravo začíná hned nahoře. Lišta se lepí mezi hlavičku a spodní lištu;
+// devět položek se do 320 px vysokého okna nevejde, proto se lišta posouvá
+// sama (výška ze `svh` — nejmenší okno, s lištou Safari; ne z `innerHeight`).
 @include h(phs) {
+  .wrap {
+    padding-left: 10px;
+    padding-right: 16px;
+  }
+
   .app {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
+    grid-template-columns: 66px minmax(0, 1fr);
+    gap: 16px;
   }
 
   .side {
-    position: relative;
-    top: auto;
+    position: sticky;
+    top: calc(var(--fom-nav, 52px) + 6px);
+    z-index: 2;
     display: flex;
-    align-items: center;
-    gap: 14px;
-    border-bottom: 2px solid $ink;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 12px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2px 4px 2px 0;
+    border-right: 2px solid $ink;
+    background: color-mix(in srgb, $paper 90%, transparent);
+    scrollbar-width: none;
+    // Posouvá se — dole jemně mizí, ať je vidět, že je toho víc.
+    mask-image: linear-gradient(#000 calc(100% - 18px), transparent);
+    // Hlavička při posunu dolů zajede — lišta vyjede nahoru za ní a vezme si
+    // i její výšku (klient 17. 12. 2026). Stejné tempo jako hlavička.
+    transition: top 0.45s var(--fom-out), max-height 0.45s var(--fom-out);
+
+    :global(body:has([data-fom-header][data-up])) & {
+      top: 6px;
+      max-height: calc(100svh - var(--fom-dock, 42px) - 12px);
+    }
+
+    @include reduced-motion {
+      transition: none;
+    }
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    // Papírový podklad sloupce (o 56 px širší) by v posuvné liště jen
+    // zvětšil, co se dá posouvat — lišta má vlastní podklad.
+    &::before {
+      display: none;
+    }
   }
 
   .who,
@@ -442,52 +486,224 @@
     display: none;
   }
 
-  .side > nav {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .out {
-    display: inline-flex;
-    flex: none;
-    margin: 0 0 0 auto;
+  .railOnly {
+    display: block;
   }
 
   .nav {
-    flex: 1;
-    min-width: 0;
-    flex-direction: row;
+    flex-direction: column;
     gap: 2px;
-    overflow-x: auto;
+    overflow: visible;
     border-bottom: 0;
-    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: none;
 
     a {
-      grid-template-columns: auto auto auto;
-      gap: 6px;
-      min-height: 36px;
-      padding: 6px 8px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 48px;
+      padding: 5px 2px;
       border-bottom: 0;
-      white-space: nowrap;
-      font-size: 10.5px;
-      letter-spacing: 0.14em;
+      text-align: center;
+      white-space: normal;
+      font: 600 10px/1.1 $fb;
+      letter-spacing: 0.01em;
+      text-transform: none;
 
       b {
-        font-size: 15px;
+        display: none;
+      }
+
+      span::before {
+        display: none;
       }
 
       em {
+        position: absolute;
+        top: 2px;
+        right: 6px;
         display: block;
-        min-width: 16px;
-        padding: 1px 4px;
-        font-size: 9.5px;
+        min-width: 15px;
+        padding: 1px 3px;
+        font-size: 9px;
+        line-height: 1.2;
+      }
+
+      &[aria-current="page"] {
+        font-weight: 700;
+
+        .ico {
+          background: $acid;
+          color: #111;
+        }
+
+        span {
+          color: $ink;
+        }
       }
 
       @include fine-pointer {
         &:hover {
-          padding-left: 8px;
+          padding-left: 2px;
         }
       }
     }
+  }
+
+  .ico {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 26px;
+    clip-path: var(--hl);
+    transition: background 0.25s;
+
+    svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  // Ukázkový lístek vlevo dole by zakryl spodek lišty — naležato vpravo.
+  .dsw {
+    left: auto;
+    right: 10px;
+  }
+
+  // `.side .out`: `ui.lnk` (inline-block) se na některých stránkách načte
+  // v pozdějším CSS chunku a přebil by samotnou třídu.
+  .side .out {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    margin: 4px 0 0;
+    padding: 6px 2px 4px;
+    border-bottom: 0;
+    border-top: 1px dashed $l3;
+    color: $t2;
+    white-space: normal;
+    font: 600 10px/1.1 $fb;
+    letter-spacing: 0.01em;
+    text-transform: none;
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+}
+
+// Nízké okno (tablet naležato, malý laptop): celý levý sloupec i s lístkem
+// „Potřebuješ poradit?" se vejde mezi hlavičku a lištu FAQ.
+@include h(lt) {
+  .side {
+    top: calc(var(--fom-nav) + 22px);
+  }
+
+  .who {
+    margin-bottom: 4px;
+    padding-bottom: 12px;
+  }
+
+  .nav a {
+    min-height: 38px;
+    padding-block: 7px;
+  }
+
+  .out {
+    margin-top: 12px;
+  }
+
+  .help {
+    margin-top: 16px;
+    padding: 12px 14px;
+  }
+
+  // Ukázkový lístek vpravo, vlevo by zakryl nápovědu.
+  .dsw {
+    left: auto;
+    right: 18px;
+  }
+}
+
+// Větší telefon naležato (≥ 800 px): víc místa — lišta o kus širší, popisky čitelnější.
+@include h(phl) {
+  .app {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .wrap {
+    padding-left: 14px;
+    padding-right: 22px;
+  }
+
+  .nav a,
+  .side .out {
+    font-size: 11px;
+  }
+}
+
+// Papír pod sloupci přesahuje o 56 px — dokud je obal na šířku okna, přesah
+// by stránku rozšířil (1024 → 1055 px, 1366 → 1389 px). Na širokém monitoru
+// má kolem sebe místo a přesah zůstává vidět.
+@media (max-width: 1760px) {
+  .wrap {
+    overflow-x: clip;
+  }
+}
+
+/* Telefon naležato: menší ikony i popisky v liště (zpětná vazba) —
+   lišta užší, obsah dostane víc místa. */
+@include h(phs) {
+  .app {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .nav a,
+  .side .out {
+    gap: 2px;
+    min-height: 40px;
+    padding-block: 4px;
+    font-size: 9px;
+  }
+
+  .nav a em {
+    right: 3px;
+    min-width: 13px;
+    font-size: 9px;
+  }
+
+  .ico {
+    width: 30px;
+    height: 20px;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+@include h(phl) {
+  .app {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+
+  .nav a,
+  .side .out {
+    font-size: 9px;
   }
 }

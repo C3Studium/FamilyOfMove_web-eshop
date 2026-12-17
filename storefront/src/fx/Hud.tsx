@@ -9,12 +9,16 @@
 import { useEffect, useState } from "react"
 
 import { clearCookie, frameStats, getFx, listFx, MODES, onFx, onRegistry, type FxMode } from "./core"
+import { onRest } from "./rest"
 
 const KEY = "fom_fx_hud"
 
 export default function FxHud() {
   const [on, setOn] = useState(false)
   const [, force] = useState(0)
+
+  // Klid slabších počítačů hlídat na každé stránce (panel je v kořenovém layoutu).
+  useEffect(() => onRest(() => undefined), [])
 
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("fx")

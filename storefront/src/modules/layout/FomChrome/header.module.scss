@@ -50,7 +50,7 @@
 
   @include h(sm) {
     gap: 28px;
-    padding: 0 28px;
+    padding: 0 var(--fom-side, 28px);
   }
 
   // Počítač: 1fr | logo | 1fr — logo přesně uprostřed (prototyp e-shopu).
@@ -202,7 +202,7 @@
   @include fom.label(0.2em);
 
   & {
-    font-size: 8px;
+    font-size: 9px;
     font-weight: 600;
     line-height: 1.25;
   }
@@ -404,6 +404,38 @@
   }
 }
 
+// FAQ — jen tablet naležato (lišta „Máš otázku?" dole tam není).
+.faq {
+  @include hit;
+
+  & {
+    display: none;
+    padding: 0 12px;
+    border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.27);
+    color: var(--fom-ink);
+    font: 700 11px/1 var(--fom-font-body);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: border-color 0.25s, background-color 0.25s, color 0.25s;
+  }
+
+  @include fine-pointer {
+    &:hover {
+      border-color: var(--fom-ink);
+    }
+  }
+
+  &[aria-expanded="true"] {
+    border-color: var(--fom-ink);
+    background: var(--fom-ink);
+    color: var(--fom-paper);
+  }
+
+  @include tablet-land {
+    display: inline-flex;
+  }
+}
+
 // Pole hledání (prototyp e-shopu): podtržené, lupa, „Hledat produkty…", klávesa „/".
 // Do 899 px jen lupa.
 .find {
@@ -439,7 +471,7 @@
       flex: 1;
       overflow: hidden;
       color: rgb(var(--fom-ink-rgb) / 0.55);
-      font: 400 13px/1.2 var(--fom-font-body);
+      font: 400 12.5px/1.2 var(--fom-font-body);
       text-align: left;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -520,7 +552,7 @@
 
     span {
       display: inline;
-      font: 500 13px/1 var(--fom-font-body);
+      font: 500 12.5px/1 var(--fom-font-body);
       white-space: nowrap;
     }
   }
@@ -536,7 +568,7 @@
   padding: 0 12px 0 11px;
   background: var(--fom-ink);
   color: var(--fom-paper);
-  font: 500 12px/1 var(--fom-font-body);
+  font: 500 12.5px/1 var(--fom-font-body);
   white-space: nowrap;
   transition:
     background-color 0.3s,
@@ -632,6 +664,21 @@
     outline-offset: 2px;
   }
 
+  // Přihlášený: zpět tam, kde byl naposledy — šipka doleva, dlouhý název se zkrátí.
+  &[data-back] {
+    min-width: 0;
+
+    svg {
+      transform: scaleX(-1);
+    }
+
+    span {
+      max-width: 34vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
   @include fom.label(0.16em);
 
   @include v(md) {
@@ -647,10 +694,29 @@
   }
 }
 
-// Burger — tablet a menší počítač (prototyp ≤1100 px), ne telefon.
+// Burger — telefon (vpravo nahoře, klient 17. 12. 2026), tablet a menší počítač; od h(md) odkazy v liště.
 .burger {
-  display: none;
+  display: flex;
   flex: none;
+  // Telefon: vpravo i bez „1. trénink zdarma" (přihlášený v účtu); jinak tlačí štítek.
+  margin-left: auto;
+
+  .trial + & {
+    margin-left: 0;
+  }
+
+  @include v(md) {
+    margin-left: 0;
+  }
+
+  @include h(xxs) {
+    margin-left: 0;
+  }
+
+  // h(xxs) chytá i telefon na šířku (≥400 px) — tam nástroje schované, burger vpravo.
+  @include h(phs) {
+    margin-left: auto;
+  }
   flex-direction: column;
   align-items: flex-end;
   justify-content: center;
@@ -706,7 +772,7 @@
   }
 
   @include h(phs) {
-    display: none;
+    display: flex;
   }
 }
 
@@ -726,7 +792,7 @@
 
   .tag {
     gap: up(4px);
-    font-size: up(6px);
+    font-size: up(9px);
     line-height: 1.1;
 
     span,
@@ -738,7 +804,7 @@
   .links {
     gap: up(16px);
     padding-left: up(24px);
-    font-size: up(8px);
+    font-size: up(9px);
     letter-spacing: 0.2em;
   }
 
@@ -760,11 +826,11 @@
     }
 
     .findText {
-      font-size: up(10.5px);
+      font-size: up(11px);
     }
 
     kbd {
-      font-size: up(7px);
+      font-size: up(9px);
     }
 
     // od 1400 px se ukáže klávesa „/" — pole o ni širší, ať text nezkracuje
@@ -781,7 +847,7 @@
     }
 
     span {
-      font-size: up(10.5px);
+      font-size: up(11px);
     }
   }
 
@@ -828,5 +894,37 @@
     clip-path: none;
     translate: 0 0;
     text-shadow: none;
+  }
+}
+
+// ── Tablet naležato (900–1199 px) ──────────────────────────────────────────
+// Pořadí vpravo: … Účet · Košík · Aktivity · menu (klient 17. 12. 2026). Dole
+// není žádná lišta, všechno podstatné je tady — cíle pro prst aspoň 44 px.
+@include tablet-land {
+  .nav {
+    gap: 12px;
+  }
+
+  .tools {
+    gap: 12px;
+  }
+
+  .nav .quick,
+  .nav .cart,
+  .nav .find {
+    height: 44px;
+  }
+
+  // Nejužší tablet: z hledání jen lupa, ať se vejde zbytek.
+  @media (max-width: 1019.98px) {
+    .nav .find {
+      justify-content: center;
+      width: 44px;
+      border-bottom: 0;
+
+      .findText {
+        display: none;
+      }
+    }
   }
 }

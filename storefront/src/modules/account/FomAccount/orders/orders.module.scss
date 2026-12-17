@@ -25,7 +25,7 @@
       background: $l2;
       color: $ink;
       vertical-align: 6px;
-      font: 700 9.5px $fb;
+      font: 700 10px $fb;
       font-style: normal;
     }
 
@@ -51,7 +51,7 @@
 
     @include mid {
       padding: 10px 18px 12px;
-      font-size: 22px;
+      font-size: 23px;
     }
   }
 }
@@ -111,7 +111,7 @@
     display: block;
     margin-top: 3px;
     color: $mute;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 }
 
@@ -130,7 +130,7 @@
 
 .am {
   text-align: right;
-  font: 400 22px/1 $fa;
+  font: 400 23px/1 $fa;
 }
 
 .chev {
@@ -224,7 +224,7 @@
     gap: 12px;
     padding: 6px 0;
     border-bottom: 1px dashed $l3;
-    font-size: 13.5px;
+    font-size: 14px;
 
     &:last-child {
       border-bottom: 0;
@@ -264,7 +264,7 @@
     gap: 12px;
     padding: 0 0 14px;
     color: $mute;
-    font-size: 13px;
+    font-size: 12.5px;
 
     &::before {
       content: "";
@@ -331,19 +331,19 @@
 .dte {
   b {
     display: block;
-    font: 400 22px/1 $fa;
+    font: 400 23px/1 $fa;
   }
 
   small {
     color: $mute;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 }
 
 .tx {
   b {
     display: block;
-    font: 600 15px $fb;
+    font: 600 16px $fb;
   }
 
   small {
@@ -359,7 +359,7 @@
   align-items: center;
   gap: 6px;
   margin-top: 6px;
-  font: 600 12px $fb;
+  font: 600 12.5px $fb;
 
   i {
     width: 10px;
@@ -373,7 +373,7 @@
   display: block;
   margin-top: 6px;
   color: $mute;
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 .r {
@@ -467,7 +467,7 @@
   }
 
   .dte b {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .r {
@@ -476,5 +476,17 @@
 
   .more {
     margin-top: 14px;
+  }
+}
+
+// Užší telefon naležato (568–799): vedle lišty sekcí by položky a průběh
+// zásilky ve dvou sloupcích nechaly tlačítka pod sebou po jednom — položky
+// a tlačítka v řádku na celou šířku, průběh pod nimi.
+@include h(phs) {
+  @include below-px(800px) {
+    .in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
   }
 }

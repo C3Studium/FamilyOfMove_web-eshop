@@ -151,12 +151,46 @@ export default function Gallery({
             bestIndex = i
           }
         })
-        if (best > 0) setActive(bestIndex)
+        const gal = galRef.current
+        const row = gal && getComputedStyle(gal).flexDirection === "row"
+        if (best > 0 && !row) setActive(bestIndex)
       },
       { threshold: [0, 0.2, 0.25, 0.5, 0.75, 1] }
     )
     figRefs.current.forEach((fig) => fig && io.observe(fig))
     return () => io.disconnect()
+  }, [figs])
+
+  /* Vodorovný pás: aktivní list podle posunu pásu. Fotka vyšší než okno
+   * (telefon na šířku) nepřekročí prahy výše, poměry by zůstaly staré. */
+  useEffect(() => {
+    const gal = galRef.current
+    if (!gal) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      if (getComputedStyle(gal).flexDirection !== "row") return
+      const mid = gal.scrollLeft + gal.clientWidth / 2
+      let bestIndex = -1
+      let bestDist = Infinity
+      figRefs.current.forEach((fig, i) => {
+        if (!fig) return
+        const dist = Math.abs(fig.offsetLeft + fig.clientWidth / 2 - mid)
+        if (dist < bestDist) {
+          bestDist = dist
+          bestIndex = i
+        }
+      })
+      if (bestIndex >= 0) setActive(bestIndex)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    gal.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      gal.removeEventListener("scroll", onScroll)
+    }
   }, [figs])
 
   const goTo = (i: number) => {

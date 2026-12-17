@@ -32,8 +32,8 @@
  *                        odeslani „Skladem, odesíláme do 2 pracovních dnů",
  *                        vraceni „Vrácení do 14 dnů", balne „Každý kus balíme zvlášť proti poškození.",
  *                        prodava „Prodává"
- *   produkt.velikosti    headline „Šířka / Délka / Rukáv" (sloupce, odděl „/");
- *                        items: label = velikost, value = „52 / 68 / 62" (cm)
+ *   produkt.velikosti    headline „Výška / Šířka / Boky / Rukáv" (sloupce, odděl „/");
+ *                        items: label = velikost, value = „68 / 52 / 50 / 62" (cm; šířka = v podpaží, boky = šířka přes boky)
  *                        (výchozí S–XXL z prototypu)
  *   produkt.faq          items: detaily „Detaily", doprava „Doprava a doručení",
  *                        doprava.text „Skladem odesíláme do 2 pracovních dnů, doručení obvykle do 1–3 dnů.",

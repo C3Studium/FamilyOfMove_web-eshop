@@ -1,12 +1,13 @@
 "use client"
 
-import { motion, useMotionValue, useMotionValueEvent, useScroll, useTransform } from "framer-motion"
+import { motion, useMotionValue, useMotionValueEvent, useTransform } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import type { CSSProperties, ReactNode } from "react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 
 import { scrollWithLenis } from "@lib/helpers/scrollWithLenis"
 import { cssLengthPx } from "@lib/util/css-length"
-import { trackGeo, useDocProgress } from "@/motion/scroll-geometry"
+import { trackGeo, useDocProgress, viewportWidth } from "@/motion/scroll-geometry"
 import { sfx } from "@/motion/sound/engine"
 
 import { ChapterContext, type ChapterCtx, ChapterOffContext, HIDE_EVENT, type Tone, useHomeStage } from "./context"
@@ -37,9 +38,6 @@ import s from "./style.module.scss"
  */
 /** Úsek scrollu navíc, kdy se kapitola s `exit="tear"` trhá (podíl výšky okna). */
 const TEAR_VH = 0.7
-/** Pevná spodní lišta dotazů na desktopu (FomChrome/bars.module.scss). */
-const FAQ_BAR = 58
-
 export default function Chapter({
   tone,
   end = false,
@@ -85,6 +83,7 @@ export default function Chapter({
 
   const [h, setH] = useState(0)
   const [nav, setNav] = useState(0)
+  const [bar, setBar] = useState(0)
   /** Vlastní úsek sekce (`setTrack`: takty čísel, nástup týmu, řada aktivit). */
   const [ownPx, setOwnPx] = useState(0)
 
@@ -96,6 +95,8 @@ export default function Chapter({
       setH(inner.offsetHeight)
       // výraz (max/min/vw), ne jen „72px" — spočítá prohlížeč (lib/util/css-length)
       setNav(cssLengthPx("--fom-nav"))
+      // pevná spodní lišta dotazů; na tabletu naležato není (0)
+      setBar(cssLengthPx("--fom-bar"))
     }
     read()
     const ro = new ResizeObserver(read)
@@ -119,8 +120,8 @@ export default function Chapter({
   const introLen = stagePin && vh && enter === "pan" ? Math.round(vh * PAN_INTRO) : 0
   const pin = stagePin && h > 0 && vh > 0 && hold + trackPx + introLen > 0
   // Nízká sekce se zastaví uprostřed mezi hlavičkou a spodní lištou dotazů
-  // (FAQ_BAR), vysoká spodní hranou na spodku okna.
-  const room = vh - nav - FAQ_BAR
+  // (--fom-bar), vysoká spodní hranou na spodku okna.
+  const room = vh - nav - bar
   const top = Math.round(h > 0 && h < room ? nav + (room - h) / 2 : Math.min(nav, vh - h))
   const edge = top + h
   const trackLen = Math.round(trackPx * 1.5) + introLen
@@ -172,7 +173,7 @@ export default function Chapter({
       if (exitStyle === "pan") {
         // Odjede doleva (kamera jede doprava), stejným průběhem jako příchozí.
         const e = panEase(p)
-        x.set(-panShift(e, document.documentElement.clientWidth))
+        x.set(-panShift(e, viewportWidth()))
         scale.set(panScale(e))
         y.set(0)
         opacity.set(1)
@@ -197,8 +198,11 @@ export default function Chapter({
       }
       if (exitStyle !== "recede") rotateX.set(0)
       if (inner) {
-        if (p > 0 && p < 1) inner.dataset.moving = ""
-        else delete inner.dataset.moving
+        const moving = p > 0 && p < 1
+        if (moving !== (inner.dataset.moving !== undefined)) {
+          if (moving) inner.dataset.moving = ""
+          else delete inner.dataset.moving
+        }
         // Utržená / přelepená sekce odjede sama s rozpěrkou (pod novou), neschovává se.
         if (p >= 0.999 && exitStyle !== "tear" && exitStyle !== "stay" && exitStyle !== "scroll") inner.dataset.gone = ""
         else delete inner.dataset.gone
@@ -210,7 +214,7 @@ export default function Chapter({
   useEffect(() => apply(exit.get()), [apply, exit])
 
   /* ── horní hrana obsahu v okně, bez měření ve snímku ── */
-  const { scrollY: pageY } = useScroll()
+  const pageY = usePageScrollY()
   const viewTop = useMotionValue(0)
   useEffect(() => {
     const wrap = wrapRef.current

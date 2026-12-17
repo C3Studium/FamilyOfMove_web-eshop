@@ -1,10 +1,12 @@
 "use client"
 
 import { tick as clock } from "@/motion/ticker"
-import { useScroll } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { useEffect, useRef } from "react"
 
 import { jolt } from "@/motion/glitch"
+
+import { askCenterChapter } from "./centerChapter"
 
 import s from "./tape.module.scss"
 
@@ -32,7 +34,7 @@ export default function TapeFrame({
   const modeRef = useRef<HTMLSpanElement>(null)
   const tcRef = useRef<HTMLSpanElement>(null)
   const bandRef = useRef<HTMLDivElement>(null)
-  const { scrollY: pageY } = useScroll()
+  const pageY = usePageScrollY()
 
   useEffect(() => {
     const root = rootRef.current
@@ -48,7 +50,7 @@ export default function TapeFrame({
       "(prefers-reduced-motion: reduce)"
     ).matches
     let idle = 0
-    let lastY = window.scrollY
+    let lastY = pageY.get()
     let cur: HTMLElement | null = null
     let mode = ""
 
@@ -61,17 +63,29 @@ export default function TapeFrame({
     }
 
     const pad = (n: number) => String(n).padStart(2, "0")
-    /* Hit-test záběru (elementsFromPoint = přepočet rozvržení a hit-test celé
-       stránky) nejvýš 4× za vteřinu a jednou po dojetí scrollu; timecode a stav
-       pásku dál na každém kroku pruhu. */
+    /* Hit-test záběru nejvýš 4× za vteřinu a jednou po dojetí scrollu, společný
+       s řadou kapitol (centerChapter); timecode a stav pásku dál na každém
+       kroku pruhu. */
     const HIT_MS = 250
     let lastHit = -Infinity
     let trailing = 0
-    let vw = document.documentElement.clientWidth
-    let vh = document.documentElement.clientHeight
+    let cancelAsk: (() => void) | null = null
+
+    const paintTc = () => {
+      const fr = Math.max(0, Math.round(lastY / 3))
+      const sec = Math.floor(fr / 25)
+      const text = `${pad(Math.floor(sec / 3600))}:${pad(
+        Math.floor(sec / 60) % 60
+      )}:${pad(sec % 60)}:${pad(fr % 25)}`
+      // přepsat text v uzlu, ne vyměnit uzel (textContent) — levnější
+      if (tcEl.firstChild) tcEl.firstChild.nodeValue = text
+      else tcEl.textContent = text
+    }
 
     const update = (force = false) => {
-      const y = window.scrollY
+      // z framer-motion, ne window.scrollY: čtení po zápisech ostatních by
+      // vynutilo přepočet rozvržení v každém kroku
+      const y = pageY.get()
       const dy = y - lastY
       lastY = y
       if (Math.abs(dy) > 0.5) {
@@ -81,11 +95,7 @@ export default function TapeFrame({
       }
 
       // timecode: 1 snímek = 3 px scrollu, 25 snímků/s
-      const fr = Math.max(0, Math.round(y / 3))
-      const sec = Math.floor(fr / 25)
-      tcEl.textContent = `${pad(Math.floor(sec / 3600))}:${pad(
-        Math.floor(sec / 60) % 60
-      )}:${pad(sec % 60)}:${pad(fr % 25)}`
+      if (frame.dataset.on !== undefined) paintTc()
 
       const now = performance.now()
       if (!force && now - lastHit < HIT_MS) {
@@ -94,27 +104,23 @@ export default function TapeFrame({
         return
       }
       lastHit = now
-      // záběr = kapitola uprostřed okna
-      // (jen obsah kapitoly — prázdná předsádka / rozpěrka další kapitoly
-      // leží nad ní, ale nic neukazuje)
+      cancelAsk?.()
+      cancelAsk = askCenterChapter(root, show)
+    }
+
+    /** Záběr = kapitola uprostřed okna. */
+    const show = (ch: HTMLElement | null) => {
       const shots = Array.from(
         root.querySelectorAll<HTMLElement>(":scope > [data-tone]")
       )
-      let ch: HTMLElement | null = null
-      for (const el of document.elementsFromPoint(vw / 2, vh / 2)) {
-        const c = el.closest<HTMLElement>("[data-tone]")
-        if (c && root.contains(c) && c.firstElementChild?.contains(el)) {
-          ch = c
-          break
-        }
-        if (el === document.body) break
-      }
       const idx = ch ? shots.indexOf(ch) : -1
       // kapitoly bez názvu záběru mají vlastní filmové popisky (hero, e-shop)
       const on = idx >= 0 && !!ch?.dataset.shot
       if (on !== (frame.dataset.on !== undefined)) {
-        if (on) frame.dataset.on = ""
-        else delete frame.dataset.on
+        if (on) {
+          frame.dataset.on = ""
+          paintTc()
+        } else delete frame.dataset.on
       }
       if (ch && on && ch !== cur) {
         const first = !cur
@@ -144,18 +150,14 @@ export default function TapeFrame({
       } else if (!on) cur = null
     }
 
-    /* Hit-test kapitoly uprostřed okna (elementsFromPoint = přepočet rozvržení)
-       stačí na pruhu „glitch" společných hodin (24 / 12 fps), ne v každém snímku scrollu. */
+    /* Timecode a stav pásku stačí na pruhu „glitch" společných hodin (24 / 12 fps),
+       ne v každém snímku scrollu. */
     const loop = clock(() => {
       update()
       return false
     }, { lane: "glitch", awake: false })
     const onScroll = () => loop.wake()
-    const onResize = () => {
-      vw = document.documentElement.clientWidth
-      vh = document.documentElement.clientHeight
-      loop.wake()
-    }
+    const onResize = () => loop.wake()
     setMode("pause")
     update(true)
     // scroll z framer-motion (jeden sdílený posluchač)
@@ -165,6 +167,7 @@ export default function TapeFrame({
       loop.stop()
       window.clearTimeout(idle)
       window.clearTimeout(trailing)
+      cancelAsk?.()
       off()
       window.removeEventListener("resize", onResize)
     }

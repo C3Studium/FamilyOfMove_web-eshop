@@ -71,6 +71,19 @@ function Scene({ phase, name }: VeilSceneProps) {
   )
 }
 
+/** Účet je jedna aplikace: mezi jeho sekcemi bez závoje — lišta stojí a panel
+ *  změní rozvržení sám (FomAccount/AnimatedLayout). Ven z účtu závoj zůstává. */
+const ACCOUNT = /^\/account(\/|$)/
+const insideAccount = (anchor: HTMLAnchorElement) => {
+  try {
+    const to = new URL(anchor.href, window.location.href)
+    if (to.origin !== window.location.origin) return false
+    return ACCOUNT.test(withoutCountry(window.location.pathname)) && ACCOUNT.test(withoutCountry(to.pathname))
+  } catch {
+    return false
+  }
+}
+
 export default function PageTransition() {
   // Časy v ms: arch nahoru, nejkratší držení, dojezd; pak prolnutí stránky.
   return (
@@ -78,6 +91,7 @@ export default function PageTransition() {
       scene={Scene}
       target="[data-fom-content]"
       nameFor={nameFor}
+      shouldIntercept={(anchor) => !insideAccount(anchor)}
       cover={480}
       walk={420}
       final={120}

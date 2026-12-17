@@ -318,7 +318,7 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
 
   span {
     font-family: var(--fom-font-display);
-    font-size: clamp(70px, 9vw, 140px);
+    font-size: clamp(68px, 9vw, 140px);
     line-height: 0.8;
     letter-spacing: -0.01em;
     text-transform: uppercase;
@@ -326,7 +326,7 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
     text-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
 
     &.long {
-      font-size: clamp(56px, 7vw, 110px);
+      font-size: clamp(53px, 7vw, 110px);
     }
   }
 
@@ -539,11 +539,11 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
     @include font(fom-display-xl);
 
     @include desk {
-      font-size: clamp(48px, 5.4vw, 88px);
+      font-size: clamp(47px, 5.4vw, 87px);
     }
 
     @include phone-land {
-      font-size: 44px;
+      font-size: 42px;
     }
   }
 }
@@ -621,7 +621,7 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
   dd {
     margin: 6px 0 0;
     font-family: var(--fom-font-display);
-    font-size: clamp(15px, 1.3vw, 19px);
+    font-size: clamp(16px, 1.3vw, 20px);
     line-height: 1.05;
     letter-spacing: 0.02em;
     color: var(--fom-acid);
@@ -667,7 +667,7 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
 
   em {
     font-family: var(--fom-font-display);
-    font-size: 15px;
+    font-size: 16px;
     font-style: normal;
     text-align: right;
     color: var(--fom-light);
@@ -748,7 +748,7 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
 .pos {
   margin-left: auto;
   font-family: var(--fom-font-display);
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: 0.2em;
   color: var(--fom-mute);
 }
@@ -803,7 +803,7 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
 
   dd {
     margin-top: 10px;
-    font-size: clamp(17px, 1.5vw, 23px);
+    font-size: clamp(18px, 1.5vw, 23px);
   }
 }
 
@@ -817,7 +817,7 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
   gap: 20px;
 
   span {
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   i {
@@ -826,7 +826,7 @@ $tape-clip: polygon(3% 8%, 97% 0, 100% 30%, 96% 62%, 99% 100%, 2% 94%, 0 60%, 4%
   }
 
   em {
-    font-size: 24px;
+    font-size: 23px;
     line-height: 1;
   }
 }

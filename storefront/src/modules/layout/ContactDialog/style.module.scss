@@ -824,7 +824,7 @@
     border-radius: 0;
     background: none;
     color: inherit;
-    font: 400 15px/1 var(--fom-font-body);
+    font: 400 16px/1 var(--fom-font-body);
   }
 
   .close i {
@@ -873,7 +873,7 @@
     border: 0;
     border-top: 1px solid rgb(var(--fom-ink-rgb) / 0.2);
     background: none;
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.35;
   }
 
@@ -924,7 +924,7 @@
   .title h2 {
     max-width: none;
     margin: 4px 0 0;
-    font: 400 clamp(24px, 8svh, 34px) / 0.95 var(--fom-font-display);
+    font: 400 clamp(23px, 8svh, 34px) / 0.95 var(--fom-font-display);
     text-transform: uppercase;
   }
 
@@ -966,7 +966,7 @@
     min-width: 0;
     padding: 0 6px;
     color: var(--fom-ink);
-    font: 600 12px/1 var(--fom-font-body);
+    font: 600 12.5px/1 var(--fom-font-body);
     white-space: nowrap;
   }
 
@@ -994,7 +994,7 @@
 
     > label {
       font-weight: 600;
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     > label i {
@@ -1005,7 +1005,7 @@
 
   .input {
     padding-bottom: 6px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .message {
@@ -1026,7 +1026,7 @@
   .formFooter > p {
     flex: 1 1 14rem;
     color: var(--fom-mute);
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .panel .submitButton {
@@ -1044,7 +1044,7 @@
 // v ostatních oknech chromu.
 .close {
   color: var(--fom-ink);
-  font: 400 15px/1 var(--fom-font-body);
+  font: 400 16px/1 var(--fom-font-body);
 }
 
 .close i {

@@ -29,10 +29,12 @@ import { saveCustomerPhoto } from "@lib/data/customer-photo"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 import { endDemo, signoutToBye, startDemo } from "./actions"
+import AnimatedLayout from "./AnimatedLayout"
 import AvatarFace from "./Avatar"
 import { AccountCtx, LINKS, ROUTES, type AccountContext, type Avatar } from "./context"
 import { demoAccountData, emptyAccountData } from "./demoData"
 import { toDataSet } from "./remote"
+import { HelpIcon, LogoutIcon, SECTION_ICONS } from "./icons"
 import KidSheet from "./kids/KidSheet"
 import type { AccountUser, AppRoute } from "./types"
 import { EDGES, Note, PayingOverlay, ToBody, Toast, cx, ui } from "./ui"
@@ -275,14 +277,22 @@ export default function Shell({
     [area, ordersOnTheWay]
   )
 
-  // Aktivní sekce v pásu na telefonu — posunout do záběru. Posouvá se jen pás:
-  // scrollIntoView by hýbal i stránkou (na šířku ji posunul do strany).
+  // Aktivní sekce v pásu (telefon na výšku) nebo v levé liště (telefon
+  // naležato) — posunout do záběru. Posouvá se jen pás / lišta: scrollIntoView
+  // by hýbal i stránkou (na šířku ji posunul do strany).
   useEffect(() => {
     const a = document.querySelector<HTMLElement>(`.${s.nav} a[aria-current="page"]`)
-    const strip = a?.closest<HTMLElement>(`.${s.nav}`)
-    if (!a || !strip || strip.scrollWidth <= strip.clientWidth) return
-    const r = a.getBoundingClientRect()
-    strip.scrollLeft += r.left - strip.getBoundingClientRect().left - (strip.clientWidth - r.width) / 2
+    if (!a) return
+    const strip = a.closest<HTMLElement>(`.${s.nav}`)
+    if (strip && strip.scrollWidth > strip.clientWidth) {
+      const r = a.getBoundingClientRect()
+      strip.scrollLeft += r.left - strip.getBoundingClientRect().left - (strip.clientWidth - r.width) / 2
+    }
+    const rail = a.closest<HTMLElement>(`.${s.side}`)
+    if (rail && rail.scrollHeight > rail.clientHeight + 1) {
+      const r = a.getBoundingClientRect()
+      rail.scrollTop += r.top - rail.getBoundingClientRect().top - (rail.clientHeight - r.height) / 2
+    }
   }, [current])
 
   const name = `${user.first} ${user.last}`.trim() || user.email
@@ -306,16 +316,25 @@ export default function Shell({
                 {nav.map((n, i) => (
                   <li key={n.route}>
                     <LocalizedClientLink href={ROUTES[n.route]} aria-current={n.route === current ? "page" : undefined}>
+                      <i className={s.ico}>{SECTION_ICONS[n.route]}</i>
                       <b>0{i + 1}</b>
                       <span>{n.label}</span>
                       {n.badge ? <em className={n.alert ? s.emY : undefined}>{n.badge}</em> : null}
                     </LocalizedClientLink>
                   </li>
                 ))}
+                {/* Jen v levé liště naležato — jinak je pomoc v lístku pod sekcemi. */}
+                <li className={s.railOnly}>
+                  <LocalizedClientLink href={LINKS.help}>
+                    <i className={s.ico}>{HelpIcon}</i>
+                    <span>Podpora</span>
+                  </LocalizedClientLink>
+                </li>
               </ul>
             </nav>
             <button type="button" className={cx(ui.lnk, s.out)} onClick={logout}>
-              Odhlásit se
+              <i className={s.ico}>{LogoutIcon}</i>
+              <span>Odhlásit se</span>
             </button>
             <Note seed={741} kicker="Potřebuješ poradit?" className={s.help}>
               Napiš nám, odpovíme do druhého dne.
@@ -324,9 +343,7 @@ export default function Shell({
             </Note>
           </aside>
           <div className={s.main}>
-            <div key={current} className={s.view}>
-              {children}
-            </div>
+            <AnimatedLayout routeKey={current}>{children}</AnimatedLayout>
           </div>
         </div>
       </div>

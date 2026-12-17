@@ -116,8 +116,10 @@ $edge: clamp(24px, 3vw, 56px);
     min-height: 0;
   }
 
+  // Nízké okno: jen mezi hlavičkou a lištou FAQ, jinak spodek zajede pod ni.
   @include h(lt) {
-    min-height: 560px;
+    height: calc(100svh - var(--fom-nav) - var(--fom-bar));
+    min-height: 440px;
   }
 
   @include reduced-motion {
@@ -586,7 +588,7 @@ $edge: clamp(24px, 3vw, 56px);
 .ghost {
   margin: 0 0 0.02em;
   font-family: var(--fom-font-display);
-  font-size: var(--hfs, 150px);
+  font-size: var(--hfs, 158px);
   font-weight: 400;
   line-height: 0.86;
   letter-spacing: -0.005em;
@@ -656,8 +658,11 @@ $edge: clamp(24px, 3vw, 56px);
   }
 }
 
+// Posun přes transform, ne přes `top`: ten nutil prohlížeč přepočítat
+// rozvržení stránky v každém snímku (na i5 půl jádra nepřetržitě).
+// 350 % vlastní výšky (40 %) = 140 % linky, tedy z −40 % na 100 %.
 @keyframes drip {
-  to { top: 100%; }
+  to { transform: translateY(350%); }
 }
 
 .cats {
@@ -730,16 +735,30 @@ $edge: clamp(24px, 3vw, 56px);
 .isPaused {}
 .isLive {}
 
+/* ── nízké okno (tablet naležato, malý laptop) ───────────────────────────────
+ * Nadpis sahá skoro k hornímu okraji listu: přepínač záběrů jde doprava pod
+ * „Obchod · 2026", název výrobku pod ním se vynechá (je na cenovce). */
+@include h(lt) {
+  .sheet .idx {
+    top: 48px;
+    left: auto;
+    right: 28px;
+  }
+
+  .sheet .slab { display: none; }
+}
+
 /* ── telefon na šířku ────────────────────────────────────────────────────────
  * Jeden záběr bez pohybu (engine stojí, viz `PHONE_LANDSCAPE` v index.tsx),
  * nadpis výpisu leží přímo na něm — duchové nadpisu se tu ukážou místo
  * neviditelných míst, skutečné h1 ve výpisu zůstane jen pro čtečky. Pod
  * filmem rovnou mřížka. Na konci souboru, aby přebilo h(sm) výše. */
 @include h(phs) {
-  .shopcta { padding: 8px 10px 0; }
+  // Přes celou šířku a výšku mezi lištami; roztržené okraje zůstávají (klient 17. 12. 2026).
+  .shopcta { padding: 0; }
 
   .sheet .stage {
-    height: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 16px);
+    height: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px));
     min-height: 200px;
   }
 
@@ -785,7 +804,7 @@ $edge: clamp(24px, 3vw, 56px);
   .sheet .ghost {
     display: block;
     margin: 0;
-    font-size: clamp(34px, 11.5svh, 52px);
+    font-size: clamp(33px, 11.5svh, 53px);
     line-height: 0.9;
     visibility: visible;
 

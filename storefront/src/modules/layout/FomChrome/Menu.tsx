@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
 import { itemText } from "@lib/util/site-copy"
@@ -42,6 +42,24 @@ export default function Menu() {
   const isOpen = open === "menu"
   useFocusTrap(ref, isOpen)
 
+  /* Zavírání = otevření pozpátku (klient 17. 12. 2026): menu zůstane vykreslené,
+     dokud nedoběhne odjezd (`data-closing`), pak teprve `hidden`. */
+  const [shown, setShown] = useState(isOpen)
+  if (isOpen && !shown) setShown(true)
+  const closing = shown && !isOpen
+  useEffect(() => {
+    if (closing && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setShown(false)
+  }, [closing])
+
+  /* Křížek = burger z hlavičky, který se přetočí do ✕ — leží přesně na jeho místě. */
+  const [anchor, setAnchor] = useState<{ left: number; top: number } | null>(null)
+  useLayoutEffect(() => {
+    if (!isOpen) return
+    const burger = document.querySelector<HTMLElement>('[data-testid="nav-menu-button"]')
+    const box = burger?.offsetParent ? burger.getBoundingClientRect() : null
+    setAnchor(box && box.width ? { left: box.left, top: box.top } : null)
+  }, [isOpen])
+
   return (
     <div
       ref={ref}
@@ -50,7 +68,12 @@ export default function Menu() {
       role="dialog"
       aria-modal="true"
       aria-label={t("menu.nadpis")}
-      hidden={!isOpen}
+      hidden={!shown}
+      inert={closing || undefined}
+      data-closing={closing || undefined}
+      onAnimationEnd={(event) => {
+        if (closing && event.target === event.currentTarget) setShown(false)
+      }}
       data-testid="nav-menu-popup"
       data-lenis-prevent
     >
@@ -61,12 +84,16 @@ export default function Menu() {
           </span>
           <button
             type="button"
-            className={s.x}
+            className={m.close}
             aria-label="Zavřít"
             data-testid="close-menu-button"
+            data-anchored={anchor ? true : undefined}
+            style={anchor ? { left: anchor.left, top: anchor.top } : undefined}
             onClick={() => hide()}
           >
-            ✕
+            <i />
+            <i />
+            <i />
           </button>
         </div>
 

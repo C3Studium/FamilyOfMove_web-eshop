@@ -1,6 +1,7 @@
 "use client"
 
-import { cubicBezier, type MotionValue, useMotionValueEvent, useScroll } from "framer-motion"
+import { cubicBezier, type MotionValue, useMotionValueEvent } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { useCallback, useEffect, useRef, type RefObject } from "react"
 
 import { tornLine, type TornPoint } from "@/motion/tear"
@@ -138,7 +139,7 @@ export function useTearIn({
   /** Průběh vlastních taktů kapitoly (0–1). */
   track: MotionValue<number>
 }) {
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
   const geo = useRef({ doc: 0, start: 0 })
   const parts = useRef<Parts | null>(null)
   const prevRef = useRef<HTMLElement | null>(null)

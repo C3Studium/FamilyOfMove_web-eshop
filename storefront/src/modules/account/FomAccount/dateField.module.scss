@@ -47,7 +47,7 @@
   font-variant-numeric: tabular-nums;
 
   @include wide {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   &[data-k="yy"] {
@@ -246,8 +246,11 @@
     padding: 2px 0 4px;
   }
 
+  // Globální 44 px pro dotyk by z kalendáře udělalo 320 px — víc než celé
+  // okno 568×320. 34 px na výšku (a ~36 na šířku) se vejde vedle pole celý.
   .day {
     aspect-ratio: auto;
-    height: 30px;
+    height: 34px;
+    min-height: 0 !important; // přebíjí dotykové 44 px !important z globals
   }
 }

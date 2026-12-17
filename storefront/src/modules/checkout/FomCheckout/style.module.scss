@@ -51,7 +51,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     padding: 28px 28px calc(110px + env(safe-area-inset-bottom));
   }
   @include h(sm) {
-    padding: clamp(28px, 3.4vw, 56px) clamp(24px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
+    padding: clamp(28px, 3.4vw, 56px) var(--fom-side, clamp(24px, 2.4vw, 40px)) clamp(70px, 8vw, 130px);
   }
   @include phone-landscape {
     padding: 8px max(20px, env(safe-area-inset-right)) calc(64px + env(safe-area-inset-bottom))
@@ -142,7 +142,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     background: var(--fom-acid);
     color: var(--fom-black);
     font-family: var(--fom-font-display);
-    font-size: 15px;
+    font-size: 16px;
     font-style: normal;
     line-height: 1;
     letter-spacing: 0.06em;
@@ -184,7 +184,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     margin-right: 4px;
     color: var(--fom-ink);
     font-family: var(--fom-font-brush);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
   }
 }
@@ -276,7 +276,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
   text-align: left;
   transition: color 0.2s 0.08s, border-color 0.3s;
   font-family: var(--fom-font-body);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.26em;
   text-transform: uppercase;
@@ -405,7 +405,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
   b {
     display: block;
     font-family: var(--fom-font-body);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     line-height: 1.2;
   }
@@ -415,12 +415,12 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     margin-top: 2px;
     color: var(--fom-mute);
     font-family: var(--fom-font-body);
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   li > span:last-child {
     font-family: var(--fom-font-display);
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: 0.02em;
     white-space: nowrap;
   }
@@ -451,7 +451,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     background: var(--fom-ink);
     color: var(--fom-paper);
     font-family: var(--fom-font-body);
-    font-size: 9.5px;
+    font-size: 10px;
     font-style: normal;
     font-weight: 700;
     line-height: 16px;
@@ -469,7 +469,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     padding: 5px 0;
     color: rgb(var(--fom-ink-rgb) / 0.8);
     font-family: var(--fom-font-body);
-    font-size: 13px;
+    font-size: 12.5px;
 
     b {
       color: var(--fom-ink);
@@ -484,7 +484,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
 
   .sub {
     padding: 2px 0 2px 12px;
-    font-size: 12px;
+    font-size: 12.5px;
 
     b {
       font-weight: 500;
@@ -540,7 +540,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
   padding: 12px 14px;
   border: 1.5px dashed rgb(var(--fom-ink-rgb) / 0.27);
   font-family: var(--fom-font-body);
-  font-size: 13px;
+  font-size: 12.5px;
 
   > div {
     display: flex;
@@ -552,7 +552,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
   p {
     margin: 6px 0 0;
     color: var(--fom-mute);
-    font-size: 12px;
+    font-size: 12.5px;
     line-height: 1.4;
   }
 }
@@ -561,7 +561,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
   margin: 0 0 14px;
   color: var(--fom-mute);
   font-family: var(--fom-font-body);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.4;
 }
 
@@ -601,7 +601,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
 .discount {
   margin-top: 18px;
   font-family: var(--fom-font-body);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .meta {
@@ -611,7 +611,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
   margin-top: 18px;
   color: rgb(var(--fom-ink-rgb) / 0.8);
   font-family: var(--fom-font-body);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
 
   > *::before {
@@ -682,7 +682,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
 
   b {
     font-family: var(--fom-font-display);
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 400;
     letter-spacing: 0.02em;
     white-space: nowrap;
@@ -702,11 +702,11 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     pointer-events: none;
 
     small {
-      font-size: 8.5px;
+      font-size: 9px;
     }
 
     b {
-      font-size: 19px;
+      font-size: 20px;
       line-height: 1;
     }
 
@@ -768,7 +768,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     margin-bottom: 4px;
 
     i {
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     h2 {
@@ -846,7 +846,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
 
   .sumbox h2 {
     padding-bottom: 6px;
-    font-size: 22px;
+    font-size: 23px;
   }
 
   .mini {
@@ -870,7 +870,7 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
 
     > div {
       padding: 2px 0;
-      font-size: 12px;
+      font-size: 12.5px;
     }
   }
 
@@ -879,12 +879,67 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
     padding: 8px 0 10px;
 
     b {
-      font-size: 28px;
+      font-size: 29px;
     }
   }
 
   .discount,
   .meta {
     margin-top: 10px;
+  }
+}
+
+/* ── tablet na šířku a nízký notebook (≥900 px, výška 521–1200 px) ─────────
+   Užší formulář s volným místem kolem, nižší hlavičky — kontakt i tlačítko
+   „Pokračovat" na jedné obrazovce. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  // Šířka podle mřížky (760 + mezera + 400), aby kroky nahoře začínaly u formuláře.
+  .cx {
+    max-width: min(1360px, 100%);
+    padding-top: clamp(16px, 2.4svh, 28px);
+    padding-bottom: 48px;
+  }
+
+  .grid2 {
+    grid-template-columns: minmax(0, 760px) minmax(300px, 400px);
+    justify-content: space-between;
+    gap: clamp(40px, 6vw, 120px);
+  }
+
+  .sh {
+    margin-bottom: 4px;
+
+    h2 {
+      font-size: clamp(29px, 2.6vw, 42px);
+    }
+  }
+
+  .sub2 {
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+
+  .step {
+    padding-bottom: 24px;
+  }
+
+  .stepnav {
+    padding-top: 16px;
+  }
+}
+
+/* Tablet na šířku a víc: souhrn se lepí až pod přilepenou hlavičkou a kroky. */
+@media (min-width: 900px) and (min-height: 521px) and (orientation: landscape) {
+  .side {
+    top: calc(var(--fom-nav) + 72px);
+  }
+}
+
+/* Tablet a nízký notebook naležato: víc vzduchu po stranách
+   (šířku drží max-width 1360 + okraje, mřížka se zúží). */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  .cx {
+    max-width: min(1460px, 100%);
+    padding-inline: clamp(44px, 5vw, 80px);
   }
 }

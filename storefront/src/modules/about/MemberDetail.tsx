@@ -42,7 +42,8 @@ const iconOf = (name: string) => ICON[name.toLowerCase()] ?? ICON.mail
 
 /**
  * Údaje člena (obsah karty s údaji z okna člena týmu): jméno, role, fakta,
- * „staty", bio, sítě a listování. Ve scéně vyjede zprava, řada ustoupí doleva.
+ * „staty", bio, sítě a listování. Ve scéně vyjede zprava, řada ustoupí doleva
+ * (na počítači i na telefonu naležato — prstenec zůstává vidět vlevo).
  */
 export default function MemberDetail({
   member,
@@ -65,9 +66,21 @@ export default function MemberDetail({
     ...member.soc.map(([name, url]) => [name, url, name.toLowerCase()] as [string, string, string]),
     ["E-mail", `mailto:${email}`, "mail"],
   ]
+  // Nejdelší fakt (odhad šířky: štítek ~7,5 px/znak, hodnota ~7 px/znak). Na
+  // telefonu naležato jde dolů přes celou šířku, dva kratší stojí nad ním
+  // vedle sebe (about.module.scss `[data-long]`); jinde se pořadí nemění.
+  const longest = member.facts.reduce(
+    (best, [k, v], i, list) => {
+      const w = Math.max(k.length * 7.5, v.length * 7)
+      const [bk, bv] = list[best]
+      return w > Math.max(bk.length * 7.5, bv.length * 7) ? i : best
+    },
+    0
+  )
   return (
     <section
       className={a.detail}
+      data-panel
       data-open={open || undefined}
       aria-hidden={!open}
       inert={!open}
@@ -77,32 +90,34 @@ export default function MemberDetail({
       <button type="button" className={a.back} onClick={onClose}>
         {ABOUT.zpet}
       </button>
-      {/* Fotka člena nad údaji — jen telefon naležato (jinde `display: none`,
-          líné načtení ji pak ani nestáhne). */}
-      <div className={a.pic} key={`p${member.id}`} aria-hidden="true">
-        <Image src={member.img} alt="" fill sizes="(max-height: 520px) 90vw, 1px" style={{ objectPosition: member.op }} />
-      </div>
       {/* Klíč = člen: při listování se obsah znovu rozjede (pruhy, nástup). */}
       <div className={a.info} key={member.id}>
-        <small>
-          {ABOUT.nadpis} · {pad(index + 1)} / {pad(total)}
-        </small>
-        <h3 id="fom-about-name">
-          {member.name}
-          <span className={a.dot} aria-hidden="true" />
-        </h3>
-        {member.full ? <div className={a.full}>{member.full}</div> : null}
-        {member.role ? <div className={a.role}>{member.role}</div> : null}
-        {member.facts.length ? (
-          <dl className={a.facts}>
-            {member.facts.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
+        {/* Hlavička: jméno a role, vedle nich fakta. Na počítači `display:
+            contents` (fakta pod jménem v řádku), na telefonu naležato tři
+            malé karty vpravo vedle jména (about.module.scss). */}
+        <div className={a.head}>
+          <div className={a.ident}>
+            <small>
+              {ABOUT.nadpis} · {pad(index + 1)} / {pad(total)}
+            </small>
+            <h3 id="fom-about-name">
+              {member.name}
+              <span className={a.dot} aria-hidden="true" />
+            </h3>
+            {member.full ? <div className={a.full}>{member.full}</div> : null}
+            {member.role ? <div className={a.role}>{member.role}</div> : null}
+          </div>
+          {member.facts.length ? (
+            <dl className={a.facts}>
+              {member.facts.map(([k, v], fi) => (
+                <div key={k} data-long={member.facts.length === 3 && fi === longest ? "" : undefined}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
         {/* Staty vlevo, kontakty vpravo vedle nich. */}
         <div className={a.stack}>
           {member.stats.length ? (
@@ -139,6 +154,11 @@ export default function MemberDetail({
           </ul>
         </div>
         {member.bio ? <p className={a.bio}>{member.bio}</p> : null}
+        {/* Fotka člena pod textem — jen telefon nastojato, kde panel zakryje
+            prstenec (jinde `display: none`, líné načtení ji ani nestáhne). */}
+        <figure className={a.pic} aria-hidden="true">
+          <Image src={member.img} alt="" fill sizes="(max-width: 749px) 86vw, 1px" style={{ objectPosition: member.op }} />
+        </figure>
         {total > 1 ? (
           <div className={a.mnav}>
             <button type="button" onClick={() => onStep(-1)}>

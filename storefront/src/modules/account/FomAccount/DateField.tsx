@@ -106,16 +106,27 @@ export default function DateField({ id, label, hint, value, onChange, invalid, s
       const sy = h === document.body ? window.scrollY : h.scrollTop
       const sx = h === document.body ? window.scrollX : h.scrollLeft
       const ph = pop.current?.offsetHeight ?? 340
-      const room = document.documentElement.clientHeight - r.bottom
-      const up = room < ph + 16 && r.top > ph + 16
+      const vh = document.documentElement.clientHeight
+      const vw = document.documentElement.clientWidth
+      const room = vh - r.bottom
+      const down = room >= ph + 16
+      const up = !down && r.top > ph + 16
       const width = Math.max(280, Math.min(320, r.width))
       // Pole u pravého okraje (telefon na šířku, tři pole vedle sebe) — kalendář
       // nesmí vyjet z obrazovky, zarovná se doprava.
-      const left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - width - 8))
+      let left = Math.max(8, Math.min(r.left, vw - width - 8))
+      let top = up ? r.top - ph - 8 : r.bottom + 8
+      // Nízké okno (telefon naležato): pod ani nad pole se kalendář nevejde —
+      // vedle pole (vlevo, je-li místo, jinak vpravo) a svisle v okně.
+      if (!down && !up) {
+        if (r.left >= width + 16) left = r.left - width - 8
+        else if (vw - r.right >= width + 16) left = r.right + 8
+        top = Math.max(8, Math.min(r.top, vh - ph - 8))
+      }
       setAt({
         position: "absolute",
         left: left - hr.left + sx,
-        top: (up ? r.top - ph - 8 : r.bottom + 8) - hr.top + sy,
+        top: top - hr.top + sy,
         width,
       })
     }

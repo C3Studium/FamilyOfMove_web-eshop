@@ -279,7 +279,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     @include compact-note;
 
     .pin {
-      height: max(500px, calc(100svh - var(--fom-nav) - 58px));
+      height: max(500px, calc(100svh - var(--fom-nav) - var(--fom-bar)));
     }
 
     .head {
@@ -311,7 +311,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     }
 
     .ds {
-      font-size: 12px;
+      font-size: 12.5px;
       line-height: 1.35;
     }
 
@@ -320,7 +320,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
       padding: 2px 0 8px;
 
       > span {
-        font-size: 8.5px;
+        font-size: 9px;
       }
 
       svg {
@@ -338,7 +338,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
       height: 28px;
       margin-top: 4px;
       padding: 0 5px 0 11px;
-      font-size: 8.5px;
+      font-size: 9px;
 
       i {
         width: 19px;
@@ -374,7 +374,9 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     // karta naležato — fotka vlevo, lístek vpravo na celou výšku karty,
     // ne přes spodek (otevřený by vyjel nad kartu).
     .card {
-      width: min(76vw, 560px);
+      // 568 / 667 jako 844: karta široká (na malém telefonu skoro celá
+      // šířka), ať má lístek místo a údaje jdou do jednoho řádku.
+      width: min(84vw, 560px);
       height: clamp(176px, calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 44px), 300px);
     }
 
@@ -390,7 +392,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     }
 
     .no {
-      font-size: 15px;
+      font-size: 16px;
     }
 
     .note {
@@ -412,7 +414,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
       left: 8%;
       top: -22px;
       padding: 7px 11px 8px;
-      font-size: 15px;
+      font-size: 16px;
     }
 
     // Údaje (věk · kdy · kde) do řádku, ať se otevřený lístek vejde do karty.
@@ -424,7 +426,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
 
       > span {
         gap: 4px;
-        font-size: 8px;
+        font-size: 9px;
       }
 
       svg {
@@ -436,7 +438,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     .mp {
       margin-bottom: 6px;
       padding: 4px 7px 3px;
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     .need {
@@ -444,7 +446,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     }
 
     .ds {
-      font-size: 11.5px;
+      font-size: 11px;
       line-height: 1.35;
     }
 
@@ -452,7 +454,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
       height: 28px;
       margin-top: 4px;
       padding: 0 5px 0 11px;
-      font-size: 8.5px;
+      font-size: 9px;
 
       i {
         width: 19px;
@@ -614,7 +616,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   padding: 0 0.04em;
   writing-mode: vertical-rl;
   font-family: var(--fom-font-display);
-  font-size: var(--gfs, 100px);
+  font-size: var(--gfs, 98px);
   font-weight: 400;
   line-height: 0.8;
   white-space: nowrap;
@@ -1021,7 +1023,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
 .no {
   display: inline-block;
   font-family: var(--fom-font-display);
-  font-size: clamp(16px, 1.3vw, 22px);
+  font-size: clamp(16px, 1.3vw, 23px);
   line-height: 1;
   opacity: 0.75;
   transform: skewX(-10deg);
@@ -1033,7 +1035,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   top: calc(clamp(16px, 2.2svh, 24px) + 34px);
   writing-mode: vertical-rl;
   font-family: var(--fom-font-display);
-  font-size: var(--tfs, 56px);
+  font-size: var(--tfs, 53px);
   font-weight: 400;
   line-height: 0.84;
   letter-spacing: 0.02em;
@@ -1135,7 +1137,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   background: var(--fom-acid);
   color: var(--fom-black);
   font-family: var(--fom-font-display);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   letter-spacing: 0.04em;
   transform: rotate(-1.5deg);
@@ -1509,5 +1511,59 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
         opacity: 0.78;
       }
     }
+  }
+}
+
+// Tablet a 4 : 3 až 3 : 2 naležato (1024 × 768, 1180 × 820, 1366 × 1024):
+// plocha 70svh nechala pod kartami prázdný pruh — karty rostou do celé výšky
+// mezi hlavičkou a lištou FAQ (jako nízký laptop). Široký monitor beze změny.
+@media (min-width: 900px) and (min-height: 521px) and (max-aspect-ratio: 3 / 2) and (orientation: landscape) {
+  .root .pin {
+    height: clamp(580px, calc(100svh - var(--fom-nav) - var(--fom-bar)), 1000px);
+  }
+}
+
+/* Vysoký tablet (zpětná vazba): karty o kus nižší a celý blok
+   (nadpis „Čemu se věnujeme" + karty) posazený níž, ať nevisí u horní lišty.
+   --avail = výška mezi hlavičkou a spodní lištou (58 px). */
+@media (min-width: 900px) and (min-height: 800px) and (max-aspect-ratio: 3 / 2) and (orientation: landscape) {
+  .root .pin {
+    --avail: calc(100svh - var(--fom-nav) - var(--fom-bar));
+    --ph: clamp(580px, calc(var(--avail) * 0.84), 860px);
+    height: var(--ph);
+    margin-top: max(0px, calc((var(--avail) - var(--ph)) * 0.6));
+  }
+}
+
+// ── Telefon naležato (klient 17. 12. 2026) ─────────────────────────────────
+// Svislé „AKTIVITY" přes celou výšku okna (slovo je ~3,1× velikost písma →
+// 32svh = 100svh dlouhé) a ovládání blíž ke kartám. Pod `.root`, ať přebije
+// flow výše.
+.root {
+  @include h(phs) {
+    .pin {
+      --vfs: 32svh;
+    }
+
+    .nav {
+      margin-top: 6px;
+    }
+
+    .arrow {
+      width: 40px;
+      height: 40px;
+    }
+
+    .track {
+      padding-top: 22px;
+    }
+  }
+}
+
+// Tablet naležato: malý řádek „Aktivity · 5 možností" se tlačil mezi řádek
+// REC (ten kapitolu už jmenuje) a háček nadpisu.
+@include tablet-land {
+  .root .kicker {
+    display: none;
   }
 }

@@ -21,5 +21,13 @@
   @include reduced-motion {
     transition: none;
   }
+}
 
+// Scéna jako obrázek (SceneStill). Horizont je ve 40 % výšky a šířka ulice se
+// řídí šířkou okna jako v enginu, takže ořez sedí na živou scénu na pixel.
+.still {
+  object-fit: cover;
+  object-position: 50% 40%;
+  max-width: none;
+  will-change: auto;
 }

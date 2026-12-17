@@ -5,7 +5,7 @@ import type { MutableRefObject, RefObject } from "react"
 import { useEffect, useRef, useState } from "react"
 
 import { createBall, type Pt } from "@/motion/ball"
-import { markFocus, mayIdle } from "@/motion/glitch"
+import { markFocus, mayIdle, scrolling } from "@/motion/glitch"
 import { holdScroll } from "@/motion/scrollWall"
 import { sfx } from "@/motion/sound/engine"
 import { follow, tick as clock, type Lane, type TickHandle } from "@/motion/ticker"
@@ -14,6 +14,7 @@ import { fxPool } from "../fxPool"
 import { PAN_DWELL } from "../Scroll/Pan"
 import { useChapter, useHomeStage } from "../Scroll/context"
 import { MAP, TRICKS, WORDS, type Member } from "./data"
+import { hurryAnimations, rushOf } from "./rush"
 import s from "./style.module.scss"
 
 /**
@@ -52,6 +53,9 @@ const WALL_STUCK = 4500
 const BEAT_SLAP = 380
 /** Lidé až po úvodu stěny (nápis, linky, nadpis se dopíše) — ms od `entered`. */
 const BEAT_AFTER_INTRO = 1500
+/** Nástup podle pohledu: lidé až po nadpisu (ms od `entered`) a rozestup dvou naráz. */
+const VIEW_AFTER_INTRO = 700
+const VIEW_GAP = 170
 
 const rgba = (hex: string, a: number) => {
   const n = parseInt(hex.slice(1), 16)
@@ -141,6 +145,11 @@ export function useTeamWall({
     let shown = 0
     let target = 0
     let timer = 0
+    /* Za polovinou taktu se zbytek nástupu zrychluje (rush.ts): kratší
+       rozestupy, plácnutí i páska, rychlejší CSS animace. */
+    let rush = 1
+    const sp = (ms: number) => ms / rush
+    const hurry = () => requestAnimationFrame(() => hurryAnimations(wall, rush))
     /** Poslední už dosedl (fotka, lístek, páska). */
     let settled = false
     /** Kdy se nástup naposled pohnul (pojistka zdi). */
@@ -162,7 +171,7 @@ export function useTeamWall({
       nameApi.current?.show(nameOf(i))
       sfx.whoosh(1, 0.5, 0.08)
       movedAt = performance.now()
-      if (i === n - 1) later(() => (settled = shown === n), BEAT_SLAP + BEAT_SETTLE)
+      if (i === n - 1) later(() => (settled = shown === n), sp(BEAT_SLAP + BEAT_SETTLE))
       later(() => {
         ph.getAnimations().forEach((a) => a.cancel())
         ph.dataset.on = ""
@@ -170,14 +179,15 @@ export function useTeamWall({
           nt.getAnimations().forEach((a) => a.cancel())
           nt.dataset.on = ""
         }
+        hurry()
         const p = side(ph)
-        later(() => sfx.slap(0.85, p), 550)
-        later(() => sfx.tape("lay", p), 790)
-        later(() => nt && sfx.slap(0.4, side(nt)), 1100)
-      }, BEAT_SLAP)
+        later(() => sfx.slap(0.85, p), sp(550))
+        later(() => sfx.tape("lay", p), sp(790))
+        later(() => nt && sfx.slap(0.4, side(nt)), sp(1100))
+      }, sp(BEAT_SLAP))
       // po posledním přezdívka doteče a zmizí
       if (i === n - 1)
-        later(() => shown === n && nameApi.current?.hide(), BEAT_SLAP + 1700)
+        later(() => shown === n && nameApi.current?.hide(), sp(BEAT_SLAP + 1700))
     }
     const hide = (i: number) => {
       settled = false
@@ -204,7 +214,7 @@ export function useTeamWall({
       if (shown < target) {
         // úvod stěny ještě běží (nebo nezačal): počkat
         const wait = enteredAt.current
-          ? enteredAt.current + BEAT_AFTER_INTRO - performance.now()
+          ? enteredAt.current + sp(BEAT_AFTER_INTRO) - performance.now()
           : 200
         if (wait > 0) {
           timer = window.setTimeout(pump, wait)
@@ -212,7 +222,7 @@ export function useTeamWall({
         }
         show(shown++)
         if (shown < target)
-          timer = window.setTimeout(pump, target - shown >= 2 ? BEAT_GAP_CATCHUP : BEAT_GAP)
+          timer = window.setTimeout(pump, sp(target - shown >= 2 ? BEAT_GAP_CATCHUP : BEAT_GAP))
         return
       }
       if (shown > target) {
@@ -224,6 +234,10 @@ export function useTeamWall({
     }
     const sync = (v: number) => {
       const p = Math.min(1, v * scale)
+      if (rushOf(p) > rush) {
+        rush = rushOf(p)
+        hurry()
+      }
       const before = target
       target = at.filter((a) => p >= a).length
       // nový nástup čeká: pojistka zdi měří od teď
@@ -259,6 +273,85 @@ export function useTeamWall({
   useEffect(() => {
     if (entered && !enteredAt.current) enteredAt.current = performance.now()
   }, [entered])
+
+  /* ── nástup lidí podle pohledu (všude, kde neběží takt scrollem) ──────────
+     Klient 17. 12. 2026: časová sekvence byla pomalá. Každý člověk (fotka +
+     lístek) přiletí ve chvíli, kdy jeho fotka vjede do okna — nahoře první
+     dva, další až tam člověk dojede. Kdo vjede naráz, jde v krátkém sledu.
+     Nadpis a linky běží dál po `.in`; lidé až chvilku po něm. */
+  const view = !reduced && !beats && members.length > 0
+  useEffect(() => {
+    const wall = wallRef.current
+    if (!view || !wall) return
+    const photos = Array.from(wall.querySelectorAll<HTMLElement>("[data-ph]")).sort(
+      (a, b) => (MAP[Number(a.dataset.i)] ?? 0) - (MAP[Number(b.dataset.i)] ?? 0)
+    )
+    if (!photos.length) return
+    wall.dataset.view = ""
+    const noteOf = (ph: HTMLElement) =>
+      wall.querySelector<HTMLElement>(`[data-nt="${ph.dataset.i}"]`)
+    const W = wall.clientWidth || 1
+    const side = (el: Element) => {
+      const r = el.getBoundingClientRect()
+      const w = wall.getBoundingClientRect()
+      return ((r.left - w.left + r.width / 2) / W) * 2 - 1
+    }
+    const queue: HTMLElement[] = []
+    const timers = new Set<number>()
+    const later = (fn: () => void, ms: number) => {
+      const id = window.setTimeout(() => {
+        timers.delete(id)
+        fn()
+      }, ms)
+      timers.add(id)
+    }
+    let busy = false
+    const drain = () => {
+      const start = enteredAt.current ? enteredAt.current + VIEW_AFTER_INTRO - performance.now() : -1
+      if (start === -1 || start > 0) {
+        busy = true
+        later(drain, start === -1 ? 120 : start)
+        return
+      }
+      const ph = queue.shift()
+      if (!ph) {
+        busy = false
+        return
+      }
+      busy = true
+      ph.dataset.on = ""
+      const nt = noteOf(ph)
+      if (nt) nt.dataset.on = ""
+      const p = side(ph)
+      later(() => sfx.slap(0.75, p), 550)
+      later(() => sfx.tape("lay", p), 790)
+      later(drain, VIEW_GAP)
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        const fresh = entries
+          .filter((e) => e.isIntersecting)
+          .map((e) => e.target as HTMLElement)
+          .filter((el) => el.dataset.on === undefined && !queue.includes(el))
+          .sort((a, b) => photos.indexOf(a) - photos.indexOf(b))
+        fresh.forEach((el) => io.unobserve(el))
+        queue.push(...fresh)
+        if (!busy) drain()
+      },
+      { threshold: 0.3 }
+    )
+    photos.forEach((ph) => io.observe(ph))
+    return () => {
+      io.disconnect()
+      timers.forEach((id) => window.clearTimeout(id))
+      delete wall.dataset.view
+      photos.forEach((ph) => {
+        delete ph.dataset.on
+        const nt = noteOf(ph)
+        if (nt) delete nt.dataset.on
+      })
+    }
+  }, [view, wallRef, members.length])
 
   /* Nástup: brána preloaderu + horní hrana stěny ve spodních dvou třetinách okna, jednou
      (nástup je sekvence — ať se nespustí, když je vidět jen okraj). */
@@ -302,7 +395,7 @@ export function useTeamWall({
       [2850, () => sfx.hop(0.25)],
     ]
     // nástup lidí scrollem má zvuky vlastní (výše)
-    if (wall.dataset.beats === undefined)
+    if (wall.dataset.beats === undefined && wall.dataset.view === undefined)
       wall.querySelectorAll<HTMLElement>("[data-ph]").forEach((ph) => {
         const d = (parseFloat(ph.style.getPropertyValue("--d")) || 1.45) * 1000
         const p = side(ph)
@@ -663,9 +756,23 @@ export function useTeamWall({
         stop?.()
         stop = null
       }
-      on(ph, "pointerenter", enter)
-      on(ph, "pointerleave", leave)
-      on(ph, "click", leave)
+      /* Při scrollu fotky podjíždějí pod stojící myší a každá by spustila jméno
+         na pozadí i boční nápis (až 70 ms na slabém notebooku). Počká se, až
+         stránka dojede, a spustí se jen ta, na které myš zůstala. */
+      let wait = 0
+      const arrive = () => {
+        window.clearTimeout(wait)
+        if (!scrolling()) return enter()
+        wait = window.setTimeout(() => ph.matches(":hover") && arrive(), 120)
+      }
+      const depart = () => {
+        window.clearTimeout(wait)
+        if (active) leave()
+      }
+      cleanups.push(() => window.clearTimeout(wait))
+      on(ph, "pointerenter", arrive)
+      on(ph, "pointerleave", depart)
+      on(ph, "click", depart)
     })
 
     /* ---- volnoběh ---- */

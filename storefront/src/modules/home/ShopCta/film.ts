@@ -245,14 +245,17 @@ export function createFilm(opts: FilmOptions): Film {
   }
 
   /* Výrobek bez průhledných rohů = obyčejná fotka, ne výřez. */
-  function detectPrint(S: SlideState) {
+  async function detectPrint(S: SlideState) {
     if (S.kind !== "product" || !S.cuImg.naturalWidth) return
     try {
+      // Zmenšení mimo hlavní vlákno: přímé kreslení celé fotky do 24 × 24 ji
+      // dekódovalo znovu v jednom kuse (zásek ~100 ms na slabém notebooku).
+      const small = await createImageBitmap(S.cuImg, { resizeWidth: 24, resizeHeight: 24 }).catch(() => S.cuImg)
       const c = document.createElement("canvas")
       c.width = 24
       c.height = 24
-      const x = c.getContext("2d")!
-      x.drawImage(S.cuImg, 0, 0, 24, 24)
+      const x = c.getContext("2d", { willReadFrequently: true })!
+      x.drawImage(small, 0, 0, 24, 24)
       const d = x.getImageData(0, 0, 24, 24).data
       const a = (px: number, py: number) => d[(py * 24 + px) * 4 + 3]
       S.print = [a(0, 0), a(23, 0), a(0, 23), a(23, 23)].every((v) => v > 200)
@@ -604,9 +607,10 @@ export function createFilm(opts: FilmOptions): Film {
     ...slides.flatMap((S) => [S.bgImg.decode().catch(() => {}), S.cuImg.decode().catch(() => {})]),
     font('400 100px "Anton"'),
     font('400 40px "Permanent Marker"'),
-  ]).then(() => {
+  ]).then(async () => {
     if (destroyed || ready) return
-    slides.forEach(detectPrint)
+    await Promise.all(slides.map(detectPrint))
+    if (destroyed || ready) return
     ready = true
     size()
     sync()

@@ -23,7 +23,7 @@ import type { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 
-import BuyBox, { type AddState, type Opt } from "./BuyBox"
+import BuyBox, { sizeChart, type AddState, type Opt } from "./BuyBox"
 import { copyOf } from "./copy"
 import Faq from "./Faq"
 import Gallery from "./Gallery"
@@ -354,6 +354,14 @@ export default function ProductView(props: ProductViewProps) {
       : WHY.map((text) => ({ text }))
 
   const faqRef = useRef<HTMLDivElement>(null)
+  /* Tabulka velikostí je vlastní sekce pod popisem (index 1, hned za Detaily). */
+  const sizeOpt = opts.find((opt) => opt.kind === "size" && opt.values.length > 1)
+  const sizes = sizeOpt ? sizeChart(blocks.velikosti) : null
+  const openSizes = () => {
+    setFaqOpen(1)
+    if (faqRef.current) scrollWithLenis(faqRef.current, { immediate: reduced })
+  }
+
   const openDetails = () => {
     setFaqOpen(0)
     if (faqRef.current) scrollWithLenis(faqRef.current, { immediate: reduced })
@@ -497,6 +505,9 @@ export default function ProductView(props: ProductViewProps) {
               onOpen={setFaqOpen}
               block={blocks.faq}
               shippingBlock={blocks.doprava}
+              sizes={sizes}
+              currentSize={sizeOpt ? chosen[sizeOpt.id] : undefined}
+              sizeBlock={blocks.velikosti}
             />
           </div>
         </aside>
@@ -539,6 +550,7 @@ export default function ProductView(props: ProductViewProps) {
             isMadeToOrder={isMadeToOrder}
             priceOnRequestFlag={priceOnRequestFlag}
             priceInfo={priceInfo}
+            onSizeChart={openSizes}
           />
         </aside>
       </div>

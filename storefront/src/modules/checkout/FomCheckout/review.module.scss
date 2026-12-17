@@ -52,7 +52,7 @@ $chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
       background: var(--fom-acid);
       color: var(--fom-black);
       font-family: var(--fom-font-display);
-      font-size: 13px;
+      font-size: 12.5px;
       font-style: normal;
       font-weight: 400;
       letter-spacing: 0.04em;
@@ -73,7 +73,7 @@ $chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
 
   b {
     display: block;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     overflow-wrap: anywhere;
   }
@@ -187,7 +187,7 @@ $chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
 
   dt span {
     color: var(--fom-mute);
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   dd {
@@ -233,7 +233,7 @@ $chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
   gap: 12px;
   color: var(--fom-mute);
   font-family: var(--fom-font-body);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 /* ── předsmluvní informace ──────────────────────────────────────────── */
@@ -242,7 +242,7 @@ $chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
   margin-top: 22px;
   color: $text-2;
   font-family: var(--fom-font-body);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.5;
 
   a {
@@ -268,13 +268,13 @@ $chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
 
 .gateHint {
   color: var(--fom-red);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
 .payNote {
   color: $text-2;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.45;
 }
 
@@ -341,7 +341,7 @@ $chip-edge: polygon(3% 8%, 97% 0, 100% 88%, 6% 100%, 0 40%);
   min-width: min(300px, 100%);
   padding: 26px 30px;
   font-family: var(--fom-font-brush);
-  font-size: 24px;
+  font-size: 23px;
   line-height: 1.15;
   text-align: center;
 

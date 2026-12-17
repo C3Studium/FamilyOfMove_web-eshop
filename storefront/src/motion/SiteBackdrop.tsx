@@ -1,6 +1,7 @@
 "use client"
 
-import { motion, useScroll, useSpring, useTransform } from "framer-motion"
+import { motion, useSpring, useTransform } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 
@@ -42,7 +43,7 @@ export default function SiteBackdrop() {
     return () => window.removeEventListener("resize", sync)
   }, [])
 
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
   const level = useSpring(useTransform(scrollY, [0, vh * 0.9], [1, PAPER], { clamp: true }), SPRING.drift)
 
   if (own) return null

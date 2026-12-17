@@ -21,7 +21,7 @@
   }
 
   @include h(xs) {
-    padding: 24px clamp(18px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
+    padding: 24px var(--fom-side, clamp(18px, 2.4vw, 40px)) clamp(70px, 8vw, 130px);
   }
 
   @include h(md) {
@@ -143,7 +143,7 @@
   min-height: 44px;
   padding: 14px 0 12px;
   color: rgb(var(--fom-ink-rgb) / 0.78);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -154,7 +154,7 @@
   b {
     color: rgb(var(--fom-ink-rgb) / 0.27);
     font-family: var(--fom-font-display);
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 400;
     letter-spacing: 0.02em;
     transition: color 0.3s;
@@ -237,7 +237,7 @@
     gap: 6px;
     min-height: 36px;
     padding: 9px 0 7px;
-    font-size: 9.5px;
+    font-size: 10px;
     letter-spacing: 0.16em;
 
     b {
@@ -282,6 +282,11 @@
   animation: gxh 0.45s steps(1, end) 1;
   @include fom.display(0.86);
   @include font(fom-display-xl);
+
+  // Dva řádky se s 0,86 dotýkaly (háčky a čárky verzálek).
+  & {
+    line-height: 1;
+  }
 
   @include reduced-motion {
     animation: none;

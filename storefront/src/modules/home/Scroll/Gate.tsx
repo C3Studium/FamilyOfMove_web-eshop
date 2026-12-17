@@ -1,6 +1,7 @@
 "use client"
 
-import { cubicBezier, useMotionValueEvent, useScroll } from "framer-motion"
+import { cubicBezier, useMotionValueEvent } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { useCallback, useEffect, useMemo, useRef, type RefObject } from "react"
 
 import { EASE } from "@/motion/tokens"
@@ -67,7 +68,7 @@ export function useGate({
    * u nízké výš), 1 = tato kapitola stojí pod lištou. Poloha v dokumentu se
    * měří jednou (a při změně výšky stránky); za scrollu jen počty.
    */
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
   const geo = useRef({ doc: 0, from: 0 })
   const measure = useCallback(() => {
     const wrap = wrapRef.current

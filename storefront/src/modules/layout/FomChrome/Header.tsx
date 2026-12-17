@@ -1,7 +1,8 @@
 "use client"
 
 import { editable } from "@c3studium/valecms/edit"
-import { useMotionValueEvent, useScroll } from "framer-motion"
+import { useMotionValueEvent } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import Image from "next/image"
 import { Fragment, useEffect, useRef, useState } from "react"
 
@@ -13,9 +14,10 @@ import { editableItem } from "@modules/common/components/cms-text"
 import { preloadAbout } from "./About"
 import ChromeLink from "./ChromeLink"
 import { useChrome } from "./context"
-import { NAV, QUICK } from "./copy"
+import { FAQ_COPY, NAV, QUICK } from "./copy"
 import { activityKeyOf } from "./activities"
 import { ArrowIcon, BoltIcon, CartIcon, SearchIcon, UserIcon } from "./icons"
+import { useLastPlace } from "./lastPlace"
 import SoundSwitch from "./SoundSwitch"
 import ThemeSwitch from "./ThemeSwitch"
 import type { Panel } from "./types"
@@ -66,7 +68,7 @@ export default function Header() {
   /* Telefon: dolů = schovat, nahoru (o 8 px) = ukázat. Scroll z framer-motion
      (jeden sdílený posluchač, dávkovaný do jeho snímku), ne vlastní smyčka. */
   const [up, setUp] = useState(false)
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
   const y0 = useRef(0)
   useMotionValueEvent(scrollY, "change", (y) => {
     if (y < 120 || y < y0.current - 8) setUp(false)
@@ -90,6 +92,15 @@ export default function Header() {
   }, [open, show])
 
   const cartLabel = t("kosik")
+
+  const signedIn = Boolean(data.customer)
+  const { last, here } = useLastPlace(signedIn)
+  const inAccount = /^\/account(\/|$)/.test(here)
+  const back = last
+    ? last
+    : inAccount
+        ? null
+        : { to: "/account", label: t("zpet.ucet") }
 
   return (
     <header className={styles.nav} data-fom-header data-up={(up && !open) || undefined}>
@@ -160,21 +171,6 @@ export default function Header() {
       </ChromeLink>
 
       <div className={styles.tools}>
-        {/* Aktivity — jen tam, kde jsou odkazy schované za burgerem (900–1199 px). */}
-        <button
-          type="button"
-          className={styles.quick}
-          aria-haspopup="dialog"
-          aria-controls="fom-quick"
-          aria-expanded={open === "quick"}
-          onClick={(event) => toggle("quick", event.currentTarget)}
-        >
-          <BoltIcon />
-          <span {...editable(data.blocks.quick, "title")}>
-            {data.blocks.quick?.title?.trim() || QUICK.title}
-          </span>
-        </button>
-
         {/* Pole hledání: vypadá jako vstup, otevře okno hledání (tam se píše). */}
         <button
           ref={findRef}
@@ -193,6 +189,21 @@ export default function Header() {
             {t("hledat.vzor")}
           </span>
           <kbd aria-hidden="true">/</kbd>
+        </button>
+
+        {/* FAQ — jen tablet naležato, kde dole není lišta „Máš otázku?". */}
+        <button
+          type="button"
+          className={styles.faq}
+          aria-label={itemText(data.blocks.faq, "lista", FAQ_COPY.lista)}
+          aria-haspopup="dialog"
+          aria-controls="fom-faq"
+          aria-expanded={open === "faq"}
+          onClick={(event) => toggle("faq", event.currentTarget)}
+        >
+          <span {...editableItem(data.blocks.faq, "lista.tlacitko")}>
+            {itemText(data.blocks.faq, "lista.tlacitko", FAQ_COPY["lista.tlacitko"]).replace(/\s*[↑↓]\s*$/, "")}
+          </span>
         </button>
 
         <SoundSwitch />
@@ -235,12 +246,36 @@ export default function Header() {
           </span>
           <b>({count})</b>
         </a>
+
+        {/* Aktivity — jen tam, kde jsou odkazy schované za burgerem (900–1199 px). */}
+        <button
+          type="button"
+          className={styles.quick}
+          aria-haspopup="dialog"
+          aria-controls="fom-quick"
+          aria-expanded={open === "quick"}
+          onClick={(event) => toggle("quick", event.currentTarget)}
+        >
+          <BoltIcon />
+          <span {...editable(data.blocks.quick, "title")}>
+            {data.blocks.quick?.title?.trim() || QUICK.title}
+          </span>
+        </button>
       </div>
 
-      <ChromeLink to="#aktivity" className={styles.trial}>
-        <span {...editableItem(nav, "zkusebni")}>{t("zkusebni")}</span>
-        <ArrowIcon />
-      </ChromeLink>
+      {/* Nepřihlášený: „1. trénink zdarma". Přihlášený: kde byl naposledy
+          (jinak „Můj účet"; v účtu bez minulého místa nic). */}
+      {!signedIn ? (
+        <ChromeLink to="#aktivity" className={styles.trial}>
+          <span {...editableItem(nav, "zkusebni")}>{t("zkusebni")}</span>
+          <ArrowIcon />
+        </ChromeLink>
+      ) : back ? (
+        <ChromeLink to={back.to} className={styles.trial} data-back aria-label={`Zpět na ${back.label}`}>
+          <ArrowIcon />
+          <span>{back.label}</span>
+        </ChromeLink>
+      ) : null}
 
       <button
         type="button"

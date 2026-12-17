@@ -18,7 +18,7 @@
 
     @include mid {
       min-width: 220px;
-      font-size: 22px;
+      font-size: 23px;
     }
   }
 }
@@ -49,7 +49,7 @@
   gap: 14px;
   width: 100%;
   color: $t2;
-  font-size: 12px;
+  font-size: 12.5px;
 
   i {
     display: inline-block;
@@ -116,14 +116,14 @@
   padding-bottom: 6px;
   border-bottom: 1px dashed $l3;
   color: $mute;
-  font: 700 9.5px $fb;
+  font: 700 10px $fb;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 
   b {
     color: $ink;
     letter-spacing: 0.02em;
-    font: 400 22px/1 $fa;
+    font: 400 23px/1 $fa;
   }
 }
 
@@ -164,7 +164,7 @@
   text-align: left;
   cursor: pointer;
   transition: transform 0.35s $out, border-color 0.25s;
-  font: 400 11.5px/1.25 $fb;
+  font: 400 11px/1.25 $fb;
 
   &::before {
     content: "";
@@ -183,7 +183,7 @@
   b {
     display: block;
     letter-spacing: 0.02em;
-    font: 400 15px/1 $fa;
+    font: 400 16px/1 $fa;
   }
 
   span {
@@ -231,7 +231,7 @@
   padding: 1px 4px;
   background: $ink;
   color: $paper;
-  font: 700 8px $fb;
+  font: 700 9px $fb;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -269,19 +269,19 @@
 
 .dt {
   color: $mute;
-  font: 400 13px/1.1 $fb;
+  font: 400 12.5px/1.1 $fb;
 
   b {
     display: block;
     color: $ink;
-    font: 400 24px/1 $fa;
+    font: 400 23px/1 $fa;
   }
 }
 
 .tx {
   b {
     display: block;
-    font: 600 14.5px $fb;
+    font: 600 14px $fb;
   }
 
   small {
@@ -314,7 +314,7 @@
   font: 600 12.5px $fb;
 
   b {
-    font: 400 22px/1 $fa;
+    font: 400 23px/1 $fa;
   }
 }
 
@@ -340,13 +340,13 @@
   }
 
   > span {
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
   }
 
   > small {
     color: $mute;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   > div {
@@ -390,25 +390,25 @@
 
     b {
       text-transform: uppercase;
-      font: 400 24px/1 $fa;
+      font: 400 23px/1 $fa;
     }
   }
 
   p {
     margin-top: 10px;
     color: $mute;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 }
 
 .pct {
   margin-top: 10px;
-  font: 400 46px/1 $fa;
+  font: 400 47px/1 $fa;
 
   small {
     margin-left: 8px;
     color: $mute;
-    font: 500 12px $fb;
+    font: 500 12.5px $fb;
   }
 }
 
@@ -472,7 +472,7 @@
     margin-left: auto;
     overflow: hidden;
     white-space: nowrap;
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .wk {
@@ -497,7 +497,7 @@
 
   .dh {
     padding-bottom: 4px;
-    font-size: 8.5px;
+    font-size: 9px;
     letter-spacing: 0.12em;
 
     b {
@@ -507,15 +507,15 @@
 
   .off em {
     margin-top: 4px;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .ses {
     padding: 5px 5px 5px 8px;
-    font-size: 10.5px;
+    font-size: 11px;
 
     b {
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     span {
@@ -566,6 +566,6 @@
 
   .pct {
     margin-top: 6px;
-    font-size: 36px;
+    font-size: 37px;
   }
 }

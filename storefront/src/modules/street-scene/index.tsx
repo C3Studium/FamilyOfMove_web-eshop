@@ -22,8 +22,9 @@
  *     náklon myší = CSS posun hotového plátna; DPR 1,5 jen na silném stroji,
  *   · klidová část scény je v mezipaměti, klid = žádné snímky,
  *   · okno O nás (`role="modal"`) pozadí pod sebou pozastaví — kreslí jen jedna scéna,
- *   · pod režimem high (slabý notebook, telefon) jediný snímek scény —
- *     „fotka pozadí", žádná smyčka (klient 13. 12. 2026),
+ *   · pod režimem high (slabý notebook) hotový obrázek scény ze souboru
+ *     (./stills, 17. 12. 2026) — žádné plátno; telefon na výšku a scéna bez
+ *     obrázku (O nás) jediný snímek na plátně, žádná smyčka (klient 13. 12. 2026),
  *   · `?park=off` scénu vypne, `?park=lite` vynutí lehký režim,
  *     `?seed=123` jiné rozestavění ulice.
  *
@@ -34,14 +35,17 @@
  * `drift` (MotionValue −0.5…0.5) posouvá kameru — např. podle scrollu.
  */
 import type { MotionValue } from "framer-motion"
-import { useEffect, useRef } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import { mayIdle, scrolling } from "@/motion/glitch"
 import { getTier } from "@/motion/tier"
-import { useFx } from "@/fx/react"
+import { levelFor } from "@/fx/core"
+import { useFx, useFxMode } from "@/fx/react"
 
 import { createStreetScene, type StreetSceneOptions } from "./engine"
+import SceneStill from "./SceneStill"
+import { stillFor } from "./stills"
 import s from "./style.module.scss"
 
 export type StreetSceneProps = Omit<StreetSceneOptions, "still"> & {
@@ -58,13 +62,54 @@ const hierarchyGate = (kind: "glitch" | "fx" | "doodle") =>
   kind === "glitch" ? mayIdle("dust") : !scrolling()
 
 
-export default function StreetScene({ disabled, className, drift, driftY, ...opts }: StreetSceneProps) {
+/** Obrázek je na šířku; na výšku (telefon) se scéna skládá jinak a kreslí se. */
+const WIDE = "(min-aspect-ratio: 5/4)"
+
+/**
+ * Živá scéna, nebo její obrázek. Obrázek pod `high` a při omezeném pohybu; když
+ * se režim za běhu zvedne, zůstane, dokud se živá scéna nenakreslí, a prolne se.
+ */
+export default function StreetScene(props: StreetSceneProps) {
+  const { disabled, className, words, items, seed, yellowDim, opacity } = props
+  const reduced = useSiteReducedMotion()
+  const { level } = useFx("street-scene", { kind: "2d", weight: "heavy" })
+  const name = useMemo(() => stillFor({ words, items, seed, yellowDim }), [words, items, seed, yellowDim])
+  /** null = server a první vykreslení: ještě nevíme, jaký je to stroj */
+  const [wide, setWide] = useState<boolean | null>(null)
+  const [broken, setBroken] = useState(false)
+  const [drawn, setDrawn] = useState(false)
+  useEffect(() => {
+    const mq = matchMedia(WIDE)
+    const sync = () => setWide(mq.matches)
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
+  }, [])
+
+  const still = !!name && !broken && !!wide && (reduced || level === "fallback")
+  const wasStill = useRef(false)
+  if (still) wasStill.current = true
+  useEffect(() => {
+    if (still) setDrawn(false)
+  }, [still])
+
+  if (disabled || wide === null) return null
+  return (
+    <>
+      {name && !broken && (still || (wasStill.current && !drawn)) ? (
+        <SceneStill name={name} opacity={opacity} className={className} onError={() => setBroken(true)} />
+      ) : null}
+      {still ? null : <SceneCanvas {...props} onDrawn={() => setDrawn(true)} />}
+    </>
+  )
+}
+
+function SceneCanvas({ disabled, className, drift, driftY, ...opts }: StreetSceneProps) {
   const ref = useRef<HTMLCanvasElement>(null)
   const reduced = useSiteReducedMotion()
   /* FX engine: pozadí. high = živá scéna; pod high (slabý stroj, telefon) jeden
      snímek scény — „fotka pozadí" (klient 13. 12. 2026). Mění se i za běhu. */
-  const { level } = useFx("street-scene", { kind: "2d", weight: "heavy" })
-  const photo = level === "fallback"
+  const photo = levelFor({ kind: "2d", weight: "heavy" }, useFxMode()) === "fallback"
   const scene = useRef<ReturnType<typeof createStreetScene> | null>(null)
   const stillRef = useRef(false)
   stillRef.current = reduced || photo

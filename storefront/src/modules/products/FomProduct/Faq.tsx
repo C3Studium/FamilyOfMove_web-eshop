@@ -1,5 +1,6 @@
 "use client"
 
+import { editable } from "@c3studium/valecms/edit"
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
 import { shippingClassOfProduct } from "@lib/util/shipping-kinds"
 import type { CopyBlock } from "@lib/util/site-copy"
@@ -9,6 +10,7 @@ import { MADE_TO_ORDER_NO_RETURN } from "@modules/products/components/made-to-or
 import SafetyNotice from "@modules/products/components/safety-notice"
 import { useId, type ReactNode } from "react"
 
+import type { SizeChart } from "./BuyBox"
 import { copyOf } from "./copy"
 import s from "./style.module.scss"
 
@@ -61,6 +63,12 @@ const ICONS = {
       <path d="M4 7.5 12 12l8-4.5M12 12v9" />
     </svg>
   ),
+  velikosti: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M2.5 8.5h19v7h-19z" />
+      <path d="M6 8.5v3M9.5 8.5v2M13 8.5v3M16.5 8.5v2M20 8.5v3" />
+    </svg>
+  ),
   doprava: (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z" />
@@ -93,6 +101,9 @@ export default function Faq({
   onOpen,
   block,
   shippingBlock,
+  sizes,
+  currentSize,
+  sizeBlock,
 }: {
   product: HttpTypes.StoreProduct
   categoryHandles: string[]
@@ -103,6 +114,11 @@ export default function Faq({
   onOpen: (index: number) => void
   block?: CopyBlock
   shippingBlock?: CopyBlock
+  /** Tabulka velikostí — vlastní sekce (klient 17. 12. 2026), jen u výrobku s velikostmi. */
+  sizes?: SizeChart | null
+  /** Vybraná velikost — její řádek svítí. */
+  currentSize?: string
+  sizeBlock?: CopyBlock
 }) {
   useEditRerender()
   const id = useId()
@@ -141,6 +157,45 @@ export default function Faq({
         </>
       ),
     },
+    ...(sizes && sizes.rows.length
+      ? [
+          {
+            key: "velikosti" as const,
+            title: <span {...ed("velikosti")}>{t("velikosti", "Tabulka velikostí")}</span>,
+            body: (
+              <table className={s.sizes}>
+                <thead>
+                  <tr>
+                    <th scope="col">Vel.</th>
+                    {sizes.head.map((head) => (
+                      <th scope="col" key={head}>
+                        {head}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {sizes.rows.map((row) => (
+                    <tr
+                      key={row.size}
+                      data-on={currentSize === row.size || undefined}
+                      {...(row.path ? editable(sizeBlock, row.path) : {})}
+                    >
+                      <th scope="row">{row.size}</th>
+                      {row.values.map((value, i) => (
+                        <td key={i}>
+                          {value}
+                          {/\d$/.test(value) && <small> cm</small>}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ),
+          },
+        ]
+      : []),
     {
       key: "doprava",
       title: <span {...ed("doprava")}>{t("doprava", "Doprava a doručení")}</span>,

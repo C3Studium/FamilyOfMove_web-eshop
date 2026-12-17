@@ -55,7 +55,7 @@
 
     [data-ini] {
       color: #111;
-      font: 400 22px/1 $fa;
+      font: 400 23px/1 $fa;
     }
 
     @include fine-pointer {
@@ -85,13 +85,13 @@
     display: block;
     color: $red;
     text-transform: uppercase;
-    font: 400 22px/1 $fa;
+    font: 400 23px/1 $fa;
   }
 
   p {
     margin: 6px 0 12px;
     color: $t2;
-    font-size: 13px;
+    font-size: 12.5px;
   }
 }
 
@@ -127,5 +127,15 @@
 
   .danger {
     padding: 12px 14px;
+  }
+}
+
+// Užší telefon naležato (568–799): vedle lišty sekcí by dva sloupce nechaly
+// polím ~100 px — osobní údaje, heslo a avatar pod sebou, pole v řádku po dvou.
+@include h(phs) {
+  @include below-px(800px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }

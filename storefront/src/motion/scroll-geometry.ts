@@ -14,7 +14,8 @@
  * jako framer (`offsetTop` po řetězu), takže transformace se nepočítají —
  * stejné chování, jen bez měření ve snímku.
  */
-import { frame, useMotionValue, useScroll, type MotionValue } from "framer-motion"
+import { frame, useMotionValue, type MotionValue } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { type DependencyList, type RefObject, useEffect } from "react"
 
 export type DocGeo = {
@@ -31,6 +32,10 @@ const tracked = new Map<Element, Entry>()
 let ro: ResizeObserver | null = null
 let queued = false
 let vh = 0
+let vw = 0
+
+/** Šířka okna bez měření ve snímku (čtení po zápisu stylu = vynucený přepočet). */
+export const viewportWidth = () => vw || (vw = document.documentElement.clientWidth)
 
 function docTop(el: HTMLElement) {
   let y = 0
@@ -41,6 +46,7 @@ function docTop(el: HTMLElement) {
 function measureAll() {
   queued = false
   vh = document.documentElement.clientHeight
+  vw = document.documentElement.clientWidth
   // Nejdřív všechna čtení, pak všechna oznámení (ta smí zapisovat).
   const changed: Entry[] = []
   tracked.forEach((e, el) => {
@@ -110,7 +116,7 @@ export function useDocProgress(
   range: (g: DocGeo) => [number, number],
   deps: DependencyList
 ): MotionValue<number> {
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
   const progress = useMotionValue(0)
   useEffect(() => {
     const el = ref.current

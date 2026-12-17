@@ -143,41 +143,129 @@ $edge: clamp(24px, 3vw, 56px);
     @include split-layout;
   }
 
-  // Telefon naležato: text (nadpis, popis, tlačítka) NAD filmem — ve sloupci
-  // pod ním by byl až za celou obrazovkou filmu.
+  // Telefon naležato: film přes celou výšku mezi lištami a text (nadpis,
+  // popis, tlačítka, výhody) leží NA něm vlevo — světlé písmo na tmavém
+  // přechodu zleva (jako na počítači). Mezery nadpis → popis → tlačítko
+  // stejné. Štítek REC a řádek nad nadpisem se nevejdou — pryč; přepínač
+  // záběrů vpravo nahoře, cenovka vpravo dole.
   @include h(phs) {
     @include stack-layout;
 
-    display: flex;
-    flex-direction: column;
-
-    .copy {
-      order: -1;
-      padding: 18px 8px 22px;
+    .shade {
+      background:
+        linear-gradient(90deg, rgb(var(--fom-dark-bg-rgb) / 0.82) 0%, rgb(var(--fom-dark-bg-rgb) / 0.55) 38%, rgb(var(--fom-dark-bg-rgb) / 0) 66%),
+        linear-gradient(0deg, rgb(var(--fom-dark-bg-rgb) / 0.45) 0%, rgb(var(--fom-dark-bg-rgb) / 0) 40%);
     }
 
-    .kick {
-      margin-bottom: 12px;
+    .copy {
+      position: absolute;
+      top: 50%;
+      left: clamp(20px, 4vw, 40px);
+      bottom: auto;
+      width: min(58%, 420px);
+      padding: 0;
+      color: var(--fom-light);
+      transform: translateY(-50%);
+    }
+
+    .kick,
+    .reelTl {
+      display: none;
+    }
+
+    .heading {
+      --hfs: clamp(30px, 10.5svh, 44px);
+      margin: 0 0 12px;
+    }
+
+    .hl {
+      color: var(--fom-acid);
+      background: none;
+    }
+
+    &.isHot .hl {
+      color: var(--fom-ink);
     }
 
     .sub {
-      max-width: 56ch;
-      margin: 10px 0 18px;
+      max-width: 44ch;
+      margin: 0 0 12px;
+      color: var(--fom-dark-ink);
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+
+    .sub b {
+      color: var(--fom-light);
     }
 
     .act {
       flex-direction: row;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px 26px;
+      gap: 10px 20px;
     }
 
     .cta {
-      padding: 14px 22px;
+      min-height: 40px;
+      padding: 11px 16px;
+      border-color: var(--fom-light);
     }
 
     .trust {
-      margin-top: 14px;
+      margin-top: 10px;
+      color: rgb(var(--fom-light-rgb) / 0.8);
+    }
+
+    // Nejnižší telefony (568 × 320, 667 × 375): film má jen ~220–270 px,
+    // text se musí vejít celý i s výhodami — menší písmo a mezery.
+    @media (max-height: 380px) {
+      .copy {
+        width: min(60%, 400px);
+      }
+
+      .heading {
+        --hfs: 26px;
+        margin-bottom: 8px;
+      }
+
+      .sub {
+        margin-bottom: 8px;
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .act {
+        gap: 6px 14px;
+      }
+
+      .cta {
+        gap: 14px;
+        min-height: 32px;
+        padding: 7px 12px;
+      }
+
+      .trust {
+        margin-top: 6px;
+      }
+    }
+
+    .idx {
+      top: 14px;
+      right: 20px;
+      bottom: auto;
+      left: auto;
+    }
+
+    .tag1 {
+      right: 14px;
+      bottom: 16px;
+      max-width: min(36%, 240px);
+      padding: 12px 12px 10px;
+    }
+
+    .tagName {
+      font-size: 18px;
     }
   }
 }
@@ -220,7 +308,7 @@ $edge: clamp(24px, 3vw, 56px);
     min-height: 0;
   }
 
-  // Film celý mezi horní lištou a spodním docem.
+  // Film celý mezi horní lištou a spodním docem (text leží na něm).
   @include h(phs) {
     height: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 2 * #{$pad});
     min-height: 220px;
@@ -938,7 +1026,7 @@ $edge: clamp(24px, 3vw, 56px);
    slovo ESHOP: těsnější mezery, popis na dva řádky. Cenovky menší. */
 @include h(lt) {
   .section {
-    height: max(480px, calc(100svh - var(--fom-nav) - 58px));
+    height: max(480px, calc(100svh - var(--fom-nav) - var(--fom-bar)));
     min-height: 0;
   }
 
@@ -985,20 +1073,32 @@ $edge: clamp(24px, 3vw, 56px);
   }
 
   .tagSmall {
-    font-size: 8.5px;
+    font-size: 9px;
   }
 
   .tagName {
-    font-size: 17px;
+    font-size: 18px;
   }
 
   .price {
     margin-top: 6px;
     padding: 4px 6px 3px;
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .buy {
-    font-size: 8.5px;
+    font-size: 9px;
+  }
+}
+
+// ── Telefon naležato: přes celou šířku a výšku mezi lištami (klient 17. 12. 2026)
+// Bez okraje papíru kolem; roztržené okraje a stín zůstávají.
+@include h(phs) {
+  .section {
+    padding: 0;
+  }
+
+  .stage {
+    height: calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px));
   }
 }

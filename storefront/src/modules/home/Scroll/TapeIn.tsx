@@ -1,6 +1,7 @@
 "use client"
 
-import { cubicBezier, useMotionValueEvent, useScroll } from "framer-motion"
+import { cubicBezier, useMotionValueEvent } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { useCallback, useEffect, useMemo, useRef, type RefObject } from "react"
 
 import { EASE } from "@/motion/tokens"
@@ -51,7 +52,7 @@ export function useTapeIn({
   h: number
 }) {
   const tapesRef = useRef<HTMLDivElement>(null)
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
   const geo = useRef({ doc: 0, from: 0 })
 
   const measure = useCallback(() => {

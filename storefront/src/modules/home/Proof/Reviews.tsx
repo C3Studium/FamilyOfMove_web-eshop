@@ -1,5 +1,6 @@
 "use client"
 
+import { useAtRest } from "@/fx/rest"
 import { editable, editableDoc } from "@c3studium/valecms/edit"
 import {
   type Ref,
@@ -14,6 +15,7 @@ import useEditRerender from "@lib/hooks/use-edit-rerender"
 import { useScrollLock } from "@lib/hooks/use-scroll-lock"
 import { type CopyBlock, itemFieldPath, itemText } from "@lib/util/site-copy"
 
+import { useChapterOff } from "../Scroll/context"
 import type { ProofReview } from "./data"
 import { CROWN_PATHS } from "./geometry"
 import s from "./reviews.module.scss"
@@ -69,7 +71,11 @@ export default function Reviews({
   const [focus, setFocus] = useState(false)
   const [resume, setResume] = useState(false)
   const [inView, setInView] = useState(true)
-  const [visible, setVisible] = useState(true)
+  const [pageShown, setPageShown] = useState(true)
+  // Kapitola schovaná pod jinou (čísla leží pod hero od začátku) se nestřídá.
+  const chapterOff = useChapterOff()
+  const atRest = useAtRest()
+  const visible = pageShown && !chapterOff && !atRest
   const [userNav, setUserNav] = useState(false)
   const [drag, setDrag] = useState(false)
   const [open, setOpen] = useState(false)
@@ -100,7 +106,7 @@ export default function Reviews({
       { threshold: 0.1 }
     )
     io.observe(card)
-    const onVis = () => setVisible(!document.hidden)
+    const onVis = () => setPageShown(!document.hidden)
     document.addEventListener("visibilitychange", onVis)
     return () => {
       io.disconnect()

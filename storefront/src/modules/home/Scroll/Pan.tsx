@@ -1,6 +1,7 @@
 "use client"
 
-import { type MotionValue, useMotionValueEvent, useScroll } from "framer-motion"
+import { type MotionValue, useMotionValueEvent } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { type RefObject, useCallback, useLayoutEffect, useRef } from "react"
 
 import { sfx } from "@/motion/sound/engine"
@@ -73,7 +74,7 @@ export function usePanIn({
   /** Úsek po jízdě (px dokumentu), kdy sekce dohrává nástup (`PAN_INTRO`). */
   intro?: number
 }) {
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
   /** Scroll, kdy jízda začne, a její délka (px dokumentu). */
   const geo = useRef({ start: Infinity, len: 1, w: 0, intro: 0 })
   /** Poslední průběh — svist kamery, když jízda vyrazí (tam i zpět). */
@@ -98,7 +99,8 @@ export function usePanIn({
       progress.set(q)
       stagePan?.set(p)
       const inner = innerRef.current
-      if (inner) inner.inert = p < 0.5
+      // jen při změně: i stejná hodnota nutí prohlížeč přepočítat styly sekce
+      if (inner && inner.inert !== p < 0.5) inner.inert = p < 0.5
     },
     [x, scale, progress, stagePan, innerRef]
   )

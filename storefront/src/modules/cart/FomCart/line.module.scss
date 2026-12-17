@@ -180,7 +180,7 @@
 
 .meta {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.4;
   color: var(--fom-mute);
 
@@ -202,7 +202,7 @@
   display: inline-block;
   margin-top: 8px;
   color: rgb(var(--fom-ink-rgb) / 0.78);
-  font: 500 11.5px/1.35 var(--fom-font-body);
+  font: 500 11px/1.35 var(--fom-font-body);
   text-decoration: none;
   border-bottom: 1.5px solid var(--fom-ball);
 }
@@ -268,7 +268,7 @@
 .error {
   margin: 6px 0 0;
   color: var(--fom-red);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -397,7 +397,7 @@
 .was {
   display: block;
   color: var(--fom-mute);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 @keyframes bumpN {
@@ -424,7 +424,7 @@
   .meta,
   .stk {
     margin-top: 2px;
-    font-size: 11.5px;
+    font-size: 11px;
   }
 
   .acts {
@@ -432,6 +432,6 @@
   }
 
   .tot b {
-    font-size: 22px;
+    font-size: 23px;
   }
 }

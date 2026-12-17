@@ -75,7 +75,7 @@ $torn: polygon(
   perspective: 1100px;
   perspective-origin: 50% 0%;
   // Nejdelší slovo rodiny („FAMILY OF BALANCE") se musí vejít na šířku.
-  font: 400 clamp(40px, 11.4vw, 210px) / 0.92 var(--fom-font-display);
+  font: 400 clamp(42px, 11.4vw, 210px) / 0.92 var(--fom-font-display);
   letter-spacing: -0.005em;
   text-align: center;
   white-space: nowrap;
@@ -193,7 +193,7 @@ $torn: polygon(
   grid-column: 1 / -1;
 
   h2 {
-    font: 400 clamp(40px, 4.4vw, 68px) / 0.88 var(--fom-font-display);
+    font: 400 clamp(42px, 4.4vw, 68px) / 0.88 var(--fom-font-display);
     text-transform: uppercase;
 
     em {
@@ -319,7 +319,7 @@ $torn: polygon(
 
   > p {
     margin-bottom: 16px;
-    font: 400 21px/1.15 var(--fom-font-brush);
+    font: 400 20px/1.15 var(--fom-font-brush);
   }
 
   form {
@@ -382,13 +382,13 @@ $torn: polygon(
 
 .ok {
   padding-top: 4px;
-  font: 600 13px/1.4 var(--fom-font-body);
+  font: 600 12.5px/1.4 var(--fom-font-body);
 }
 
 .err {
   margin-top: 8px;
   color: var(--fom-red);
-  font: 600 12px/1.4 var(--fom-font-body);
+  font: 600 12.5px/1.4 var(--fom-font-body);
 }
 
 .sr {
@@ -403,7 +403,7 @@ $torn: polygon(
   gap: 10px 22px;
   max-width: 1440px;
   margin: 48px auto 0;
-  font: 400 13px/1.3 var(--fom-font-body);
+  font: 400 12.5px/1.3 var(--fom-font-body);
 
   small {
     color: rgb(var(--fom-paper-rgb) / 0.64);
@@ -419,7 +419,7 @@ $torn: polygon(
     span {
       margin-left: 6px;
       color: rgb(var(--fom-paper-rgb) / 0.62);
-      font-size: 12px;
+      font-size: 12.5px;
     }
   }
 }
@@ -427,6 +427,8 @@ $torn: polygon(
 .bot {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
+  align-items: last baseline; // tlačítko cookies má na dotyku vyšší plochu než odkazy
   justify-content: space-between;
   gap: 14px 20px;
   max-width: 1440px;
@@ -434,7 +436,7 @@ $torn: polygon(
   padding-top: 18px;
   border-top: 1px solid rgb(var(--fom-paper-rgb) / 0.15);
   color: rgb(var(--fom-paper-rgb) / 0.66);
-  font: 500 11.5px/1.3 var(--fom-font-body);
+  font: 500 11px/1.3 var(--fom-font-body);
   letter-spacing: 0.16em;
   text-transform: uppercase;
 
@@ -467,7 +469,7 @@ $torn: polygon(
   max-width: 1440px;
   margin: 10px auto 0;
   color: rgb(var(--fom-paper-rgb) / 0.56);
-  font: 400 12px/1.4 var(--fom-font-body);
+  font: 400 12.5px/1.4 var(--fom-font-body);
 }
 
 // „MOVE" v obřím nápisu: obrys žlutý, občas glitch (posunuté řezy); glitch
@@ -548,7 +550,7 @@ $torn: polygon(
 
   > div {
     margin-left: var(--ox, -12%);
-    font: 400 clamp(90px, 15vw, 280px) / 0.84 var(--fom-font-display);
+    font: 400 clamp(87px, 15vw, 280px) / 0.84 var(--fom-font-display);
     text-transform: uppercase;
     white-space: nowrap;
     color: transparent;
@@ -636,8 +638,28 @@ $torn: polygon(
   .top,
   .dl,
   .bot,
+  .fine,
   .identity {
     max-width: none;
+  }
+}
+
+// Tablet naležato: newsletter vedle úvodu, ať vpravo nezůstane prázdno a patička je nižší.
+@include tablet-land {
+  .foot {
+    padding-inline: var(--fom-side);
+  }
+
+  .lead {
+    order: -2;
+    grid-column: 1;
+  }
+
+  .nl {
+    order: -1;
+    grid-column: 2 / -1;
+    justify-self: end;
+    width: 100%;
   }
 }
 
@@ -661,6 +683,51 @@ $torn: polygon(
 
     ul {
       gap: 9px;
+    }
+  }
+}
+
+// Loga plateb nad spodním řádkem (klient 17. 12. 2026).
+// Spodní řádek: IČO a adresa vlevo, loga plateb vpravo; na úzkém displeji pod sebou.
+.fine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 24px;
+  max-width: 1440px;
+  margin: 10px auto 0;
+
+  .identity {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 20px;
+    max-width: none;
+    margin: 0;
+
+    a {
+      color: rgb(var(--fom-paper-rgb) / 0.86);
+      text-decoration: underline;
+      text-decoration-color: rgb(var(--fom-paper-rgb) / 0.3);
+      text-underline-offset: 3px;
+      transition: color 0.25s;
+
+      &:hover {
+        color: var(--fom-ball);
+      }
+    }
+  }
+}
+
+.pay {
+  color: rgb(var(--fom-paper-rgb) / 0.64);
+
+  // Popisek by na telefonu odtlačil loga na další řádek; seznam má aria-label.
+  > small {
+    display: none;
+
+    @include h(md) {
+      display: inline;
     }
   }
 }

@@ -51,7 +51,7 @@
   color: $ink;
   cursor: pointer;
   text-decoration: none;
-  font: 700 9.5px $fb;
+  font: 700 10px $fb;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -107,7 +107,7 @@
   cursor: pointer;
   white-space: nowrap;
   text-decoration: none;
-  font: 700 9.5px $fb;
+  font: 700 10px $fb;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 
@@ -138,7 +138,7 @@
   background: $card;
   color: $ink;
   white-space: nowrap;
-  font: 700 9.5px $fb;
+  font: 700 10px $fb;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 
@@ -202,7 +202,7 @@
 
 .lab {
   color: $mute;
-  font: 700 9.5px $fb;
+  font: 700 10px $fb;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }
@@ -215,14 +215,14 @@
   b {
     margin-right: 4px;
     color: $ink;
-    font: 400 15px $fm;
+    font: 400 16px $fm;
   }
 }
 
 .help {
   margin-top: 14px;
   color: $t2;
-  font-size: 13px;
+  font-size: 12.5px;
 
   a,
   b {
@@ -249,7 +249,7 @@
     animation: gxh 0.45s steps(1, end) 1;
     letter-spacing: -0.005em;
     text-transform: uppercase;
-    font: 400 clamp(52px, 6.6vw, 124px) / 0.84 $fa;
+    font: 400 clamp(53px, 6.6vw, 124px) / 0.84 $fa;
 
     @include reduced-motion {
       animation: none;
@@ -294,19 +294,19 @@
     color: #111;
     clip-path: var(--chipEdge);
     transform: rotate(-3deg);
-    font: 400 15px $fa;
+    font: 400 16px $fa;
     font-style: normal;
     letter-spacing: 0.06em;
   }
 
   h2 {
     text-transform: uppercase;
-    font: 400 clamp(28px, 2.6vw, 42px) / 1 $fa;
+    font: 400 clamp(29px, 2.6vw, 42px) / 1 $fa;
   }
 
   small {
     color: $mute;
-    font-size: 13px;
+    font-size: 12.5px;
   }
 }
 
@@ -333,7 +333,7 @@
     max-width: 440px;
     padding: 18px 22px;
     --r: -1.5deg;
-    font: 400 21px/1.2 $fm;
+    font: 400 20px/1.2 $fm;
   }
 }
 
@@ -366,7 +366,7 @@
     align-items: baseline;
     padding: 11px 0;
     border-bottom: 1px dashed $l3;
-    font-size: 13.5px;
+    font-size: 14px;
 
     > dt {
       grid-column: 1 / -1;
@@ -383,7 +383,7 @@
 
   dt {
     color: $mute;
-    font: 700 9.5px $fb;
+    font: 700 10px $fb;
     letter-spacing: 0.2em;
     text-transform: uppercase;
   }
@@ -413,7 +413,7 @@
   padding: 6px 0;
   color: $t2;
   cursor: pointer;
-  font-size: 13.5px;
+  font-size: 14px;
 
   input {
     position: absolute;
@@ -563,12 +563,12 @@
 
   li > b {
     color: $l4;
-    font: 400 44px/1 $fa;
+    font: 400 42px/1 $fa;
   }
 
   span b {
     display: block;
-    font: 600 15px $fb;
+    font: 600 16px $fb;
   }
 
   span small {
@@ -615,7 +615,7 @@
   color: $green;
   opacity: 0;
   transition: opacity 0.3s;
-  font: 400 15px $fm;
+  font: 400 16px $fm;
 }
 
 .savedOn {
@@ -649,7 +649,7 @@
     z-index: 1;
     color: var(--kt);
     letter-spacing: 0.02em;
-    font: 400 54px/1 $fa;
+    font: 400 53px/1 $fa;
   }
 }
 
@@ -662,7 +662,7 @@
   background: var(--kc);
   color: var(--kt);
   clip-path: var(--nc);
-  font: 400 15px/1 $fa;
+  font: 400 16px/1 $fa;
   font-style: normal;
 }
 
@@ -685,7 +685,7 @@
 
   label {
     color: $t2;
-    font: 700 9.5px $fb;
+    font: 700 10px $fb;
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
@@ -751,7 +751,7 @@
 
   > small {
     color: $mute;
-    font-size: 11.5px;
+    font-size: 11px;
   }
 }
 
@@ -768,7 +768,7 @@
 
 .em {
   color: $red;
-  font: 600 11.5px $fb;
+  font: 600 11px $fb;
 }
 
 .addon {
@@ -806,7 +806,7 @@
   border-left: 3px solid $red;
   background: rgb(184 49 47 / 0.08);
   color: $red;
-  font: 600 13px/1.4 $fb;
+  font: 600 12.5px/1.4 $fb;
 }
 
 // ── platební brána (překryv) ──
@@ -837,7 +837,7 @@
     padding: 26px 30px;
     text-align: center;
     color: $ink;
-    font: 400 24px/1.15 $fm;
+    font: 400 23px/1.15 $fm;
   }
 
   &::before {
@@ -891,12 +891,12 @@
   pointer-events: none;
   translate: -50% 20px;
   transition: opacity 0.3s, translate 0.45s $out;
-  font: 500 13px/1.35 $fb;
+  font: 500 12.5px/1.35 $fb;
 
   b {
     flex: none;
     color: $acid;
-    font: 700 9.5px $fb;
+    font: 700 10px $fb;
     letter-spacing: 0.2em;
     text-transform: uppercase;
   }
@@ -928,13 +928,13 @@
 
     h1 {
       flex: none;
-      font-size: 36px;
+      font-size: 37px;
       line-height: 0.9;
     }
 
     .mkr {
       margin-bottom: 0;
-      font-size: 17px;
+      font-size: 18px;
       white-space: nowrap;
     }
 
@@ -973,15 +973,15 @@
     margin-bottom: 6px;
 
     i {
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     h2 {
-      font-size: 24px;
+      font-size: 23px;
     }
 
     small {
-      font-size: 12px;
+      font-size: 12.5px;
     }
   }
 
@@ -1017,7 +1017,7 @@
   }
 
   .steps3 li > b {
-    font-size: 32px;
+    font-size: 33px;
   }
 
   .fs {
@@ -1043,5 +1043,17 @@
 
   .mkr {
     font-size: 18px;
+  }
+}
+
+// Užší telefon naležato (568–799): vlevo je lišta sekcí, na obsah zbývá
+// 460–690 px — dva sloupce vedle sebe by se zmačkaly (týden po slovech na
+// řádek), proto pod sebou.
+@include h(phs) {
+  @include below-px(800px) {
+    .two {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
   }
 }

@@ -134,17 +134,17 @@ $torn: polygon(
     padding-top: 0.16em;
     color: var(--fom-dark-ink);
     font-family: var(--fom-font-display);
-    font-size: 48px;
+    font-size: 47px;
     font-weight: 400;
     line-height: 0.86;
     text-transform: uppercase;
 
     @include h(sm) {
-      font-size: clamp(60px, 6vw, 100px);
+      font-size: clamp(60px, 6vw, 98px);
     }
 
     @include h(phs) {
-      font-size: 38px;
+      font-size: 37px;
     }
   }
 }
@@ -152,10 +152,10 @@ $torn: polygon(
 // Po úvodu je hlavní věcí otázka kroku, ne název aktivity: nadpis se zmenší
 // a štětcová poznámka zmizí (hierarchie: krok > aktivita).
 .sheet[data-compact] .titles h2 {
-  font-size: 34px;
+  font-size: 33px;
 
   @include h(sm) {
-    font-size: clamp(36px, 3vw, 52px);
+    font-size: clamp(37px, 3vw, 53px);
   }
 }
 
@@ -175,7 +175,7 @@ $torn: polygon(
   transform: rotate(-5deg);
 
   @include h(sm) {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   @include below(sm) {
@@ -192,7 +192,7 @@ $torn: polygon(
   border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.3);
   background: none;
   color: var(--fom-dark-ink);
-  font-size: 17px;
+  font-size: 18px;
   cursor: pointer;
   transition:
     background-color 0.25s,
@@ -371,7 +371,7 @@ $torn: polygon(
   h3 {
     margin: 0;
     font-family: var(--fom-font-display);
-    font-size: clamp(30px, 3.4vw, 52px);
+    font-size: clamp(29px, 3.4vw, 53px);
     font-weight: 400;
     line-height: 0.95;
     text-transform: uppercase;
@@ -474,7 +474,7 @@ $torn: polygon(
   @include fom.label(0.2em);
 
   .layer & {
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   [data-on] > & {
@@ -485,7 +485,7 @@ $torn: polygon(
 
 /* Dlouhé názvy (Teambuilding, Workshop pro třídu) — menší nadpis, ať se vejde. */
 .cards[data-small] .cardBig {
-  font-size: clamp(30px, 2.8vw, 46px);
+  font-size: clamp(29px, 2.8vw, 47px);
   overflow-wrap: anywhere;
 }
 
@@ -528,7 +528,7 @@ $torn: polygon(
 .cardBig {
   position: relative;
   font-family: var(--fom-font-display);
-  font-size: clamp(40px, 4.6vw, 72px);
+  font-size: clamp(42px, 4.6vw, 68px);
   line-height: 0.9;
   text-transform: uppercase;
 }
@@ -537,7 +537,7 @@ $torn: polygon(
   position: relative;
   max-width: 60%;
   opacity: 0.75;
-  font-size: 15px;
+  font-size: 16px;
 
   @include below(sm) {
     max-width: none;
@@ -548,7 +548,7 @@ $torn: polygon(
   position: relative;
   margin-top: 14px;
   font-family: var(--fom-font-display);
-  font-size: 30px;
+  font-size: 29px;
   line-height: 1;
 }
 
@@ -665,13 +665,13 @@ $torn: polygon(
 
 .levelName {
   font-family: var(--fom-font-display);
-  font-size: clamp(26px, 2.4vw, 34px);
+  font-size: clamp(26px, 2.4vw, 33px);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .levelHint {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
   color: rgb(var(--fom-dark-ink-rgb) / 0.75);
 }
@@ -770,14 +770,14 @@ $torn: polygon(
 
 .slotDay {
   font-family: var(--fom-font-display);
-  font-size: clamp(46px, 5vw, 76px);
+  font-size: clamp(47px, 5vw, 77px);
   line-height: 0.85;
   text-transform: uppercase;
 }
 
 .slotTime {
   font-family: var(--fom-font-display);
-  font-size: clamp(26px, 2.6vw, 38px);
+  font-size: clamp(26px, 2.6vw, 37px);
   line-height: 1;
 }
 
@@ -889,13 +889,13 @@ $torn: polygon(
 
 .total dd {
   font-family: var(--fom-font-display);
-  font-size: 34px;
+  font-size: 33px;
   line-height: 1;
 }
 
 .acct {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 /* Pole proti listu: světlý list → tmavá pole, tmavý list → světlá pole.
@@ -962,7 +962,7 @@ $torn: polygon(
   padding: 0 10px;
   border: 1.5px solid rgb(var(--in-ink-rgb) / 0.55);
   color: rgb(var(--in-ink-rgb));
-  font-size: 10.5px;
+  font-size: 11px;
 
   @include fine-pointer {
     &:hover {
@@ -994,7 +994,7 @@ $torn: polygon(
 /* Zaškrtávátka na papíře: čitelná, ne šedý drobný text. */
 .form label:has(> input[type="checkbox"]) {
   color: var(--fom-ink);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.45;
 
   @include h(sm) {
@@ -1084,7 +1084,7 @@ $torn: polygon(
 .authTitle {
   margin: 0;
   font-family: var(--fom-font-display);
-  font-size: clamp(26px, 2.2vw, 34px);
+  font-size: clamp(26px, 2.2vw, 33px);
   font-weight: 400;
   line-height: 0.95;
   text-transform: uppercase;
@@ -1093,7 +1093,7 @@ $torn: polygon(
 .authLede {
   margin: 0;
   color: var(--fom-dark-mute);
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -1164,7 +1164,7 @@ $torn: polygon(
     @include fom.label(0.18em);
 
     .layer & {
-      font-size: 12px;
+      font-size: 12.5px;
     }
 
     &[aria-selected="true"] {
@@ -1195,7 +1195,7 @@ $torn: polygon(
 }
 
 .authNote {
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.45;
   opacity: 0.8;
 }
@@ -1321,7 +1321,7 @@ $torn: polygon(
   @include h(sm) {
     min-height: 60px;
     padding: 0 32px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   @include below(sm) {
@@ -1386,7 +1386,7 @@ $torn: polygon(
   h3 {
     margin: 0;
     font-family: var(--fom-font-display);
-    font-size: clamp(44px, 6vw, 88px);
+    font-size: clamp(42px, 6vw, 87px);
     font-weight: 400;
     line-height: 0.9;
     text-transform: uppercase;
@@ -1421,7 +1421,7 @@ $torn: polygon(
 
   b {
     font-family: var(--fom-font-display);
-    font-size: clamp(36px, 4.4vw, 60px);
+    font-size: clamp(37px, 4.4vw, 60px);
     font-weight: 400;
     line-height: 0.95;
     text-transform: uppercase;
@@ -1451,9 +1451,11 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   max-width: 1240px;
   margin: 0 auto;
 
-  @include h(md) {
+  // od tabletu naležato fotka vlevo, text vpravo (dřív až od 1200 px —
+  // tablet 1024 px měl prázdnou pravou půlku)
+  @include h(sm) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(36px, 3.6vw, 64px);
+    gap: clamp(28px, 3.6vw, 64px);
     align-items: center;
     padding-block: clamp(8px, 2vw, 32px);
   }
@@ -1471,7 +1473,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   h3 {
     margin: 0;
     font-family: var(--fom-font-display);
-    font-size: clamp(32px, 3.4vw, 56px);
+    font-size: clamp(33px, 3.4vw, 53px);
     font-weight: 400;
     line-height: 0.95;
     text-transform: uppercase;
@@ -1482,7 +1484,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   margin: 0 0 16px;
   color: var(--fom-acid);
   font-family: var(--fom-font-brush);
-  font-size: 22px;
+  font-size: 23px;
   line-height: 1;
   transform: rotate(-3deg);
   transform-origin: left;
@@ -1491,7 +1493,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 .introDesc {
   margin: 20px 0 0;
   color: var(--fom-dark-mute);
-  font-size: 17px;
+  font-size: 18px;
   line-height: 1.65;
 }
 
@@ -1514,7 +1516,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 
   dd {
     margin: 6px 0 0;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.3;
   }
@@ -1547,7 +1549,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   // `.layer button { font: inherit }` je silnější než samotná třída.
   .layer & {
     font-family: var(--fom-font-display);
-    font-size: clamp(28px, 2.6vw, 38px);
+    font-size: clamp(29px, 2.6vw, 37px);
     line-height: 1;
   }
 
@@ -1587,61 +1589,12 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   margin: 18px 0 0;
   color: var(--fom-acid);
   font-family: var(--fom-font-brush);
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.2;
   text-decoration: none;
 
   &:is(a):hover {
     text-decoration: underline;
-  }
-}
-
-.others {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 18px;
-  margin-top: 34px;
-  padding-top: 18px;
-  border-top: 1px dashed rgb(var(--fom-dark-ink-rgb) / 0.25);
-
-  > span {
-    color: var(--fom-dark-mute);
-
-    @include fom.label(0.2em);
-  }
-
-  ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  a {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    color: var(--fom-dark-ink);
-    font-family: var(--fom-font-display);
-    font-size: 20px;
-    line-height: 1.2;
-    text-decoration: none;
-    text-transform: uppercase;
-
-    &:hover,
-    &:focus-visible {
-      color: var(--fom-acid);
-    }
-  }
-
-  i {
-    color: var(--fom-dark-mute);
-    font-family: var(--fom-font-body);
-    font-size: 11px;
-    font-style: normal;
   }
 }
 
@@ -1669,7 +1622,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
     pointer-events: none;
   }
 
-  @include h(md) {
+  @include h(sm) {
     order: -1;
     justify-self: end;
     width: 100%;
@@ -1687,7 +1640,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   z-index: 1;
   color: #f4f0e8;
   font-family: var(--fom-font-display);
-  font-size: clamp(64px, 10vw, 130px);
+  font-size: clamp(68px, 10vw, 125px);
   line-height: 0.85;
   opacity: 0.92;
 }
@@ -1722,7 +1675,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
     width: 24px;
     color: var(--fom-acid);
     font-style: normal;
-    font-size: 22px;
+    font-size: 23px;
     line-height: 1;
 
     @include h(sm) {
@@ -1740,7 +1693,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 
   small {
     color: var(--fom-dark-mute);
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.4;
   }
 }
@@ -1758,7 +1711,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   background: #3a3733;
   color: #f4f0e8;
   font-family: var(--fom-font-brush);
-  font-size: 22px;
+  font-size: 23px;
   line-height: 1.1;
   box-shadow: 0 12px 24px -10px rgb(0 0 0 / 0.75);
   rotate: 4deg;
@@ -1780,7 +1733,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 
     @include fom.label(0.2em);
 
-    font-size: 10.5px;
+    font-size: 11px;
   }
 }
 
@@ -1803,13 +1756,13 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 
   @include fom.label(0.12em);
 
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.2;
 
   b {
     font-family: var(--fom-font-display);
     font-weight: 400;
-    font-size: 44px;
+    font-size: 42px;
     letter-spacing: 0;
     line-height: 0.9;
   }
@@ -1866,7 +1819,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   i {
     color: var(--fom-acid);
     font-family: var(--fom-font-display);
-    font-size: 30px;
+    font-size: 29px;
     font-style: normal;
     line-height: 0.8;
   }
@@ -1893,7 +1846,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   h4 {
     margin: 0;
     font-family: var(--fom-font-display);
-    font-size: 30px;
+    font-size: 29px;
     font-weight: 400;
     line-height: 1;
     text-transform: uppercase;
@@ -1932,7 +1885,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 .formHead {
   margin: 8px 0 0;
   font-family: var(--fom-font-display);
-  font-size: 24px;
+  font-size: 23px;
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
@@ -1946,7 +1899,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   display: block;
   margin-top: 6px;
   font-family: var(--fom-font-body);
-  font-size: 13px;
+  font-size: 12.5px;
   opacity: 0.7;
 }
 
@@ -1968,7 +1921,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   b {
     color: var(--fom-acid);
     font-family: var(--fom-font-display);
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 400;
   }
 
@@ -1991,7 +1944,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   h4 {
     margin: 0;
     font-family: var(--fom-font-display);
-    font-size: 30px;
+    font-size: 29px;
     font-weight: 400;
     line-height: 1;
     text-transform: uppercase;
@@ -2108,7 +2061,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
     .cardPoints {
       gap: 10px;
       margin-top: 14px;
-      font-size: 16.5px;
+      font-size: 16px;
     }
   }
 }
@@ -2119,7 +2072,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   margin: 6px 0 4px;
   padding: 0;
   list-style: none;
-  font-size: 14.5px;
+  font-size: 14px;
   line-height: 1.35;
 
   > span {
@@ -2191,7 +2144,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
     }
 
     i {
-      font-size: 17px;
+      font-size: 18px;
     }
   }
 
@@ -2209,7 +2162,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 
   .sum {
     display: flex;
-    font-size: 13px;
+    font-size: 12.5px;
 
     b {
       font-size: 20px;
@@ -2234,7 +2187,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 
   .head {
     i {
-      font-size: 15px;
+      font-size: 16px;
     }
 
     h3 {
@@ -2304,11 +2257,11 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   }
 
   .levelName {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   .levelHint {
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .slots {
@@ -2322,15 +2275,15 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   }
 
   .slotDay {
-    font-size: 40px;
+    font-size: 42px;
   }
 
   .slotTime {
-    font-size: 24px;
+    font-size: 23px;
   }
 
   .slotMeta {
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   .subhead[data-wide] {
@@ -2356,17 +2309,17 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 
 @include h(phs) {
   .cardBig {
-    font-size: 32px;
+    font-size: 33px;
   }
 
   .cardSub {
     max-width: none;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .cardPrice {
     margin-top: 8px;
-    font-size: 24px;
+    font-size: 23px;
   }
 }
 
@@ -2414,7 +2367,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
     .sheet[data-compact] & h2 {
       margin: 0;
       padding-top: 0.1em;
-      font-size: clamp(34px, 2.6vw, 46px);
+      font-size: clamp(33px, 2.6vw, 47px);
       line-height: 1;
     }
   }
@@ -2454,5 +2407,292 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   .back,
   .next {
     min-height: 48px;
+  }
+}
+
+/* Úvod na nízkém tabletu / notebooku naležato: celý úvod na jednu obrazovku
+   (hlavička ~64 px + spodní lišta ~70 px). Fotka se drží výšky, text je hustší. */
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+  // Vlevo fotka (vezme, co zbude) a pod ní „Jak začít", vpravo text — nic
+  // nepřetéká pod lištu, na úvod se nescrolluje.
+  .body:has(.intro) {
+    padding-block: 22px 24px;
+  }
+
+  .pane:has(> .intro) {
+    height: 100%;
+  }
+
+  .intro {
+    grid-template-rows: minmax(200px, 1fr) auto;
+    row-gap: 16px;
+    min-height: 100%;
+    padding-block: 0;
+  }
+
+  .introText {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+
+  .introPic {
+    grid-area: 1 / 1;
+    justify-self: stretch;
+    align-self: stretch;
+    max-width: none;
+    aspect-ratio: auto;
+
+    &:last-child {
+      grid-row: 1 / 3;
+    }
+  }
+
+  .introStart {
+    grid-area: 2 / 1;
+    gap: 10px;
+    margin: 0;
+
+    li {
+      display: block;
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    li + li::before {
+      left: -12px;
+    }
+
+    i {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 23px;
+    }
+  }
+
+  .introKicker {
+    margin-bottom: 12px;
+  }
+
+  .introDesc {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .facts {
+    margin-top: 18px;
+
+    div {
+      padding-block: 8px;
+    }
+
+    dd {
+      margin-top: 3px;
+    }
+  }
+
+  .introCta {
+    margin-top: 22px;
+    min-height: 60px;
+  }
+
+  .introPerk {
+    margin-top: 12px;
+  }
+
+  .gains {
+    margin-top: 16px;
+
+    li {
+      padding-block: 10px 0;
+    }
+  }
+}
+
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 820px) and (orientation: landscape) {
+  .introText h3 {
+    font-size: clamp(29px, 3vw, 42px);
+  }
+
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .introCta {
+    margin-top: 18px;
+    min-height: 54px;
+  }
+}
+
+// Nejnižší tablet (900×600): z přínosů jen ikony a názvy.
+@media (min-width: 900px) and (min-height: 521px) and (max-height: 660px) and (orientation: landscape) {
+  .body:has(.intro) {
+    padding-block: 16px;
+  }
+
+  .intro {
+    row-gap: 12px;
+  }
+
+  .introText h3 {
+    font-size: 27px;
+  }
+
+  .introDesc {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .facts {
+    margin-top: 12px;
+  }
+
+  .introCta {
+    margin-top: 14px;
+  }
+
+  .gains {
+    margin-top: 10px;
+
+    li {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+    }
+
+    small {
+      display: none;
+    }
+  }
+
+  .introStart li {
+    padding: 9px 10px;
+    font-size: 13px;
+
+    i {
+      margin-bottom: 5px;
+      font-size: 20px;
+    }
+  }
+}
+
+/* Telefon naležato: číslo a popis kroku sedí dole na jedné účaří, těsně nad
+   žlutou linkou (dřív na středu vysoké lišty a pod nimi prázdné místo). */
+@include h(phs) {
+  .steps button {
+    display: grid;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-content: end;
+    align-items: baseline;
+    column-gap: 6px;
+    padding: 0 0 7px;
+  }
+
+  .steps i {
+    line-height: 0.9;
+  }
+
+  .steps span {
+    line-height: 1;
+  }
+}
+
+/* ── Účet jako šuplík na telefonu (Stepper.tsx `DRAWER_MQ`) ─────────────
+   Svislá lišta „Založ si účet" u pravého okraje; klepnutí vysune lištu
+   i panel zprava doleva. Na tabletu a počítači panel stojí vedle formuláře
+   (lišta skrytá, obal `display: contents`). */
+.authTab {
+  display: none;
+}
+
+.authIn {
+  display: contents;
+}
+
+@media (max-width: 749.98px) and (orientation: portrait), (max-height: 520px) and (orientation: landscape) {
+  .kidGrid {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 54px;
+  }
+
+  .auth {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 0;
+    width: min(100%, 460px);
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: translateX(calc(100% - 44px));
+    transition: transform 0.5s $out;
+    pointer-events: none;
+
+    &[data-open] {
+      transform: none;
+      pointer-events: auto;
+    }
+
+    @include reduced-motion {
+      transition: none;
+    }
+  }
+
+  .authTab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.3);
+    border-right: 0;
+    background: var(--fom-dark-card);
+    color: var(--fom-acid);
+    cursor: pointer;
+    pointer-events: auto;
+
+    span {
+      position: sticky;
+      top: 14px;
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      font-family: var(--fom-font-display);
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    i {
+      order: -1;
+      font-style: normal;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-acid);
+      outline-offset: -3px;
+    }
+  }
+
+  .authIn {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    max-height: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px 16px 18px;
+    border: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.3);
+    background: var(--fom-dark-bg);
+    box-shadow: -18px 0 40px rgb(0 0 0 / 0.45);
   }
 }

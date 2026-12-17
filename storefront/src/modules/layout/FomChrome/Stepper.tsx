@@ -18,11 +18,10 @@ import { mailOk, useForm } from "@modules/account/FomAccount/useForm"
 import DateField, { bornView, todayIso } from "@modules/account/FomAccount/DateField"
 import { Field, FieldGrid, Meter, cx, strength, ui } from "@modules/account/FomAccount/ui"
 
-import { ACTIVITY, ACTIVITY_KEYS, liveFacts, signUpHref, type ActivityKey, type Live } from "./activities"
+import { ACTIVITY, liveFacts, type ActivityKey, type Live } from "./activities"
 import StreetScene from "@modules/street-scene"
 import { ACTIVITY_ITEMS, activityWords } from "@modules/street-scene/words"
 import ChromeLink from "./ChromeLink"
-import { useChrome } from "./context"
 import { clearDraft, readDraft, saveDraft, type Draft } from "./draft"
 import { useFocusTrap, usePresence } from "./hooks"
 
@@ -225,9 +224,18 @@ function AuthAside({ f, auth }: { f: KidForm; auth: AuthHooks }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const st = strength(pw)
+  // Telefon (na výšku i naležato): účet je šuplík u pravého okraje — svislá
+  // lišta „Založ si účet", klepnutím vyjede panel zprava doleva.
+  const [phone, setPhone] = useState(false)
+  const [drawer, setDrawer] = useState(false)
 
   useEffect(() => {
     if (window.matchMedia("(min-width: 1024px) and (orientation: landscape)").matches) setMode("reg")
+    const mq = window.matchMedia(DRAWER_MQ)
+    const sync = () => setPhone(mq.matches)
+    sync()
+    mq.addEventListener("change", sync)
+    return () => mq.removeEventListener("change", sync)
   }, [])
 
   const pick = (m: "reg" | "login") => {
@@ -321,7 +329,22 @@ function AuthAside({ f, auth }: { f: KidForm; auth: AuthHooks }) {
   )
 
   return (
-    <aside className={k.auth} aria-label="Účet rodiče">
+    <aside
+      className={k.auth}
+      aria-label="Účet rodiče"
+      data-open={drawer || undefined}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && drawer) {
+          e.stopPropagation()
+          setDrawer(false)
+        }
+      }}
+    >
+      <button type="button" className={k.authTab} aria-expanded={drawer} onClick={() => setDrawer((o) => !o)}>
+        <span>{drawer ? "Zpět k přihlášce" : mode === "login" ? "Přihlas se" : "Založ si účet"}</span>
+        <i aria-hidden="true">{drawer ? "→" : "←"}</i>
+      </button>
+      <div className={k.authIn} inert={phone && !drawer ? true : undefined}>
       <i className={k.authKick}>Se účtem rychleji</i>
       <h4 className={k.authTitle}>{mode === "login" ? "Přihlas se" : "Založ si účet"}</h4>
       <p className={k.authLede}>S účtem si den a čas tréninku změníš sám, kdykoli. Platby, omluvenky i potvrzení pro pojišťovnu máš na jednom místě.</p>
@@ -390,9 +413,13 @@ function AuthAside({ f, auth }: { f: KidForm; auth: AuthHooks }) {
           </form>
         </>
       )}
+      </div>
     </aside>
   )
 }
+
+/** Kdy je účet šuplíkem (shodně se `stepper.module.scss` → `.auth` šuplík). */
+const DRAWER_MQ = "(max-width: 749.98px) and (orientation: portrait), (max-height: 520px) and (orientation: landscape)"
 
 /* ── rám ────────────────────────────────────────────────────────────── */
 
@@ -629,7 +656,6 @@ export function Intro({
   /** Velké žluté „Přihlásit se" přímo v textu — lišta dole na vysokém okně není vidět. */
   cta: { label: string; onClick: () => void; disabled?: boolean }
 }) {
-  const { href } = useChrome()
   const info = ACTIVITY[which]
   const lf = liveFacts(which, live)
   const facts = lf.facts ?? info.facts
@@ -677,19 +703,6 @@ export function Intro({
             ))}
           </ul>
         ) : null}
-        <nav className={k.others} aria-label="Další aktivity">
-          <span>Další aktivity</span>
-          <ul>
-            {ACTIVITY_KEYS.filter((key) => key !== which).map((key) => (
-              <li key={key}>
-                <a href={href(signUpHref(key))} data-activity={key} aria-haspopup="dialog">
-                  <i aria-hidden="true">{ACTIVITY[key].no}</i>
-                  {ACTIVITY[key].title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
       </div>
       <figure className={k.introPic}>
         {info.video ? (

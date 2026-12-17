@@ -16,6 +16,8 @@ import { sfx } from "@/motion/sound/engine"
 import StreetScene from "@modules/street-scene"
 import { SCENE_WORDS } from "@modules/street-scene/words"
 
+import PaymentLogos from "@modules/common/components/payment-logos"
+
 import ChromeLink from "./ChromeLink"
 import { useChrome } from "./context"
 import { FOOTER } from "./copy"
@@ -247,7 +249,19 @@ export default function Footer() {
           </button>
         </nav>
       </div>
-      {identity.length > 1 && <p className={f.identity}>{identity.join(" · ")}</p>}
+      {/* Údaje provozovatele a autor webu vlevo, loga plateb vpravo (jako patička Keramické zahrady). */}
+      <div className={f.fine}>
+        <p className={f.identity}>
+          {identity.length > 1 && <span>{identity.join(" · ")}</span>}
+          <span>
+            Web vytvořil{" "}
+            <a href="https://matejforejt.com" target="_blank" rel="noopener">
+              Matěj Forejt
+            </a>
+          </span>
+        </p>
+        <PaymentLogos className={f.pay} tone="dark" />
+      </div>
     </footer>
       </div>
     </div>

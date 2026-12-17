@@ -204,7 +204,7 @@
   margin: 0;
   font-family: var(--fom-font-display);
   font-weight: 400;
-  font-size: clamp(64px, 20vw, 110px);
+  font-size: clamp(68px, 20vw, 110px);
   line-height: 0.85;
   letter-spacing: -0.005em;
   text-transform: uppercase;
@@ -230,7 +230,7 @@
     display: block;
     writing-mode: horizontal-tb;
     transform: none;
-    font-size: clamp(56px, 13vw, 96px);
+    font-size: clamp(53px, 13vw, 98px);
     line-height: 0.85;
   }
 }
@@ -426,7 +426,7 @@
     // roste s výškou okna stejně jako s šířkou (prototyp).
     font-family: var(--fom-font-display);
     font-weight: 400;
-    font-size: clamp(34px, min(3.6vw, 6.6vh), 66px);
+    font-size: clamp(33px, min(3.6vw, 6.6vh), 68px);
     line-height: 1.02;
     letter-spacing: 0.005em;
     text-transform: uppercase;
@@ -435,7 +435,7 @@
     transform-origin: left bottom;
 
     @include h(lt) {
-      font-size: clamp(32px, min(3.4vw, 6.4vh), 52px);
+      font-size: clamp(33px, min(3.4vw, 6.4vh), 53px);
     }
   }
 
@@ -446,7 +446,7 @@
     @include font(fom-body);
 
     @include h(sm) {
-      font-size: clamp(13px, 1.05vw, 15px);
+      font-size: clamp(12.5px, 1.05vw, 16px);
     }
 
     @include h(huge) {

@@ -27,13 +27,13 @@
     height: 84px !important;
 
     span {
-      font-size: 40px;
+      font-size: 42px;
     }
   }
 
   h3 {
     text-transform: uppercase;
-    font: 400 30px/0.95 $fa;
+    font: 400 29px/0.95 $fa;
   }
 
   dl {
@@ -66,8 +66,29 @@
       height: 112px !important;
 
       span {
-        font-size: 54px;
+        font-size: 53px;
       }
+    }
+  }
+
+  // Tablet naležato: dvě karty vedle levého sloupce — menší fotka, ať se
+  // „Mini parkour 6–9" a časy nelámou.
+  @include tablet-land {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+
+    > span:first-child {
+      width: 76px !important;
+      height: 90px !important;
+
+      span {
+        font-size: 42px;
+      }
+    }
+
+    dl {
+      column-gap: 10px;
     }
   }
 
@@ -109,11 +130,11 @@
   transition: border-color 0.3s, background 0.3s;
 
   b {
-    font: 400 40px/1 $fa;
+    font: 400 42px/1 $fa;
   }
 
   span {
-    font: 700 9.5px $fb;
+    font: 700 10px $fb;
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
@@ -145,7 +166,7 @@
     cursor: pointer;
     text-decoration: none;
     transition: border-color 0.25s, background 0.25s;
-    font: 600 13px $fb;
+    font: 600 12.5px $fb;
 
     i {
       display: grid;
@@ -155,7 +176,7 @@
       background: var(--kc);
       color: var(--kt);
       clip-path: var(--chipEdge);
-      font: 400 12px/1 $fa;
+      font: 400 12.5px/1 $fa;
       font-style: normal;
     }
 
@@ -180,13 +201,13 @@
 
   h2 {
     text-transform: uppercase;
-    font: 400 clamp(44px, 4.6vw, 80px) / 0.86 $fa;
+    font: 400 clamp(42px, 4.6vw, 80px) / 0.86 $fa;
   }
 
   p {
     margin-top: 8px;
     color: $t2;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 
   .mk {
@@ -307,7 +328,7 @@
     margin-bottom: 6px;
     padding-right: 50px;
     text-transform: uppercase;
-    font: 400 clamp(40px, 4vw, 64px) / 0.9 $fa;
+    font: 400 clamp(42px, 4vw, 64px) / 0.9 $fa;
   }
 
   form {
@@ -366,17 +387,17 @@
       height: 66px !important;
 
       span {
-        font-size: 32px;
+        font-size: 33px;
       }
     }
 
     h3 {
-      font-size: 24px;
+      font-size: 23px;
     }
 
     dl {
       margin: 6px 0;
-      font-size: 12px;
+      font-size: 12.5px;
     }
   }
 
@@ -385,7 +406,7 @@
     padding: 14px;
 
     b {
-      font-size: 30px;
+      font-size: 29px;
     }
   }
 
@@ -429,12 +450,12 @@
       height: 56px !important;
 
       span {
-        font-size: 28px !important;
+        font-size: 29px !important;
       }
     }
 
     h2 {
-      font-size: 38px;
+      font-size: 37px;
     }
 
     p {
@@ -444,7 +465,7 @@
 
     .mk {
       margin-top: 2px;
-      font-size: 17px;
+      font-size: 18px;
     }
   }
 
@@ -481,7 +502,7 @@
       display: inline-block;
       margin: 0 14px 0 0;
       padding-right: 0;
-      font-size: 34px;
+      font-size: 33px;
       line-height: 44px;
       vertical-align: middle;
     }
@@ -489,7 +510,7 @@
     h3 + p {
       display: inline-block;
       vertical-align: middle;
-      font-size: 17px !important;
+      font-size: 18px !important;
     }
 
     form {
@@ -529,5 +550,23 @@
   .x {
     right: 12px;
     top: 12px;
+  }
+}
+
+// Užší telefon naležato (568–799): souhlasy po třech by vedle lišty sekcí
+// měly ~140 px a text by šel po slovech — po jednom pod sebou.
+@include h(phs) {
+  @include below-px(800px) {
+    .ok {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+// Vedle lišty sekcí: karty dětí aspoň 280 px (po 240 se na 932 px vešly tři
+// a rozvrh „Po 17:00 · Čt 17:00" se lámal po slovech).
+@include h(phs) {
+  .kids {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
 }

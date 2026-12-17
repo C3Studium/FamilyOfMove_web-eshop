@@ -1,0 +1,286 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "./kit" as *;
+
+// Kostry sekcí účtu (AccountSkeleton): stejné rozvržení jako hotová stránka,
+// místo dat tiché pruhy s pomalým leskem. Nadpis stránky je skutečný.
+
+.sk {
+  display: grid;
+  gap: 26px;
+
+  @include h(phs) {
+    gap: 16px;
+  }
+}
+
+// Pruh / dlaždice: inkoust na papíře, lesk zleva doprava.
+%b,
+.b {
+  display: block;
+  border-radius: 2px;
+  background:
+    linear-gradient(100deg, transparent 30%, rgb(var(--fom-paper-rgb, 241 237 228) / 0.55) 50%, transparent 70%) 0 0 / 220% 100%,
+    $l2;
+  animation: shine 1.6s linear infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 120% 0, 0 0;
+  }
+
+  to {
+    background-position: -100% 0, 0 0;
+  }
+}
+
+.line {
+  @extend %b;
+  height: 12px;
+}
+
+.short {
+  width: 38%;
+}
+
+.mid {
+  width: 62%;
+}
+
+.full {
+  width: 100%;
+}
+
+.title {
+  @extend %b;
+  height: 26px;
+  width: 46%;
+}
+
+.heroTitle {
+  @extend %b;
+  height: clamp(42px, 6vw, 72px);
+  width: min(420px, 70%);
+}
+
+.sh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  > i {
+    @extend %b;
+    width: 26px;
+    height: 22px;
+  }
+
+  > span {
+    @extend %b;
+    width: 160px;
+    height: 22px;
+  }
+}
+
+// Karta s obrysem (jako dlaždice / karty v účtu).
+.card {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
+  border: 1.5px solid $l3;
+  background: $boxbg;
+}
+
+.acid {
+  border-color: transparent;
+  background: rgb(var(--fom-acid-rgb) / 0.35);
+}
+
+.dash {
+  border-style: dashed;
+  background: none;
+  min-height: 120px;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 599.98px) and (orientation: portrait) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+
+  @media (max-width: 899.98px) and (orientation: portrait) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1.5px solid $l3;
+
+  > div {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border-right: 1.5px solid $l3;
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 749.98px) and (orientation: portrait) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > div:nth-child(2n) {
+      border-right: 0;
+    }
+  }
+}
+
+// Karta dítěte: čtverec s písmenem vlevo, řádky vpravo.
+.kid {
+  @extend .card;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 16px;
+
+  > .face {
+    @extend %b;
+    grid-row: span 4;
+    width: 64px;
+    height: 64px;
+  }
+}
+
+.face {
+}
+
+.rows {
+  display: grid;
+
+  > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid $l2;
+  }
+}
+
+.pill {
+  @extend %b;
+  width: 72px;
+  height: 24px;
+}
+
+.bar {
+  @extend .card;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 20px;
+}
+
+.tl {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 90px;
+  align-items: center;
+  gap: 14px;
+
+  > span:nth-child(2) {
+    @extend %b;
+    height: 26px;
+  }
+
+  @include h(phs) {
+    grid-template-columns: 90px minmax(0, 1fr) 70px;
+  }
+}
+
+.tabs {
+  display: flex;
+  gap: 18px;
+
+  > span {
+    @extend %b;
+    width: 92px;
+    height: 20px;
+  }
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+
+  @media (max-width: 749.98px) and (orientation: portrait) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  > div {
+    display: grid;
+    gap: 6px;
+
+    > span:last-child {
+      @extend %b;
+      height: 42px;
+    }
+  }
+
+  > .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.dots {
+  display: flex;
+  gap: 10px;
+
+  > span {
+    @extend %b;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+}
+
+.tog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 12px;
+
+  > span:last-child {
+    @extend %b;
+    height: 22px;
+    border-radius: 11px;
+  }
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

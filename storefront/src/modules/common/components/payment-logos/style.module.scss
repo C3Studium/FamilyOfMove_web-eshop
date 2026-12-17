@@ -1,0 +1,96 @@
+@use "../../../../styles/system/_shortcuts.scss" as *;
+// Řada log plateb, bez podkladu. Zdrojová PNG mají průhledný okraj (logo
+// zabírá ~60 % plochy), proto mírné zvětšení přes scale.
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.label {
+  font: 700 11px/1 var(--fom-font-body);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.66;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 34px;
+  opacity: 0.92;
+  transition: opacity 0.25s, transform 0.25s;
+
+  img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.3);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball, #ffc400);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+  }
+}
+
+// Barevná / bílá podle podkladu.
+.white {
+  display: none;
+}
+
+.root[data-tone="dark"],
+:global(html[data-theme="dark"]) .root {
+  .color {
+    display: none;
+  }
+
+  .white {
+    display: block;
+  }
+}
+
+// Uvnitř právního textu (Doprava a platba) mají seznamy vlastní pomlčky
+// a odkazy podtržení — tady ne.
+.root .list > li {
+  margin: 0;
+  padding: 0;
+
+  &::before,
+  &::marker {
+    content: none;
+    display: none;
+  }
+}
+
+.root .list .logo {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: none;
+
+  &::after,
+  &::before {
+    content: none;
+  }
+}

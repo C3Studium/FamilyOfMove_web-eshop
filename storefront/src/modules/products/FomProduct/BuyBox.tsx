@@ -1,6 +1,5 @@
 "use client"
 
-import { editable } from "@c3studium/valecms/edit"
 import { useTexty } from "@lib/context/texty"
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
 import { availabilityLabel, type Availability } from "@lib/util/availability"
@@ -45,12 +44,24 @@ export type AddState =
 
 /* Tabulka velikostí z prototypu (demo čísla — ve Studiu blok `produkt.velikosti`). */
 const SIZE_TABLE: [string, string][] = [
-  ["S", "52 / 68 / 62"],
-  ["M", "55 / 70 / 63"],
-  ["L", "58 / 72 / 64"],
-  ["XL", "61 / 74 / 65"],
-  ["XXL", "64 / 76 / 66"],
+  ["S", "68 / 52 / 50 / 62"],
+  ["M", "70 / 55 / 53 / 63"],
+  ["L", "72 / 58 / 56 / 64"],
+  ["XL", "74 / 61 / 59 / 65"],
+  ["XXL", "76 / 64 / 62 / 66"],
 ]
+
+/** Tabulka velikostí: řádky ze Studia (`produkt.velikosti`), jinak čísla z prototypu. */
+export type SizeChart = { head: string[]; rows: { size: string; values: string[]; path?: string }[] }
+export const sizeChart = (block?: { headline?: string | null; items?: { label?: string | null; value?: string | null }[] | null }): SizeChart => {
+  const cmsRows = (block?.items ?? [])
+    .map((item, i) => ({ size: item.label?.trim() ?? "", raw: item.value ?? "", path: `items.${i}.value` as string | undefined }))
+    .filter((row) => row.size)
+  const rows = (cmsRows.length ? cmsRows : SIZE_TABLE.map(([size, raw]) => ({ size, raw, path: undefined })))
+    .map((row) => ({ size: row.size, values: row.raw.split("/").map((v) => v.trim()), path: row.path }))
+  const head = (block?.headline?.trim() || "Výška / Šířka / Boky / Rukáv").split("/").map((v) => v.trim())
+  return { head, rows }
+}
 
 const cx = (...names: (string | false | null | undefined)[]) => names.filter(Boolean).join(" ")
 
@@ -84,6 +95,8 @@ type BuyBoxProps = ProductViewProps & {
   isMadeToOrder: boolean
   priceOnRequestFlag: boolean
   priceInfo: PriceInfo
+  /** „Tabulka velikostí" otevře vlastní sekci Velikosti pod popisem. */
+  onSizeChart?: () => void
 }
 
 /**
@@ -185,8 +198,6 @@ export default function BuyBox(props: BuyBoxProps) {
     if (shake && chosen[shake]) setShake(null)
   }, [chosen, shake])
 
-  const [tableOpen, setTableOpen] = useState(false)
-
   const colorOpt = opts.find((opt) => opt.kind === "color")
   const colorValue = colorOpt ? chosen[colorOpt.id]?.toLocaleLowerCase("cs") : undefined
   const otherValues = opts
@@ -196,12 +207,7 @@ export default function BuyBox(props: BuyBoxProps) {
   const summaryValues = colorValue ? [...otherValues, colorValue] : otherValues
   const stock = bundle ? (inStock ? "K dispozici" : "Na dotaz") : stockText(availability, selectedVariant)
 
-  const cmsRows = (blocks.velikosti?.items ?? [])
-    .map((item, i) => ({ size: item.label?.trim() ?? "", raw: item.value ?? "", path: `items.${i}.value` as string | undefined }))
-    .filter((row) => row.size)
-  const tableRows = (cmsRows.length ? cmsRows : SIZE_TABLE.map(([size, raw]) => ({ size, raw, path: undefined })))
-    .map((row) => ({ size: row.size, values: row.raw.split("/").map((v) => v.trim()), path: row.path }))
-  const tableHead = (blocks.velikosti?.headline?.trim() || "Šířka / Délka / Rukáv").split("/").map((v) => v.trim())
+  const tableRows = sizeChart(blocks.velikosti).rows
 
   const merchantName = chrome?.data.merchant.name?.trim() || "Family of Move z.s."
 
@@ -284,12 +290,7 @@ export default function BuyBox(props: BuyBoxProps) {
                       {opt.kind === "color" ? (
                         <span className={s.current}>{chosen[opt.id] ?? ""}</span>
                       ) : opt.kind === "size" && tableRows.length > 0 ? (
-                        <button
-                          type="button"
-                          aria-expanded={tableOpen}
-                          aria-controls={`${id}-tbl`}
-                          onClick={() => setTableOpen((o) => !o)}
-                        >
+                        <button type="button" onClick={() => props.onSizeChart?.()}>
                           <span {...ed("tabulka")}>{t("tabulka", "Tabulka velikostí")}</span>
                         </button>
                       ) : null}
@@ -338,36 +339,6 @@ export default function BuyBox(props: BuyBoxProps) {
                               </button>
                             )
                           })}
-                        </div>
-                      )}
-                      {opt.kind === "size" && tableRows.length > 0 && (
-                        <div className={s.table} id={`${id}-tbl`} data-open={tableOpen || undefined}>
-                          <div inert={!tableOpen}>
-                            <table>
-                              <thead>
-                                <tr>
-                                  <th>Vel.</th>
-                                  {tableHead.map((head) => (
-                                    <th key={head}>{head}</th>
-                                  ))}
-                                </tr>
-                              </thead>
-                              <tbody>
-                                {tableRows.map((row) => (
-                                  <tr
-                                    key={row.size}
-                                    data-on={chosen[opt.id] === row.size || undefined}
-                                    {...(row.path ? editable(blocks.velikosti, row.path) : {})}
-                                  >
-                                    <td>{row.size}</td>
-                                    {row.values.map((value, i) => (
-                                      <td key={i}>{/\d$/.test(value) ? `${value} cm` : value}</td>
-                                    ))}
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
                         </div>
                       )}
                     </div>

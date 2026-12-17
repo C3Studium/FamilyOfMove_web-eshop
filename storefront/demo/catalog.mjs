@@ -17,7 +17,7 @@ export const CATEGORIES = [
   { id: "pcat_doplnky", handle: "doplnky", name: "Doplňky", rank: 2 },
 ]
 
-export const CATALOG = [
+const BASE = [
   { handle: "mikina-cerna", title: "Mikina s kapucí hipster basic", k: "mikiny", d: "Černá s bílým logem. Těžší bavlna, klokaní kapsa.", price: 549, colors: ["cerna"], sizes: ["S", "M", "L", "XL"], avail: "skladem", img: "s1_cut.png", badge: "Bestseller", fresh: 3 },
   { handle: "tricko-camp", title: "Klasické tričko FoM Camp", k: "tricka", d: "Táborové tričko, které vydrží i salto do písku.", price: 199, colors: ["bezova", "bila"], sizes: ["XS", "S", "M", "L", "XL"], avail: "skladem", img: "s2_cut.png", fresh: 5 },
   { handle: "tricko-hipster", title: "Tričko hipster basic", k: "tricka", d: "5 barev, volnější střih, nic neškrtí.", price: 299, colors: ["cerna", "bila", "seda", "modra", "cervena"], sizes: ["S", "M", "L", "XL"], avail: "skladem", img: "s3_cut.png", badge: "5 barev", fresh: 4 },
@@ -31,6 +31,17 @@ export const CATALOG = [
   { handle: "tricko-zada", title: "Tričko logo na zádech", k: "tricka", d: "Černé, malé logo vpředu, velké vzadu.", price: 299, colors: ["cerna", "bila"], sizes: ["S", "M", "L", "XL"], avail: "objednavka", img: "n4_cut.png", badge: "Limitka", fresh: 7 },
   { handle: "samolepky", title: "Sada samolepek", k: "doplnky", d: "6 samolepek na láhev, notebook, skate.", price: 89, colors: ["zluta", "cerna"], sizes: ["UNI"], avail: "skladem", img: null, fresh: 2 },
 ]
+
+// Ukázka stránkování výpisu (24 na stránku): katalog 4× — kopie mají vlastní
+// handle a pořadové číslo v názvu, jinak stejné (klient 17. 12. 2026).
+const REPEAT = 4
+export const CATALOG = Array.from({ length: REPEAT }, (_, round) =>
+  BASE.map((p) =>
+    round === 0
+      ? p
+      : { ...p, handle: `${p.handle}-${round + 1}`, title: `${p.title} #${round + 1}`, badge: undefined, fresh: Math.max(0, p.fresh - round * 3) },
+  ),
+).flat()
 
 export const SHIPPING = [
   { id: "so_zasilkovna", name: "Zásilkovna — výdejní místo", amount: 79 },

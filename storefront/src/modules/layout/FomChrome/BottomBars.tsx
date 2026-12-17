@@ -1,6 +1,7 @@
 "use client"
 
 import { editable } from "@c3studium/valecms/edit"
+import { usePathname } from "next/navigation"
 import { useEffect, useRef } from "react"
 
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
@@ -9,7 +10,8 @@ import { editableItem } from "@modules/common/components/cms-text"
 
 import { useChrome } from "./context"
 import { FAQ_COPY, NAV, QUICK } from "./copy"
-import { BoltIcon, CartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons"
+import ChromeLink from "./ChromeLink"
+import { BoltIcon, CartIcon, NewsIcon, SearchIcon, UserIcon } from "./icons"
 
 import b from "./bars.module.scss"
 
@@ -36,6 +38,7 @@ export default function BottomBars() {
   const quick = data.blocks.quick
   const n = (label: keyof typeof NAV) => itemText(nav, label, NAV[label] as string)
   const count = data.cart?.count ?? 0
+  const onNews = /\/aktuality(\/|$)/.test(usePathname() ?? "")
   const locked = open !== null && open !== "acc"
   // Lišta FAQ zůstává vidět s otevřeným FAQ (panel z ní vyjíždí) i s lístkem Rychlého vstupu.
   const barLocked = locked && open !== "faq" && open !== "quick"
@@ -136,15 +139,11 @@ export default function BottomBars() {
         data-lock={locked || undefined}
         data-shop-nad-klavesnici="skryt"
       >
-        <button
-          type="button"
-          aria-controls="fom-menu"
-          aria-expanded={open === "menu"}
-          onClick={(event) => toggle("menu", event.currentTarget)}
-        >
-          <MenuIcon />
-          <span {...editableItem(nav, "dok.menu")}>{n("dok.menu")}</span>
-        </button>
+        {/* Menu je v hlavičce vpravo nahoře (klient 17. 12. 2026); tady Aktuality = blog. */}
+        <ChromeLink to="/aktuality" data-current={onNews || undefined}>
+          <NewsIcon />
+          <span {...editableItem(nav, "dok.aktuality")}>{n("dok.aktuality")}</span>
+        </ChromeLink>
         <button
           type="button"
           aria-controls="fom-search"

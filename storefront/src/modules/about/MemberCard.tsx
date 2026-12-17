@@ -43,7 +43,10 @@ export default function MemberCard({
   } as Vars
 
   return (
-    <div className={`${a.card} ${member.cut ? "" : a.noCut}`} data-card={index} style={style}>
+    <div className={`${a.card} ${member.cut ? "" : a.noCut}`} data-card={index}
+      data-current={current || undefined}
+      style={style}
+    >
       <div className={a.tilt} data-tilt>
         <div className={a.frame} />
         <div className={a.photo}>

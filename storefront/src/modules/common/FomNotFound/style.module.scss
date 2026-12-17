@@ -81,7 +81,7 @@
   color: transparent;
   -webkit-text-stroke: 1.5px rgb(var(--fom-ink-rgb) / 0.08);
   font-family: var(--fom-font-display);
-  font-size: clamp(80px, 16vw, 280px);
+  font-size: clamp(77px, 16vw, 280px);
   line-height: 0.8;
   text-transform: uppercase;
   white-space: nowrap;
@@ -131,7 +131,7 @@
   display: flex;
   justify-content: center;
   font-family: var(--fom-font-display);
-  font-size: clamp(130px, 34vw, 320px);
+  font-size: clamp(125px, 34vw, 320px);
   line-height: 0.82;
   letter-spacing: -0.02em;
 
@@ -221,7 +221,7 @@
   box-shadow: var(--fom-shadow-note);
   clip-path: polygon(0 4%, 12% 0, 31% 3%, 52% 0, 74% 4%, 100% 1%, 98% 50%, 100% 97%, 78% 100%, 55% 96%, 33% 100%, 9% 97%, 1% 100%, 2% 52%);
   transform: rotate(-4deg);
-  font: 400 clamp(17px, 2.2vw, 28px) / 1.05 var(--fom-font-brush);
+  font: 400 clamp(18px, 2.2vw, 28px) / 1.05 var(--fom-font-brush);
 
   // Od 900 px vlevo dole přes první čtyřku (na telefonu by zakryl číslice).
   @include h(sm) {
@@ -285,7 +285,7 @@
   margin: 14px 0 0;
   padding-top: 0.12em;
   font-family: var(--fom-font-display);
-  font-size: clamp(42px, 5.4vw, 84px);
+  font-size: clamp(42px, 5.4vw, 87px);
   font-weight: 400;
   line-height: 0.9;
   text-transform: uppercase;

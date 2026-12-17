@@ -20,7 +20,7 @@
   h1 {
     margin: 6px 0 10px;
     font-family: $fa;
-    font-size: clamp(40px, 7vw, 84px);
+    font-size: clamp(42px, 7vw, 87px);
     line-height: 0.9;
     text-transform: uppercase;
   }
@@ -39,7 +39,7 @@
   max-width: 60ch;
   margin: 0;
   color: $t2;
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -48,7 +48,7 @@
   flex-wrap: wrap;
   gap: 6px 22px;
   margin: 14px 0 0;
-  font-size: 13.5px;
+  font-size: 14px;
 
   b {
     font-weight: 700;
@@ -94,12 +94,12 @@
 
   small {
     color: $mute;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   b {
     font-family: $fa;
-    font-size: 34px;
+    font-size: 33px;
     line-height: 1;
   }
 }
@@ -114,14 +114,14 @@
 .hint {
   margin: 10px 0 0;
   color: $mute;
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .done h2,
 .box h2 {
   margin: 6px 0 4px;
   font-family: $fa;
-  font-size: clamp(30px, 5vw, 48px);
+  font-size: clamp(29px, 5vw, 47px);
   text-transform: uppercase;
 }
 

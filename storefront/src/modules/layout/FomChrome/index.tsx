@@ -45,6 +45,8 @@ import { isDobirkaFeeLine } from "@lib/util/dobirka"
 import { isPackagingLine } from "@lib/util/packaging"
 import type { CopyBlocks } from "@lib/util/site-copy"
 import type { FooterDownloads } from "@modules/layout/Footer/legal-downloads"
+import { getDemoMode } from "@modules/account/FomAccount/demo-session"
+import { DEMO_PEOPLE } from "@modules/account/FomAccount/demoData"
 
 import ChromeProvider from "./ChromeProvider"
 import { FAQ_FALLBACK } from "./copy"
@@ -87,9 +89,16 @@ export default async function FomChrome({
       ""
     : ""
 
+  // Ukázka bez backendu: přihlášení předvádí cookie `fom_demo_ucet` (viz demo-session).
+  const demo = customer ? null : await getDemoMode()
+
   const data: ChromeData = {
     cart: chromeCart(cart, shippingOptions),
-    customer: customer ? { name } : null,
+    customer: customer
+      ? { name }
+      : demo
+        ? { name: `${DEMO_PEOPLE[demo].first} ${DEMO_PEOPLE[demo].last}` }
+        : null,
     faq,
     merchant: {
       name: merchant.name,

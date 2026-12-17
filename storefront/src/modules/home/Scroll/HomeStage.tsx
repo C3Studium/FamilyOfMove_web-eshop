@@ -1,6 +1,6 @@
 "use client"
 
-import { motion, useMotionValue, useScroll, useSpring, useTransform, type MotionValue } from "framer-motion"
+import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "framer-motion"
 import type { CSSProperties, ReactNode } from "react"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 

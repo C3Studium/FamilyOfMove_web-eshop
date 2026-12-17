@@ -169,7 +169,7 @@ const nextConfig = {
    */
   async headers() {
     const value = "public, max-age=86400, stale-while-revalidate=2592000"
-    return ["/assets/:path*", "/fonts/:path*"].map((source) => ({
+    return ["/assets/:path*", "/fonts/:path*", "/fom/street/:path*"].map((source) => ({
       source,
       headers: [{ key: "Cache-Control", value }],
     }))

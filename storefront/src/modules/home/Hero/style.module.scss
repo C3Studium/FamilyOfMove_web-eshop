@@ -24,10 +24,10 @@
   --hero-bot: calc(var(--ticker) + var(--fom-dock) + 2px + env(safe-area-inset-bottom, 0px));
 
   @include tab {
-    --hero-bot: calc(var(--ticker) + 58px);
+    --hero-bot: calc(var(--ticker) + var(--fom-bar));
   }
   @include desk {
-    --hero-bot: calc(var(--ticker) + 58px + env(safe-area-inset-bottom, 0px));
+    --hero-bot: calc(var(--ticker) + var(--fom-bar) + env(safe-area-inset-bottom, 0px));
   }
   // Telefon naležato: hero celé mezi horní lištou a dokem (dřív zajelo
   // CTA a poslední dlaždice pod dok). Pás pod hero je až pod dokem.
@@ -273,7 +273,7 @@
   align-items: center;
   margin: 0;
   color: var(--fom-light);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -593,7 +593,7 @@
 .h1 {
   margin: 0 0 6px;
   font-family: var(--fom-font-brush);
-  font-size: clamp(44px, 13vw, 64px);
+  font-size: clamp(42px, 13vw, 68px);
   font-weight: 400;
   line-height: 0.8;
   letter-spacing: -0.01em;
@@ -602,26 +602,26 @@
   transform-origin: left bottom;
 
   @include tab {
-    font-size: clamp(50px, 14vw, 84px);
+    font-size: clamp(53px, 14vw, 87px);
   }
   @include bigtab {
-    font-size: clamp(58px, 7.2vw, 118px);
+    font-size: clamp(60px, 7.2vw, 125px);
   }
   @include desk {
-    font-size: clamp(58px, 7.2vw, 118px);
+    font-size: clamp(60px, 7.2vw, 125px);
   }
   @include short-laptop {
-    font-size: clamp(52px, 6.4vw, 100px);
+    font-size: clamp(53px, 6.4vw, 98px);
   }
   @include land-phone {
-    font-size: clamp(34px, 11svh, 52px);
+    font-size: clamp(33px, 11svh, 53px);
 
     @media (max-height: 340px) {
-      font-size: 31px;
+      font-size: 33px;
     }
   }
   @include land-phone-l {
-    font-size: clamp(38px, 12svh, 60px);
+    font-size: clamp(37px, 12svh, 60px);
   }
 }
 
@@ -705,7 +705,7 @@
   align-items: center;
   gap: 7px;
   margin: 0 0 22px 10px;
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -720,19 +720,19 @@
   @include tab {
     gap: 9px;
     margin-bottom: 28px;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.26em;
   }
   @include bigtab {
     gap: 14px;
     margin-bottom: 44px;
-    font-size: 13px;
+    font-size: 12.5px;
     letter-spacing: 0.36em;
   }
   @include desk {
     gap: 14px;
     margin-bottom: 44px;
-    font-size: 13px;
+    font-size: 12.5px;
     letter-spacing: 0.36em;
   }
   @include short-laptop {
@@ -741,7 +741,7 @@
   @include land-phone {
     gap: 7px;
     margin-bottom: 14px;
-    font-size: 9.5px;
+    font-size: 10px;
     letter-spacing: 0.22em;
   }
 }
@@ -807,7 +807,7 @@
   min-height: 44px;
   padding: 13px 16px;
   border: 1.5px solid var(--fom-light);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -868,17 +868,17 @@
   @include bigtab {
     gap: 22px;
     padding: 17px 24px;
-    font-size: 12px;
+    font-size: 12.5px;
   }
   @include desk {
     gap: 22px;
     padding: 17px 24px;
-    font-size: 12px;
+    font-size: 12.5px;
   }
   @include land-phone {
     gap: 14px;
     padding: 11px 14px;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.28em;
   }
   @include fine-pointer {
@@ -901,7 +901,7 @@
   margin: 0;
   padding-left: 10px;
   border-left: 2px solid var(--fom-ball);
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 500;
   line-height: 1.7;
   letter-spacing: 0.24em;
@@ -982,5 +982,71 @@
       transition-duration: 0.01ms !important;
       transition-delay: 0s !important;
     }
+  }
+}
+
+/* Nejnižší telefony naležato (568×320, 667×375): fotka přes celou plochu
+   mezi lištami, bez natrženého okraje a stínu — efekt tu jen ubírá místo
+   a „Vítej zpět" se nevešlo nahoru. Text o kus hustší. */
+@media (max-height: 400px) and (orientation: landscape) {
+  .sheet {
+    margin: 0;
+  }
+
+  .stage {
+    clip-path: none;
+  }
+
+  .shd {
+    filter: none;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .copy {
+    bottom: 12px;
+  }
+
+  .welcome {
+    margin-bottom: 8px;
+  }
+
+  .sub {
+    margin-bottom: 10px;
+  }
+}
+
+// 568×320: čísla záběrů by ležela přes „Pokračuj: …" — tady jen ozdoba.
+@media (max-height: 340px) and (orientation: landscape) {
+  .idx {
+    display: none;
+  }
+}
+
+// ── Telefon naležato: „Vítej zpět · Pokračuj" vpravo nahoru (klient 17. 12. 2026)
+// .copy se roztáhne přes celou výšku filmu (obsah dál dole), štítek se z něj
+// vytrhne do pravého horního rohu. Čísla záběrů zůstávají vlevo nahoře.
+@include land-phone {
+  .copy {
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  .welcome {
+    position: absolute;
+    top: 0;
+    right: 4px;
+    justify-content: flex-end;
+    max-width: 60%;
+    margin: 0;
   }
 }

@@ -52,6 +52,13 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     background: none;
   }
 
+  // Telefon naležato: dráha pro přišpendlenou nástěnku (.wall je sticky) —
+  // nástup fotek doběhne, zatímco stojí. Dráha není vidět: celou dobu ji
+  // zakrývá nástěnka.
+  @include phone-land {
+    height: 250svh;
+  }
+
   @include reduced-motion {
     *,
     *::before,
@@ -120,7 +127,7 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     // Úvodní stránka s předávkami: nástěnka stojí mezi hlavičkou a spodní
     // lištou dotazů (58 px) — lístky dole nesmí zajet pod ni.
     :global([data-fom-page="home"][data-pin]) & {
-      height: calc(100svh - var(--fom-nav) - 58px);
+      height: calc(100svh - var(--fom-nav) - var(--fom-bar));
     }
   }
 
@@ -134,19 +141,20 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     padding-bottom: 14px;
   }
 
+  // Telefon naležato: nástěnka stojí (sticky) přes celou výšku okna nad
+  // dokem, sekce pod ní je dráha 250svh (.root). Horní okraj = výška
+  // hlavičky, takže je obsah pod ní, i když hlavička při posunu zajede.
+  // Co se do okna nevejde, posouvá usePhonePin (.inner) podle dráhy.
   @include phone-land {
     --bh: 700px;
 
     container-type: normal;
-    height: auto;
+    position: sticky;
+    top: 0;
+    height: calc(100svh - var(--fom-dock, 42px));
     min-height: 0;
     max-height: none;
-    padding: 56px 24px 64px;
-  }
-
-  @include h(phl) {
-    padding-top: 34px;
-    padding-bottom: 40px;
+    padding: calc(var(--fom-nav, 52px) + 12px) 20px 12px clamp(26px, 4vw, 40px);
   }
 }
 
@@ -277,14 +285,14 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
 
 .ft {
   font-family: var(--fom-font-brush);
-  font-size: clamp(22px, 2.2vw, 38px);
+  font-size: clamp(23px, 2.2vw, 37px);
   line-height: 1;
   color: rgb(var(--fom-light-rgb) / 0.08);
   white-space: nowrap;
 }
 
 .ftBig {
-  font-size: clamp(120px, 14vw, 240px);
+  font-size: clamp(125px, 14vw, 240px);
   color: transparent;
   -webkit-text-stroke: 1.5px rgb(var(--fom-light-rgb) / 0.05);
 }
@@ -403,9 +411,14 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   }
 
   @include phone-land {
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: 72px minmax(0, 1fr);
     column-gap: 14px;
     height: auto;
+  }
+
+  @include h(phl) {
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 18px;
   }
 }
 
@@ -424,8 +437,10 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     padding-left: calc(var(--vfs) * 0.13);
   }
 
+  // Telefon naležato: nápis začíná nahoře u nadpisu a jede s nástěnkou.
   @include phone-land {
-    padding-left: 8px;
+    align-items: flex-start;
+    padding-left: 0;
   }
 }
 
@@ -434,7 +449,7 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   transform: rotate(180deg);
   font-family: var(--fom-font-display);
   font-weight: 400;
-  font-size: 64px;
+  font-size: 68px;
   line-height: 0.8;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -442,11 +457,11 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   color: rgb(var(--fom-dark-ink-rgb) / 0.15);
 
   @include v(md) {
-    font-size: 96px;
+    font-size: 98px;
   }
 
   @include h(xs) {
-    font-size: 84px;
+    font-size: 87px;
   }
 
   @include desk {
@@ -454,7 +469,12 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   }
 
   @include phone-land {
-    font-size: 72px;
+    font-size: 87px;
+    color: rgb(var(--fom-dark-ink-rgb) / 0.2);
+  }
+
+  @include h(phl) {
+    font-size: 110px;
   }
 
   &.jit {
@@ -470,7 +490,7 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   transform: translate(-50%, -50%) rotate(180deg);
   writing-mode: vertical-rl;
   font-family: var(--fom-font-display);
-  font-size: var(--gfs, 100px);
+  font-size: var(--gfs, 98px);
   line-height: 0.8;
   white-space: nowrap;
   color: rgb(var(--fom-dark-ink-rgb) / 0.19);
@@ -516,31 +536,22 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     padding-top: 0;
   }
 
-  // Telefon naležato: mřížka 2 × 2 stejných fotek naležato (4 : 3) — každá
-  // je nižší než prostor mezi lištami, i na 932 × 430.
+  // Telefon naležato: mřížka 2 × 2 fotek naležato (4 : 3), co nejširší —
+  // výška fotky s páskou a lístečkem se vejde mezi lišty. Sekce je
+  // připnutá (viz .root/.wall) a usePhonePin ji při scrollu posouvá.
   @include phone-land {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(
+      2,
+      minmax(0, calc((100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 60px) * 4 / 3))
+    );
+    justify-content: start;
     align-self: start;
     align-items: start;
     height: auto;
     gap: 34px 22px;
     padding-top: 88px;
-    padding-bottom: 14px;
-  }
-
-  // Větší telefon naležato (≥800 px): nadpis vlevo VEDLE mřížky (ne nad ní),
-  // takže se do okna vejde nadpis i celá řada fotek s lístečky. Sloupec =
-  // menší z: výška mezi lištami − pásky a lísteček (na 4 : 3), a šířka bez
-  // sloupce nadpisu (216 px).
-  @include h(phl) {
-    grid-template-columns: repeat(
-      2,
-      minmax(0, min(calc((100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 64px) * 4 / 3), calc((100% - 242px) / 2)))
-    );
-    justify-content: end;
-    gap: 34px 26px;
-    padding-top: 6px;
+    padding-bottom: 18px;
   }
 }
 
@@ -561,12 +572,6 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     left: 0;
   }
 
-  // Sloupec vlevo vedle mřížky (viz .board): nadpis na dva řádky.
-  @include h(phl) {
-    top: 18px;
-    max-width: 200px;
-  }
-
   h2 {
     margin: 0;
     color: var(--fom-light);
@@ -578,7 +583,7 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     }
 
     @include phone-land {
-      font-size: 30px;
+      font-size: 29px;
     }
   }
 
@@ -598,16 +603,9 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
       background: var(--fom-ball);
     }
 
-    // Úzký sloupec vedle mřížky: podtitul na jeden řádek.
-    @include h(phl) {
-      gap: 8px;
+    // Telefon naležato: podtitul vždy na jeden řádek.
+    @include phone-land {
       white-space: nowrap;
-      font-size: 9px;
-      letter-spacing: 0.14em;
-
-      &::before {
-        width: 18px;
-      }
     }
   }
 }
@@ -904,7 +902,7 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     }
 
     s {
-      font-size: 8.5px;
+      font-size: 9px;
       letter-spacing: 0.14em;
     }
   }
@@ -985,13 +983,13 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
 
     s {
       margin-top: 4px;
-      font-size: 8.5px;
+      font-size: 9px;
     }
 
     .more em {
       margin-top: 6px;
       padding-top: 6px;
-      font-size: 8.5px;
+      font-size: 9px;
     }
 
     .more span span {
@@ -1118,7 +1116,7 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     @include fom.label(0.22em);
 
     & {
-      font-size: 8px;
+      font-size: 9px;
     }
   }
 }
@@ -1189,7 +1187,7 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
 .corner {
   z-index: 2;
   font-family: var(--fom-font-display);
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: 0.2em;
   white-space: nowrap;
   color: rgb(var(--fom-dark-ink-rgb) / 0.14);
@@ -1383,7 +1381,10 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
 // ── nástup lidí scrollem (`data-beats`, useTeamWall) ────────────────────
 // Lidé čekají schovaní; `data-on` je pustí stejnou animací jako časový
 // nástup (hod, vyvolání, pásky, lístek), jen hned — takt určuje scroll.
-.wall[data-beats] {
+// `data-view` (všude mimo takt, klient 17. 12. 2026): stejně, jen každého
+// pustí chvíle, kdy jeho fotka vjede do okna.
+.wall[data-beats],
+.wall[data-view] {
   .ph,
   .nt {
     --d: 0s !important;

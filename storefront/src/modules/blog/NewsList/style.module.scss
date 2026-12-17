@@ -213,7 +213,7 @@
 
 .lbl {
   font-family: var(--fom-font-display);
-  font-size: 12px;
+  font-size: 12.5px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -472,7 +472,7 @@
   -webkit-box-orient: vertical;
 
   .wide & {
-    font-size: var(--fit-fs, clamp(20px, 3.83vw, 30px));
+    font-size: var(--fit-fs, clamp(20px, 3.83vw, 29px));
   }
 
   @include v(md) {
@@ -534,7 +534,7 @@
   overflow: hidden;
   background: var(--fom-acid);
   color: var(--fom-black);
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 1.3;
   white-space: nowrap;
 
@@ -636,7 +636,7 @@
 
   b {
     display: block;
-    font-size: clamp(24px, 9.1vw, 48px);
+    font-size: clamp(23px, 9.1vw, 47px);
     font-weight: 400;
     letter-spacing: 0.01em;
   }
@@ -649,7 +649,7 @@
   }
 
   .wide & b {
-    font-size: clamp(24px, 5.61vw, 48px);
+    font-size: clamp(23px, 5.61vw, 47px);
   }
 
   @include v(md) {

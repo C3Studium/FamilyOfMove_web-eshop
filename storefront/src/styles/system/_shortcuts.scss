@@ -46,6 +46,14 @@
 @mixin phl-h  { @include h(phl)  { @content; } }  // phone landscape, from 844×390
 @mixin lt-h   { @include h(lt)   { @content; } }  // short laptop, 1280×720 / 1220×660
 
+// Tablet naležato (900–1199 px, ne telefon): 1024×694, 1133×670, 1180×746.
+// Řada šířek od 1200 px je počítač, tenhle dotaz na ni nesahá.
+@mixin tablet-land {
+  @media (min-width: 900px) and (max-width: 1199.98px) and (min-height: 521px) and (orientation: landscape) {
+    @content;
+  }
+}
+
 // Vertical per-breakpoint helpers (compact)
 @mixin xs-v { @include v(xs) { @content; } }
 @mixin sm-v { @include v(sm) { @content; } }

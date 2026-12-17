@@ -75,8 +75,9 @@
   padding: 16px 20px calc(30px + env(safe-area-inset-bottom));
 }
 
-// Telefon naležato (568×320): odkazy vlevo přes celou výšku od horního okraje,
-// vpravo sloupec s „Menu" + ✕, lístkem a „Můj účet" — vše bez posouvání.
+// Telefon naležato (568×320 … 932×430): nahoře řádek přes celou šířku
+// („Menu" vlevo, ✕ vpravo), pod ním odkazy vlevo a vpravo lístek, „Můj účet"
+// a sítě — vše bez posouvání (klient 16. 12. 2026).
 // Menu (ne hledání) přesně 100vw × 100svh.
 @include h(phs) {
   .menu {
@@ -90,10 +91,10 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 210px);
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "big top"
+      "top top"
       "big memo"
       "big foot";
-    column-gap: 28px;
+    gap: 8px 28px;
     max-width: none;
     height: 100%;
     min-height: 0;
@@ -118,7 +119,7 @@
     max-width: 100%;
     margin-top: 0;
     padding: 12px 14px;
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .menu .foot {
@@ -153,7 +154,7 @@
     padding: 8px 0;
     border-bottom: 1px dashed rgb(var(--fom-ink-rgb) / 0.2);
     font-family: var(--fom-font-display);
-    font-size: clamp(52px, 14vw, 96px);
+    font-size: clamp(53px, 14vw, 98px);
     font-weight: 400;
     line-height: 0.92;
     text-transform: uppercase;
@@ -193,8 +194,9 @@
     }
 
     @include h(phs) {
-      padding: 6px 0;
-      font-size: clamp(30px, 12svh, 50px);
+      padding: 5px 0;
+      // Pět odkazů pod řádkem „Menu ✕" vyplní zbytek výšky.
+      font-size: clamp(26px, calc((100svh - 80px) / 6), 50px);
     }
 
     @include reduced-motion {
@@ -211,7 +213,7 @@
     padding: 3px 6px 2px;
     background: var(--fom-acid);
     font-family: var(--fom-font-display);
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 1;
     transform: rotate(-4deg);
@@ -279,6 +281,11 @@
       outline-offset: 2px;
     }
   }
+}
+
+// „Můj účet": `.full a { color: inherit }` mu dávalo šedou patičky na černé.
+.menu .foot a[class] {
+  color: var(--fom-paper);
 }
 
 .foot {
@@ -656,5 +663,211 @@
 
   .menu .inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+  }
+}
+
+// ── Zavírání = otevření pozpátku (klient 17. 12. 2026) ──────────────────────
+// Opona se srolí nahoru (chIn obráceně) a odkazy odjedou dolů v opačném
+// pořadí než přijely. Konec animace samotného `.full` menu skryje (Menu.tsx).
+$ch-back: cubic-bezier(0.55, 0, 0.75, 0.2);
+
+@keyframes chOut {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes chDown {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.full[data-closing] {
+  animation: chOut 0.5s $ch-back 0.12s both;
+  pointer-events: none;
+
+  .big a,
+  .big button {
+    animation: chDown 0.4s $ch-back both;
+
+    @for $i from 1 through 5 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{(5 - $i) * 0.04}s;
+      }
+    }
+  }
+
+  .memo,
+  .foot {
+    transition: opacity 0.3s $ch-back;
+    opacity: 0;
+  }
+}
+
+// ── Křížek = burger z hlavičky ──────────────────────────────────────────────
+// Stejné tři čáry jako `.burger` (header.module.scss); při otevření se
+// přetočí do ✕, při zavírání zpátky. Na telefonu a tabletu leží přesně na
+// místě burgeru (Menu.tsx dává `left/top`), jinde v řádku „Menu".
+@keyframes xTop {
+  from { transform: none; }
+  to { transform: translateY(7px) rotate(45deg); }
+}
+
+@keyframes xMid {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes xBot {
+  from { transform: none; }
+  to { transform: translateY(-7px) rotate(-45deg); }
+}
+
+@keyframes xTopBack {
+  from { transform: translateY(7px) rotate(45deg); }
+  to { transform: none; }
+}
+
+@keyframes xMidBack {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes xBotBack {
+  from { transform: translateY(-7px) rotate(-45deg); }
+  to { transform: none; }
+}
+
+.close {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 9px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &[data-anchored] {
+    position: fixed;
+    z-index: 1;
+  }
+
+  i {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--fom-ink);
+    animation: 0.45s var(--fom-out) 0.1s both;
+  }
+
+  i:nth-child(1) {
+    animation-name: xTop;
+  }
+
+  i:nth-child(2) {
+    width: 15px;
+    animation-name: xMid;
+    animation-duration: 0.25s;
+  }
+
+  i:nth-child(3) {
+    animation-name: xBot;
+  }
+
+  // Jiné jméno animace = nový běh (samotné „reverse" doběhlou animaci nespustí znovu).
+  .full[data-closing] & i {
+    animation-delay: 0s;
+    animation-duration: 0.35s;
+    animation-timing-function: $ch-back;
+  }
+
+  .full[data-closing] & i:nth-child(1) {
+    animation-name: xTopBack;
+  }
+
+  .full[data-closing] & i:nth-child(2) {
+    animation-name: xMidBack;
+  }
+
+  .full[data-closing] & i:nth-child(3) {
+    animation-name: xBotBack;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 2px;
+  }
+
+  @include fine-pointer {
+    &:hover i:nth-child(2) {
+      width: 22px;
+    }
+  }
+
+  @include reduced-motion {
+    i {
+      animation-duration: 0s;
+      animation-delay: 0s;
+    }
+  }
+}
+
+// ── Tablet naležato (900–1199 px) ──────────────────────────────────────────
+// Odkazy vlevo, vpravo lístek, „Můj účet" a sítě — vše najednou na displeji,
+// bez posouvání (dole tu není žádná lišta, menu musí stačit).
+@include tablet-land {
+  .menu .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "top top"
+      "big memo"
+      "big foot";
+    gap: 12px 56px;
+    max-width: none;
+    padding-inline: var(--fom-side);
+
+    > :first-child {
+      grid-area: top;
+    }
+  }
+
+  .menu .big {
+    grid-area: big;
+
+    a,
+    button {
+      font-size: clamp(56px, calc((100svh - 150px) / 6.2), 98px);
+    }
+  }
+
+  .menu .memo {
+    grid-area: memo;
+    align-self: start;
+  }
+
+  .menu .foot {
+    grid-area: foot;
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 0;
+    padding-top: 0;
   }
 }

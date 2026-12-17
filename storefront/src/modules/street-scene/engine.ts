@@ -61,6 +61,8 @@ export type StreetSceneOptions = {
    * while any modal scene lives, every background scene is paused — one scene draws at a time.
    */
   role?: 'background' | 'modal';
+  /** hotová scéna je na plátně (po prvním nakreslení a po každém překreslení) */
+  onDrawn?: () => void;
 };
 
 export type StreetSceneHandle = ReturnType<typeof createStreetScene>;
@@ -109,7 +111,14 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
   const MAX_DOOD = 2;
   const g0 = cv.getContext('2d')!;
   let g: CanvasRenderingContext2D = g0;
-  const SC = document.createElement('canvas'), gS = SC.getContext('2d')!;   // cached still scene
+  /* Cached still scene. Two sheets: the one on screen (SH) and the one being drawn (ALT).
+   * Drawing the street takes 60 ms on a desktop and 300 ms on an i5 laptop — done in one go it
+   * froze the scroll — so it is always drawn in short slices between frames and swapped in when
+   * finished; until then the previous picture stays. When the wrapper switches tone (data-tone,
+   * home page chapters), ALT holds the same street in the other tone, drawn ahead. */
+  type Sheet = { cv: HTMLCanvasElement; g: CanvasRenderingContext2D; key: string };
+  const sheet = (): Sheet => { const c = document.createElement('canvas'); return { cv: c, g: c.getContext('2d')!, key: '' }; };
+  let SH = sheet(), ALT: Sheet | null = null;
 
   /* ── street furniture (seeded) ── */
   let rr = rng(opts.seed ?? 7713);
@@ -177,7 +186,7 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
   }
 
   /* ── theme colours ── */
-  let INK = '#111', BALL = '#FFC400', PAPER = '#EFEBE4';
+  let INK = '#111', BALL = '#FFC400', PAPER = '#EFEBE4', DARK = false;
   // tokeny webu bývají `rgb(239 235 228)` — canvas je převede na #rrggbb
   const norm = (c: string, fb: string) => { if (!c) return fb; g0.fillStyle = fb; g0.fillStyle = c; return String(g0.fillStyle); };
   const hex = (c: string) => { const m = c.replace('#', ''); const f = m.length === 3 ? m.split('').map((x) => x + x).join('') : m; return [0, 2, 4].map((i) => parseInt(f.substr(i, 2), 16)); };
@@ -185,12 +194,15 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
   /** Tón obalu (`data-tone="dark"` — tmavá kapitola na úvodu) přepíná tokeny jako tmavý vzhled. */
   const toneEl = cv.parentElement?.closest<HTMLElement>('[data-tone]') ?? null;
   const isDark = () => document.documentElement.dataset.theme === 'dark' || toneEl?.dataset.tone === 'dark';
-  const readTheme = () => {
-    const cs = getComputedStyle(cv);
+  const readColors = (from: Element) => {
+    const cs = getComputedStyle(from);
     INK = norm(tok(cs, 'ink'), '#111111'); PAPER = norm(tok(cs, 'paper'), '#EFEBE4');
     const raw = norm(tok(cs, 'ball'), '#FFC400');
     const a = hex(raw), b = hex(PAPER);   // yellow mixed toward the paper → quieter marker
     BALL = a.every((n) => !isNaN(n)) && b.every((n) => !isNaN(n)) ? `rgb(${a.map((v, i) => Math.round(v * (1 - yDim) + b[i] * yDim)).join(',')})` : raw;
+  };
+  const readTheme = () => {
+    readColors(cv); DARK = isDark();
     cv.style.opacity = String(document.documentElement.dataset.theme === 'dark' ? OPA.dark : OPA.light);
   };
   readTheme();
@@ -380,24 +392,38 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
 
   /* ── editorial items ── */
   const IT: Item[] = (opts.items ?? ITEMS).map((o) => ({ ...o }));
-  let GIMG: Record<string, { im: HTMLImageElement; w: number; h: number; yel: boolean }> = {}, gimgKey = '';
+  type Graphics = Record<string, { im: HTMLImageElement; w: number; h: number; yel: boolean }>;
+  let GIMG: Graphics = {};
+  /** drawings by colour — switching the tone back and forth must not decode them again */
+  const gimgs = new Map<string, Graphics>();
+  const loading = new Set<string>();
+  /** one redraw once the whole set is decoded, not one per picture (a dozen full redraws at load) */
   function buildGraphics() {
-    const key = INK + BALL; if (key === gimgKey) return; gimgKey = key; GIMG = {};
+    const key = INK + BALL, have = gimgs.get(key); if (have) { GIMG = have; return; }
+    if (gimgs.size > 3) gimgs.clear();
+    gimgs.set(key, (GIMG = {}));
+    let left = 0;
+    const one = () => {
+      if (--left || dead) return; loading.delete(key);
+      if (INK + BALL === key) { need = true; sneed = true; wake(); } else prepareOther();
+    };
+    loading.add(key);
     const used = new Set(IT.filter((o): o is Extract<SceneItem, { t: 'g' }> => o.t === 'g').map((o) => o.g));
     used.forEach((k2) => {
       let svg = GRAPHICS[k2]; if (!svg) return;
       const yel = /class="it[^"]*\by\b/.test(svg), vb = (svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 100 100').split(/\s+/).map(Number);
       svg = svg.replace(/<svg[^>]*>/, () => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2] * 3}" height="${vb[3] * 3}"><style>*{fill:none;stroke:${yel ? BALL : INK};stroke-width:${yel ? 2.4 : 1.8}px;stroke-linecap:round;stroke-linejoin:round}.f{fill:${INK};stroke:none}.fy{fill:${BALL};stroke:none}text{stroke:none;fill:${INK}}</style>`);
-      const im = new Image(); im.onload = dirty; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      const im = new Image(); left++; im.onload = im.onerror = one; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       GIMG[k2] = { im, w: vb[2], h: vb[3], yel };
     });
+    if (!left) loading.delete(key);
   }
   const sigPath = (seed: number, w: number) => Array.from({ length: 61 }, (_, i): V2 => { const t = i / 60; return [t * w, Math.sin(t * 22 + seed) * 9 * (1 - t * .4) + Math.sin(t * 7 + seed * 2) * 6 - (t < .15 ? (.15 - t) * 60 : 0)]; });
   const spaced = (s: string, n = 1) => s.split('').join(String.fromCharCode(8202).repeat(n));
-  function drawEditorial() {
-    buildGraphics(); const dark = isDark();
-    IT.forEach((o, ix) => {
-      if (!o.P) return; const c = cam(...o.P); if (c[2] < 80) return;
+  function* drawEditorial() {
+    const dark = DARK;
+    for (const [ix, o] of Array.from(IT.entries())) {
+      if (!o.P) continue; const c = cam(...o.P); if (c[2] < 80) continue;
       const sp = pj(c), sc = o.d / c[2] * (o.sw ?? 1), fog = Math.max(.35, Math.min(1, 1 - (c[2] - 1400) / 3600));
       g.save(); g.translate(sp[0], sp[1]); g.rotate(o.rot ?? 0); g.scale(sc, sc);
       if (o.t === 'g') { const q = GIMG[o.g]; if (q?.im.complete && q.im.naturalWidth) { const w = o.px, h = w * q.h / q.w; g.globalAlpha = (q.yel ? .5 : .3) * fog; g.drawImage(q.im, -w / 2, -h / 2, w, h); } }
@@ -425,8 +451,8 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
         pts.forEach((p, i) => (i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]))); g.stroke();
         g.globalAlpha = .22 * fog; g.beginPath(); g.moveTo(-4, 16); g.quadraticCurveTo(o.px * .5, 24, o.px * 1.1, 10); g.stroke();
       }
-      g.restore();
-    });
+      g.restore(); yield;
+    }
   }
 
   /* ── self-drawing pen doodles ── */
@@ -538,11 +564,15 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
   const film = tick(drawFrame, { lane: 'film', awake: false });
   const tilt = tick(tiltFrame, { lane: 'smooth', awake: false });
   const wake = () => { if (dead || suspended) return; if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = 0; } film.wake(); };
-  function dirty() { need = true; sneed = true; wake(); }
+  /** something about the street itself changed (size, words, fonts, pictures) — drawn sheets are stale */
+  let gen = 0;
+  function dirty() { gen++; need = true; sneed = true; wake(); }
+  const sheetKey = () => `${gen}|${INK}|${BALL}|${PAPER}|${DARK}|${cv.width}x${cv.height}`;
   const onResize = () => { if (size()) dirty(); };
   const onMove = (e: PointerEvent) => { if (e.pointerType !== 'mouse' || still || suspended) return; tx = e.clientX / (W || 1) - .5; ty = e.clientY / (H || 1) - .5; tilt.wake(); };
   const onVis = () => { if (!document.hidden) wake(); };
-  const mo = new MutationObserver(() => { readTheme(); gimgKey = ''; dirty(); });
+  // only colours changed: no `gen` bump, a sheet drawn ahead in this tone is used as it is
+  const mo = new MutationObserver(() => { readTheme(); need = true; sneed = true; wake(); });
   mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   if (toneEl) mo.observe(toneEl, { attributes: true, attributeFilter: ['data-tone'] });
   addEventListener('resize', onResize); addEventListener('pointermove', onMove, { passive: true });
@@ -561,27 +591,97 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
     return Math.abs(gx - px) > 2e-4 || Math.abs(gy - py) > 2e-4;
   }
 
+  /** draws the whole street into `g`, a piece at a time (the caller may pause between pieces) */
+  function* drawStreet() {
+    update(); place(); TX.forEach((o) => { o.ze = o.z * k; o.xr = o.x * k; o.fog = Math.max(0, Math.min(1, 1 - (camZ - o.ze - 900) / 3400)); });
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round';
+    const boxes = OB.map((o, i) => { o.i = i; return o; }).filter((o) => o.op > 0);
+    boxes.forEach(drawShadow); drawGround(); yield;
+    for (const o of ([...boxes, ...TX] as (Piece | Word)[]).sort((a, b) => a.ze - b.ze)) {
+      if ('txt' in o) drawText(o); else if (o.t === 'r') drawRamp(o, o.i); else drawBox(o, o.i);
+      yield;
+    }
+    const ed = drawEditorial(); while (!ed.next().done) yield; g.globalAlpha = 1;
+  }
+  const fit = (s: Sheet) => { if (s.cv.width !== cv.width || s.cv.height !== cv.height) { s.cv.width = cv.width; s.cv.height = cv.height; } };
+
+  /* ── drawing in slices ── */
+  const ric: (fn: (d?: IdleDeadline) => void) => number = window.requestIdleCallback ? (fn) => window.requestIdleCallback(fn, { timeout: 100 }) : (fn) => window.setTimeout(fn, 16);
+  const cic = (id: number) => (window.cancelIdleCallback ? window.cancelIdleCallback(id) : clearTimeout(id));
+  type Colors = [ink: string, ball: string, paper: string, dark: boolean];
+  let job: { key: string; on: <T>(fn: () => T) => T; steps: Generator } | null = null, idle = 0, fade = false;
+  /** runs `fn` in other colours and / or on another sheet, then puts everything back */
+  function withColors<T>(fn: () => T): T {
+    const keep = [INK, BALL, PAPER, DARK, GIMG, g] as const;
+    try { return fn(); } finally { [INK, BALL, PAPER, DARK, GIMG, g] = keep; }
+  }
+  function stopJob() { if (idle) cic(idle); idle = 0; job = null; }
+  /** draws the street in `colors` onto the back sheet (pictures for them must be loaded) */
+  function draw(colors: Colors) {
+    const other = (ALT ??= sheet());
+    const on = <T,>(fn: () => T) => withColors(() => { [INK, BALL, PAPER, DARK] = colors; GIMG = gimgs.get(INK + BALL) ?? {}; g = other.g; return fn(); });
+    const key = on(sheetKey); if (other.key === key || job?.key === key) return;
+    stopJob(); other.key = ''; fit(other);
+    job = { key, on, steps: drawStreet() };
+    idle = ric(step);
+  }
+  function step(d?: IdleDeadline) {
+    idle = 0; const j = job; if (!j || !ALT) return;
+    if (dead || suspended || j.on(sheetKey) !== j.key) { job = null; return; }   // size or words changed meanwhile
+    const end = performance.now() + Math.min(8, Math.max(4, (d?.timeRemaining() ?? 8) - 2));
+    const done = j.on(() => { for (;;) { if (j.steps.next().done) return true; if (performance.now() >= end) return false; } });
+    if (!done) { idle = ric(step); return; }
+    job = null; ALT.key = j.key;
+    if (j.key === sheetKey()) { need = true; sneed = true; wake(); }
+  }
+  /** colours of the wrapper in the other tone: read from an unrendered twin of it */
+  function prepareOther() {
+    // the whole site is dark: both tones look the same
+    if (dead || suspended || !toneEl || SH.key !== sheetKey() || document.documentElement.dataset.theme === 'dark') return;
+    const twin = toneEl.cloneNode(false) as HTMLElement;
+    twin.removeAttribute('id'); twin.removeAttribute('style'); twin.hidden = true; twin.style.display = 'none';
+    twin.dataset.tone = toneEl.dataset.tone === 'dark' ? 'light' : 'dark';
+    toneEl.after(twin);
+    const colors = withColors((): Colors => {
+      readColors(twin); DARK = twin.dataset.tone === 'dark'; buildGraphics();
+      return [INK, BALL, PAPER, DARK];
+    });
+    twin.remove();
+    if (!loading.has(colors[0] + colors[1])) draw(colors);   // else called again once the pictures are in
+  }
+  /** makes sure the sheet on screen is (or soon will be) the current one */
+  function refreshSheet() {
+    const key = sheetKey();
+    if (SH.key !== key) {
+      if (ALT?.key !== key) {
+        buildGraphics(); if (!loading.has(INK + BALL)) draw([INK, BALL, PAPER, DARK]);
+        return;
+      }
+      if (fade && SH.key && !still) { PV.width = SH.cv.width; PV.height = SH.cv.height; PV.getContext('2d')?.drawImage(SH.cv, 0, 0); xfade = performance.now(); }
+      fade = false;
+      const was = SH; SH = ALT; ALT = was;
+      if (!toneEl) ALT.key = '', ALT.cv.width = ALT.cv.height = 0;   // not needed until the next change: give the memory back
+    }
+    prepareOther();
+  }
+
   function render(t: number) {
     need = false;
     ca = 1; sa = 0; cb = Math.cos(pitch); sb = Math.sin(pitch); F = Math.max(H, W * .6) * 1.05;
-    if (sneed || SC.width !== cv.width || SC.height !== cv.height) {   // re-render the still scene into the cache
-      sneed = false; if (SC.width !== cv.width || SC.height !== cv.height) { SC.width = cv.width; SC.height = cv.height; }
-      g = gS; update(); place(); TX.forEach((o) => { o.ze = o.z * k; o.xr = o.x * k; o.fog = Math.max(0, Math.min(1, 1 - (camZ - o.ze - 900) / 3400)); });
-      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round';
-      const boxes = OB.map((o, i) => { o.i = i; return o; }).filter((o) => o.op > 0);
-      boxes.forEach(drawShadow); drawGround();
-      ([...boxes, ...TX] as (Piece | Word)[]).sort((a, b) => a.ze - b.ze).forEach((o) => ('txt' in o ? drawText(o) : o.t === 'r' ? drawRamp(o, o.i) : drawBox(o, o.i)));
-      drawEditorial(); g.globalAlpha = 1; g = g0;
-    }
+    const was = SH; if (sneed) { sneed = false; refreshSheet(); }
+    const fresh = SH !== was;
+    const SC = SH.cv;
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, cv.width, cv.height);
-    const xp = xfade ? (t - xfade) / XF : 1;
+    if (!SH.key) return;   // the first picture is still being drawn
+    const xp = xfade ? Math.max(0, (t - xfade) / XF) : 1;
     if (xp < 1 && PV.width === cv.width && PV.height === cv.height) {
       const e = xp * xp * (3 - 2 * xp);
       g.globalAlpha = 1 - e; g.drawImage(PV, 0, 0); g.globalAlpha = e; g.drawImage(SC, 0, 0); g.globalAlpha = 1;
-    } else { xfade = 0; g.drawImage(SC, 0, 0); }
+    } else { xfade = 0; g.drawImage(SC, 0, 0, cv.width, cv.height); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.lineCap = 'round';
     DOOD.forEach((d) => drawDood(d, t)); drawFX(t);
     g.globalAlpha = 1;
+    if (fresh) opts.onDrawn?.();
   }
 
   function drawFrame(t: number) {
@@ -600,7 +700,7 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
     if (active || wasActive) need = true;
     wasActive = active;
     if (need) render(t);
-    if (active) return true;
+    if (active || xfade) return true;   // xfade: render() may have just started a cross-fade
     // idle: sleep until the next effect or doodle fade is due (no frames at all in between)
     if (!still && life > 0) {
       let at = Math.min(nextFX, nextG, lite ? Infinity : nextD);
@@ -613,8 +713,8 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
   const handle = {
     suspend(v: boolean) {
       if (v === suspended) return; suspended = v;
-      if (v) { film.sleep(); tilt.sleep(); if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = 0; } }
-      else dirty();
+      if (v) { film.sleep(); tilt.sleep(); if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = 0; } stopJob(); }
+      else { need = true; sneed = true; wake(); }
     },
   };
   if (opts.role === 'modal') { MODAL.add(handle); BG.forEach((b) => b.suspend(true)); }
@@ -637,11 +737,12 @@ export function createStreetScene(cv: HTMLCanvasElement, opts: StreetSceneOption
       if (next.seed !== undefined && next.seed !== seedNow) { seedNow = next.seed; build(seedNow); }
       if (next.words) { TX = mkWords(next.words); measure(); }
       placedKey = ''; FXL = [];
-      if (SC.width && !still) { PV.width = SC.width; PV.height = SC.height; PV.getContext('2d')?.drawImage(SC, 0, 0); xfade = performance.now(); }
+      fade = true;   // cross-fades once the new street is drawn
       dirty();
     },
     destroy() {
-      dead = true; film.stop(); tilt.stop(); if (sleepTimer) clearTimeout(sleepTimer); mo.disconnect();
+      dead = true; film.stop(); tilt.stop(); if (sleepTimer) clearTimeout(sleepTimer); stopJob(); mo.disconnect();
+      [SH.cv, ALT?.cv, PV].forEach((c) => { if (c) c.width = c.height = 0; });   // memory back at once, not at the next GC
       removeEventListener('resize', onResize); removeEventListener('pointermove', onMove); document.removeEventListener('visibilitychange', onVis);
       BG.delete(handle);
       if (MODAL.delete(handle) && !MODAL.size) BG.forEach((b) => b.suspend(false));

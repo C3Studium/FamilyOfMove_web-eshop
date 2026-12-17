@@ -41,3 +41,11 @@ export const ArrowIcon = ({ className }: IconProps) => (
     <path d="M0 6h20M15 1l5 5-5 5" />
   </svg>
 )
+
+export const NewsIcon = ({ className }: IconProps) => (
+  <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M4 5h13v14H6a2 2 0 0 1-2-2z" />
+    <path d="M17 9h3v8a2 2 0 0 1-2 2h-1" />
+    <path d="M7.5 9h6M7.5 12.5h6M7.5 16h4" />
+  </svg>
+)

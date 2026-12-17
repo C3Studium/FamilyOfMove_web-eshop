@@ -5,7 +5,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef } fr
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import { getLenis } from "@lib/helpers/lenis"
 import { tick as clock } from "@/motion/ticker"
-import { frame, useScroll } from "framer-motion"
+import { frame } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 
 import styles from "./Cursor.module.scss"
 
@@ -107,7 +108,7 @@ const SCRIBBLE = "M30 7c13-1 24 9 23 22-1 14-12 24-25 23C15 51 6 41 7 28 8 16 17
 
 export function CursorProvider({ children }: { children: React.ReactNode }) {
   const reduced = useSiteReducedMotion()
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
 
   const registry = useRef(new Map<Element, CursorSpec>())
   const cache = useRef(new WeakMap<Element, Resolved | null>())
@@ -153,6 +154,7 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
 
     let enabled = false
     let visible = false
+    let scrolledAt = -Infinity
     let down = false
     let current: Resolved | null = null
     /** Poslední pás na tažení — tažení může z pásu sjet, `data-drag` zůstává. */
@@ -313,6 +315,9 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
     }
     const onOver = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return
+      // Při scrollu stránka podjíždí pod stojící myší a událost chodí za každý
+      // prvek; co pod ní zůstalo, zjistí `recheck` hned po dojetí.
+      if (performance.now() - scrolledAt < 100) return
       apply(resolve(event.target as Element | null))
     }
     const forget = () => {
@@ -356,26 +361,39 @@ export function CursorProvider({ children }: { children: React.ReactNode }) {
       bar.toggleAttribute("data-none", barMax < 4)
       paintBar(false)
     }
+    let lastTilt = ""
+    const setTilt = (deg: number) => {
+      const v = `${deg.toFixed(1)}deg`
+      if (v === lastTilt) return
+      lastTilt = v
+      thumb.style.setProperty("--tilt", v)
+    }
     const paintBar = (moved = true) => {
-      const y = window.scrollY
+      // z framer-motion, ne window.scrollY: čtení po zápisech ostatních
+      // vynutilo přepočet stylů v každém snímku scrollu
+      const y = scrollY.get()
       const p = barMax ? Math.max(0, Math.min(1, y / barMax)) : 0
       if (moved) barV += (y - lastY - barV) * 0.25
       lastY = y
       thumb.style.transform = `translate3d(0,${(BAR_PAD + p * travel()).toFixed(1)}px,0)`
       const tilt = reducedRef.current ? 0 : Math.max(-80, Math.min(80, barV)) * -0.25
-      thumb.style.setProperty("--tilt", `${tilt.toFixed(2)}deg`)
+      setTilt(tilt)
       const t = `${Math.round(p * 100)} %`
-      if (pct.textContent !== t) pct.textContent = t
+      if (pct.textContent !== t) {
+        if (pct.firstChild) pct.firstChild.nodeValue = t
+        else pct.textContent = t
+      }
       // po zastavení se lístek srovná (přechod v CSS)
       window.clearTimeout(settle)
       if (moved) settle = window.setTimeout(() => {
         barV = 0
-        thumb.style.setProperty("--tilt", "0deg")
+        setTilt(0)
       }, 140)
     }
     let recheckT = 0
     const offScroll = scrollY.on("change", () => {
       if (!enabled) return
+      scrolledAt = performance.now()
       paintBar()
       // stránka odjela pod stojícím ukazatelem → po chvíli znovu zjistit cíl
       window.clearTimeout(recheckT)

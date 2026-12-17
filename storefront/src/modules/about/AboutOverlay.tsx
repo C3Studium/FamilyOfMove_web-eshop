@@ -62,7 +62,9 @@ type Mode = "ring" | "flat"
  * členů stojí na prstenci ve 3D (engine.ts, pohyb z DepthRibbon); klik na
  * hlavní kartu otevře údaje člena, řada ustoupí doleva. Telefon (úzké nebo
  * nízké okno), prohlížeč bez CSS 3D a ruční `?fx=static` dostanou plochou
- * vodorovnou řadu stejných karet — výkon prstenec nevypíná.
+ * vodorovnou řadu stejných karet — výkon prstenec nevypíná. Na telefonu
+ * naležato řada s detailem zůstává vidět: celá odjede doleva (jen transform,
+ * about.module.scss), hlavní karta stojí vlevo a údaje vyjedou vpravo.
  *
  * Smyčka enginu běží jen při otevřeném okně (a jen když se něco hýbe);
  * zavřením se komponenta odpojí a engine uklidí posluchače i časovače.
@@ -123,15 +125,13 @@ export default function AboutOverlay({
 
   /* Režim podle zařízení — hned po připojení, před prvním vykreslením scény. */
   useLayoutEffect(() => {
-    const mq = (q: string) => window.matchMedia(q).matches
-    /* 3D prstenec je nosná část webu a je optimalizovaný (klient 12. a 13. 12.
-       2026): žádná záložní podoba kvůli výkonu — plochá řada jen tam, kam se
-       prstenec nevejde (úzké / nízké okno), prohlížeč bez CSS 3D a ruční `static`. */
+    /* 3D prstenec je nosná část webu a je optimalizovaný (klient 12., 13. a
+       16. 12. 2026): běží i na telefonu (naležato i na výšku) — engine scénu
+       zmenší podle okna jako DepthRibbon v portfoliu. Plochá řada jen při
+       omezeném pohybu, ručním `static` a v prohlížeči bez CSS 3D. */
     const flat =
       reduced ||
       fxMode() === "static" ||
-      !mq("(min-width: 750px)") ||
-      mq("(max-height: 520px)") ||
       (typeof CSS !== "undefined" && !CSS.supports("transform-style", "preserve-3d"))
     setMode(flat ? "flat" : "ring")
   }, [reduced])

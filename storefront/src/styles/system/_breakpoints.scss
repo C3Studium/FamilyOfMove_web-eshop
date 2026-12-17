@@ -31,8 +31,10 @@ $h: (
   phs: 480px,
   phl: 800px,
 
-  // Laptop with a short viewport: 1280×720, 1220×660, 1366×768, 1440×800.
-  lt:  1200px
+  // Low window: short laptops (1280×720, 1220×660, 1366×768, 1440×800) and, since
+  // 17 Dec 2026, landscape tablets under Safari's bars (1024×694, 1133×670, 1180×746).
+  // The FAQ bar and the header leave both ~540 px, so both need the compact heights.
+  lt:  900px
 );
 
 // Extra constraints stay beside the breakpoint configuration instead of being
@@ -55,6 +57,8 @@ $h-constraints: (
     max-height: 520px
   ),
   lt: (
+    // Keeps phones (phs, up to 520px tall) out.
+    min-height: 521px,
     max-height: 800px
   ),
   // Poměr stran drží ultrawide stranou: 3440x1440 je širší, ale ne vyšší, a

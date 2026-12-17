@@ -1,6 +1,7 @@
 "use client"
 
-import { animate, type AnimationPlaybackControls, useMotionValueEvent, useScroll } from "framer-motion"
+import { animate, type AnimationPlaybackControls, useMotionValueEvent } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { type RefObject, useCallback, useLayoutEffect, useRef } from "react"
 
 import { sfx } from "@/motion/sound/engine"
@@ -24,27 +25,36 @@ import { setHidden } from "./context"
  * (~1,1 s tam, ~0,6 s zpět), nemůže cukat po krocích kolečka. Po dotažení
  * maska zmizí a stará kapitola se schová.
  *
+ * Kdo scrolluje dál, nečeká: čím dál za přetřením, tím rychlejší tahy
+ * (`PASTE_MAX`×).
+ *
  * Sekce si pak sama plácá své části (Proof/useProofBeats přes `pastedFor`).
  */
-
-/** Za kolik ms od začátku přetření je nová kapitola celá vidět. */
-export const PASTE_LEAD = 1000
 
 const ROWS = 7
 const STEP = 95
 const STROKE_MS = 420
 const TOTAL = (ROWS - 1) * STEP + STROKE_MS
 const BACK_MS = 600
+/** Nejvyšší rychlost tahů a kolik oken za začátkem přetření jí dosáhnou. */
+const PASTE_MAX = 3
+const PASTE_FULL_VH = 0.9
+
+/** Za kolik ms tahů je nová kapitola celá vidět. */
+export const PASTE_LEAD = TOTAL
+
+/** Kolik ms tahů už má kapitola za sebou (obal → ms). */
+const painted = new WeakMap<Element, number>()
 
 /**
- * Kolik ms je kapitola s prvkem `el` přetřená: `Infinity` = kapitola se
+ * Kolik ms tahů má kapitola s prvkem `el` za sebou: `Infinity` = kapitola se
  * nepřetírá (telefon, není předchozí), `-1` = ještě čeká.
  */
 export function pastedFor(el: Element | null): number {
   const wrap = el?.closest<HTMLElement>("[data-paste]")
   if (!wrap) return Infinity
   if (wrap.dataset.paste !== "on") return -1
-  return performance.now() - (Number(wrap.dataset.pasteT) || 0)
+  return painted.get(wrap) ?? 0
 }
 
 /* ───────────────────────────────────────────── tahy štětcem ── */
@@ -142,7 +152,7 @@ export function usePasteIn({
   top: number
   vh: number
 }) {
-  const { scrollY } = useScroll()
+  const scrollY = usePageScrollY()
   /** Scroll, od kterého je kapitola přetřená (px dokumentu). */
   const fireAt = useRef(Infinity)
   /** Průběh tahů v ms (0 = nic, TOTAL = hotovo) a běžící animace. */
@@ -154,6 +164,7 @@ export function usePasteIn({
     const prevInner = wrapRef.current?.previousElementSibling?.firstElementChild as HTMLElement | null
     if (!inner || !prevInner) return
     const v = t.current
+    if (wrapRef.current) painted.set(wrapRef.current, v)
     // setHidden: schovaná kapitola je `off` (Chapter) — její smyčky stojí
     if (v <= 0) {
       setHidden(inner, true)
@@ -202,17 +213,23 @@ export function usePasteIn({
       const wrap = wrapRef.current
       if (!wrap || !on || fireAt.current === Infinity) return
       const state = sy >= fireAt.current ? "on" : "wait"
-      if (wrap.dataset.paste === state) return
+      const past = vh > 0 ? Math.min(1, (sy - fireAt.current) / (vh * PASTE_FULL_VH)) : 0
+      /** Jen zrychluje; nový tah začíná znovu od 1. */
+      const hurry = () => {
+        const c = tween.current
+        if (state === "on" && c) c.speed = Math.max(c.speed, 1 + (PASTE_MAX - 1) * Math.max(0, past))
+      }
+      if (wrap.dataset.paste === state) return hurry()
       wrap.dataset.paste = state
-      if (state === "on") wrap.dataset.pasteT = String(performance.now())
       if (innerRef.current) innerRef.current.inert = state === "wait"
       if (sfx.on) {
         if (state === "on") sfx.brush(TOTAL / 1000)
         else sfx.whoosh(-1, BACK_MS / 1000, 0.12)
       }
       run(state === "on" ? TOTAL : 0)
+      hurry()
     },
-    [on, wrapRef, innerRef, run]
+    [on, vh, wrapRef, innerRef, run]
   )
 
   useMotionValueEvent(scrollY, "change", set)
@@ -251,7 +268,7 @@ export function usePasteIn({
       t.current = 0
       wrap.style.marginTop = ""
       delete wrap.dataset.paste
-      delete wrap.dataset.pasteT
+      painted.delete(wrap)
       if (inner) {
         inner.inert = false
         setHidden(inner, false)

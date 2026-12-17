@@ -39,13 +39,13 @@
     b {
       display: block;
       text-transform: uppercase;
-      font: 400 24px/1 $fa;
+      font: 400 23px/1 $fa;
     }
 
     small {
       display: block;
       color: $mute;
-      font-size: 12px;
+      font-size: 12.5px;
     }
   }
 
@@ -190,7 +190,7 @@
 
   small {
     color: $mute;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   @include fine-pointer {
@@ -238,7 +238,7 @@
   color: $t2;
   cursor: pointer;
   transition: border-color 0.25s, background 0.25s;
-  font-size: 13px;
+  font-size: 12.5px;
 
   b {
     color: $ink;
@@ -305,12 +305,12 @@
     margin-bottom: 14px;
     padding: 18px 22px;
     --r: -2deg;
-    font: 400 21px/1.2 $fm;
+    font: 400 20px/1.2 $fm;
   }
 
   p {
     color: $t2;
-    font-size: 13.5px;
+    font-size: 14px;
   }
 }
 
@@ -391,7 +391,7 @@
   > div > span {
     display: inline-block;
     transform: rotate(-4deg);
-    font: 400 22px $fm;
+    font: 400 23px $fm;
   }
 
   small {
@@ -436,7 +436,7 @@
   align-items: center;
   padding: 14px 0;
   border-bottom: 1px dashed $l3;
-  font-size: 13.5px;
+  font-size: 14px;
 
   b {
     display: block;
@@ -447,7 +447,7 @@
     display: block;
     margin-top: 2px;
     color: $mute;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   > :nth-child(2) {
@@ -495,7 +495,7 @@
     display: block;
     margin-top: 4px;
     color: $mute;
-    font-size: 12px;
+    font-size: 12.5px;
   }
 }
 
@@ -524,7 +524,7 @@
   background: $acid;
   color: #111;
   clip-path: var(--chipEdge);
-  font: 700 8.5px $fb;
+  font: 700 9px $fb;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
@@ -536,7 +536,7 @@
   .lead {
     max-width: none;
     margin-bottom: 10px;
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   .claim {
@@ -666,6 +666,21 @@
 
   .amt {
     margin-top: 6px;
-    font-size: 22px;
+    font-size: 23px;
+  }
+}
+
+// Užší telefon naležato (568–799): žádost, datum a stav v řádku, akce pod nimi
+// (čtyři sloupce vedle lišty sekcí by popis žádosti lámaly po slovech).
+@include h(phs) {
+  @include below-px(800px) {
+    .req {
+      grid-template-columns: minmax(0, 1fr) auto auto;
+
+      > :last-child {
+        grid-column: 1 / -1;
+        text-align: left;
+      }
+    }
   }
 }

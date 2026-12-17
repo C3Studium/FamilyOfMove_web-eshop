@@ -23,7 +23,7 @@
   }
   @include h(sm) {
     gap: 24px;
-    padding: 10px clamp(24px, 2.4vw, 40px);
+    padding: 10px var(--fom-side, clamp(24px, 2.4vw, 40px));
   }
 }
 
@@ -136,11 +136,19 @@
   }
 
   .secure {
-    font-size: 9.5px;
+    font-size: 10px;
   }
 
   .back {
     font-size: 10px;
     letter-spacing: 0.14em;
+  }
+}
+
+/* Tablet na šířku a víc: hlavička zůstává nahoře, kroky pod ní (FomSteps). */
+@media (min-width: 900px) and (min-height: 521px) and (orientation: landscape) {
+  .head {
+    position: sticky;
+    top: 0;
   }
 }

@@ -111,6 +111,16 @@
   @include md-h {
     --fom-nav: #{up(72px)};
   }
+  /* Tablet naležato: okraj stránky 40 px (2.4vw dávalo jen 24 px, obsah byl
+     nalepený na kraji). V nízkém okně (Safari) i hlavička 72 px jako laptop. */
+  @include tablet-land {
+    --fom-side: 40px;
+    --fom-bar: 0px; /* lišta „Máš otázku?" tu není, FAQ má tlačítko v hlavičce */
+
+    @media (max-height: 800px) {
+      --fom-nav: 72px;
+    }
+  }
   /* Telefon naležato (≥480 × ≤520): okno má 320–430 px na výšku, hlavička
      a lišta dole by s 75 + 64 px snědly skoro polovinu. Kompaktní lišta jako
      záložky iOS v nízkém okně: ikona a popisek vedle sebe. */

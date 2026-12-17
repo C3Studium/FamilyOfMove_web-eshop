@@ -22,7 +22,7 @@
   }
 
   @include h(xs) {
-    padding: 24px clamp(18px, 2.4vw, 40px) clamp(70px, 8vw, 130px);
+    padding: 24px var(--fom-side, clamp(18px, 2.4vw, 40px)) clamp(70px, 8vw, 130px);
   }
 
   @include h(md) {
@@ -146,7 +146,7 @@
   max-width: 52ch;
   margin: 32px auto 0;
   color: rgb(var(--fom-ink-rgb) / 0.78);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 
   strong {
@@ -180,7 +180,7 @@
 
   dt {
     color: var(--fom-mute);
-    font: 700 9.5px/1 var(--fom-font-body);
+    font: 700 10px/1 var(--fom-font-body);
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
@@ -221,7 +221,7 @@
 
 .recap .big {
   font-family: var(--fom-font-display);
-  font-size: 28px;
+  font-size: 29px;
   line-height: 1;
   letter-spacing: 0.02em;
 }
@@ -246,20 +246,20 @@
   b {
     display: block;
     color: rgb(var(--fom-ink-rgb) / 0.27);
-    font: 400 34px/1 var(--fom-font-display);
+    font: 400 33px/1 var(--fom-font-display);
   }
 
   span {
     display: block;
     margin-top: 10px;
-    font: 600 15px/1.3 var(--fom-font-body);
+    font: 600 16px/1.3 var(--fom-font-body);
   }
 
   small {
     display: block;
     margin-top: 4px;
     color: var(--fom-mute);
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.4;
   }
 
@@ -320,14 +320,14 @@
 
   b {
     display: block;
-    font: 600 15px/1.3 var(--fom-font-body);
+    font: 600 16px/1.3 var(--fom-font-body);
   }
 
   span {
     display: block;
     margin-top: 4px;
     color: var(--fom-mute);
-    font-size: 13px;
+    font-size: 12.5px;
     line-height: 1.4;
   }
 
@@ -361,7 +361,7 @@
 .help {
   margin: 22px 0 0;
   color: rgb(var(--fom-ink-rgb) / 0.78);
-  font-size: 13.5px;
+  font-size: 14px;
 
   a {
     color: var(--fom-ink);
@@ -373,7 +373,7 @@
 
 .contact {
   margin: 10px 0 0;
-  font-size: 13.5px;
+  font-size: 14px;
 
   a {
     color: var(--fom-ink);
@@ -398,7 +398,7 @@
 
   dt {
     color: var(--fom-mute);
-    font: 700 9.5px/1 var(--fom-font-body);
+    font: 700 10px/1 var(--fom-font-body);
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
@@ -572,7 +572,7 @@
   span {
     display: block;
     color: var(--fom-mute);
-    font: 700 9.5px/1 var(--fom-font-body);
+    font: 700 10px/1 var(--fom-font-body);
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
@@ -650,7 +650,7 @@
 
   h3 {
     margin: 0;
-    font: 600 15px/1.25 var(--fom-font-body);
+    font: 600 16px/1.25 var(--fom-font-body);
   }
 }
 
@@ -700,7 +700,7 @@
   gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
-  font-size: 13px;
+  font-size: 12.5px;
 }
 
 .cards {
@@ -727,7 +727,7 @@
   padding: 16px 18px 18px;
   border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.2);
   background: rgb(var(--fom-card-rgb) / 0.4);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.45;
   overflow-wrap: anywhere;
 
@@ -744,7 +744,7 @@
   p span {
     display: block;
     color: var(--fom-mute);
-    font-size: 11.5px;
+    font-size: 11px;
   }
 }
 
@@ -796,7 +796,7 @@
   small {
     display: block;
     color: var(--fom-mute);
-    font-size: 12px;
+    font-size: 12.5px;
   }
 
   em {
@@ -844,7 +844,7 @@
     gap: 12px;
     padding: 5px 0;
     color: rgb(var(--fom-ink-rgb) / 0.78);
-    font-size: 13px;
+    font-size: 12.5px;
   }
 
   b {
@@ -856,7 +856,7 @@
 
 .rows > .sub {
   padding-left: 12px;
-  font-size: 12px;
+  font-size: 12.5px;
 
   b {
     font-weight: 500;
@@ -900,7 +900,7 @@
   margin: 0;
   padding: 12px 0;
   border-top: 1px solid rgb(var(--fom-ink-rgb) / 0.13);
-  font-size: 13px;
+  font-size: 12.5px;
 
   span {
     color: var(--fom-mute);
@@ -919,7 +919,7 @@
 
   p {
     margin: 0;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
   }
 

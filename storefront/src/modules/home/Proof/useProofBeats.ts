@@ -6,6 +6,7 @@ import { sfx } from "@/motion/sound/engine"
 
 import { PASTE_LEAD, pastedFor } from "../Scroll/Paste"
 import { useChapter, useHomeStage } from "../Scroll/context"
+import { rushOf } from "../Team/rush"
 
 /**
  * Proof po taktech (jen režim `pin` — desktop / tablet na šířku).
@@ -14,13 +15,18 @@ import { useChapter, useHomeStage } from "../Scroll/context"
  * HomeStage. Pak se na ni postupně dostává obsah — scroll určuje, KOLIK
  * kroků už je venku, každý krok je časovaná animace (Web Animations):
  *
- *   8 %    žlutý papír se plácne
- *   18 %   „Psali o nás" se plácne, přilepí ho dvě pásky, nadpis se napíše
- *   30 %   lístek „Přečti si" a jeho páska
- *   42 %   nadpis „Pohyb v číslech" se napíše řádek po řádku, podtrhne
+ *   6 %    žlutý papír se plácne
+ *   14 %   „Psali o nás" se plácne, přilepí ho dvě pásky, nadpis se napíše
+ *   25 %   karta recenze se plácne, její nadpis se napíše
+ *   35 %   nadpis „Pohyb v číslech" se napíše řádek po řádku, podtrhne
  *          a korunka se dokreslí
- *   52 %   zdi s čísly vyrostou ze země jedna po druhé, míček s nimi
- *   70 %   karta recenze se plácne, její nadpis se napíše
+ *   43 %   lístek „Přečti si" a jeho páska
+ *   50 %   zdi s čísly vyrostou ze země jedna po druhé, míček s nimi
+ *   50–100 %  nic nového: sekce stojí, všechno stihne dopadnout
+ *
+ * Kdo scrolluje dál, nečeká (klient 17. 12. 2026): za polovinou úseku se
+ * všechno zrychluje až 5× (Team/rush.ts), a i dřív se zrychlí fronta, když
+ * scroll odemkl víc kroků, než stihlo dopadnout.
  *
  * Když scroll odemkne víc kroků naráz, jdou po sobě (každý má svou dobu,
  * než smí další) — nikdy necukají po krocích kolečka. Zpět nahoru se
@@ -37,7 +43,10 @@ import { useChapter, useHomeStage } from "../Scroll/context"
  */
 
 /** Kolik scrollu (podíl výšky okna) trvají takty dohromady. */
-const BEATS_VH = 1.7
+const BEATS_VH = 2.2
+/** Zrychlení za každý další krok ve frontě (od druhého) a strop. */
+const QUEUE_RUSH = 0.3
+const QUEUE_MAX = 2.2
 const GAP_OFF = 60
 
 type Refs = {
@@ -152,8 +161,8 @@ function peel(p: Piece, done: () => void) {
 }
 
 /** Otřes zdi po dopadu. */
-function jolt(panel: HTMLElement, delay: number) {
-  panel.animate(
+function jolt(panel: HTMLElement, delay: number, rate: number) {
+  const a = panel.animate(
     [
       { translate: "0 0" },
       { translate: "0.9px 2.6px" },
@@ -163,6 +172,7 @@ function jolt(panel: HTMLElement, delay: number) {
     ],
     { duration: 280, delay, easing: "ease-out" }
   )
+  a.playbackRate = rate
 }
 
 /** Strana kusu pro zvuk (−1 vlevo … 1 vpravo). */
@@ -172,7 +182,7 @@ function side(el: HTMLElement) {
 }
 
 /** Zvuk kusu ve chvíli dopadu (ms od začátku kroku). */
-function soundOf(p: Piece): [number, () => void] | null {
+function soundOf(p: Piece, rate: number): [number, () => void] | null {
   switch (p.kind) {
     case "slap":
       return [p.delay + 220, () => sfx.slap(0.8, side(p.el))]
@@ -181,7 +191,7 @@ function soundOf(p: Piece): [number, () => void] | null {
     case "tape":
       return [p.delay + 60, () => sfx.tape("lay", side(p.el))]
     case "write":
-      return [p.delay, () => sfx.write(writeMs(p.el))]
+      return [p.delay, () => sfx.write(writeMs(p.el) / rate)]
     case "pop":
       return [p.delay + 120, () => sfx.hop(0.4, side(p.el))]
     default:
@@ -254,9 +264,9 @@ export function useProofBeats(refs: Refs, enabled: boolean) {
 
     const sheets = pick("sheet")
     const raw: Omit<Step, "gap">[] = [
-      { at: 0.08, pieces: slaps(pick("yellow"), 7) },
+      { at: 0.06, pieces: slaps(pick("yellow"), 7) },
       {
-        at: 0.18,
+        at: 0.14,
         pieces: [
           ...slaps(sheets, -5),
           ...pick("tape").map((el, i): Piece => ({ el, kind: "tape", rot: 0, delay: 260 + i * 90 })),
@@ -265,17 +275,17 @@ export function useProofBeats(refs: Refs, enabled: boolean) {
       },
       // Pořadí jako čte oko: střed (Psali o nás) → recenze → nahoru a dolů
       // na čísla (nadpis, lístky, zdi).
-      { at: 0.32, pieces: [...piece(reviews, "slap"), ...writes(reviews, 420)].map((p) => (p.kind === "slap" ? { ...p, rot: 6 } : p)) },
-      { at: 0.46, group: head, pieces: writes(head, 0) },
+      { at: 0.25, pieces: [...piece(reviews, "slap"), ...writes(reviews, 420)].map((p) => (p.kind === "slap" ? { ...p, rot: 6 } : p)) },
+      { at: 0.35, group: head, pieces: writes(head, 0) },
       {
-        at: 0.56,
+        at: 0.43,
         pieces: [
           ...slaps(pick("note"), 10),
           ...pick("note-tape").map((el): Piece => ({ el, kind: "tape", rot: 0, delay: 250 })),
         ],
       },
       {
-        at: 0.66,
+        at: 0.5,
         pieces: [
           ...walls.map((el, i): Piece => ({ el, kind: "wall", rot: 0, delay: i * 85 })),
           ...piece(fly, "fade", 420),
@@ -290,6 +300,17 @@ export function useProofBeats(refs: Refs, enabled: boolean) {
     let shown = 0
     let target = 0
     let timer = 0
+    /** Kdy má časovač zavolat `pump` — při zrychlení se zbytek zkrátí. */
+    let due = 0
+    const arm = (ms: number) => {
+      window.clearTimeout(timer)
+      due = performance.now() + ms
+      timer = window.setTimeout(pump, ms)
+    }
+    /** Rychlost podle průchodu: jen roste, vynuluje ji návrat nad sekci. */
+    let pass = 1
+    let rate = 1
+    const rateNow = () => Math.max(pass, Math.min(QUEUE_MAX, 1 + QUEUE_RUSH * Math.max(0, target - shown - 1)))
     // Jen vlastní animace kusu (getAnimations by vrátil i CSS animace sekce).
     const running = new Map<HTMLElement, Animation>()
     const keep = (el: HTMLElement, a: Animation) => {
@@ -305,25 +326,28 @@ export function useProofBeats(refs: Refs, enabled: boolean) {
     }
     const show = (i: number) => {
       const step = steps[i]
+      rate = rateNow()
       if (step.group) step.group.dataset.on = ""
       if (sfx.on)
         step.pieces.forEach((p) => {
-          const snd = soundOf(p)
+          const snd = soundOf(p, rate)
           if (!snd) return
           const t = window.setTimeout(() => {
             sounds.delete(t)
             snd[1]()
-          }, snd[0])
+          }, snd[0] / rate)
           sounds.add(t)
         })
       step.pieces.forEach((p) => {
         running.get(p.el)?.cancel()
         p.el.dataset.on = ""
-        keep(p.el, play(p))
+        const a = play(p)
+        a.playbackRate = rate
+        keep(p.el, a)
       })
       // dopad = ~56 % plácnutí (zdi: první zeď)
       const hit = step.pieces.find((p) => p.kind === "slap" || p.kind === "wall")
-      if (hit) jolt(panel, hit.delay + (hit.kind === "wall" ? 300 : 220))
+      if (hit) jolt(panel, hit.delay + (hit.kind === "wall" ? 300 : 220), rate)
     }
     const hide = (i: number) => {
       const step = steps[i]
@@ -341,18 +365,31 @@ export function useProofBeats(refs: Refs, enabled: boolean) {
       if (shown < target) {
         const t = pastedFor(panel)
         if (t < PASTE_LEAD) {
-          timer = window.setTimeout(pump, t < 0 ? 120 : PASTE_LEAD - t)
+          // tahy štětcem můžou zrychlit, proto se ptá častěji
+          arm(t < 0 ? 120 : Math.min(80, PASTE_LEAD - t))
           return
         }
         show(shown)
-        timer = window.setTimeout(pump, steps[shown++].gap)
+        arm(steps[shown++].gap / rate)
         return
       }
       if (shown > target) hide(--shown)
-      if (shown !== target) timer = window.setTimeout(pump, GAP_OFF)
+      if (shown !== target) arm(GAP_OFF)
+    }
+    /** Co běží a čeká, zrychlí na současnou rychlost (nikdy nezpomalí). */
+    const hurry = () => {
+      const next = rateNow()
+      if (next <= rate || shown >= target + 1) return
+      if (timer) arm(Math.max(0, due - performance.now()) * (rate / next))
+      rate = next
+      running.forEach((a) => {
+        if (a.playState === "running" && a.playbackRate < next) a.updatePlaybackRate(next)
+      })
     }
     const sync = (v: number) => {
       target = steps.filter((st) => v >= st.at).length
+      pass = target ? Math.max(pass, rushOf(v)) : 1
+      hurry()
       // Zpět se odlepuje hned (nečeká na dobíhající krok).
       if (target < shown && timer) {
         window.clearTimeout(timer)

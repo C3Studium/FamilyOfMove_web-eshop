@@ -311,72 +311,72 @@ $font-scale: (
 
   // Hlavní nadpis hero („Pohyb spojuje").
   fom-hero: (family: ("Anton", Impact, sans-serif),
-    sizes-h: (xxs: clamp(56px, 11vw, 90px),
-      xs: clamp(80px, 12vw, 150px),
-      sm: clamp(80px, 13vw, 190px),
-      md: sc.up(146px),
-      phs: clamp(44px, 10vw, 72px),
-      phl: clamp(56px, 10vw, 88px)),
-    sizes-v: (xs: clamp(60px, 19vw, 92px),
-      md: clamp(96px, 15vw, 150px),
-      lg: clamp(130px, 14vw, 190px))),
+    sizes-h: (xxs: clamp(53px, 11vw, 87px),
+      xs: clamp(77px, 12vw, 158px),
+      sm: clamp(77px, 13vw, 190px),
+      md: sc.up(140px),
+      phs: clamp(42px, 10vw, 68px),
+      phl: clamp(53px, 10vw, 87px)),
+    sizes-v: (xs: clamp(60px, 19vw, 87px),
+      md: clamp(98px, 15vw, 158px),
+      lg: clamp(125px, 14vw, 190px))),
 
   // Velké nadpisy sekcí („Služby", „Náš tým", „Přidejte se do klanu").
   fom-display-xl: (family: ("Anton", Impact, sans-serif),
-    sizes-h: (xxs: clamp(44px, 8vw, 64px),
-      xs: clamp(56px, 8vw, 96px),
-      md: sc.up(78px),
-      phs: clamp(40px, 7vw, 56px)),
-    sizes-v: (xs: clamp(46px, 14vw, 72px),
-      md: clamp(64px, 10vw, 104px),
-      lg: clamp(80px, 9vw, 120px))),
+    sizes-h: (xxs: clamp(42px, 8vw, 68px),
+      xs: clamp(53px, 8vw, 98px),
+      md: sc.up(77px),
+      phs: clamp(42px, 7vw, 53px)),
+    sizes-v: (xs: clamp(47px, 14vw, 68px),
+      md: clamp(68px, 10vw, 110px),
+      lg: clamp(77px, 9vw, 125px))),
 
   // Nadpisy h2 („Pohyb v číslech", „Čemu se věnujeme").
   fom-display: (family: ("Anton", Impact, sans-serif),
-    sizes-h: (xxs: 34px,
-      xs: clamp(36px, 5vw, 52px),
-      md: sc.up(46px),
-      phs: 30px),
-    sizes-v: (xs: clamp(32px, 10vw, 46px),
-      md: clamp(40px, 6.4vw, 60px))),
+    sizes-h: (xxs: 33px,
+      xs: clamp(37px, 5vw, 53px),
+      md: sc.up(47px),
+      phs: 29px),
+    sizes-v: (xs: clamp(33px, 10vw, 47px),
+      md: clamp(42px, 6.4vw, 60px))),
 
   // Menší nadpisy karet a dlaždic.
   fom-display-s: (family: ("Anton", Impact, sans-serif),
-    sizes-h: (xxs: 24px,
-      xs: 28px,
+    sizes-h: (xxs: 23px,
+      xs: 29px,
       md: sc.up(29px),
-      phs: 22px),
-    sizes-v: (xs: 24px,
-      md: 30px)),
+      phs: 23px),
+    sizes-v: (xs: 23px,
+      md: 29px)),
 
   // Ručně psané poznámky (Permanent Marker).
   fom-brush: (family: ("Permanent Marker", cursive),
     sizes-h: (xxs: 18px,
       xs: 20px,
-      md: sc.up(22px),
+      md: sc.up(23px),
       phs: 18px),
-    sizes-v: (xs: 19px,
-      md: 22px)),
+    sizes-v: (xs: 20px,
+      md: 23px)),
 
   // Novinové výstřižky (Playfair Display).
   fom-press: (family: ("Playfair Display", Georgia, serif),
     sizes-h: (xxs: 14px,
       md: sc.up(14px)),
     sizes-v: (xs: 14px,
-      md: 15px)),
+      md: 16px)),
 
   // Úvodní odstavce.
   fom-lead: (family: ("DM Sans", system-ui, sans-serif),
     sizes-h: (xxs: 16px,
-      md: sc.up(17px)),
+      md: sc.up(18px)),
     sizes-v: (xs: 16px,
       md: 18px)),
 
   // Běžný text.
   fom-body: (family: ("DM Sans", system-ui, sans-serif),
-    sizes-h: (xxs: 15px,
-      md: sc.up(15px)),
-    sizes-v: (xs: 15px,
+    sizes-h: (xxs: 16px,
+      md: sc.up(16px)),
+    sizes-v: (xs: 16px,
       md: 16px)),
 
   // Popisky VERZÁLKAMI (prostrkání z `fom.label`).
@@ -438,9 +438,9 @@ $font-scale: (
     // The device-qualified stops come last so they beat the width-only stop they overlap.
     //
     // Without these a phone in landscape took its type from whichever width rung it happened to
-    // clear: 932x430 matched `sm` (900px) and rendered an h1 at 5rem/80px on a 430px-tall
+    // clear: 932x430 matched `sm` (900px) and rendered an h1 at 5rem/77px on a 430px-tall
     // screen. Only the display tokens define them — on a short screen it is the headline that
-    // eats the viewport, and dropping body copy to the same rung would push it under 12px.
+    // eats the viewport, and dropping body copy to the same rung would push it under 12.5px.
     @each $key in (phs, phl, lt) {
       $size: map.get($sizesH, $key);
 

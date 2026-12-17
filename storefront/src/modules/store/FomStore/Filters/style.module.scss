@@ -51,7 +51,12 @@
   outline: none;
   @include sheet;
 
-  @include h(sm) { @include rail; }
+  @include h(sm) {
+    @include rail;
+
+    // spodek nad lištou FAQ (58 px)
+    & { max-height: calc(100svh - var(--fom-nav) - var(--fom-bar) - 32px); }
+  }
   @include v(lg) { @include rail; }
   @include h(phs) { @include sheet; }
 
@@ -131,7 +136,7 @@
     background: none;
     color: var(--fom-ink);
     font-family: var(--fom-font-body);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
     letter-spacing: 0.16em;
     text-align: left;
@@ -150,7 +155,7 @@
     padding: 1px 6px;
     background: var(--fom-ball);
     color: var(--fom-black);
-    font-size: 9.5px;
+    font-size: 10px;
     font-style: normal;
     font-weight: 700;
     letter-spacing: 0.05em;
@@ -345,7 +350,7 @@
     place-items: center;
     padding: 0 8px;
     border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.27);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
     transition: background-color 0.2s, border-color 0.2s;
   }
@@ -512,7 +517,7 @@
 .hint {
   margin: 8px 0 0;
   color: var(--fom-mute);
-  font-size: 12px;
+  font-size: 12.5px;
 }
 
 /* ── poznámka (lístek s páskou) ──────────────────────────────────────────── */
@@ -531,7 +536,7 @@
     margin-bottom: 4px;
     color: var(--fom-mute);
     font-family: var(--fom-font-body);
-    font-size: 8.5px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;

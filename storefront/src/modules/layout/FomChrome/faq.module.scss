@@ -73,6 +73,13 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
     max-height: calc(100% - #{$bar} - var(--fom-nav, 72px));
   }
 
+  // Bez lišty dole (FAQ otvírá tlačítko v hlavičce): panel až ke spodku okna.
+  @include tablet-land {
+    bottom: 0;
+    max-height: calc(100% - var(--fom-nav, 72px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
   @include h(phs) {
     bottom: 0;
     max-height: 100%;
@@ -118,7 +125,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
   border: 0;
   background: transparent;
   color: var(--fom-dark-mute);
-  font: 500 13px/1 var(--fom-font-body);
+  font: 500 12.5px/1 var(--fom-font-body);
   letter-spacing: 0.08em;
   cursor: pointer;
   transition: color 0.25s;
@@ -149,7 +156,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
     padding: 0;
     border: 1.5px solid var(--fom-dark-ink);
     color: var(--fom-dark-ink);
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: 0;
 
     &:hover {
@@ -195,7 +202,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
     margin: 0 0 28px;
     color: var(--fom-acid);
     font-family: var(--fom-font-display);
-    font-size: clamp(34px, 5vw, 60px);
+    font-size: clamp(33px, 5vw, 60px);
     font-weight: 400;
     line-height: 1;
     text-transform: uppercase;
@@ -205,7 +212,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
 .hint {
   margin: -12px 0 20px;
   color: var(--fom-dark-mute);
-  font: 500 12px/1.4 var(--fom-font-body);
+  font: 500 12.5px/1.4 var(--fom-font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 
@@ -217,7 +224,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
 
   @include wide {
     margin: -18px 0 30px;
-    font-size: 13px;
+    font-size: 12.5px;
 
     em {
       display: inline;
@@ -285,7 +292,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
 
 .qq {
   font-family: var(--fom-font-display);
-  font-size: clamp(18px, 1.8vw, 24px);
+  font-size: clamp(18px, 1.8vw, 23px);
   line-height: 1.12;
   text-transform: uppercase;
   transition: color 0.3s;
@@ -294,7 +301,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
 .tag {
   display: none;
   color: var(--fom-dark-mute);
-  font: 500 12px/1 var(--fom-font-body);
+  font: 500 12.5px/1 var(--fom-font-body);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -373,7 +380,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
   h3 {
     margin: 0 0 16px;
     font-family: var(--fom-font-display);
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 400;
     line-height: 1.12;
     text-transform: uppercase;
@@ -398,7 +405,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
 
 .text {
   color: rgb(var(--fom-dark-ink-rgb) / 0.82);
-  font: 400 15px/1.6 var(--fom-font-body);
+  font: 400 16px/1.6 var(--fom-font-body);
 
   p + p {
     margin-top: 0.8em;
@@ -461,7 +468,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
 
 .sub {
   color: var(--fom-dark-mute);
-  font: 400 12px/1.4 var(--fom-font-body);
+  font: 400 12.5px/1.4 var(--fom-font-body);
 }
 
 @keyframes answerIn {
@@ -487,7 +494,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
 
   .left h2 {
     margin-bottom: 18px;
-    font-size: clamp(34px, 3vw, 46px);
+    font-size: clamp(33px, 3vw, 47px);
   }
 
   .hint {
@@ -509,7 +516,7 @@ $line: rgb(var(--fom-dark-ink-rgb) / 0.12);
     padding: 0;
     border: 1.5px solid var(--fom-dark-ink);
     color: var(--fom-dark-ink);
-    font-size: 15px;
+    font-size: 16px;
     letter-spacing: 0;
 
     &:hover {

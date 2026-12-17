@@ -16,7 +16,7 @@
   z-index: 30;
   top: calc(var(--fom-nav) + 12px);
   right: var(--in);
-  bottom: calc(58px + 12px);
+  bottom: calc(var(--fom-bar) + 12px);
   left: var(--in);
   color: var(--fc);
   pointer-events: none;
@@ -48,7 +48,7 @@
     align-items: center;
     gap: 8px;
     margin: 0;
-    font: 500 9.5px/1 var(--fom-font-body);
+    font: 500 10px/1 var(--fom-font-body);
     letter-spacing: 0.24em;
     text-transform: uppercase;
     opacity: 0.92;
@@ -113,6 +113,15 @@
   bottom: 6px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.16em !important;
+
+  // Timecode se při scrollu přepisuje 12–24× za vteřinu: pevný rozměr + contain
+  // = přepočítá se jen tenhle řádek, ne rozvržení stránky.
+  span {
+    width: 9.5em;
+    height: 1em;
+    text-align: right;
+    contain: layout size style;
+  }
 }
 
 .rec {
@@ -122,6 +131,11 @@
   border-radius: 50%;
   background: var(--fom-red);
   animation: rec 1.2s steps(2) infinite;
+
+  // Schovaný rámeček nebliká: jinak budí prohlížeč celou dobu.
+  .frame:not([data-on]) & {
+    animation-play-state: paused;
+  }
 }
 
 .sep {
@@ -191,7 +205,7 @@
   position: fixed;
   z-index: 31;
   right: calc(14px + 38px + 118px);
-  bottom: calc(58px + 12px + 1px);
+  bottom: calc(var(--fom-bar) + 12px + 1px);
   color: var(--rc);
   opacity: 0;
   translate: 0 8px;

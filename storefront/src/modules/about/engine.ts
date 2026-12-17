@@ -33,6 +33,8 @@ const SCOPE_FROM = 1.4
 const SCOPE_FULL = 4.5
 /** Po kolika ms klidu jet samo na dalšího člena. */
 const AUTOPLAY_MS = 5200
+/** Nejmenší karta, se kterou počítá počítač (dřív spodní mez); pod ní se scéna zmenšuje celá. */
+const REF = 180
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 const smooth = (w: number) => w * w * (3 - 2 * w)
@@ -80,7 +82,10 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
   const arcs = ["top", "bot"].map((k) =>
     ["line", "tick", "major"].map((p) => root.querySelector<SVGPathElement>(`[data-arc="${k}-${p}"]`))
   )
-  const glyphs = Array.from(root.querySelectorAll<HTMLElement>("[data-glyph]"))
+  // Glyfy jen s myší — na dotyku je DepthRibbon (portfolio) taky vypíná.
+  const glyphs = window.matchMedia("(pointer: coarse)").matches
+    ? []
+    : Array.from(root.querySelectorAll<HTMLElement>("[data-glyph]"))
   const n = cards.length
 
   let s = 0
@@ -98,6 +103,14 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
   let tiltYV = 0
   let glow = 0
   let detail = false
+  /** Panel s údajů (pro posun na telefonu), jeho levý okraj — měří se při změně, ne v každém snímku. */
+  const panel = root.parentElement?.querySelector<HTMLElement>("[data-panel]") ?? null
+  let panelLeft = 0
+  /** Nízké okno (telefon naležato): posun podle panelu místo pevného posunu počítače. */
+  let short = false
+  /** Jen vybraná karta (detail na telefonu): sousedky zmizí. */
+  let solo = 0
+  let soloV = 0
   let time = 0
   let wheelAt = -10
   /** Kolečko po gestech: součet a zámek do (performance.now). */
@@ -117,13 +130,39 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
   /* Rozměry scény bez `innerHeight`: ResizeObserver na kořeni. */
   let width = root.clientWidth
   let height = root.clientHeight
+  /** Skutečná šířka hlavní karty na obrazovce (px) — z ní poloměr, rozestup i posuny. */
   let cardW = 300
+  /**
+   * Měřítko celé scény pod nejmenší „počítačovou" kartou (REF). Jako kamera
+   * v DepthRibbon (portfolio): menší okno = táž scéna, jen zmenšená. Karta se
+   * staví v plné velikosti REF a zmenší se `scale3d(k)` (i hloubka vrstev —
+   * lísteček, pásky), perspektiva i odstup oblouků se násobí stejným `k`;
+   * promítnutý obraz je pak přesná zmenšenina, prstenec se nezploští.
+   */
+  let k = 1
+  /** Perspektiva scény (px) — CSS i oblouky (drawArcs) z jedné hodnoty. */
+  let persp = 1500
+  /**
+   * Velikost z boxu scény (jako DepthRibbon `rowFill` = podíl výšky, který
+   * hlavní karta zabere; na úzké scéně rozhoduje šířka). Podíly bere z CSS
+   * proměnných scény, ať je telefon (naležato i na výšku) může zvětšit:
+   * `--ring-fill` (výška, výchozí 0,58) a `--ring-wfill` (šířka, 0,3).
+   * Čte se jen při změně rozměru, ne v každém snímku.
+   */
   const measure = () => {
     width = root.clientWidth
     height = root.clientHeight
-    // Karta poměru 0,8 zabere zhruba 58 % výšky scény; na úzké scéně třetinu šířky.
-    cardW = Math.round(clamp(Math.min(height * 0.58 * 0.8, width * 0.3), 180, 440))
-    root.style.setProperty("--cw", `${cardW}px`)
+    const cs = getComputedStyle(root)
+    const fill = parseFloat(cs.getPropertyValue("--ring-fill")) || 0.58
+    const wfill = parseFloat(cs.getPropertyValue("--ring-wfill")) || 0.3
+    // Karta poměru 0,8 zabere `fill` výšky scény; na úzké scéně `wfill` šířky.
+    cardW = Math.round(clamp(Math.min(height * fill * 0.8, width * wfill), 40, 440))
+    k = Math.min(1, cardW / REF)
+    persp = Math.round(1500 * k)
+    root.style.setProperty("--cw", `${Math.max(cardW, REF)}px`)
+    root.style.perspective = `${persp}px`
+    panelLeft = panel ? panel.offsetLeft : 0
+    short = window.matchMedia("(max-height: 520px)").matches
   }
   measure()
   const ro = new ResizeObserver(() => {
@@ -206,8 +245,25 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
     const stirTarget = hard * hard * 0.85
     ;[stir, stirV] = springTo(stir, stirV, stirTarget, dt, stirTarget > stir ? 0.9 : 1.4)
 
-    const shiftTarget = detail && width >= 900 ? -Math.min(width * 0.25, 420) : 0
+    // Detail: počítač ustoupí o pevný kus; telefon (nízké nebo úzké okno) tak,
+    // aby hlavní karta stála uprostřed volného místa vlevo od panelu (+10 px za
+    // lísteček, který kartu vlevo přesahuje). Panel přes celou šířku = bez posunu.
+    const byPanel = short || width < 900
+    const shiftTarget = !detail
+      ? 0
+      : !byPanel
+        ? -Math.min(width * 0.25, 420)
+        : panelLeft > width * 0.3
+          ? panelLeft / 2 - width / 2 + 10 * k
+          : 0
     ;[shift, shiftV] = springTo(shift, shiftV, shiftTarget, dt, 0.9)
+    // S detailem na telefonu je vidět jen vybraná karta.
+    const soloTarget = detail && byPanel ? 1 : 0
+    ;[solo, soloV] = springTo(solo, soloV, soloTarget, dt, soloTarget > solo ? 0.35 : 0.6)
+    if (Math.abs(solo - soloTarget) < 2e-3 && Math.abs(soloV) < 2e-3) {
+      solo = soloTarget
+      soloV = 0
+    }
 
     const tx = pointer.inside && !press ? pointer.nx : 0
     const ty = pointer.inside && !press ? pointer.ny : 0
@@ -228,6 +284,7 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
       Math.abs(stirV) > 1e-3 ||
       Math.abs(shift - shiftTarget) > 0.3 ||
       Math.abs(shiftV) > 0.3 ||
+      solo !== soloTarget ||
       Math.abs(tiltX - tx) > 1e-3 ||
       Math.abs(tiltY - ty) > 1e-3 ||
       Math.abs(tiltXV) + Math.abs(tiltYV) > 1e-3 ||
@@ -256,7 +313,7 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
    */
   function drawArcs(spacing: number, R: number, A: number, lead: number) {
     if (!arcs[0][0]) return
-    const P = 1500
+    const P = persp
     const ox = width / 2
     const oy = height * 0.46
     const half = cardW * 0.625
@@ -289,10 +346,10 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
     for (let a = 0; a < 2; a++) {
       const sign = a ? 1 : -1
       const [line, tick, major] = arcs[a]
-      line?.setAttribute("d", build(sign, 30))
+      line?.setAttribute("d", build(sign, 30 * k))
       // dílky začínají na čáře a míří ke kartám (tah 10 / 16 px, střed posunutý)
-      tick?.setAttribute("d", build(sign, 25))
-      major?.setAttribute("d", build(sign, 22))
+      tick?.setAttribute("d", build(sign, 25 * k))
+      major?.setAttribute("d", build(sign, 22 * k))
       tick?.style.setProperty("stroke-dashoffset", off)
       major?.style.setProperty("stroke-dashoffset", off)
     }
@@ -323,9 +380,10 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
       const card = cards[i]
       card.style.transform =
         `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) ` +
-        `rotateY(${theta.toFixed(4)}rad) scale(${scale.toFixed(4)})`
-      card.style.opacity = seam < 1 ? seam.toFixed(3) : ""
-      card.style.visibility = seam <= 0 ? "hidden" : ""
+        `rotateY(${theta.toFixed(4)}rad) scale3d(${(scale * k).toFixed(4)}, ${(scale * k).toFixed(4)}, ${(scale * k).toFixed(4)})`
+      const op = seam * (1 - solo * (1 - cw))
+      card.style.opacity = op < 1 ? op.toFixed(3) : ""
+      card.style.visibility = op <= 0.01 ? "hidden" : ""
       card.toggleAttribute("data-lead", ad < 0.5)
       const veil = veils[i]
       if (veil) {
@@ -474,6 +532,7 @@ export function createRing(root: HTMLElement, words: string[], cb: RingCallbacks
     },
     setDetail: (on) => {
       detail = on
+      panelLeft = panel ? panel.offsetLeft : 0
       wake()
     },
     destroy: () => {

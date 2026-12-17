@@ -14,6 +14,7 @@
  * Smyčky stojí, když hero není vidět nebo je karta na pozadí.
  */
 
+import { useAtRest } from "@/fx/rest"
 import { editable } from "@c3studium/valecms/edit"
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import { scrollWithLenis } from "@lib/helpers/scrollWithLenis"
@@ -180,7 +181,8 @@ export default function HeroClient({ hero, rail, ticker, cta, photo, photoAlt, t
 
   // + hero schovaný pod další kapitolou úvodní stránky (Scroll/Chapter)
   const chapterOff = useChapterOff()
-  const running = inView && pageVisible && !chapterOff
+  const atRest = useAtRest()
+  const running = inView && pageVisible && !chapterOff && !atRest
 
   /* ── refs ── */
   const rootRef = useRef<HTMLElement>(null)
@@ -474,8 +476,8 @@ export default function HeroClient({ hero, rail, ticker, cta, photo, photoAlt, t
 
   /* Hero mimo záběr: aktivní dlaždice zhasne (a s ní smyčka glitche). */
   useEffect(() => {
-    if (!running) activate(-1)
-  }, [running, activate])
+    if (!running && !atRest) activate(-1)
+  }, [running, atRest, activate])
 
   /* Přechod na telefonní rozvržení: zrušit aktivní dlaždici. */
   useEffect(() => {

@@ -3,12 +3,12 @@
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
 import { withCount } from "@lib/util/plurals"
 import type { CopyBlock } from "@lib/util/site-copy"
-import ProductReviewsForm from "@modules/products/components/product-reviews/form"
 import ReportReview from "@modules/products/components/product-reviews/report"
 import { useEffect, useId, useState, type CSSProperties } from "react"
 
 import type { StoreProductReview } from "../../../types/global"
 import { copyOf } from "./copy"
+import ReviewForm from "./ReviewForm"
 import Stars from "./Stars"
 import { tornNote } from "./torn"
 import s from "./extras.module.scss"
@@ -157,7 +157,7 @@ export default function Reviews({
       )}
 
       <div className={s.form}>
-        <ProductReviewsForm productId={productId} previewMode={false} texts={texts} />
+        <ReviewForm productId={productId} texts={texts} />
       </div>
     </section>
   )

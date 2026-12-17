@@ -9,7 +9,7 @@ $line: rgb(var(--fom-ink-rgb) / 0.2);
 $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 
 %section {
-  --pad: clamp(16px, 2.4vw, 40px);
+  --pad: var(--fom-side, clamp(16px, 2.4vw, 40px));
   max-width: min(1880px, 100%);
   margin: 0 auto;
   padding: clamp(40px, 6vw, 96px) var(--pad) 0;
@@ -55,14 +55,14 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 
   b {
     font-family: var(--fom-font-display);
-    font-size: 44px;
+    font-size: 42px;
     font-weight: 400;
     line-height: 1;
   }
 
   > span {
     color: var(--fom-mute);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
   }
 }
@@ -135,7 +135,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     padding-top: 10px;
     border-top: 1px dashed $line;
     color: var(--fom-mute);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 600;
   }
 
@@ -195,7 +195,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .error {
   margin: 16px 0 0;
   color: var(--fom-red);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
 }
 
@@ -238,13 +238,298 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 
 /* Formulář recenze je převzatý (`product-reviews/form`) — jen rámec FoM. */
 .form {
-  max-width: 760px;
   margin-top: clamp(30px, 4vw, 56px);
   color: var(--fom-ink);
+}
+
+/* ── pozvánka k recenzi (ReviewForm, klient 17. 12. 2026) ──────────────────
+ * Nahoře nadpis vlevo a tlačítka vpravo, pod tím jedna věta; formulář se
+ * rozbalí pod tím (výška přes grid-template-rows), pravidla ve <details>. */
+.rf {
+  display: grid;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 2px solid var(--fom-ink);
+}
+
+.rfTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 28px;
+}
+
+.rfCopy {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+
+  small {
+    color: var(--fom-mute);
+    @include fom.label;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: var(--fom-font-display);
+    font-size: clamp(26px, 3.2vw, 42px);
+    font-weight: 400;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  em {
+    font-family: var(--fom-font-brush, inherit);
+    font-style: normal;
+    text-transform: none;
+    font-size: 0.72em;
+    color: rgb(var(--fom-ink-rgb) / 0.75);
+  }
+}
+
+.rfActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+%rf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1.5px solid var(--fom-ink);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.3s var(--fom-out), color 0.3s var(--fom-out);
+
+  @include fom.label(0.2em);
+
+  &:focus-visible {
+    outline: 2px solid var(--fom-ball);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.rfPrimary {
+  @extend %rf-btn;
+  background: var(--fom-ink);
+  color: var(--fom-paper);
+
+  @include fine-pointer {
+    &:hover:not(:disabled) {
+      @include fom.fixed-palette;
+      border-color: var(--fom-black);
+      background: var(--fom-acid);
+      color: var(--fom-black);
+    }
+  }
+}
+
+.rfGhost {
+  @extend %rf-btn;
+  background: none;
+  color: var(--fom-ink);
+
+  @include fine-pointer {
+    &:hover {
+      background: rgb(var(--fom-ink-rgb) / 0.06);
+    }
+  }
+}
+
+.rfSkel {
+  display: block;
+  width: 220px;
+  height: 46px;
+  background: linear-gradient(100deg, rgb(var(--fom-ink-rgb) / 0.06) 30%, rgb(var(--fom-ink-rgb) / 0.12) 50%, rgb(var(--fom-ink-rgb) / 0.06) 70%) 150% 0 / 220% 100%;
+  animation: rfShine 1.5s linear infinite;
+
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes rfShine {
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.rfLead {
+  max-width: 62ch;
+  margin: 0;
+  color: $text-2;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rfOk,
+.rfErr {
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rfOk {
+  @include fom.fixed-palette;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+}
+
+.rfErr {
+  border-left: 3px solid var(--fom-red, #b8312f);
+  background: rgb(184 49 47 / 0.08);
+}
+
+.rfPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--fom-out);
+
+  &[data-open] {
+    grid-template-rows: 1fr;
+  }
+
+  > form {
+    overflow: hidden;
+  }
+
+  @include reduced-motion {
+    transition: none;
+  }
+}
+
+.rfForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 14px 18px;
+  padding: 6px 2px 4px;
+
+  > button {
+    justify-self: start;
+  }
+
+  @include below-with-phone(sm) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.rfStars {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    margin-bottom: 6px;
+    color: var(--fom-mute);
+    @include fom.label;
+  }
+
+  > div {
+    display: flex;
+    gap: 2px;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgb(var(--fom-ink-rgb) / 0.22);
+    cursor: pointer;
+    transition: color 0.2s, transform 0.2s var(--fom-out);
+
+    &[data-on] {
+      color: var(--fom-ink);
+    }
+
+    &:active {
+      transform: scale(0.88);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--fom-ball);
+      outline-offset: 1px;
+    }
+  }
+
+  svg {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+  }
+}
+
+.rfField {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+
+  &[data-wide] {
+    grid-column: 1 / -1;
+  }
+
+  > span {
+    color: var(--fom-mute);
+    @include fom.label;
+  }
 
   input,
   textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid rgb(var(--fom-ink-rgb) / 0.35);
+    border-radius: 0;
+    background: var(--fom-card, var(--fom-paper));
+    color: var(--fom-ink);
+    font: inherit;
     font-size: 16px;
+    transition: border-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: var(--fom-ink);
+      box-shadow: 0 0 0 2px var(--fom-ball);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+}
+
+.rfPolicy {
+  color: rgb(var(--fom-ink-rgb) / 0.65);
+  font-size: 12.5px;
+
+  summary {
+    width: max-content;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--fom-ball);
+    text-underline-offset: 3px;
+  }
+
+  p {
+    max-width: 72ch;
+    margin: 8px 0 0;
+    line-height: 1.5;
   }
 }
 
@@ -369,7 +654,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   left: 10px;
   bottom: 4px;
   font-family: var(--fom-font-display);
-  font-size: 34px;
+  font-size: 33px;
   font-style: normal;
   line-height: 1;
   opacity: 0.25;
@@ -394,7 +679,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   em {
     color: var(--fom-red);
     font-family: var(--fom-font-body);
-    font-size: 12px;
+    font-size: 12.5px;
     font-style: normal;
     font-weight: 600;
     letter-spacing: 0;
@@ -409,7 +694,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   max-width: min(2100px, 100%);
   min-height: 38svh;
   margin: 0 auto;
-  padding: 8svh clamp(16px, 2.4vw, 40px) calc(var(--nav-bottom-clearance, 0px) + 90px);
+  padding: 8svh var(--fom-side, clamp(16px, 2.4vw, 40px)) calc(var(--nav-bottom-clearance, 0px) + 90px);
   pointer-events: none;
 }
 
@@ -431,7 +716,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     margin-bottom: 4px;
     color: var(--fom-mute);
     font-family: var(--fom-font-body);
-    font-size: 8.5px;
+    font-size: 9px;
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;

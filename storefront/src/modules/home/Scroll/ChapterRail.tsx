@@ -1,9 +1,10 @@
 "use client"
 
 import { tick as clock } from "@/motion/ticker"
-import { useScroll } from "framer-motion"
+import { usePageScrollY } from "@/motion/page-scroll"
 import { useEffect, useRef, useState } from "react"
 
+import { askCenterChapter } from "./centerChapter"
 import s from "./tape.module.scss"
 
 type Item = { el: HTMLElement; name: string }
@@ -25,7 +26,7 @@ export default function ChapterRail({
   const [cur, setCur] = useState(-1)
   const [look, setLook] = useState<"light" | "dark">("light")
   const itemsRef = useRef<Item[]>([])
-  const { scrollY: pageY } = useScroll()
+  const pageY = usePageScrollY()
 
   useEffect(() => {
     const root = rootRef.current
@@ -36,14 +37,13 @@ export default function ChapterRail({
     }))
     itemsRef.current = list
     setItems(list)
-    /* Hit-test (elementsFromPoint) nejvýš 4× za vteřinu a jednou po dojetí scrollu. */
+    /* Hit-test nejvýš 4× za vteřinu a jednou po dojetí scrollu, společný
+       s rámečkem kazety (centerChapter). */
     const HIT_MS = 250
     let lastHit = -Infinity
     let trailing = 0
-    let vw = document.documentElement.clientWidth
-    let vh = document.documentElement.clientHeight
+    let cancelAsk: (() => void) | null = null
     const update = (force = false) => {
-      const de = document.documentElement
       const now = performance.now()
       if (!force && now - lastHit < HIT_MS) {
         window.clearTimeout(trailing)
@@ -51,33 +51,23 @@ export default function ChapterRail({
         return
       }
       lastHit = now
-      let found = -1
-      for (const el of document.elementsFromPoint(vw / 2, vh / 2)) {
-        const c = el.closest<HTMLElement>("[data-nav]")
-        if (c && root.contains(c) && c.firstElementChild?.contains(el)) {
-          found = itemsRef.current.findIndex((it) => it.el === c)
-          break
-        }
-        if (el === document.body) break
-      }
-      // pod poslední kapitolou (patička) — žádná
-      const end = root.getBoundingClientRect().bottom < vh * 0.5
-      setCur(end ? -1 : found)
+      cancelAsk?.()
+      cancelAsk = askCenterChapter(root, show)
+    }
+    const show = (ch: HTMLElement | null) => {
+      // pod poslední kapitolou (patička) není žádná — hit-test vrátí null
+      const de = document.documentElement
+      const found = ch ? itemsRef.current.findIndex((it) => it.el === ch) : -1
+      setCur(found)
       const tone = found >= 0 ? itemsRef.current[found]?.el.dataset.tone : undefined
       setLook(tone === "dark" || (tone === "auto" && de.dataset.theme === "dark") ? "dark" : "light")
     }
-    /* Hit-test kapitoly uprostřed okna (elementsFromPoint = přepočet rozvržení)
-       stačí na pruhu „glitch" společných hodin (24 / 12 fps), ne v každém snímku scrollu. */
     const loop = clock(() => {
       update()
       return false
     }, { lane: "glitch", awake: false })
     const onScroll = () => loop.wake()
-    const onResize = () => {
-      vw = document.documentElement.clientWidth
-      vh = document.documentElement.clientHeight
-      loop.wake()
-    }
+    const onResize = () => loop.wake()
     update(true)
     // scroll z framer-motion (jeden sdílený posluchač)
     const off = pageY.on("change", onScroll)
@@ -85,6 +75,7 @@ export default function ChapterRail({
     return () => {
       loop.stop()
       off()
+      cancelAsk?.()
       window.clearTimeout(trailing)
       window.removeEventListener("resize", onResize)
     }
