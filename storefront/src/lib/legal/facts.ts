@@ -1,12 +1,12 @@
 /**
  * Fakta pro právní texty — údaje o prodávající, které se dosazují za `{{klíč}}`.
  *
- * Údaje se vyplňují v administraci obchodu (Medusa → „Právní údaje",
+ * Údaje se vyplňují ve Studiu (Nastavení → právní údaje,
  * `store.metadata.merchant_settings.legal_facts`) a web je čte přes
  * `GET /store/legal/facts` (`@lib/data/legal-facts` → `getLegalFacts()`).
  * Tenhle soubor je jen ZÁLOHA pro chvíli, kdy backend neodpovídá, a výchozí
- * hodnota testů — stejné hodnoty má backend jako výchozí
- * (`backend/src/lib/legal-facts.ts`).
+ * hodnota testů. Backendu je zapisuje `pnpm udaje` do
+ * `backend/assets/pravni-udaje.json` (tam jsou i popisky pro Studio).
  *
  * Hodnota `null` = zadavatel ji zatím nedodal. V textu se pak `{{klíč}}`
  * vykreslí jako zvýrazněné `[[DOPLNIT: …]]` s popisem z `missing` a otázka je
@@ -22,30 +22,22 @@ export type LegalFactKey = keyof typeof FACTS
 export type LegalFacts = Record<LegalFactKey, string | null>
 
 export const FACTS = {
-  "seller.name": "Alex Novak",
-  "seller.address": "Ulice 1, 100 00 Praha",
-  "seller.ico": "12345678",
+  "seller.name": "Radek Keclík",
+  "seller.address": "Mírové náměstí 1396, 397 01 Písek",
+  "seller.ico": "04495233",
   /* Úřad vedoucí živnostenský rejstřík (§ 435 OZ — údaj o zápisu patří na
      obchodní listiny). Potvrzeno 24. 10. 2026 (OPEN_QUESTIONS N5); sedmý pád,
      dokument skládá větu „…rejstříku vedeném {hodnota}". */
-  "seller.register": "Městským úřadem Praha (Kraj)",
-  /*
-   * Kontakt prodávající v právních dokumentech (24. 10. 2026). Adresa pro
-   * odstoupení od smlouvy a reklamaci — musí fungovat dnes, proto osobní
-   * Gmail, ne `info@eshop.example`, který teprve vznikne.
-   * Zákaznická podpora e-shopu zůstává na `info@eshop.example`
-   * (viz lib/constants/contact.ts) — to je jiná role než právní kontakt.
-   */
-  "seller.email": "info@eshop.example",
-  "seller.phone": "+420 000 000 000",
-  "seller.web": "eshop.example",
-  "seller.webUrl": "https://eshop.example",
+  "seller.register": "Městským úřadem Písek",
+  /* Kontakt prodávajícího pro odstoupení od smlouvy a reklamace — schránka musí fungovat. */
+  "seller.email": "eshop@familyofmove.cz",
+  "seller.phone": "+420 728 181 288",
+  "seller.web": "familyofmove.cz",
+  "seller.webUrl": "https://familyofmove.cz",
   /** Číslo účtu. */
   "bank.account": null,
   /** Plátce DPH ano/ne. Kód obchodu (PLATCE_DPH=false) i iDoklad dnes počítají s neplátcem — nepotvrzeno. */
   "vat.status": null,
-  /** Výše zálohy u zakázky (% z ceny). Doporučeno 30–50 %. */
-  "mto.deposit": null,
   /** Storno podmínky kurzů. */
   "course.cancellation": null,
   /** Platnost dárkového poukazu (dnes uváděn 1 rok jen u „volné“ varianty). */
@@ -74,18 +66,7 @@ export const FACTS = {
   /** Do kdy si vyzvednout výrobek z kurzu po výpalu. */
   // Odpovědi majitelka z 20. 10. 2026; odhad nákladů na vrácení potvrdil vývojář 24. 10.
   "course.pickupDeadline":
-    "1 měsíce od kurzu, termín si domluvíme; můžu je poslat i poštou",
-  /* Řádky Podmínek kurzů na stránce Kurzy (21. 11. 2026) — vyplňují se v adminu, Právní údaje › Kurzy. */
-  "course.organizerCancellation":
-    "Vrátím vám celou zaplacenou částku, nebo si vyberete náhradní termín.",
-  "course.payment":
-    "Předem online, nebo na místě v den kurzu. Online rezervace, která není do 24 hodin zaplacená, propadne a místo se uvolní.",
-  "course.children":
-    "Rezervaci dělá rodič nebo jiný zákonný zástupce. Mimo vedenou práci (příchod, přestávky, odchod) za dítě odpovídá rodič.",
-  "course.products":
-    "Po kurzu je dokončím.",
-  "course.photos":
-    "Fotky, na kterých jste vy nebo vaše dítě, zveřejním jen s vaším souhlasem.",
+    "1 měsíce od kurzu, termín si domluvíme; můžeme je poslat i poštou",
   /**
    * Dodací lhůta zboží skladem (předsmluvní informace v posledním kroku
    * pokladny, § 1820 odst. 1 písm. g) OZ). Celá fráze, např. „odešleme do …".
@@ -109,7 +90,6 @@ const MISSING: Record<LegalFactKey, string> = {
   "bank.account":
     "číslo účtu",
   "vat.status": "plátce DPH ano/ne",
-  "mto.deposit": "výše zálohy u zakázky v %, doporučeno 30–50 %",
   "course.cancellation":
     "storno podmínky kurzů — online zrušení nejpozději 24 h před kurzem (celá částka zpět), později jen telefonicky",
   "voucher.validity": "platnost poukazu, dnes 1 rok",
@@ -120,11 +100,6 @@ const MISSING: Record<LegalFactKey, string> = {
   "withdrawal.returnCostEstimate": "odhad nákladů na vrácení zboží poštou v Kč",
   "course.minAge": "minimální věk dítěte na kurzu",
   "course.pickupDeadline": "do kdy si vyzvednout výrobek z kurzu",
-  "course.organizerCancellation": "co když kurz zruší lektorka",
-  "course.payment": "jak a kdy se kurz platí",
-  "course.children": "kdo dělá rezervaci za dítě a kdo za něj odpovídá",
-  "course.products": "co se po kurzu děje s výrobky",
-  "course.photos": "fotky z kurzu a souhlas se zveřejněním",
   "delivery.dispatchTime":
     "dodací lhůta zboží skladem — stránka Doprava dnes uvádí „předáváme přepravci zpravidla do dvou pracovních dnů od přijetí platby“, doručení 1–3 pracovní dny",
 }

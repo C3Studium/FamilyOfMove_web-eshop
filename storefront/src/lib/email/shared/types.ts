@@ -6,7 +6,6 @@
  * `POST /api/internal/email/send`. Tady jsou jen TYPY — kopie z backendu,
  * podle kterých šablony čtou. Logika, která data skládá, zůstává v backendu:
  *
- * - `LegalFactKey` — `backend/src/lib/legal-facts.ts`
  * - `EmailLineItem` — `backend/src/lib/email-items.ts`
  * - `OrderLegalDocument`, `OrderLegalEmailData` — `backend/src/lib/legal/order-legal.ts`
  * - `CommissionPaymentsText` — `backend/src/lib/commission-breakdown.ts`
@@ -16,38 +15,6 @@
  * přicházejí jako JSON).
  */
 import type { LegalSlug, SellerFacts } from "./legal"
-
-/** Klíče právních údajů — stejné pořadí jako `LEGAL_FACT_KEYS` v backendu. */
-export const LEGAL_FACT_KEYS = [
-  "seller.name",
-  "seller.address",
-  "seller.ico",
-  "seller.register",
-  "seller.email",
-  "seller.phone",
-  "seller.web",
-  "seller.webUrl",
-  "bank.account",
-  "vat.status",
-  "mto.deposit",
-  "course.cancellation",
-  "voucher.validity",
-  "voucher.remainder",
-  "privacy.newsletterTool",
-  "privacy.hosting",
-  "privacy.analyticsTransfer",
-  "withdrawal.returnCostEstimate",
-  "course.minAge",
-  "course.pickupDeadline",
-  "course.organizerCancellation",
-  "course.payment",
-  "course.children",
-  "course.products",
-  "course.photos",
-  "delivery.dispatchTime",
-] as const
-
-export type LegalFactKey = (typeof LEGAL_FACT_KEYS)[number]
 
 export type EmailLineItem = {
   title: string

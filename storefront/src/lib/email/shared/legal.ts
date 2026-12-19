@@ -1,5 +1,5 @@
 import manifestJson from "./legal-manifest.json"
-import type { LegalFactKey } from "./types"
+import type { LegalFactKey } from "@lib/legal/facts"
 import { storefrontBase, storefrontOrigin } from "./storefront-url"
 
 /**
@@ -228,7 +228,7 @@ export const sellerFacts = (
 }
 
 /**
- * „Alex Novak · Ulice 1, 100 00 Praha · IČO 12345678". Chybějící údaj
+ * „Radek Keclík · Mírové náměstí 1396, 397 01 Písek · IČO 12345678". Chybějící údaj
  * se vynechá — do e-mailu nikdy nejde zástupný text.
  */
 export const sellerIdentityLine = (

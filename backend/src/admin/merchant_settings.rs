@@ -10,262 +10,6 @@ use serde_json::{json, Map, Value};
 
 use crate::{error::ApiResult, AppState};
 
-/// `LEGAL_FACT_KEYS` (`lib/legal-facts.ts`).
-pub const LEGAL_FACT_KEYS: &[&str] = &[
-    "seller.name",
-    "seller.address",
-    "seller.ico",
-    "seller.register",
-    "seller.email",
-    "seller.phone",
-    "seller.web",
-    "seller.webUrl",
-    "bank.account",
-    "vat.status",
-    "mto.deposit",
-    "course.cancellation",
-    "voucher.validity",
-    "voucher.remainder",
-    "privacy.newsletterTool",
-    "privacy.hosting",
-    "privacy.analyticsTransfer",
-    "withdrawal.returnCostEstimate",
-    "course.minAge",
-    "course.pickupDeadline",
-    "course.organizerCancellation",
-    "course.payment",
-    "course.children",
-    "course.products",
-    "course.photos",
-    "delivery.dispatchTime",
-];
-
-/// `SHOP_TEXT_KEYS` (`lib/shop-texty.ts`) — drží se v souladu s ním.
-pub const SHOP_TEXT_KEYS: &[&str] = &[
-    "produkt.cekani",
-    "produkt.cena_po_domluve",
-    "produkt.recenze_pravidla",
-    "zakazka.panel_nadpis",
-    "zakazka.panel_lhuta",
-    "zakazka.panel_lhuta_rozmezi",
-    "zakazka.panel_zaloha",
-    "zakazka.panel_zaloha_po_domluve",
-    "zakazka.panel_kosik",
-    "zakazka.panel_bez_vraceni",
-    "zakazka.stitek",
-    "zakazka.stitek_zaloha",
-    "zakazka.stitek_zaloha_po_domluve",
-    "zakazka.stitek_vyroba",
-    "zakazka.kroky_nadpis",
-    "zakazka.krok_zahajeni_nazev",
-    "zakazka.krok_zahajeni",
-    "zakazka.krok_dokonceni_nazev",
-    "zakazka.krok_dokonceni",
-    "zakazka.krok_dokonceni_bez_lhuty",
-    "zakazka.krok_schvaleni_nazev",
-    "zakazka.krok_schvaleni",
-    "zakazka.krok_odeslani_nazev",
-    "zakazka.krok_odeslani",
-    "zakazka.kroky_zruseni",
-    "bezpecnost.nadpis",
-    "bezpecnost.kotveni",
-    "bezpecnost.mraz",
-    "bezpecnost.strepy",
-    "bezpecnost.elektro",
-    "bezpecnost.zpetny_odber",
-    "kosik.cena_po_domluve",
-    "kosik.poukaz_vse",
-    "kosik.poukaz_nastavit",
-    "slevy.jeden_kod",
-    "slevy.poukaz",
-    "slevy.zlevnene",
-    "pokladna.cena_po_domluve_nula",
-    "pokladna.doprava_krehke",
-    "pokladna.doprava_zakazka",
-    "pokladna.doprava_cena_po_domluve",
-    "pokladna.platba_uvod",
-    "pokladna.platba_zaloha_kartou",
-    "pokladna.platba_na_miste",
-    "objednavka.potvrzeni",
-    "objednavka.poskozeny_obal",
-    "kosik.prazdny",
-    "kosik.prihlaseni",
-    "kosik.doruceni_cz",
-    "kosik.platby_cz",
-    "kosik.doruceni_sk",
-    "kosik.platby_sk",
-    "kosik.baleni",
-    "kosik.dobirka_poplatek",
-    "kosik.platba_zrusena",
-    "kosik.platba_zrusena_vyzva",
-    "kosik.platba_ceka_brana",
-    "kosik.platba_ceka_prevod",
-    "kosik.platba_ceka_obnova",
-    "kosik.platba_potvrzuje",
-    "pokladna.adresa_vyber",
-    "pokladna.firma_uvod",
-    "pokladna.firma_nazev",
-    "pokladna.firma_dic",
-    "pokladna.doprava_poukaz",
-    "pokladna.doprava_balikovna_vyber",
-    "pokladna.doprava_vydejni_vyber",
-    "pokladna.doprava_zmena",
-    "pokladna.odber_info",
-    "pokladna.platba_balikovna_karta",
-    "zakazka.brief_uvod",
-    "zakazka.brief_kosik",
-    "zakazka.brief_vyzva",
-    "zakazka.brief_poznamka",
-    "zakazka.doplatek_recap",
-    "zakazka.seznam_uvod",
-    "objednavka.doplatek_prisel",
-    "objednavka.doplatek_zrusen",
-    "objednavka.doplatek_zpracovava",
-    "objednavka.doplatek_odkaz_neplati",
-    "objednavka.prevzeti_obal",
-    "objednavka.prevzeti_stav",
-    "objednavka.podrobnosti_email",
-    "order.carrier_damage_2",
-    "order.claim_status_8",
-    "order.commission_conversation_1",
-    "order.commission_conversation_2",
-    "order.order_edit_1",
-    "order.order_edit_2",
-    "order.order_edit_3",
-    "order.order_edit_4",
-    "order.order_edit_5",
-    "order.order_edit_6",
-    "order.order_edit_7",
-    "order.order_edit_8",
-    "order.order_edit_9",
-    "order.order_edit_10",
-    "order.order_edit_11",
-    "order.order_edit_12",
-    "order.order_edit_13",
-    "order.order_edit_14",
-    "order.order_edit_15",
-    "order.order_edit_22",
-    "order.order_edit_23",
-    "order.order_edit_24",
-    "order.order_edit_25",
-    "order.order_edit_26",
-    "order.order_edit_27",
-    "order.order_edit_28",
-    "order.order_edit_29",
-    "order.transfer_actions_1",
-    "order.transfer_actions_2",
-    "order.transfer_actions_3",
-    "order.withdrawal_1",
-    "order.withdrawal_2",
-    "order.templates_6",
-    "order.templates_7",
-    "order.templates_8",
-    "order.templates_9",
-    "order.templates_10",
-    "kurzy.accountkurzy_1",
-    "kurzy.accountkurzy_2",
-    "kurzy.rezervacemodal_2",
-    "kurzy.rezervacemodal_3",
-    "kurzy.rezervacemodal_4",
-    "kurzy.rezervacemodal_5",
-    "kurzy.rezervacemodal_6",
-    "kurzy.rezervacemodal_7",
-    "kurzy.rezervacemodal_8",
-    "kurzy.rezervacemodal_9",
-    "kurzy.rezervacemodal_10",
-    "kurzy.rezervacemodal_11",
-    "kurzy.rezervacemodal_12",
-    "kurzy.rezervacemodal_13",
-    "account.address_card_1",
-    "account.delete_account_1",
-    "account.delete_account_2",
-    "account.profile_password_1",
-    "account.share_button_1",
-    "account.transfer_request_form_1",
-    "account.templates_2",
-    "account.templates_3",
-    "account.templates_4",
-    "account.templates_7",
-    "account.templates_8",
-    "account.templates_9",
-    "account.templates_10",
-    "account.templates_11",
-    "account.templates_12",
-    "account.templates_13",
-    "account.templates_14",
-    "account.templates_15",
-    "account.templates_16",
-    "account.templates_17",
-    "account.templates_18",
-    "account.templates_19",
-    "account.templates_20",
-    "account.templates_21",
-    "account.templates_22",
-    "account.templates_23",
-    "account.templates_24",
-    "account.templates_25",
-    "account.templates_26",
-    "products.bundle_actions_1",
-    "products.bundle_actions_2",
-    "products.made_to_order_notice_1",
-    "products.product_reviews_1",
-    "products.product_reviews_2",
-    "products.product_reviews_3",
-    "products.product_reviews_4",
-    "products.details_2",
-    "products.chapter_1",
-    "products.chapter_2",
-    "products.chapter_3",
-    "products.chapter_4",
-    "products.buy_now_1",
-    "products.price_1",
-    "products.price_3",
-    "products.price_4",
-    "products.price_5",
-    "products.details_3",
-    "products.sold_1",
-    "products.sold_2",
-    "products.sold_3",
-    "checkout.address_select_1",
-    "checkout.addresses_1",
-    "checkout.addresses_2",
-    "checkout.commission_brief_1",
-    "checkout.discount_code_1",
-    "checkout.order_summary_disclosure_1",
-    "checkout.payment_1",
-    "checkout.payment_2",
-    "checkout.production_payment_mode_1",
-    "checkout.shipping_1",
-    "checkout.shipping_2",
-    "checkout.shipping_address_1",
-    "poukaz.poukazdetail_1",
-    "poukaz.poukazdetail_2",
-    "poukaz.poukazdetail_3",
-    "poukaz.poukazdetail_4",
-    "poukaz.poukazdetail_5",
-    "poukaz.poukazdetail_7",
-    "poukaz.poukazdetail_8",
-    "poukaz.poukazdetail_9",
-    "poukaz.poukazdetail_10",
-    "poukaz.poukazdetail_12",
-    "poukaz.poukazdetail_14",
-    "poukaz.poukazdetail_15",
-    "poukaz.poukazdetail_16",
-    "poukaz.poukazdetail_17",
-    "poukaz.poukazkarta_1",
-    "store.shophero_1",
-    "legal.downloads_1",
-    "legal.legaldocument_1",
-    "certifikaty.certifikaty_1",
-    "certifikaty.certifikaty_2",
-    "certifikaty.certifikaty_3",
-    "certifikaty.certifikaty_4",
-    "certifikaty.certifikaty_5",
-    "certifikaty.certifikaty_6",
-    "certifikaty.certifikaty_7",
-    "cart.item_1",
-];
-
 /// `MERCHANT_SETTINGS_DEFAULTS`.
 pub fn defaults() -> Map<String, Value> {
     let v = json!({
@@ -277,7 +21,7 @@ pub fn defaults() -> Map<String, Value> {
         "announcement_link": "",
         "owner_notification_email": "",
         "dev_notification_email": "",
-        "return_address": "Alex Novak\nUlice 1\n100 00 Praha",
+        "return_address": "Radek Keclík\nMírové náměstí 1396\n397 01 Písek",
         "return_instructions": "",
         "company_purchase_enabled": true,
         "courses_enabled": true,
@@ -387,9 +131,9 @@ pub fn read_value(key: &str, v: &Value) -> Option<Value> {
         "legal_facts" => {
             let src = v.as_object()?;
             let mut out = Map::new();
-            for k in LEGAL_FACT_KEYS {
-                if let Some(Value::String(s)) = src.get(*k) {
-                    out.insert((*k).into(), Value::String(clean_fact(k, s)));
+            for k in crate::store::texty::pravni_udaje().keys() {
+                if let Some(Value::String(s)) = src.get(k) {
+                    out.insert(k.clone(), Value::String(clean_fact(k, s)));
                 }
             }
             Some(Value::Object(out))
@@ -398,13 +142,13 @@ pub fn read_value(key: &str, v: &Value) -> Option<Value> {
             let src = v.as_object()?;
             let want_bool = key == "shop_texts_off";
             let mut out = Map::new();
-            for k in SHOP_TEXT_KEYS {
-                match src.get(*k) {
+            for k in &crate::store::texty::vychozi().shop_text_keys {
+                match src.get(k) {
                     Some(x @ Value::String(_)) if !want_bool => {
-                        out.insert((*k).into(), x.clone());
+                        out.insert(k.clone(), x.clone());
                     }
                     Some(x @ Value::Bool(_)) if want_bool => {
-                        out.insert((*k).into(), x.clone());
+                        out.insert(k.clone(), x.clone());
                     }
                     _ => {}
                 }
@@ -439,7 +183,7 @@ pub fn parse(raw: Option<&Value>) -> Map<String, Value> {
     let mut settings = defaults();
     let Some(Value::Object(src)) = raw else { return settings };
     for (k, v) in src {
-        if !settings.contains_key(k) {
+        if !settings.contains_key(k) || (k == "return_address" && crate::provoz::settings::is_placeholder_address(v)) {
             continue;
         }
         if let Some(parsed) = read_value(k, v) {
@@ -454,13 +198,73 @@ pub async fn get(State(state): State<Arc<AppState>>) -> ApiResult<Json<Value>> {
     let meta: Option<Option<Value>> =
         sqlx::query_scalar("select metadata from store where deleted_at is null order by created_at asc limit 1").fetch_optional(&state.db).await?;
     let stored = meta.flatten();
-    let settings = parse(stored.as_ref().and_then(|m| m.get("merchant_settings")));
-    Ok(Json(json!({ "settings": Value::Object(settings) })))
+    let mut settings = parse(stored.as_ref().and_then(|m| m.get("merchant_settings")));
+    // Studio má ukázat to, co web opravdu tiskne: neuložený údaj platí ve výchozím znění, není „chybějící“.
+    let facts = crate::provoz::legal_facts::resolve(settings.get("legal_facts"));
+    settings.insert("legal_facts".into(), facts);
+    Ok(Json(json!({
+        "settings": Value::Object(settings),
+        "legal_facts_meta": legal_facts_meta(),
+        "legal_facts_groups": crate::store::texty::pravni_udaje_soubor()["groups"],
+        "legal_facts_nahledy": legal_facts_nahledy(),
+        "legal_facts_vydane": legal_facts_vydane(),
+    })))
+}
+
+/// Popisky a omezení právních údajů pro Studio. Údaj, který v `assets/pravni-udaje.json` není,
+/// web nikde neukazuje a Studio ho nenabízí.
+fn legal_facts_meta() -> Value {
+    let mut meta = crate::store::texty::pravni_udaje().clone();
+    for fact in meta.values_mut().filter_map(Value::as_object_mut) {
+        fact.remove("default");
+        fact.remove("page");
+    }
+    Value::Object(meta)
+}
+
+/// Kde je který právní údaj vidět na webu (19. 12. 2026): klíč faktu → `"/cz/stránka#kapitola"`.
+/// Studio podle toho v Právních údajích otevře stránku a odroluje na kapitolu.
+fn legal_facts_nahledy() -> Value {
+    crate::store::texty::pravni_udaje().iter().filter(|(_, f)| f["page"].is_string()).map(|(k, f)| (k.clone(), f["page"].clone())).collect::<Map<_, _>>().into()
+}
+
+/// Fakta, jejichž stránka z `legal_facts_nahledy` je dnes vydaná (zmrazená) verze.
+fn legal_facts_vydane() -> Vec<String> {
+    let published = crate::checkout::legal::published_paths();
+    let map = legal_facts_nahledy();
+    map.as_object()
+        .into_iter()
+        .flatten()
+        .filter(|(_, p)| p.as_str().and_then(|p| p.strip_prefix("/cz")).and_then(|p| p.split('#').next()).is_some_and(|p| published.iter().any(|x| x == p)))
+        .map(|(k, _)| k.clone())
+        .collect()
+}
+
+#[cfg(test)]
+mod nahledy_tests {
+    #[test]
+    fn legal_facts_nahledy_se_nactou() {
+        let v = super::legal_facts_nahledy();
+        let m = v.as_object().expect("objekt");
+        assert!(m.len() > 10);
+        assert!(m.values().all(|p| p.as_str().is_some_and(|s| s.starts_with("/cz/") && s.contains('#'))));
+        super::legal_facts_vydane();
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pravni_udaje_maji_popis_i_skupinu() {
+        let groups = crate::store::texty::pravni_udaje_soubor()["groups"].as_array().unwrap();
+        for (key, fact) in crate::store::texty::pravni_udaje() {
+            assert!(groups.contains(&fact["group"]), "{key}: skupina chybí v groups");
+            assert!(fact["label"].is_string() && fact["maxLength"].is_u64() && fact.get("default").is_some(), "{key}: neúplný popis");
+        }
+        assert!(legal_facts_meta()["seller.name"].get("default").is_none());
+    }
 
     #[test]
     fn bad_values_fall_back_to_defaults() {

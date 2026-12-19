@@ -41,17 +41,6 @@ pub(super) fn patch_error(key: &str) -> ApiError {
     ApiError::Invalid(format!("Invalid merchant settings patch — {key}: Invalid value. Allowed keys: {}.", keys.join(", ")))
 }
 
-/// `LEGAL_FACT_META`: nejvyšší délka a tvar (e-mail / odkaz) každého údaje.
-const LEGAL_META: &[(&str, usize, &str)] = &[
-    ("seller.name", 120, ""), ("seller.address", 200, ""), ("seller.register", 120, ""), ("seller.ico", 20, ""),
-    ("seller.email", 120, "email"), ("seller.phone", 40, ""), ("seller.web", 120, ""), ("seller.webUrl", 200, "url"),
-    ("bank.account", 200, ""), ("vat.status", 200, ""), ("delivery.dispatchTime", 400, ""), ("withdrawal.returnCostEstimate", 200, ""),
-    ("mto.deposit", 60, ""), ("course.cancellation", 2000, ""), ("course.minAge", 120, ""), ("course.pickupDeadline", 150, ""),
-    ("course.organizerCancellation", 400, ""), ("course.payment", 600, ""), ("course.children", 600, ""), ("course.products", 400, ""),
-    ("course.photos", 400, ""), ("voucher.validity", 100, ""), ("voucher.remainder", 400, ""), ("privacy.newsletterTool", 300, ""),
-    ("privacy.hosting", 800, ""), ("privacy.analyticsTransfer", 600, ""),
-];
-
 /// JS `trim()`.
 fn js_trim(s: &str) -> &str {
     s.trim_matches(|c: char| c.is_whitespace() || c == '\u{feff}')
@@ -63,12 +52,13 @@ fn legal_facts_patch(v: &Value) -> Option<Map<String, Value>> {
     let url = regex::Regex::new(r"(?i)^https?://[^\s/]+\.[^\s]+$").ok()?;
     let mut out = Map::new();
     for (k, x) in v.as_object()? {
-        let (_, max, format) = LEGAL_META.iter().find(|(n, _, _)| n == k)?;
+        let fact = crate::store::texty::pravni_udaje().get(k)?;
+        let format = fact["format"].as_str().unwrap_or_default();
         let t = js_trim(x.as_str()?).to_string();
-        if t.encode_utf16().count() > *max {
+        if t.encode_utf16().count() > fact["maxLength"].as_u64()? as usize {
             return None;
         }
-        if !t.is_empty() && ((*format == "email" && !email.is_match(&t)) || (*format == "url" && !url.is_match(&t))) {
+        if !t.is_empty() && ((format == "email" && !email.is_match(&t)) || (format == "url" && !url.is_match(&t))) {
             return None;
         }
         out.insert(k.clone(), Value::String(t));

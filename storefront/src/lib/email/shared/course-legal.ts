@@ -1,4 +1,4 @@
-import type { LegalFactKey } from "./types"
+import type { LegalFactKey } from "@lib/legal/facts"
 
 /* KOPIE `backend/src/modules/course/legal.ts` pro e-mailové šablony (5. 12. 2026 — e-maily se
    vykreslují ve storefrontu). Měnit v obou. */

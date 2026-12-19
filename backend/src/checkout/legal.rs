@@ -320,3 +320,24 @@ pub fn fold_diacritics(s: &str) -> String {
         })
         .collect()
 }
+
+/// Všechny verze všech dokumentů: `(slug, záznam verze, platí dnes)`.
+pub fn all_versions() -> Vec<(&'static str, &'static Value, bool)> {
+    let Some(docs) = manifest()["documents"].as_object() else { return vec![] };
+    docs.keys()
+        .flat_map(|slug| {
+            let now = version_valid_at(slug, Utc::now());
+            versions(slug).into_iter().map(move |e| (slug.as_str(), e, e["version"].as_str() == now.as_deref()))
+        })
+        .collect()
+}
+
+/// Cesty stránek, na kterých dnes platí vydaná verze (PDF s veřejnou https adresou) —
+/// web ji kreslí s údaji z doby vydání, změna v Právních údajích se tam neukáže.
+pub fn published_paths() -> Vec<String> {
+    all_versions()
+        .into_iter()
+        .filter(|(_, e, valid)| *valid && e["pdf"]["url"].as_str().is_some_and(|u| u.starts_with("https://")))
+        .filter_map(|(slug, _, _)| manifest()["documents"][slug]["path"].as_str().map(str::to_string))
+        .collect()
+}

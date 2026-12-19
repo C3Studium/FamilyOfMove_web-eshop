@@ -1,0 +1,213 @@
+{
+ "_zdroj": "Právní údaje obchodu: popis pro Studio, omezení, stránka, kde údaj stojí. `default` zapisuje `pnpm udaje` ve storefrontu ze src/lib/legal/facts.ts.",
+ "groups": [
+  "Prodávající",
+  "Platby a DPH",
+  "Doprava a vrácení",
+  "Kurzy",
+  "Dárkové poukazy",
+  "Osobní údaje"
+ ],
+ "facts": {
+  "seller.name": {
+   "label": "Jméno prodávajícího",
+   "help": "Kdo prodává — jméno podnikatele, ne název obchodu. Stojí v obchodních podmínkách („Prodávající je …, podnikající fyzická osoba“), v poučení o odstoupení, reklamačním řádu, zásadách ochrany osobních údajů, v posledním kroku pokladny, na reklamačním protokolu a v patičce každého e-mailu.",
+   "example": "Alex Novak",
+   "group": "Prodávající",
+   "multiline": false,
+   "maxLength": 120,
+   "page": "/cz/smluvni-podminky#prodavajici",
+   "default": "Radek Keclík"
+  },
+  "seller.address": {
+   "label": "Adresa sídla",
+   "help": "Adresa, kterou máte v živnostenském rejstříku, jedním řádkem. Je v obchodních podmínkách („…se sídlem …“), jako adresa pro dopisy a vracení zboží, jako adresa osobního vyzvednutí v provozovně (i v e-mailu „připraveno k vyzvednutí“), v pokladně a v patičce e-mailů.",
+   "example": "Ulice 1, 100 00 Praha",
+   "group": "Prodávající",
+   "multiline": false,
+   "maxLength": 200,
+   "page": "/cz/smluvni-podminky#prodavajici",
+   "default": "Mírové náměstí 1396, 397 01 Písek"
+  },
+  "seller.register": {
+   "label": "Zápis v rejstříku — úřad",
+   "help": "Který živnostenský úřad vede zápis, například Městský úřad Písek. § 435 občanského zákoníku chce na obchodních listinách — a potvrzení smlouvy jí je — údaj o zápisu do veřejného rejstříku. Bez tohoto údaje uvede dokument zápis bez úřadu.",
+   "example": "Městským úřadem Písek",
+   "group": "Prodávající",
+   "multiline": false,
+   "maxLength": 120,
+   "default": "Městským úřadem Písek"
+  },
+  "seller.ico": {
+   "label": "IČO",
+   "help": "Identifikační číslo z živnostenského rejstříku — v obchodních podmínkách, reklamačním řádu, zásadách, v pokladně, na reklamačním protokolu a v patičce e-mailů i newsletteru. Jen číslo.",
+   "example": "12345678",
+   "group": "Prodávající",
+   "multiline": false,
+   "maxLength": 20,
+   "page": "/cz/smluvni-podminky#prodavajici",
+   "default": "04495233"
+  },
+  "seller.email": {
+   "label": "Kontaktní e-mail",
+   "help": "Kam vám zákazníci píšou — odstoupení od smlouvy, reklamace, stížnosti i dotazy k osobním údajům („Napište nám na …“). Je ve všech právních dokumentech, v pokladně a v patičce e-mailů.",
+   "example": "info@eshop.example",
+   "group": "Prodávající",
+   "multiline": false,
+   "maxLength": 120,
+   "format": "email",
+   "page": "/cz/smluvni-podminky#prodavajici",
+   "default": "eshop@familyofmove.cz"
+  },
+  "seller.phone": {
+   "label": "Telefon",
+   "help": "Telefon pro zákazníky, s předvolbou. Je v obchodních podmínkách (kontakty, rušení rezervace kurzu „…nebo telefonicky na …“), v poučení o odstoupení, reklamačním řádu, zásadách a v patičce e-mailů.",
+   "example": "+420 000 000 000",
+   "group": "Prodávající",
+   "multiline": false,
+   "maxLength": 40,
+   "page": "/cz/smluvni-podminky#prodavajici",
+   "default": "+420 728 181 288"
+  },
+  "seller.web": {
+   "label": "Doména obchodu",
+   "help": "Adresa obchodu tak, jak se čte v textu — bez https://. Například v obchodních podmínkách: „…když nakupujete v internetovém obchodě …“ a v reklamačním řádu.",
+   "example": "eshop.example",
+   "group": "Prodávající",
+   "multiline": false,
+   "maxLength": 120,
+   "page": "/cz/smluvni-podminky#prodavajici",
+   "default": "familyofmove.cz"
+  },
+  "seller.webUrl": {
+   "label": "Celá adresa obchodu (odkaz)",
+   "help": "Stejná adresa jako odkaz, i s https://. Použije se v poučení o odstoupení („Na naší internetové stránce … můžete odstoupit online“) a v PDF dokumentů.",
+   "example": "https://eshop.example",
+   "group": "Prodávající",
+   "multiline": false,
+   "maxLength": 200,
+   "format": "url",
+   "page": "/cz/odstoupeni-od-smlouvy#pouceni",
+   "default": "https://familyofmove.cz"
+  },
+  "bank.account": {
+   "label": "Číslo bankovního účtu",
+   "help": "Účet, na který se výjimečně platí převodem, když se na tom domluvíte. V obchodních podmínkách: „Převodem na náš účet … se platí jen tehdy, když se na tom výslovně domluvíme“ a na stránce Doprava a platba („…zaplatit i převodem na náš účet …“).  IBAN můžete připsat do závorky.",
+   "example": "1234567890/2010 (IBAN CZ00 2010 0000 0012 3456 7890)",
+   "group": "Platby a DPH",
+   "multiline": false,
+   "maxLength": 200,
+   "page": "/cz/smluvni-podminky#cena-a-platba",
+   "default": null
+  },
+  "vat.status": {
+   "label": "DPH",
+   "help": "Jste plátce DPH? V obchodních podmínkách stojí věta „Daň z přidané hodnoty: ….“ — napište její druhou půlku. Pozor: obchod i faktury dnes počítají s tím, že plátcem nejste. Kdyby to bylo jinak, řekněte to vývojáři, změna se týká i cen a faktur.",
+   "example": "nejsme plátci DPH",
+   "group": "Platby a DPH",
+   "multiline": false,
+   "maxLength": 200,
+   "page": "/cz/smluvni-podminky#prodavajici",
+   "default": null
+  },
+  "delivery.dispatchTime": {
+   "label": "Dodací lhůta zboží skladem",
+   "help": "Za jak dlouho zboží skladem odešlete a za jak dlouho dojde. Zákazník to vidí v posledním kroku pokladny, těsně před zaplacením: „Zboží skladem: ….“ Musí sedět s tím, co slibují obchodní podmínky (dodání zboží).",
+   "example": "předáváme dopravci zpravidla do 2 pracovních dnů od přijetí platby (u dobírky od objednávky), doručení pak obvykle trvá 1 až 3 pracovní dny",
+   "group": "Doprava a vrácení",
+   "multiline": true,
+   "maxLength": 400,
+   "default": "předáváme dopravci do 3 pracovních dnů od přijetí platby (u dobírky od objednávky), doručení pak obvykle trvá 1 až 3 pracovní dny"
+  },
+  "withdrawal.returnCostEstimate": {
+   "label": "Odhad nákladů na vrácení zboží",
+   "help": "Kolik zákazník zhruba zaplatí za poslání zboží zpět, když odstoupí od smlouvy — zákon chce, aby to věděl předem. V obchodních podmínkách: „…počítejte s náklady přibližně …“ a v poučení o odstoupení: „Počítejte přibližně s částkou ….“",
+   "example": "150 až 250 Kč za křehký balík Českou poštou",
+   "group": "Doprava a vrácení",
+   "multiline": false,
+   "maxLength": 200,
+   "page": "/cz/smluvni-podminky#odstoupeni",
+   "default": "150 až 250 Kč za křehký balík Českou poštou"
+  },
+  "course.cancellation": {
+   "label": "Storno podmínky kurzů",
+   "help": "Co se stane, když zákazník zruší rezervaci kurzu. Text se ukáže v obchodních podmínkách („Storno podmínky: …“), v okně rezervace (nad tlačítkem rezervace), v častých dotazech a v e-mailu s potvrzením rezervace. Pište souvislý text, klidně několik vět. Dnes obchod dovolí zrušit rezervaci online nejpozději 24 hodin před kurzem a vrátí celou částku; později jen telefonicky — když napíšete jiné pravidlo, řekněte vývojáři, ať upraví i automatické vracení peněz.",
+   "example": "Rezervaci můžete zrušit zdarma nejpozději 7 dní před kurzem. Při zrušení 2 až 6 dní předem vracíme polovinu ceny, nebo vám nabídneme jiný termín. Později už peníze nevracíme, můžete ale poslat náhradníka.",
+   "group": "Kurzy",
+   "multiline": true,
+   "maxLength": 2000,
+   "page": "/cz/smluvni-podminky#kurzy",
+   "default": null
+  },
+  "course.minAge": {
+   "label": "Věk dítěte na kurzu",
+   "help": "Od kolika let je kurz pro děti vhodný. V obchodních podmínkách a v častých dotazech: „Věk dítěte: ….“",
+   "example": "doporučujeme od 6 let, mladší děti mohou přijít s doprovodem rodiče",
+   "group": "Kurzy",
+   "multiline": false,
+   "maxLength": 120,
+   "page": "/cz/smluvni-podminky#kurzy",
+   "default": "doporučujeme od 6 let, mladší děti mohou přijít s doprovodem rodiče"
+  },
+  "course.pickupDeadline": {
+   "label": "Lhůta na vyzvednutí výrobků z kurzu",
+   "help": "Do kdy si má zákazník vyzvednout hotové výrobky. V obchodních podmínkách a v častých dotazech: „…vyzvednete si je v provozovně do ….“ — dopište konec věty.",
+   "example": "3 měsíců od kurzu",
+   "group": "Kurzy",
+   "multiline": false,
+   "maxLength": 150,
+   "page": "/cz/smluvni-podminky#kurzy",
+   "default": "1 měsíce od kurzu, termín si domluvíme; můžeme je poslat i poštou"
+  },
+  "voucher.validity": {
+   "label": "Platnost dárkového poukazu",
+   "help": "Jak dlouho poukaz platí — JEN doba, například „12 měsíců“. „Od nákupu“ si věty dopisují samy: v obchodních podmínkách „Platnost: … od data nákupu“, v častých dotazech „Platnost: … od nákupu“.",
+   "example": "12 měsíců",
+   "group": "Dárkové poukazy",
+   "multiline": false,
+   "maxLength": 100,
+   "page": "/cz/smluvni-podminky#darkove-poukazy",
+   "default": null
+  },
+  "voucher.remainder": {
+   "label": "Zůstatek poukazu",
+   "help": "Co se stane, když zákazník nakoupí za méně, než je hodnota poukazu. V obchodních podmínkách: „Je-li nákup dražší než hodnota poukazu, rozdíl doplatíte. Je-li levnější: ….“ — dopište druhou půlku věty.",
+   "example": "zbytek hodnoty zůstává na poukazu a můžete ho využít do konce jeho platnosti",
+   "group": "Dárkové poukazy",
+   "multiline": true,
+   "maxLength": 400,
+   "page": "/cz/smluvni-podminky#darkove-poukazy",
+   "default": "zbytek hodnoty zůstává na poukazu a můžete ho využít při dalším nákupu do konce jeho platnosti"
+  },
+  "privacy.newsletterTool": {
+   "label": "Nástroj na rozesílku newsletteru",
+   "help": "Služba, přes kterou odchází newsletter. V zásadách ochrany osobních údajů je mezi příjemci údajů („nástroj na rozesílku newsletteru: …“) a v tabulce u řádku Newsletter. Dnes newsletter posílá obchod sám přes svou e-mailovou službu Resend.",
+   "example": "Resend (Plus Five Five, Inc., USA), přes který posíláme i ostatní e-maily",
+   "group": "Osobní údaje",
+   "multiline": false,
+   "maxLength": 300,
+   "page": "/cz/ochrana-osobnich-udaju#prehled",
+   "default": null
+  },
+  "privacy.hosting": {
+   "label": "Hosting a sídlo poskytovatelů",
+   "help": "Kde obchod technicky běží. V zásadách: „Hosting obchodu a sídlo jeho poskytovatelů: ….“ Jde o Railway (aplikace a databáze), Cloudflare R2 (soubory), Supabase (obsah webu) a Resend (e-maily) — doplňte jejich sídla, případně kde jsou servery, podle smluv.",
+   "example": "Railway Corporation, San Francisco, USA — aplikace a databáze v Amsterdamu; Cloudflare, Inc., USA — soubory v R2 v EU; Supabase Pte. Ltd., Singapur — obsah webu ve Frankfurtu",
+   "group": "Osobní údaje",
+   "multiline": true,
+   "maxLength": 800,
+   "page": "/cz/ochrana-osobnich-udaju#prijemci",
+   "default": "Railway Corporation, San Francisco, USA — aplikace obchodu a databáze běží v jejím datovém centru v Amsterdamu (Nizozemsko); Cloudflare, Inc., San Francisco, USA — soubory ukládá v úložišti R2 omezeném na Evropskou unii; Supabase Pte. Ltd., Singapur — obsah webu ukládá v datovém centru ve Frankfurtu nad Mohanem (Německo)"
+  },
+  "privacy.analyticsTransfer": {
+   "label": "Ahrefs — kde zpracovává data",
+   "help": "Statistiky návštěvnosti Ahrefs Web Analytics (Ahrefs Pte. Ltd., Singapur). V zásadách v kapitole Předávání mimo EU: „Ahrefs … — ….“ Doplňte podle smlouvy o zpracování (DPA) Ahrefs, kde se data zpracovávají a o co se předání opírá (např. standardní smluvní doložky).",
+   "example": "údaje zpracovává v …; předání se opírá o standardní smluvní doložky Evropské komise",
+   "group": "Osobní údaje",
+   "multiline": true,
+   "maxLength": 600,
+   "page": "/cz/ochrana-osobnich-udaju#mezinarodni-prenosy",
+   "default": "data ukládá u Amazon Web Services v USA a v Singapuru; předání se opírá o standardní smluvní doložky Evropské komise, které jsou přílohou smlouvy o zpracování osobních údajů s Ahrefs"
+  }
+ }
+}
