@@ -3,7 +3,7 @@
 import type { HttpTypes } from "@medusajs/types"
 
 import { editable } from "@c3studium/valecms/edit"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot, useText } from "@c3studium/valecms/texts"
 import { scrollWithLenis } from "@lib/helpers/scrollWithLenis"
 import { PLATCE_DPH } from "@lib/util/dph"
 import { discountRowLabel } from "@lib/util/gift-voucher-code"
@@ -56,7 +56,9 @@ export default function Summary({
   freeShipping: FreeShipping | null
   seller: string
 }) {
-  const texty = useTexty()
+  const texty = {
+    "kosik.cena_po_domluve": useText("kosik.cena_po_domluve"),
+  }
   const t = (label: keyof typeof SUMMARY) => itemText(block, label, SUMMARY[label])
   const ed = (label: keyof typeof SUMMARY) => editableItem(block, label)
   const currency = cart.currency_code
@@ -189,7 +191,7 @@ export default function Summary({
 
       {hasPriceOnRequestLine(cart.items as any) && texty["kosik.cena_po_domluve"] && (
         <p className={s.small} data-testid="cart-price-on-request-note">
-          {texty["kosik.cena_po_domluve"]}
+          <EditableText id="kosik.cena_po_domluve" />
         </p>
       )}
 
@@ -210,7 +212,7 @@ export default function Summary({
             <span>Nastavit dárkový poukaz</span>
             <Arrow />
           </a>
-          {texty["kosik.poukaz_nastavit"] && <p className={s.small}>{texty["kosik.poukaz_nastavit"]}</p>}
+          <EditableText id="kosik.poukaz_nastavit" as="p" className={s.small} />
         </div>
       ) : (
         <LocalizedClientLink
@@ -222,6 +224,7 @@ export default function Summary({
           <Arrow />
         </LocalizedClientLink>
       )}
+      <TextSlot ids={["kosik.poukaz_nastavit", "kosik.dobirka_poplatek"]} className={s.small} />
 
       <div className={s.meta}>
         {shippingFrom?.pickupFree && <span {...ed("vyhoda.odber")}>{t("vyhoda.odber")}</span>}

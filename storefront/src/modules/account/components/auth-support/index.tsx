@@ -3,10 +3,11 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { ButtonHTMLAttributes, FormHTMLAttributes, ReactNode } from "react"
 
+import { Arrow, cx, ui } from "../../FomAccount/ui"
 import styles from "./style.module.scss"
 
 type SupportHeaderProps = {
-  eyebrow: string
+  eyebrow: ReactNode
   title: ReactNode
   description: ReactNode
 }
@@ -30,29 +31,24 @@ export function SupportHeader({
 }
 
 export function SupportForm(props: FormHTMLAttributes<HTMLFormElement>) {
-  return <form {...props} className={styles.form} />
+  return <form {...props} />
 }
 
 type SupportFieldProps = {
   label: string
-  index: string
   htmlFor?: string
   children: ReactNode
 }
 
 export function SupportField({
   label,
-  index,
   htmlFor,
   children,
 }: SupportFieldProps) {
   return (
-    <div className={styles.field}>
-      <div className={styles.fieldMeta}>
-        <label htmlFor={htmlFor}>{label}</label>
-        <span>{index}</span>
-      </div>
-      <div className={styles.inputFrame}>{children}</div>
+    <div className={ui.fd}>
+      <label htmlFor={htmlFor}>{label}</label>
+      <div className={ui.addon}>{children}</div>
     </div>
   )
 }
@@ -67,9 +63,9 @@ export function SupportButton({
   ...props
 }: SupportButtonProps) {
   return (
-    <button {...props} className={`${styles.action} ${styles[variant]}`}>
+    <button {...props} className={cx(ui.cta, ui.ctaW, styles.action, variant === "primary" && ui.ctaK)}>
       <span>{children}</span>
-      <i aria-hidden="true">→</i>
+      <Arrow />
     </button>
   )
 }
@@ -83,9 +79,9 @@ type SupportLinkProps = {
 export function SupportLink({ href, label, children }: SupportLinkProps) {
   return (
     <LocalizedClientLink href={href} className={styles.route}>
-      <span>{label}</span>
+      <span className={styles.label}>{label}</span>
+      <br />
       <strong>{children}</strong>
-      <i aria-hidden="true">↗︎</i>
     </LocalizedClientLink>
   )
 }
@@ -102,9 +98,9 @@ export function SupportAction({
 }) {
   return (
     <button type="button" onClick={onClick} className={styles.route}>
-      <span>{label}</span>
+      <span className={styles.label}>{label}</span>
+      <br />
       <strong>{children}</strong>
-      <i aria-hidden="true">↗︎</i>
     </button>
   )
 }
@@ -118,7 +114,7 @@ export function SupportLinks({ children }: { children: ReactNode }) {
 }
 
 type SupportNoticeProps = {
-  eyebrow?: string
+  eyebrow?: ReactNode
   tone?: "neutral" | "success" | "error"
   children: ReactNode
 }
@@ -129,12 +125,9 @@ export function SupportNotice({
   children,
 }: SupportNoticeProps) {
   return (
-    <div className={`${styles.notice} ${styles[tone]}`} role="status">
-      <span className={styles.noticeMark} aria-hidden="true" />
-      <div>
-        {eyebrow && <small>{eyebrow}</small>}
-        <p>{children}</p>
-      </div>
+    <div className={cx(styles.notice, tone !== "neutral" && styles[tone])} role="status">
+      {eyebrow && <small className={styles.label}>{eyebrow}</small>}
+      <p>{children}</p>
     </div>
   )
 }
@@ -142,7 +135,7 @@ export function SupportNotice({
 export function SupportEmail({ children }: { children: ReactNode }) {
   return (
     <div className={styles.email}>
-      <span>Doručovací adresa</span>
+      <span className={styles.label}>Doručovací adresa</span>
       <strong>{children}</strong>
     </div>
   )
@@ -153,7 +146,7 @@ export function PasswordToggle({
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
-    <button {...props} type="button" className={styles.passwordToggle}>
+    <button {...props} type="button">
       {children}
     </button>
   )

@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import s from "./share-button.module.scss"
 import PremiumActionButton from "@modules/common/components/premium-action-button"
-import { useTexty } from "@lib/context/texty"
+import { useText } from "@c3studium/valecms/texts"
 
 
 export default function ShareButton({
@@ -13,7 +13,9 @@ export default function ShareButton({
   "data-testid"?: string;
 }) {
   /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+    "account.share_button_1": useText("account.share_button_1"),
+  }
   const [submitting, setSubmitting] = useState(false)
 
   // WIP: replace the current-page share with a backend-generated public wishlist token.

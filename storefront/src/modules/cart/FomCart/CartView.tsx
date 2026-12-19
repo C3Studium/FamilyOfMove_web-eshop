@@ -1,5 +1,6 @@
 "use client"
 
+import { TextSlot } from "@c3studium/valecms/texts"
 import Image from "next/image"
 import { useState, type CSSProperties } from "react"
 import type { HttpTypes } from "@medusajs/types"
@@ -18,6 +19,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { packagingFor } from "@modules/common/components/packaging-line"
 
 import { ACCOUNT, EMPTY, FREE, HEAD, kus, LINES, PROMO, UPSELL } from "./copy"
+import type { Availability } from "@lib/util/availability"
 import FomLine from "./Line"
 import Promo from "./Promo"
 import Summary, { Arrow } from "./Summary"
@@ -35,6 +37,7 @@ export default function CartView({
   freeShipping,
   madeToOrderTerms,
   upsell,
+  stock,
   seller,
   countryCode,
 }: {
@@ -46,6 +49,8 @@ export default function CartView({
   freeShipping: FreeShipping | null
   madeToOrderTerms: ProductionLeadTime[]
   upsell: UpsellProduct[]
+  /** Dostupnost podle varianty (`stockOf`). */
+  stock: Record<string, Availability>
   seller: string
   countryCode: string
 }) {
@@ -144,6 +149,8 @@ export default function CartView({
           </p>
         )}
 
+        <TextSlot ids={["kosik.doruceni_cz", "kosik.platby_cz"]} className={s.lead} />
+
         {freeShipping && <FreeBar free={freeShipping} block={blocks.free} money={money} />}
 
         <ul className={s.lines} data-testid="items-table">
@@ -169,6 +176,7 @@ export default function CartView({
                 currencyCode={currency}
                 packaging={packagingFor(items, item)}
                 madeToOrderTerms={madeToOrderTerms.find((lead) => lead.line_id === item.id) ?? null}
+                availability={item.variant_id ? stock[item.variant_id] : undefined}
                 voucherAnchor={Boolean(anchorLineId) && item.id === anchorLineId}
                 canSave={signedIn}
                 labels={lineLabels}

@@ -7,9 +7,9 @@ import {
 import { Toaster, toast } from "@medusajs/ui"
 import { useEffect, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { Eye, EyeSlash } from "@medusajs/icons"
 import AuthPortal from "../components/auth-portal"
-import { useTexty } from "@lib/context/texty"
+import { ToBody } from "../FomAccount/ui"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import {
   PasswordToggle,
   SupportButton,
@@ -24,7 +24,10 @@ import {
 
 export default function ResetPasswordForm() {
   /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+    "account.templates_7": useText("account.templates_7"),
+    "account.templates_8": useText("account.templates_8"),
+  }
   const [loading, setLoading] = useState(false)
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
@@ -126,18 +129,18 @@ export default function ResetPasswordForm() {
     <AuthPortal mode="recovery">
       <SupportPanel>
         <SupportHeader
-          eyebrow={texty["account.templates_9"]}
+          eyebrow={<EditableText id="account.templates_9" />}
           title={
             <>
               Nové <em>heslo.</em>
             </>
           }
           description={
-            texty["account.templates_10"]
+            <EditableText id="account.templates_10" />
           }
         />
         <SupportForm onSubmit={handleSubmit}>
-          <SupportField label="Nové heslo" index="01" htmlFor="new-password">
+          <SupportField label="Nové heslo" htmlFor="new-password">
             <input
               id="new-password"
               placeholder="Alespoň 8 znaků"
@@ -153,12 +156,11 @@ export default function ResetPasswordForm() {
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? "Skrýt heslo" : "Zobrazit heslo"}
             >
-              {showPassword ? <Eye /> : <EyeSlash />}
+              {showPassword ? "Skrýt" : "Ukázat"}
             </PasswordToggle>
           </SupportField>
           <SupportField
             label="Potvrzení hesla"
-            index="02"
             htmlFor="confirm-password"
           >
             <input
@@ -180,7 +182,7 @@ export default function ResetPasswordForm() {
                   : "Zobrazit potvrzení hesla"
               }
             >
-              {showConfirmPassword ? <Eye /> : <EyeSlash />}
+              {showConfirmPassword ? "Skrýt" : "Ukázat"}
             </PasswordToggle>
           </SupportField>
           <SupportButton type="submit" disabled={loading || success}>
@@ -204,7 +206,7 @@ export default function ResetPasswordForm() {
         </SupportForm>
         {!success && (
           <SupportLinks>
-            <SupportLink href="/login" label="Znám své heslo">
+            <SupportLink href="/account" label="Znám své heslo">
               Přihlásit se
             </SupportLink>
             <SupportLink href="/forgot-password" label="Odkaz nefunguje">
@@ -212,7 +214,9 @@ export default function ResetPasswordForm() {
             </SupportLink>
           </SupportLinks>
         )}
+        <ToBody>
         <Toaster />
+      </ToBody>
       </SupportPanel>
     </AuthPortal>
   )

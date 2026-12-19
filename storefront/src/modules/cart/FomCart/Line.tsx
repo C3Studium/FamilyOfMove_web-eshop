@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react"
 import type { HttpTypes } from "@medusajs/types"
 
 import { deleteLineItem, removeBundleFromCart, updateLineItem } from "@lib/data/cart"
-import { useTexty } from "@lib/context/texty"
-import { maxPurchasableQuantity, variantAvailability, availabilityLabel } from "@lib/util/availability"
+import { EditableText, TextSlot, useText } from "@c3studium/valecms/texts"
+import { maxPurchasableQuantity, availabilityLabel, type Availability } from "@lib/util/availability"
 import { isMadeToOrderLine, type ProductionLeadTime } from "@lib/util/commission"
 import { isDobirkaFeeLine } from "@lib/util/dobirka"
 import { voucherLineSummary } from "@lib/util/gift-voucher-code"
@@ -58,6 +58,7 @@ export default function FomLine({
   madeToOrderTerms,
   voucherAnchor,
   canSave,
+  availability,
   labels,
 }: {
   item: Line
@@ -70,6 +71,8 @@ export default function FomLine({
   voucherAnchor: boolean
   /** Přihlášený zákazník — „Uložit na později" jde do jeho oblíbených (účet › Oblíbené). */
   canSave: boolean
+  /** Dostupnost varianty; `undefined` = nevíme, štítek se nekreslí. */
+  availability?: Availability
   labels: {
     remove: string
     removeBundle: string
@@ -81,7 +84,13 @@ export default function FomLine({
     perPieceEdit: Record<string, string | undefined>
   }
 }) {
-  const texty = useTexty()
+  const texty = {
+
+    "zakazka.stitek": useText("zakazka.stitek"),
+    "zakazka.stitek_zaloha": useText("zakazka.stitek_zaloha"),
+    "zakazka.stitek_zaloha_po_domluve": useText("zakazka.stitek_zaloha_po_domluve"),
+    "zakazka.stitek_vyroba": useText("zakazka.stitek_vyroba"),
+  }
   const [pending, setPending] = useState<number | null>(null)
   const [leaving, setLeaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -158,7 +167,7 @@ export default function FomLine({
       <li className={`${s.ln} ${s.fee}`} data-testid="dobirka-fee-row">
         <div className={s.body}>
           <h3 className={s.name}>{item.title}</h3>
-          <p className={s.meta}>{texty["kosik.dobirka_poplatek"]}</p>
+          <p className={s.meta}><EditableText id="kosik.dobirka_poplatek" /></p>
         </div>
         <div className={s.tot}>
           <b>{money(lineTotal(item), currencyCode)}</b>
@@ -177,7 +186,6 @@ export default function FomLine({
   const unit = item.quantity > 0 ? total / item.quantity : Number(item.unit_price ?? 0)
   const thumb = item.thumbnail || item.variant?.product?.images?.[0]?.url || null
 
-  const availability = variantAvailability(item.variant)
   const voucherSummary = voucherLineSummary(item.metadata as Record<string, unknown> | null)
   const isVoucher = isGiftVoucherProductLine(item as never)
   const voucherTodo = !voucherSummary && isVoucher
@@ -239,9 +247,10 @@ export default function FomLine({
             {voucherSummary}
           </p>
         )}
+        <TextSlot id="cart.item_1" className={s.todo} />
         {voucherTodo && (
           <p className={s.todo} data-testid="cart-gift-voucher-todo">
-            {texty["cart.item_1"]}
+            <EditableText id="cart.item_1" />
           </p>
         )}
 
@@ -255,7 +264,7 @@ export default function FomLine({
           >
             {madeToOrderLabel}
           </LocalizedClientLink>
-        ) : !isVoucher && item.variant ? (
+        ) : !isVoucher && availability ? (
           <p className={s.stk} data-kind={availability}>
             {availabilityLabel[availability]}
           </p>

@@ -10,7 +10,8 @@ import {
 } from "@lib/data/customer"
 import { readDraft } from "@modules/layout/FomChrome/draft"
 import AuthPortal from "../components/auth-portal"
-import { useTexty } from "@lib/context/texty"
+import { ToBody } from "../FomAccount/ui"
+import { EditableText, TextSlot, useText } from "@c3studium/valecms/texts"
 import {
   SupportButton,
   SupportEmail,
@@ -25,7 +26,9 @@ type VerificationState = "verifying" | "success" | "error"
 
 export default function VerifyEmailPage() {
   /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+    "account.templates_18": useText("account.templates_18"),
+  }
   const [status, setStatus] = useState<VerificationState>("verifying")
   const [resending, setResending] = useState(false)
   const [resent, setResent] = useState(false)
@@ -106,7 +109,7 @@ export default function VerifyEmailPage() {
     <AuthPortal mode="verification">
       <SupportPanel>
         <SupportHeader
-          eyebrow="Ověření identity · 04"
+          eyebrow="Ověření e-mailu"
           title={
             <>
               Potvrďte <em>e-mail.</em>
@@ -114,11 +117,24 @@ export default function VerifyEmailPage() {
           }
           description={
             status === "verifying"
-              ? texty["account.templates_19"]
+              ? <EditableText id="account.templates_19" />
               : status === "success"
-              ? texty["account.templates_20"]
+              ? <EditableText id="account.templates_20" />
               : "Odkaz se nepovedlo ověřit. Nejspíš vypršel, nebo už byl použitý."
           }
+        />
+        <TextSlot
+          ids={[
+            "account.templates_14",
+            "account.templates_15",
+            "account.templates_16",
+            "account.templates_17",
+            "account.templates_19",
+            "account.templates_20",
+            "account.templates_21",
+            "account.templates_22",
+            "account.templates_23",
+          ]}
         />
         {email && <SupportEmail>{email}</SupportEmail>}
         <SupportNotice
@@ -127,7 +143,7 @@ export default function VerifyEmailPage() {
               ? "Ověřujeme"
               : status === "success"
               ? "Přístup potvrzen"
-              : texty["account.templates_21"]
+              : <EditableText id="account.templates_21" />
           }
           tone={
             status === "success"
@@ -140,9 +156,9 @@ export default function VerifyEmailPage() {
           {status === "verifying"
             ? "Kontrolujeme, jestli odkaz platí."
             : status === "success"
-            ? texty["account.templates_22"]
+            ? <EditableText id="account.templates_22" />
             : resent
-            ? texty["account.templates_23"]
+            ? <EditableText id="account.templates_23" />
             : "Zkuste to ještě jednou, nebo si nechte poslat nový odkaz."}
         </SupportNotice>
         {resume && (
@@ -181,16 +197,18 @@ export default function VerifyEmailPage() {
             </>
           ) : (
             <>
-              <SupportLink href="/login" label="Jiný účet">
+              <SupportLink href="/account" label="Jiný účet">
                 Přihlásit se
               </SupportLink>
               <SupportLink href="/dotazy" label="Potřebuji pomoc">
-                Napsat do provozovny
+                Napsat nám
               </SupportLink>
             </>
           )}
         </SupportLinks>
+        <ToBody>
         <Toaster />
+      </ToBody>
       </SupportPanel>
     </AuthPortal>
   )

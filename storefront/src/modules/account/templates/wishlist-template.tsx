@@ -14,7 +14,7 @@ import {
 import { accountListItemVariants, accountListVariants } from "../motion"
 import s from "./styles/wishlist-template.module.scss"
 import AccountInteractiveSurface from "../components/account-interactive-surface"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 
 function getVariantOptionsSummary(variant: any): string {
   if (!variant) return ""
@@ -34,8 +34,6 @@ export default function WishlistTemplate({
   items,
   isPreview = false,
 }: WishlistTemplateProps) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   return (
     <AccountPageReveal
       className={s.accountWishlistRoot}
@@ -52,7 +50,7 @@ export default function WishlistTemplate({
         </div>
         <div className={s.accountWishlistIntro}>
           <p>
-            {texty["account.templates_24"]}</p>
+            <EditableText id="account.templates_24" /></p>
           {items.length > 0 && !isPreview && (
             <ShareButton data-testid="share-button" />
           )}
@@ -64,7 +62,7 @@ export default function WishlistTemplate({
           <div className={s.accountPreviewNotice}>
             <span>Vývojový náhled</span>
             <p>
-              {texty["account.templates_25"]}</p>
+              <EditableText id="account.templates_25" /></p>
           </div>
         )}
 
@@ -72,7 +70,7 @@ export default function WishlistTemplate({
           <div className={s.accountWishlistEmpty}>
             <div>
               <span>Zatím je tu prázdno</span>
-              <p>{texty["account.templates_26"]}</p>
+              <p><EditableText id="account.templates_26" /></p>
             </div>
             <PremiumActionLink
               href="/store"
@@ -91,7 +89,7 @@ export default function WishlistTemplate({
               const variant = item?.product_variant
               const product = variant?.product
               const title =
-                product?.title || variant?.title || "Z provozovny"
+                product?.title || variant?.title || "Family of Move"
               const subtitle = getVariantOptionsSummary(variant)
               const href = product?.handle
                 ? `/products/${product.handle}`
@@ -130,7 +128,7 @@ export default function WishlistTemplate({
                         className={s.accountWishlistInfo}
                         href={href}
                       >
-                        <span>Z provozovny</span>
+                        <span>Family of Move</span>
                         <h2>{title}</h2>
                         {subtitle && <p>{subtitle}</p>}
                       </LocalizedClientLink>

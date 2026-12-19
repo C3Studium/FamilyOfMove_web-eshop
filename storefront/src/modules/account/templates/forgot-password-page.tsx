@@ -4,9 +4,9 @@ import { requestPasswordReset } from "@lib/data/customer"
 import { Toaster, toast } from "@medusajs/ui"
 import { useState } from "react"
 
-import type { CopyBlock } from "@lib/util/site-copy"
 import AuthPortal from "../components/auth-portal"
-import { useTexty } from "@lib/context/texty"
+import { ToBody } from "../FomAccount/ui"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import {
   SupportButton,
   SupportField,
@@ -17,9 +17,12 @@ import {
   SupportPanel,
 } from "../components/auth-support"
 
-export default function RequestResetPassword({ block }: { block?: CopyBlock }) {
+export default function RequestResetPassword() {
   /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+    "account.templates_2": useText("account.templates_2"),
+    "account.templates_3": useText("account.templates_3"),
+  }
   const [loading, setLoading] = useState(false)
   const [email, setEmail] = useState("")
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -54,22 +57,22 @@ export default function RequestResetPassword({ block }: { block?: CopyBlock }) {
   }
 
   return (
-    <AuthPortal mode="recovery" block={block}>
+    <AuthPortal mode="recovery">
       <SupportPanel>
         <SupportHeader
-          eyebrow="Obnova přístupu · 03"
+          eyebrow="Obnova přístupu"
           title={
             <>
               Kam máme <em>poslat odkaz?</em>
             </>
           }
           description={
-            texty["account.templates_4"]
+            <EditableText id="account.templates_4" />
           }
         />
 
         <SupportForm onSubmit={handleSubmit}>
-          <SupportField label="E-mail" index="01" htmlFor="recovery-email">
+          <SupportField label="E-mail" htmlFor="recovery-email">
             <input
               id="recovery-email"
               placeholder="vas@email.cz"
@@ -86,15 +89,17 @@ export default function RequestResetPassword({ block }: { block?: CopyBlock }) {
         </SupportForm>
 
         <SupportLinks>
-          <SupportLink href="/login" label="Mám účet">
+          <SupportLink href="/account" label="Mám účet">
             Přihlásit se
           </SupportLink>
-          <SupportLink href="/register" label="Jsem tu poprvé">
+          <SupportLink href="/account?v=registrace" label="Jsem tu poprvé">
             Vytvořit účet
           </SupportLink>
         </SupportLinks>
       </SupportPanel>
-      <Toaster />
+      <ToBody>
+        <Toaster />
+      </ToBody>
     </AuthPortal>
   )
 }

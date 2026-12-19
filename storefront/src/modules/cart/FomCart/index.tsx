@@ -32,13 +32,15 @@ import { listCartOptions, listProductionLeadTimes } from "@lib/data/cart"
 import { listCartShippingMethods } from "@lib/data/fulfillment"
 import { getMerchantIdentity } from "@lib/data/merchant"
 import { listProducts } from "@lib/data/products"
+import { EditableText } from "@c3studium/valecms/texts"
+import type { ShopTextKey } from "@lib/constants/texty"
 import { getTexty } from "@lib/data/texty"
 import { isMadeToOrderLine } from "@lib/util/commission"
 import { isGiftVoucherProduct } from "@lib/util/gift-voucher-code"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { isPriceOnRequest } from "@lib/util/price-on-request"
 import { productLines } from "@lib/util/packaging"
-import { variantAvailability, isPurchasable } from "@lib/util/availability"
+import { variantAvailability, isPurchasable, type Availability } from "@lib/util/availability"
 import type { CopyBlocks } from "@lib/util/site-copy"
 import { shippingFromOptions } from "@modules/cart/shipping-from"
 import FomSteps from "@modules/checkout/FomSteps"
@@ -60,7 +62,7 @@ export default async function FomCart({
 }) {
   const hasItems = Boolean(cart?.items?.length)
 
-  const [texty, merchant, shippingMethods, options, leadTimes, upsell] = await Promise.all([
+  const [texty, merchant, shippingMethods, options, leadTimes, upsell, stock] = await Promise.all([
     getTexty(),
     getMerchantIdentity(),
     /* „Doprava od …", dokud není zvolená (§ 1820 OZ) — pro TENHLE košík. */
@@ -76,12 +78,15 @@ export default async function FomCart({
     /* Záloha % a lhůta zakázek ze profilu výroby (štítek u položky). */
     cart && hasItems ? madeToOrderTermsOf(cart) : Promise.resolve([]),
     upsellOf(cart, countryCode),
+    stockOf(cart, countryCode),
   ])
 
   const shippingFrom = shippingMethods ? shippingFromOptions(shippingMethods, cart) : null
   const freeShipping = cart ? freeShippingOf(cart, options) : null
 
   const euro = cart?.region?.currency_code?.toLowerCase() === "eur"
+
+  const veta = (id: ShopTextKey) => (texty[id] ? <EditableText key={id} id={id} /> : null)
 
   return (
     <div className={s.page} data-fom-page="kosik" data-testid="cart-container">
@@ -101,14 +106,15 @@ export default async function FomCart({
         }}
         notes={{
           packing: texty["kosik.baleni"],
-          delivery: euro ? texty["kosik.doruceni_sk"] : texty["kosik.doruceni_cz"],
-          payments: euro ? texty["kosik.platby_sk"] : texty["kosik.platby_cz"],
+          delivery: veta(euro ? "kosik.doruceni_sk" : "kosik.doruceni_cz"),
+          payments: veta(euro ? "kosik.platby_sk" : "kosik.platby_cz"),
           account: texty["kosik.prihlaseni"],
         }}
         shippingFrom={shippingFrom}
         freeShipping={freeShipping}
         madeToOrderTerms={leadTimes}
         upsell={upsell}
+        stock={stock}
         seller={merchant.name}
         countryCode={countryCode}
       />
@@ -170,6 +176,32 @@ function freeShippingOf(
     }
   }
   return null
+}
+
+/**
+ * Dostupnost kusů v košíku podle varianty. Košík sám zásobu neposílá, jen
+ * výrobky. Co se nepodaří zjistit, tu chybí a štítek se u řádku nekreslí.
+ */
+async function stockOf(
+  cart: HttpTypes.StoreCart | null,
+  countryCode: string
+): Promise<Record<string, Availability>> {
+  const ids = Array.from(new Set((cart?.items ?? []).map((item) => item.product_id).filter(Boolean)))
+  if (!ids.length) return {}
+  try {
+    const { response } = await listProducts({
+      countryCode,
+      queryParams: { id: ids, limit: ids.length, fields: "id,*variants,+variants.inventory_quantity" } as any,
+    })
+    return Object.fromEntries(
+      response.products
+        .flatMap((product) => product.variants ?? [])
+        .filter((variant) => !variant.manage_inventory || variant.inventory_quantity != null)
+        .map((variant) => [variant.id, variantAvailability(variant)])
+    )
+  } catch {
+    return {}
+  }
 }
 
 /**

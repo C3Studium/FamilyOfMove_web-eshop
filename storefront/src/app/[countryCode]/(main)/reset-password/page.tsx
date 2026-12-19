@@ -4,7 +4,7 @@ import { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "Resetovat heslo",
-  description: "Nastavte si nové heslo ke svému účtu v Demo Shop.",
+  description: "Nastavte si nové heslo ke svému účtu v Family of Move.",
   /* Token na obnovu hesla přichází v adrese, a adresa odchází v hlavičce
      `Referer` každému, na koho stránka odkáže nebo od koho načte skript či
      písmo. Cizí server by tím dostal do logu živý klíč k účtu. `no-referrer`

@@ -17,18 +17,23 @@ const texty = {
 const facts = { "seller.name": "Alex Novak", "seller.address": "Ulice 1, 100 00 Praha", "seller.email": "info@eshop.example" }
 
 test("doorbell buttons get mounting, shards and the low-voltage sentence", () => {
-  const { sentences } = safetySentencesFor(["plochá"], "", texty)
+  const { sentences } = safetySentencesFor(["plochá"], "", texty, true)
   assert.deepEqual(sentences, ["KOTVENI", "STREPY", "ELEKTRO"])
 })
 
 test("a flower pot gets frost and shards, nothing electrical", () => {
-  const { sentences } = safetySentencesFor(["květináče"], "", texty)
+  const { sentences } = safetySentencesFor(["květináče"], "", texty, true)
   assert.deepEqual(sentences, ["MRAZ", "STREPY"])
 })
 
 test("an empty admin text drops the sentence (the switch in admin)", () => {
-  const { sentences } = safetySentencesFor(["klasik"], "", { ...texty, "bezpecnost.elektro": "" })
+  const { sentences } = safetySentencesFor(["klasik"], "", { ...texty, "bezpecnost.elektro": "" }, true)
   assert.deepEqual(sentences, ["KOTVENI", "STREPY"])
+})
+
+test("shards only for a product marked as fragile", () => {
+  assert.deepEqual(safetySentencesFor(["doplnky"], "", texty).sentences, [])
+  assert.deepEqual(safetySentencesFor(["doplnky"], "", texty, true).sentences, ["STREPY"])
 })
 
 test("food claim is still recognised as before", () => {

@@ -36,12 +36,14 @@ export const safetySentencesFor = (
   description: string | null | undefined,
   /* Znění z administrace (Texty obchodu). Prázdná věta se do výpisu nedostane
      — tak se projeví vypínač. */
-  texty: SafetyTexty
+  texty: SafetyTexty,
+  /** Křehký výrobek (`metadata.fragile`, stejný příznak jako u dopravy). */
+  fragile = false
 ): { sentences: string[]; foodClaim: boolean } => {
   const sentences: string[] = []
   if (any(categoryHandles, WALL_MOUNTED)) sentences.push(texty["bezpecnost.kotveni"])
   if (any(categoryHandles, WATER_VESSELS)) sentences.push(texty["bezpecnost.mraz"])
-  sentences.push(texty["bezpecnost.strepy"])
+  if (fragile) sentences.push(texty["bezpecnost.strepy"])
   if (any(categoryHandles, DOORBELL_BUTTONS)) sentences.push(texty["bezpecnost.elektro"])
   const text = description ?? ""
   const foodClaim = FOOD_CLAIM.test(text) && !FOOD_CLAIM_NEGATED.test(text)

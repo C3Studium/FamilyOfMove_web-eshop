@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import { useLegalFacts } from "@lib/legal/facts-context"
-import { TEXTY_DEFAULTS, type ShopTexty } from "@lib/constants/texty"
+import type { ShopTexty } from "@lib/constants/texty"
 
 import {
   isElectricalEquipment,
@@ -57,8 +57,9 @@ const useGlazeProtocols = (enabled: boolean): GlazeProtocolLink[] | null => {
 export const safetySentencesFor = (
   categoryHandles: readonly string[],
   description: string | null | undefined,
-  texty: ShopTexty = TEXTY_DEFAULTS
-) => safetySentencesPure(categoryHandles, description, texty)
+  texty: Pick<ShopTexty, "bezpecnost.kotveni" | "bezpecnost.mraz" | "bezpecnost.strepy" | "bezpecnost.elektro">,
+  fragile = false
+) => safetySentencesPure(categoryHandles, description, texty, fragile)
 
 /** Symbol přeškrtnuté popelnice (směrnice 2012/19/EU, příloha IX). */
 const CrossedBin = () => (
@@ -83,9 +84,16 @@ export default function SafetyNotice({
   metadata?: Record<string, unknown> | null
   variants?: Array<{ sku?: string | null } | null> | null
 }) {
-  const texty = useTexty()
+  const texty = {
+    "bezpecnost.zpetny_odber": useText("bezpecnost.zpetny_odber"),
+    "bezpecnost.nadpis": useText("bezpecnost.nadpis"),
+    "bezpecnost.kotveni": useText("bezpecnost.kotveni"),
+    "bezpecnost.mraz": useText("bezpecnost.mraz"),
+    "bezpecnost.strepy": useText("bezpecnost.strepy"),
+    "bezpecnost.elektro": useText("bezpecnost.elektro"),
+  }
   const facts = useLegalFacts() as unknown as Record<string, string | null | undefined>
-  const { sentences, foodClaim } = safetySentencesFor(categoryHandles, description, texty)
+  const { sentences, foodClaim } = safetySentencesFor(categoryHandles, description, texty, Boolean(metadata?.fragile))
   const protocols = useGlazeProtocols(foodClaim)
   const takeBack = isElectricalEquipment(categoryHandles, metadata) ? texty["bezpecnost.zpetny_odber"] : ""
   const maker = manufacturerFor(metadata, facts)
@@ -96,7 +104,7 @@ export default function SafetyNotice({
       {(sentences.length > 0 || foodClaim || takeBack) && (
         <aside className={styles.notice} aria-label="Bezpečnostní upozornění" data-testid="safety-notice">
           {texty["bezpecnost.nadpis"] ? (
-            <p className={styles.title}>{texty["bezpecnost.nadpis"]}</p>
+            <p className={styles.title}><EditableText id="bezpecnost.nadpis" /></p>
           ) : null}
           <ul className={styles.list}>
             {sentences.map((sentence) => (
@@ -104,7 +112,7 @@ export default function SafetyNotice({
             ))}
             {foodClaim && protocols && protocols.length > 0 && (
               <li data-testid="glaze-protocol">
-                Zdravotní nezávadnost glazury dokládá protokol —{" "}
+                Zdravotní nezávadnost dokládá protokol —{" "}
                 {protocols.map((protocol, index) => (
                   <span key={protocol.url}>
                     {index ? ", " : ""}
@@ -119,7 +127,7 @@ export default function SafetyNotice({
             )}
             {foodClaim && protocols && protocols.length === 0 && (
               <li data-testid="glaze-protocol-pending">
-                Protokol o zdravotní nezávadnosti glazury zveřejníme na stránce{" "}
+                Protokol o zdravotní nezávadnosti zveřejníme na stránce{" "}
                 <LocalizedClientLink href="/certifikaty">certifikáty a protokoly</LocalizedClientLink>.
               </li>
             )}

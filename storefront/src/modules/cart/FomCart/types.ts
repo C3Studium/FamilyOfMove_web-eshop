@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import type { CopyBlock } from "@lib/util/site-copy"
 
 export type FreeShipping = {
@@ -37,7 +38,7 @@ export type CartBlocks = {
 /** Věty z administrace › Texty obchodu (ne Studio). */
 export type CartNotes = {
   packing?: string
-  delivery?: string
-  payments?: string
+  delivery?: ReactNode
+  payments?: ReactNode
   account?: string
 }

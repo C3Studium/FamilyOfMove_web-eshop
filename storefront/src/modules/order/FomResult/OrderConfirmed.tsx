@@ -1,4 +1,3 @@
-import { Fragment } from "react"
 import type { HttpTypes } from "@medusajs/types"
 import Image from "next/image"
 
@@ -8,7 +7,6 @@ import type { OrderDocument } from "@lib/data/order-documents"
 import type { OrderProgress } from "@lib/data/order-progress"
 import { getContactEmails } from "@lib/data/site-copy"
 import { getMerchantIdentity } from "@lib/data/merchant"
-import { getTexty } from "@lib/data/texty"
 import { translateStatus } from "@lib/i18n/statuses"
 import { orderTermsRef } from "@lib/legal/order-terms"
 import { isCarrierShippingMethod } from "@lib/util/carrier"
@@ -41,6 +39,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { packagingFor } from "@modules/common/components/packaging-line"
 import CarrierDamageNotice from "@modules/order/components/carrier-damage"
 import ClaimsSummary from "@modules/order/components/claim-status/summary"
+import { EditableText, TextSlot } from "@c3studium/valecms/texts"
 import CommissionList from "@modules/order/components/commission-list"
 import OrderProgressPanel from "@modules/order/components/order-progress"
 import { withdrawalHref } from "@modules/order/components/withdrawal/href"
@@ -53,7 +52,7 @@ import s from "./style.module.scss"
 /*
  * Potvrzení objednávky (/order/[id]/confirmed) v podobě FoM — prototyp
  * #potvrzeno nahoře, pod ním všechno, co stránka uměla dřív (data
- * a pravidla 1:1 z `order-completed-template.tsx`): stav objednávky,
+ * a pravidla): stav objednávky,
  * úprava / odstoupení (§ 1829, § 1830a OZ) / reklamace s podepsaným
  * tokenem, reklamace a vrácení, poškození přepravou, doručení a platba,
  * dokumenty ke stažení, položky se značkou zaplaceno/záloha, souhrn,
@@ -101,8 +100,7 @@ export default async function OrderConfirmed({
   copy,
   notice,
 }: Props) {
-  const [texty, { objednavky: orderEmail }, merchant, terms] = await Promise.all([
-    getTexty(),
+  const [{ objednavky: orderEmail }, merchant, terms] = await Promise.all([
     getContactEmails(),
     getMerchantIdentity(),
     orderTermsRef(order),
@@ -158,7 +156,12 @@ export default async function OrderConfirmed({
       .filter((commission) => commission.line_item_id)
       .map((commission) => [commission.line_item_id as string, commission])
   )
-  const plainGoodsPaid = paidNow > 0.005 && (isCommission || paidNow >= (order.total ?? 0) - 0.5)
+  /* Platba je u odběru a dobírky jen slíbená: dokud není přijatá, nic zaplaceno není. */
+  const paysLater =
+    order.payment_status !== "captured" &&
+    (isPickupPayment(payment?.provider_id) || isDobirkaPayment(payment?.provider_id))
+  const plainGoodsPaid =
+    !paysLater && paidNow > 0.005 && (isCommission || paidNow >= (order.total ?? 0) - 0.5)
   const paidStateOf = (item: any): { kind: "paid" | "deposit"; amount?: number } | null => {
     const commission = commissionByLine.get(item.id)
     if (commission) {
@@ -175,9 +178,6 @@ export default async function OrderConfirmed({
   }
 
   /* Platba až při převzetí (osobní odběr, dobírka) — říct KDE, ne „autorizováno". */
-  const paysLater =
-    order.payment_status !== "captured" &&
-    (isPickupPayment(payment?.provider_id) || isDobirkaPayment(payment?.provider_id))
   const payLaterLabel = isPickupPayment(payment?.provider_id)
     ? "Platba až na místě"
     : "Platba při převzetí (dobírka)"
@@ -233,16 +233,13 @@ export default async function OrderConfirmed({
         commission={hasMadeToOrder}
       >
         {/* Znění z administrace; `{{email}}` = adresa zákazníka, zvýrazněná. */}
-        {texty["objednavka.potvrzeni"] ? (
-          <p className={s.lead2}>
-            {texty["objednavka.potvrzeni"].split("{{email}}").map((part, index, all) => (
-              <Fragment key={index}>
-                {part}
-                {index < all.length - 1 ? <strong>{order.email}</strong> : null}
-              </Fragment>
-            ))}
-          </p>
-        ) : null}
+        <EditableText
+          id="objednavka.potvrzeni"
+          as="p"
+          className={s.lead2}
+          values={{ email: <strong>{order.email}</strong> }}
+        />
+        <TextSlot id="objednavka.podrobnosti_email" className={s.lead2} />
       </OrderHero>
 
       <div className={s.detail}>

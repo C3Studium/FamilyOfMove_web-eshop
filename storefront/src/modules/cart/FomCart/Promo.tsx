@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react"
 import type { HttpTypes } from "@medusajs/types"
 
 import { applyPromotions, submitPromotionForm } from "@lib/data/cart"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot } from "@c3studium/valecms/texts"
 import { formatVoucherCode, looksLikeVoucherCode } from "@lib/util/gift-voucher-code"
 import { convertToLocale } from "@lib/util/money"
 import { maZlevnenePolozky } from "@lib/util/sleva"
@@ -35,7 +35,6 @@ export default function Promo({
     button: Record<string, string | undefined>
   }
 }) {
-  const texty = useTexty()
   const [message, formAction, pending] = useActionState(submitPromotionForm, null)
   const [removeError, setRemoveError] = useState<string | null>(null)
   const formRef = useRef<HTMLFormElement>(null)
@@ -148,9 +147,10 @@ export default function Promo({
           </p>
         )}
         {info && <p className={s.hintOk}>{info}</p>}
-        {(hasCode || hasVoucher) && texty["slevy.jeden_kod"] && <p>{texty["slevy.jeden_kod"]}</p>}
-        {hasVoucher && texty["slevy.poukaz"] && <p>{texty["slevy.poukaz"]}</p>}
-        {hasSale && hasCode && texty["slevy.zlevnene"] && <p>{texty["slevy.zlevnene"]}</p>}
+        {hasCode || hasVoucher ? <EditableText id="slevy.jeden_kod" as="p" /> : null}
+        {hasVoucher ? <EditableText id="slevy.poukaz" as="p" /> : null}
+        {hasSale && hasCode ? <EditableText id="slevy.zlevnene" as="p" /> : null}
+        <TextSlot ids={["slevy.jeden_kod", "slevy.poukaz", "slevy.zlevnene"]} />
       </div>
     </div>
   )
