@@ -11,7 +11,7 @@ import { rushOf } from "../Team/rush"
 /**
  * Proof po taktech (jen režim `pin` — desktop / tablet na šířku).
  *
- * Čísla přetřela hero štětcem (Chapter `enter="paste"`): je vidět scéna
+ * Čísla přetřela tým štětcem (Chapter `enter="paste"`): je vidět scéna
  * HomeStage. Pak se na ni postupně dostává obsah — scroll určuje, KOLIK
  * kroků už je venku, každý krok je časovaná animace (Web Animations):
  *

@@ -157,7 +157,7 @@ function SceneBackdrop({
   // sekce (paralaxa: scéna je dál). Pružina ji dorovná.
   const panS = useSpring(pan, SPRING.follow)
   const x = useTransform([p, panS], ([a, b]: number[]) => `${(-3 - 4 * a - 6 * b).toFixed(3)}%`)
-  // Nejdřív kamera klesá (čísla → tým), pak jede do strany a drží výšku.
+  // Nejdřív kamera klesá, pak jede do strany a drží výšku.
   // Scéna sedí níž a vlevo (3. 12. 2026) — ulice pod obsahem, ne za nadpisy;
   // větší zvětšení, ať posun neodkryje okraj vrstvy.
   const y = useTransform(p, [0, 0.42, 1], ["6%", "10%", "9%"])

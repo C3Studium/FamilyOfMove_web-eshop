@@ -10,7 +10,7 @@ import { setHidden } from "./context"
 
 /**
  * Příchod kapitoly přetřením štětcem (`<Chapter enter="paste">`, čísla přes
- * hero; předchozí kapitola má `exit="stay"` = jen stojí).
+ * tým; předchozí kapitola má `exit="stay"` = jen stojí).
  *
  * Jeden pohyb: sedm širokých tahů štětcem (střídavě zleva a zprava) přejede
  * přes okno — kudy tah projde, tam stará stránka zmizí a je vidět nová
@@ -19,8 +19,8 @@ import { setHidden } from "./context"
  * dvakrát širší než okno (polovina prázdná, polovina tah s roztřepeným
  * čelem), který se posouvá přes okno — čelo štětce jede, tělo tahu zůstává.
  *
- * Kapitola se přišpendlí ve stejné chvíli jako předchozí (záporný horní
- * okraj se dopočítá), takže se za scrollu nic nepřepočítává. Scroll jen
+ * Kapitola se přišpendlí ve chvíli, kdy předchozí dohraje svůj vlastní úsek
+ * (`--track`, nástup týmu) a jen stojí (záporný horní okraj se dopočítá), takže se za scrollu nic nepřepočítává. Scroll jen
  * přepne stav (`data-paste` = `wait` / `on`); tahy jsou časovaná animace
  * (~1,1 s tam, ~0,6 s zpět), nemůže cukat po krocích kolečka. Po dotažení
  * maska zmizí a stará kapitola se schová.
@@ -245,8 +245,9 @@ export function usePasteIn({
     const measure = () => {
       const prevSpacer = prev.lastElementChild as HTMLElement | null
       const prevTop = parseFloat(getComputedStyle(prev).getPropertyValue("--top")) || 0
-      // Přišpendlit spolu s předchozí: horní hrana `top`, když ta stojí na `prevTop`.
-      const m = top - prevTop - (prevInner?.offsetHeight ?? 0) - (prevSpacer?.offsetHeight ?? 0)
+      const prevTrack = parseFloat(getComputedStyle(prev).getPropertyValue("--track")) || 0
+      // Horní hrana `top`, když předchozí stojí na `prevTop` a její vlastní úsek skončil.
+      const m = top - prevTop - (prevInner?.offsetHeight ?? 0) - ((prevSpacer?.offsetHeight ?? 0) - prevTrack)
       wrap.style.marginTop = `${m}px`
       const pinAt = wrap.getBoundingClientRect().top + window.scrollY - top
       fireAt.current = Math.max(0, pinAt) + Math.max(40, vh * 0.07)

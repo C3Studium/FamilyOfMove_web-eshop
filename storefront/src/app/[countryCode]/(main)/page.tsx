@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Hlavní stránka Family of Move (prototyp 01-hlavni-stranka).
  *
- * Sekce: hero + rychlý vstup, čísla / psali o nás / recenze, aktivity, tým
+ * Sekce: hero + rychlý vstup, aktivity, tým, čísla / psali o nás / recenze
  * (pořadí klient 19. 12. 2026), výzva e-shopu. Sekce služeb z prototypu na stránce není (rozhodnutí klienta
  * 3. 12. 2026; modul `home/Services` zůstává). Texty a fotky drží Studio
  * (bloky `index.*` — klíče u každé sekce), recenze klubu typ `review`,
@@ -58,36 +58,28 @@ export default async function Home(props: { params: Promise<{ countryCode: strin
   const sections = copy["index.sections"]
   const on = (key: string) => sectionEnabled(sections, key)
 
+  // Čísla se nalepí přes kapitolu před sebou — ta proto musí na konci stát (`stay`).
+  const beforeProof = (key: string) => on("proof") && ["tym", "aktivity", "hero"].find(on) === key
+
   // Kapitoly v pořadí; poslední zapnutá jen dojede (nepředává, pod ní je patička).
   const chapters = [
     on("hero") && {
       key: "hero",
       nav: "Úvod",
       tone: "light" as const,
-      // Stojí, čísla se přes ni nalepí jako plakát (Scroll/Paste.tsx).
-      exit: "stay" as const,
+      // Odjede normálním scrollem, aktivity jdou hned pod ní.
+      exit: beforeProof("hero") ? ("stay" as const) : ("scroll" as const),
       node: <HomeHero copy={copy} />,
-    },
-    on("proof") && {
-      key: "proof",
-      nav: "Čísla",
-      shot: "Čísla",
-      tone: "light" as const,
-      // Nalepí se přes hero jako plakát, části se pak plácnou na zeď (Scroll/Paste.tsx, Proof/useProofBeats).
-      enter: "paste" as const,
-      // Po plácání zdi prostě odjede nahoru, aktivity jdou hned pod ní (bez překrytí).
-      exit: "scroll" as const,
-      node: <HomeProof copy={copy} reviews={reviews} />,
     },
     on("aktivity") && {
       key: "aktivity",
       nav: "Aktivity",
       shot: "Aktivity",
       tone: "light" as const,
-      // Přijede normálním scrollem pod čísly, zastaví a karty doskáčou po obloucích (Activities/useCardFlight).
+      // Přijede normálním scrollem pod úvodem, zastaví a karty doskáčou po obloucích (Activities/useCardFlight).
       enter: "rise" as const,
       // Za řadou karet kamera přejede doprava na tým (Scroll/Pan.tsx).
-      exit: on("tym") ? ("pan" as const) : ("scroll" as const),
+      exit: on("tym") ? ("pan" as const) : beforeProof("aktivity") ? ("stay" as const) : ("scroll" as const),
       node: <HomeActivities copy={copy} />,
     },
     on("tym") && {
@@ -97,10 +89,21 @@ export default async function Home(props: { params: Promise<{ countryCode: strin
       tone: "auto" as const,
       // Přijede zprava vedle aktivit; nástup si pak dělá sama (Team/useTeamWall).
       enter: on("aktivity") ? ("pan" as const) : undefined,
-      // Odjede normálním scrollem, e-shop přijede pod ním (jako čísla → aktivity).
-      exit: "scroll" as const,
+      // Po nástupu týmu stojí, čísla se přes něj nalepí jako plakát (Scroll/Paste.tsx).
+      exit: beforeProof("tym") ? ("stay" as const) : ("scroll" as const),
       label: "Tým · od 2012",
       node: <HomeTeam copy={copy} />,
+    },
+    on("proof") && {
+      key: "proof",
+      nav: "Čísla",
+      shot: "Čísla",
+      tone: "light" as const,
+      // Nalepí se přes tým jako plakát, části se pak plácnou na zeď (Scroll/Paste.tsx, Proof/useProofBeats).
+      enter: "paste" as const,
+      // Po plácání zdi prostě odjede nahoru, e-shop přijede pod ní (bez překrytí).
+      exit: "scroll" as const,
+      node: <HomeProof copy={copy} reviews={reviews} />,
     },
     on("eshop") && {
       key: "eshop",

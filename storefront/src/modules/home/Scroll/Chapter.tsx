@@ -54,10 +54,10 @@ export default function Chapter({
   /**
    * Odchod: `recede` = zmenší se a zmizí; `dim` = stojí a pohasne (před `gate`);
    * `tear` = stojí, další kapitola ji utrhne (viz `useTearIn`);
-   * `stay` = stojí, další kapitola ji přetře štětcem (viz `usePasteIn`, hero);
+   * `stay` = stojí, další kapitola ji přetře štětcem (viz `usePasteIn`, tým);
    * `pan` = kamera přejede doprava, kapitola odjede doleva (viz `usePanIn`, aktivity);
    * `scroll` = žádná předávka: po vlastním úseku (`track`) prostě odjede
-   * nahoru obyčejným scrollem a další jde hned pod ní (čísla → aktivity, tým → e-shop).
+   * nahoru obyčejným scrollem a další jde hned pod ní (hero → aktivity, čísla → e-shop).
    */
   exit?: "recede" | "dim" | "tear" | "stay" | "pan" | "scroll"
   /**
@@ -113,7 +113,9 @@ export default function Chapter({
      vodorovná jízda krátké zastavení, ať se sekce dá dočíst. Přičítá se
      za vlastní úsek sekce. */
   const stagePin = !!stage?.pin
-  const dwellK = exitStyle === "tear" ? TEAR_VH : exitStyle === "pan" ? PAN_DWELL : 0
+  /* Před vodorovnou jízdou i před přetřením (po vlastním úseku) chvíli stojí. */
+  const rest = exitStyle === "pan" || (exitStyle === "stay" && ownPx > 0)
+  const dwellK = exitStyle === "tear" ? TEAR_VH : rest ? PAN_DWELL : 0
   const dwellPx = stagePin && vh && dwellK ? Math.round((vh * dwellK) / 1.5) : 0
   const trackPx = ownPx + dwellPx
   /* `enter="rise"`: po zastavení ještě úsek, kdy sekce stojí a dohrává
@@ -129,7 +131,7 @@ export default function Chapter({
   const trackLen = Math.round(trackPx * 1.5) + introLen
   /** Délka vlastního úseku: bez úvodu příjezdu a bez zastavení před jízdou
       (to je až za ním — řada karet stojí na poslední, pak se jede). */
-  const ownLen = trackLen - introLen - (exitStyle === "pan" ? Math.round(dwellPx * 1.5) : 0)
+  const ownLen = trackLen - introLen - (rest ? Math.round(dwellPx * 1.5) : 0)
 
   /* ── průběh rozpěrky: 0 = sekce právě zastavila, 1 = odjela ── */
   // = useScroll({ target: spacer, offset: [start edge, end edge] }) bez měření ve snímku
@@ -472,6 +474,7 @@ export default function Chapter({
     "--top": `${top}px`,
     "--track": `${trackLen}px`,
     "--intro": `${introLen}px`,
+    "--own": `${Math.max(0, ownLen)}px`,
   } as CSSProperties
 
   return (
