@@ -415,6 +415,7 @@
 }
 
 .dotBtn {
+  @include slim-touch($pseudo: null, $position: null);
   cursor: pointer;
   transition: transform 0.3s var(--fom-out), box-shadow 0.2s;
 

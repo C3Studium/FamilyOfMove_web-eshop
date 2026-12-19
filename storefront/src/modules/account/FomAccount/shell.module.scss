@@ -24,6 +24,9 @@
   }
 
   @include h(xs) {
+    // Celé okno pod hlavičkou: se 70svh vykukovala na vyšším tabletu
+    // (1366 × 950) patička už pod krátkou sekcí. `svh` — nejmenší okno.
+    min-height: calc(100svh - var(--fom-nav, 0px));
     padding: clamp(24px, 3.4vw, 56px) var(--fom-side, clamp(18px, 2.4vw, 40px)) clamp(70px, 8vw, 130px);
   }
 
@@ -386,6 +389,7 @@
   color: $mute;
   cursor: pointer;
   font: 700 12.5px/1 $fb;
+  @include slim-touch(10px, after, null);
 }
 
 .seg {

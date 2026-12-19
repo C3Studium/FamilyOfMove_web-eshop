@@ -443,6 +443,8 @@
   opacity: 0.45;
   transition: opacity 0.3s;
 
+  @include slim-touch($pseudo: null, $position: null);
+
   // Neviditelně větší cíl dotyku (≥44 px), rozvržení se nemění.
   &::before {
     content: "";

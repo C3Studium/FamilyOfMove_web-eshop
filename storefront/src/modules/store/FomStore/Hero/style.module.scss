@@ -491,6 +491,7 @@ $edge: clamp(24px, 3vw, 56px);
 
 .idxBtn {
   @include fom.label(0.2em);
+  @include slim-touch(6px);
 
   & { font-weight: 500; }
 }

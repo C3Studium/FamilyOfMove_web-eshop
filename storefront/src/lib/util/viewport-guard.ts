@@ -43,20 +43,56 @@ export const VIEWPORT_GUARD_JS = `(function () {
     var iPhone = /iPhone|iPod/.test(ua);
     var iOS = iPhone || /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     var standalone = navigator.standalone === true || (w.matchMedia && w.matchMedia('(display-mode: standalone)').matches);
+    /*
+     * Velký tablet naležato (iPad Pro / Air 13": 1366 × 1024, klient 18. 12. 2026):
+     * stránka se rozvrhne do okna o 1/0,85 širšího a prohlížeč ji zmenší na
+     * displej — písmo, tlačítka a karty vyjdou 0,85×, rozvržení dál vyplní
+     * celé okno (vw/svh rostou s oknem). Pevné px na webu jsou stovky, jedno
+     * měřítko je spolehlivější než příčka v každém modulu; CSS zoom ne —
+     * Chromium a WebKit s ním počítají vw a sticky každý jinak (naměřeno).
+     * Rozhoduje fyzický displej (screen), ne okno: lišty prohlížeče (Safari
+     * ~50–90 px) výšku okna mění, displej ne. Jen celé okno (Split View ne),
+     * jen dotyk; na šířku se počítá znovu při otočení.
+     */
+    var BIG_TAB_SCALE = 0.85;
+    var bigTabWidth = function () {
+      try {
+        if (!w.matchMedia || !w.matchMedia('(pointer: coarse)').matches) return 0;
+        var sw = w.screen.width, sh = w.screen.height;
+        var long = Math.max(sw, sh), short = Math.min(sw, sh);
+        if (long < 1200 || short < 900) return 0;
+        var o = w.screen.orientation && w.screen.orientation.type;
+        var land = o ? o.indexOf('landscape') === 0
+          : typeof w.orientation === 'number' ? Math.abs(w.orientation) === 90
+          : w.matchMedia('(orientation: landscape)').matches;
+        if (!land) return 0;
+        if (w.outerWidth && w.outerWidth < long - 40) return 0;
+        return Math.round(long / BIG_TAB_SCALE);
+      } catch (e) { return 0; }
+    };
     /* Znovu při každé aktualizaci: Next může hlavičku při přechodu přerenderovat. */
     var ensureMeta = function () {
-      if (!iOS) return;
-      var meta = d.querySelector('meta[name="viewport"]');
-      if (!meta) { meta = d.createElement('meta'); meta.name = 'viewport'; d.head.appendChild(meta); }
-      var c = meta.getAttribute('content') || 'width=device-width, initial-scale=1';
-      if (!/maximum-scale/.test(c)) meta.setAttribute('content', c + ', maximum-scale=1');
+      var big = bigTabWidth();
+      if (!iOS && !big && !root.hasAttribute('data-big-tab')) return;
+      /* Skript běží dřív, než Next vloží svou meta — pak jsou v hlavičce dvě
+         a platí ta poslední; nastavují se proto všechny. */
+      var metas = d.querySelectorAll('meta[name="viewport"]');
+      if (!metas.length) { var meta = d.createElement('meta'); meta.name = 'viewport'; d.head.appendChild(meta); metas = [meta]; }
+      /* initial-scale nutné: bez něj Chromium po změně za běhu nechá měřítko 1
+         a okno ukazuje jen levých 1366 z 1607 px (naměřeno). */
+      var c = big ? 'width=' + big + ', initial-scale=' + BIG_TAB_SCALE : 'width=device-width, initial-scale=1';
+      if (iOS) c += ', maximum-scale=1';
+      for (var i = 0; i < metas.length; i++) if (metas[i].getAttribute('content') !== c) metas[i].setAttribute('content', c);
+      if (big) root.setAttribute('data-big-tab', ''); else root.removeAttribute('data-big-tab');
     };
     ensureMeta();
     /* Hlavičku i <html> může React při hydrataci přepsat (naměřeno: meta bez
        maximum-scale, proměnné pryč) — hlídat a vracet. */
-    if (iOS && w.MutationObserver && d.head) {
+    if (w.MutationObserver && d.head) {
       new MutationObserver(ensureMeta).observe(d.head, { childList: true, subtree: true, attributes: true, attributeFilter: ['content'] });
     }
+    if (w.screen.orientation && w.screen.orientation.addEventListener) w.screen.orientation.addEventListener('change', ensureMeta);
+    else w.addEventListener('orientationchange', ensureMeta);
     var vv = w.visualViewport;
     var minH = Infinity, maxH = 0, lastOrient = null, lastPad = -1, frame = 0;
     var isText = function (el) {

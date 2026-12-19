@@ -421,6 +421,7 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 /* ── nákup ─────────────────────────────────────────────────── */
 
 .buy {
+  container: buy / inline-size;
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 10px;
@@ -925,10 +926,38 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
   }
 }
 
-// Krátký popisek a ikona košíku v tlačítku — jen telefon na šířku (níže).
+// Krátký popisek a ikona košíku v tlačítku — telefon na šířku (níže) a úzký
+// sloupec nákupu (počítač a iPad 1200–1400 px: „Do košíku" se usekl na „Do koší…").
 .addShort,
 .addIc { display: none; }
 .addLong {}
+
+@container buy (max-width: 350px) {
+  .add {
+    justify-content: center;
+    gap: 10px;
+    padding: 0 14px;
+    letter-spacing: 0.18em;
+  }
+
+  .addLong { display: none; }
+  .addShort { display: inline; }
+
+  .add .addIc {
+    display: block;
+    order: -1;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .addIc ~ .pl,
+  .pl:has(+ .addIc) { display: none; }
+}
 
 /* ── telefon na šířku ────────────────────────────────────────────────────────
  * Nákup sedí v pravém sloupci pod názvem a musí se s ním vejít do jednoho

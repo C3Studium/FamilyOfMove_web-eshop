@@ -285,6 +285,7 @@ $l4: rgb(var(--fom-ink-rgb) / 0.27);
   background: none;
   cursor: pointer;
   @include ui.link;
+  @include slim-touch;
 }
 
 /* ── text dokumentu ── */

@@ -18,7 +18,8 @@
   margin-bottom: 28px;
 
   h1 {
-    margin: 6px 0 10px;
+    // Háček nad Ř (PŘIHLÁŠKA) při řádkování 0,9 sahal do štítku nad nadpisem.
+    margin: 0.2em 0 10px;
     font-family: $fa;
     font-size: clamp(42px, 7vw, 87px);
     line-height: 0.9;

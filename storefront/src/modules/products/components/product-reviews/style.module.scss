@@ -198,6 +198,7 @@
   border: 0;
   background: none;
   cursor: pointer;
+  @include slim-touch;
 }
 
 .reportDone {

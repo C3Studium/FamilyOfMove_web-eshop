@@ -22,6 +22,28 @@
 
 // device capability helpers — orthogonal to size, see _mixins.scss
 @mixin touch          { @include sys.touch          { @content; } }
+
+/// Dotyk: zrušit globální 44 px výšku tlačítek (globals.scss) u drobného
+/// textového ovládání — čísla záběrů, odkazy s podtržením, křížky. Natažené
+/// na 44 px roztahovalo mezery (01/02/03 v hero) a odtrhávalo podtržení od
+/// textu. Cíl dotyku zůstane 44 px vysoký přes neviditelný pseudoprvek.
+/// $pseudo: null, když prvek cíl už má; $position: null, když je už umístěný.
+@mixin slim-touch($hit-x: 8px, $pseudo: after, $position: relative) {
+  @include sys.touch {
+    min-height: 0 !important;
+    @if $position { position: $position; }
+    @if $pseudo {
+      &::#{$pseudo} {
+        content: "";
+        position: absolute;
+        top: min(0px, calc(50% - 22px));
+        bottom: min(0px, calc(50% - 22px));
+        left: -$hit-x;
+        right: -$hit-x;
+      }
+    }
+  }
+}
 @mixin fine-pointer   { @include sys.fine-pointer   { @content; } }
 @mixin reduced-motion { @include sys.reduced-motion { @content; } }
 // What the machine can afford, not what the person prefers — see _mixins.scss.

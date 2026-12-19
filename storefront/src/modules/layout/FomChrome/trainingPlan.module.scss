@@ -335,6 +335,7 @@
   border: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.16);
   color: rgb(var(--fom-dark-ink-rgb));
   background: rgb(var(--fom-dark-ink-rgb) / 0.03);
+  container: calc / inline-size;
 }
 
 .calcRow {
@@ -346,6 +347,14 @@
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 24px;
   }
+
+  // Úzký pruh (vedle karet plánu na tabletu i iPadu Pro): sedm pojišťoven
+  // a cena se do jednoho řádku nevejdou — RBP padala na druhý řádek.
+  // Cena jde pod ně.
+  @container calc (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
 }
 
 .calcKick {
@@ -355,13 +364,19 @@
   font-weight: 700;
 }
 
+// Vždy jeden řádek: sedm stejných sloupců (na dotyku má každé tlačítko
+// výšku 44 px z globals.scss — zalomené by stály ve dvou řadách kostek).
 .insurers {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
+  max-width: 460px;
 
   button {
-    padding: 5px 9px;
+    min-width: 0;
+    padding: 5px 2px;
+    text-align: center;
+    white-space: nowrap;
     border: 1px solid rgb(var(--fom-dark-ink-rgb) / 0.25);
     color: rgb(var(--fom-dark-ink-rgb) / 0.85);
     background: transparent;
@@ -388,6 +403,10 @@
   text-align: right;
 
   @media (max-width: 599px) {
+    text-align: left;
+  }
+
+  @container calc (max-width: 640px) {
     text-align: left;
   }
 

@@ -110,6 +110,7 @@
   font: 700 10px $fb;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+  @include slim-touch;
 
   &:focus-visible {
     outline: 2px solid $ball;
