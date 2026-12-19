@@ -82,6 +82,7 @@ export default function FomStoreClient({ countryCode, products, categories, slid
   const [reveal, setReveal] = useState<"observe" | "now">("observe")
   const shopRef = useRef<HTMLElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
+  const moreRef = useRef<HTMLDivElement>(null)
   const fBtnRef = useRef<HTMLButtonElement>(null)
 
   /* ── texty ─────────────────────────────────────────────────────────────── */
@@ -354,6 +355,23 @@ export default function FomStoreClient({ countryCode, products, categories, slid
   const active = activeFilterCount(filters)
   const total = products.length
   const shown = list.slice(0, visible)
+
+  /* Další karty se přidají samy, než člověk dojede na konec výpisu. Tlačítko
+     zůstává pro klávesnici a odečítač. Po každém přidání se pozoruje znovu:
+     zůstal-li konec v dosahu, přijde další dávka. */
+  const hasMore = list.length > visible
+  useEffect(() => {
+    const row = moreRef.current
+    if (!hasMore || !row) return
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) setVisible((n) => n + PAGE)
+      },
+      { rootMargin: "0px 0px 700px 0px" }
+    )
+    io.observe(row)
+    return () => io.disconnect()
+  }, [hasMore, visible])
   const crumbCat = filters.k.length === 1 ? categories.find((c) => c.handle === filters.k[0])?.name : null
   const listVersion = `${list.length}:${shown.length}:${filters.k.join()}`
   const emptyLines = t(vypis, "prazdny", "Nic takového tu zatím nemáme.\nZkus ubrat filtr.").split(/\n|<br\s*\/?>/i)
@@ -556,8 +574,8 @@ export default function FomStoreClient({ countryCode, products, categories, slid
               )}
             </div>
 
-            {list.length > shown.length && (
-              <div className={s.moreRow}>
+            {hasMore && (
+              <div className={s.moreRow} ref={moreRef}>
                 <button type="button" className={s.more} onClick={() => setVisible((n) => n + PAGE)}>
                   <span {...ed(vypis, "dalsi")}>{t(vypis, "dalsi", "Zobrazit další")}</span>
                   <small>

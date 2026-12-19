@@ -56,6 +56,16 @@
   @include h(xs) {
     --blog-mode: sky;
   }
+
+  // Tablet: vodorovné bloky 40 px od kraje (čte layout.ts); telefon naležato ne.
+  @media (min-width: 600px) and (max-width: 1199.98px) and (min-height: 521px) {
+    --blog-edge: 40px;
+  }
+}
+
+// iPad Pro 13" naležato běží v měřítku 0,85 — 47 px je na skle 40.
+:global(html[data-big-tab]) .stage {
+  --blog-edge: 47px;
 }
 
 /* ------------------------------------------------------------ sekce -- */

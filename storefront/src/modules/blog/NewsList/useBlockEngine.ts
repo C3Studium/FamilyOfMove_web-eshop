@@ -23,18 +23,20 @@ export function useNewsLayout(stageRef: RefObject<HTMLElement | null>, counts: n
     layout: computeLayout(REF_W, counts, "sky"),
     ref: true,
   }))
-  const last = useRef<{ W: number; mode: LayoutMode | null; key: string }>({ W: 0, mode: null, key: "" })
+  const last = useRef<{ W: number; mode: LayoutMode | null; edge: number; key: string }>({ W: 0, mode: null, edge: 0, key: "" })
 
   useLayoutEffect(() => {
     const stage = stageRef.current
     if (!stage) return
     const measure = () => {
       const W = stage.clientWidth
-      const mode: LayoutMode = getComputedStyle(stage).getPropertyValue("--blog-mode").trim() === "sky" ? "sky" : "stack"
+      const css = getComputedStyle(stage)
+      const edge = parseFloat(css.getPropertyValue("--blog-edge")) || 0
+      const mode: LayoutMode = css.getPropertyValue("--blog-mode").trim() === "sky" ? "sky" : "stack"
       const L = last.current
-      if (Math.abs(W - L.W) < 2 && mode === L.mode && key === L.key) return
-      last.current = { W, mode, key }
-      setState({ layout: computeLayout(W, key ? key.split(",").map(Number) : [], mode), ref: false })
+      if (Math.abs(W - L.W) < 2 && mode === L.mode && edge === L.edge && key === L.key) return
+      last.current = { W, mode, edge, key }
+      setState({ layout: computeLayout(W, key ? key.split(",").map(Number) : [], mode, edge), ref: false })
     }
     measure()
     let t = 0

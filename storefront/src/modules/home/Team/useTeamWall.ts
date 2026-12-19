@@ -14,7 +14,7 @@ import { tick as clock, type Lane, type TickHandle } from "@/motion/ticker"
 import { fxPool } from "../fxPool"
 import { useChapter, useHomeStage } from "../Scroll/context"
 import { MAP, TRICKS, WORDS, type Member } from "./data"
-import { hurryAnimations, rushOf } from "./rush"
+import { hurryAnimations, RUSH_MAX, rushOf } from "./rush"
 import s from "./style.module.scss"
 
 /**
@@ -45,6 +45,9 @@ const BEAT_PER = 0.34
 const BEAT_GAP = 720
 /** Rozestup, když čeká víc lidí naráz (scroll je předběhl, stránka stojí u zdi). */
 const BEAT_GAP_CATCHUP = 460
+/** Kdo scrolluje rychle, nečeká: o kolik nástup zrychlí každý člověk, kterého
+    scroll už přivedl, ale na zdi ještě není (klient 19. 12. 2026). */
+const BEAT_HASTE = 1.25
 /** Po plácnutí posledního ještě lístek a páska (ms) — pak zeď pustí dál. */
 const BEAT_SETTLE = 1150
 /** Pojistka zdi: nástup se tak dlouho nepohnul (ms) → pustit (nikdy nezaseknout stránku). */
@@ -145,8 +148,13 @@ export function useTeamWall({
     let shown = 0
     let target = 0
     let timer = 0
-    /* Za polovinou taktu se zbytek nástupu zrychluje (rush.ts): kratší
-       rozestupy, plácnutí i páska, rychlejší CSS animace. */
+    /** Kdy nastoupil poslední člověk a jaký rozestup po něm platí (před zrychlením). */
+    let shownAt = -Infinity
+    let gap = 0
+    /* Scroll nástup jen spouští; tempo určuje, o kolik scroll předběhl zeď
+       (BEAT_HASTE), a za polovinou taktu i průchod sám (rush.ts). Kratší jsou
+       rozestupy, plácnutí, páska i CSS animace. Nezpomaluje, dokud se člověk
+       nevrátí zpátky. */
     let rush = 1
     const sp = (ms: number) => ms / rush
     const hurry = () => requestAnimationFrame(() => hurryAnimations(wall, rush))
@@ -214,15 +222,16 @@ export function useTeamWall({
       if (shown < target) {
         // úvod stěny ještě běží (nebo nezačal): počkat
         const wait = enteredAt.current
-          ? enteredAt.current + sp(BEAT_AFTER_INTRO) - performance.now()
+          ? Math.max(enteredAt.current + sp(BEAT_AFTER_INTRO), shownAt + sp(gap)) - performance.now()
           : 200
         if (wait > 0) {
           timer = window.setTimeout(pump, wait)
           return
         }
         show(shown++)
-        if (shown < target)
-          timer = window.setTimeout(pump, sp(target - shown >= 2 ? BEAT_GAP_CATCHUP : BEAT_GAP))
+        shownAt = performance.now()
+        gap = target - shown >= 2 ? BEAT_GAP_CATCHUP : BEAT_GAP
+        if (shown < target) timer = window.setTimeout(pump, sp(gap))
         return
       }
       if (shown > target) {
@@ -234,12 +243,22 @@ export function useTeamWall({
     }
     const sync = (v: number) => {
       const p = v
-      if (rushOf(p) > rush) {
-        rush = rushOf(p)
-        hurry()
-      }
       const before = target
       target = at.filter((a) => p >= a).length
+      if (target < before) rush = 1
+      const pace = Math.min(
+        RUSH_MAX,
+        Math.max(rushOf(p), 1 + BEAT_HASTE * Math.max(0, target - shown - 1))
+      )
+      if (pace > rush) {
+        rush = pace
+        hurry()
+        // čekání naplánované ještě v pomalejším tempu se přepočítá
+        if (timer) {
+          window.clearTimeout(timer)
+          timer = 0
+        }
+      }
       // nový nástup čeká: pojistka zdi měří od teď
       if (target > shown && before <= shown) movedAt = performance.now()
       if (target < shown && timer) {

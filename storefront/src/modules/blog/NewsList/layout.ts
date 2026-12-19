@@ -66,8 +66,10 @@ export function cardKind(j: number, n: number): CardKind {
  * @param W      šířka plochy (px)
  * @param counts počet bloků v sekcích (první sekce = úvod s nadpisem)
  * @param mode   `stack` | `sky`
+ * @param edge   nejmenší odstup širokých (vodorovných) bloků od kraje plochy (px);
+ *               na tabletu 40, bloky na výšku drží sloupce dál
  */
-export function computeLayout(W: number, counts: number[], mode: LayoutMode): Layout {
+export function computeLayout(W: number, counts: number[], mode: LayoutMode, edge = 0): Layout {
   const mobile = mode === "stack"
   const k = mobile ? 1 : Math.min(W, 1920) / 1440
 
@@ -142,13 +144,15 @@ export function computeLayout(W: number, counts: number[], mode: LayoutMode): La
         a = row % 2 ? 0 : 8
         c = 4
       }
-      const w = span(c)
+      const left = kind === "wide" ? Math.max(colX(a), edge) : colX(a)
+      const right = kind === "wide" ? Math.min(colX(a) + span(c), W - edge) : colX(a) + span(c)
+      const w = right - left
       const h = kind === "wide" ? Math.round(clamp(w * 0.44, 260, 420 * k)) : Math.round(w * 1.24)
       const y =
         Math.max(...sky.slice(a, a + c)) +
         (j === 0 && si === 0 ? 0 : vgap) +
         (kind !== "wide" && j % 2 ? stag : 0)
-      cards.push({ x: colX(a), y, w, h, ...inner(kind, w, h) })
+      cards.push({ x: left, y, w, h, ...inner(kind, w, h) })
       for (let i = a; i < a + c; i++) sky[i] = y + h
     }
     let bottom = Math.max(...sky)
