@@ -2,11 +2,8 @@
  * Registr e-mailových šablon — id šablony → vykreslení (5. 12. 2026).
  *
  * Id jsou TATÁŽ, která backend posílá v `createNotifications({ template })`
- * (dřív `Templates` v `backend/src/modules/resend/service.ts`). Soubory
- * v `templates/`, které tu nejsou (delivery-failed, password-changed,
- * email-change, sign-in-notification, account-change, address-added,
- * payment-cancelled, newsletter-blocks), jsou navržené, ale nic je neposílá —
- * důvody u `EmailTemplates` v backendu. Zaregistrovat je = přidat řádek sem.
+ * (dřív `Templates` v `backend/src/modules/resend/service.ts`).
+ * Nová šablona = soubor v `templates/` a řádek sem.
  *
  * `preview` = výchozí export šablony s ukázkovými daty (náhled v administraci
  * → Emaily, porovnání vykreslení).
@@ -65,6 +62,7 @@ import CourseReminderEmailPreview, { CourseReminderEmail } from "./templates/cou
 import CourseWaitlistSpotEmailPreview, { CourseWaitlistSpotEmail } from "./templates/course-waitlist-spot"
 import CourseReservationCancelledEmailPreview, { CourseReservationCancelledEmail } from "./templates/course-reservation-cancelled"
 import CourseRequestEmailPreview, { CourseRequestEmail } from "./templates/course-request"
+import ActivityMessageEmailPreview, { ActivityMessageEmail } from "./templates/activity-message"
 import CourseMessageEmailPreview, { CourseMessageEmail } from "./templates/course-message"
 import CommissionInquiryReceivedEmailPreview, { CommissionInquiryReceivedEmail } from "./templates/commission-inquiry-received"
 import ContactReceivedEmailPreview, { ContactReceivedEmail } from "./templates/contact-received"
@@ -138,6 +136,7 @@ export const EMAIL_TEMPLATES: Record<string, EmailTemplateEntry> = {
   "course-waitlist-spot": { render: CourseWaitlistSpotEmail as EmailRenderFn, preview: CourseWaitlistSpotEmailPreview },
   "course-reservation-cancelled": { render: CourseReservationCancelledEmail as EmailRenderFn, preview: CourseReservationCancelledEmailPreview },
   "course-request": { render: CourseRequestEmail as EmailRenderFn, preview: CourseRequestEmailPreview },
+  "activity-message": { render: ActivityMessageEmail as EmailRenderFn, preview: ActivityMessageEmailPreview },
   "course-message": { render: CourseMessageEmail as EmailRenderFn, preview: CourseMessageEmailPreview },
   "commission-inquiry-received": { render: CommissionInquiryReceivedEmail as EmailRenderFn, preview: CommissionInquiryReceivedEmailPreview },
   "contact-received": { render: ContactReceivedEmail as EmailRenderFn, preview: ContactReceivedEmailPreview },

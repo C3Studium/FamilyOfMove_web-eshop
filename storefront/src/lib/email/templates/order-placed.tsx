@@ -116,17 +116,17 @@ type OrderPlacedCopy = {
 
 export const COPY: Localized<OrderPlacedCopy> = {
   cs: {
-    preview: "Objednávku mám, děkuji. Teď je to na mně.",
+    preview: "Objednávku máme, děkujeme. Teď je to na nás.",
     eyebrow: "Objednávka",
-    title: "Objednávku mám,",
-    accent: "děkuji.",
-    intro: "děkuji za vaši objednávku — mám ji u sebe a teď je to na mně.",
+    title: "Objednávku máme,",
+    accent: "děkujeme.",
+    intro: "děkujeme za vaši objednávku — máme ji a teď je to na nás.",
     introCommission:
-      "Výrobek na zakázku má svůj vlastní běh: jakmile se pustím do výroby, napíšu vám, a znovu až bude kousek hotový.",
+      "Výrobek na zakázku má svůj vlastní běh: jakmile se pustíme do výroby, napíšeme vám, a znovu až bude kousek hotový.",
     introPickup:
-      "Každý kousek prohlédnu a zabalím; až bude objednávka připravená k vyzvednutí u mě v dílně, dám vám vědět.",
+      "Každý kousek prohlédneme a zabalíme; až bude objednávka připravená k vyzvednutí, dáme vám vědět.",
     introShipping:
-      "Každý kousek prohlédnu a pečlivě zabalím. Zboží skladem předám dopravci do 3 pracovních dnů a pošlu vám číslo zásilky, abyste ji mohli sledovat.",
+      "Každý kousek prohlédneme a pečlivě zabalíme. Zboží skladem předáme dopravci do 3 pracovních dnů a pošleme vám číslo zásilky, abyste ji mohli sledovat.",
     itemsHeading: "Co jste si objednali",
     packaging: PACKAGING_TITLE,
     codFee: "Doběrečné",
@@ -137,14 +137,14 @@ export const COPY: Localized<OrderPlacedCopy> = {
     total: "Celkem",
     deliveryPayment: "Doručení a platba",
     delivery: "Doručení",
-    pickupInWorkshop: "Osobní odběr v dílně",
+    pickupInWorkshop: "Osobní odběr",
     pickupPoint: "Výdejní místo",
     address: "Doručovací adresa",
     payment: "Platba",
     viewOrder: "Zobrazit objednávku",
     balanceDue: (amount) => `Zbývá doplatit ${amount}.`,
     balanceText:
-      "Váš kousek vyrábím na zakázku. Doplatek můžete zaplatit hned, nebo počkat, až vám napíšu, že je hotový — jak je vám milejší.",
+      "Váš kousek vyrábíme na zakázku. Doplatek můžete zaplatit hned, nebo počkat, až vám napíšeme, že je hotový — jak je vám milejší.",
     payBalance: (amount) => `Doplatit ${amount}`,
     paidNow: "Zaplaceno teď",
     paidGoods: "z toho ostatní zboží, balné a doprava",
@@ -162,8 +162,8 @@ export const COPY: Localized<OrderPlacedCopy> = {
     withdrawalOnlineAfter: ", nebo e-mailem.",
     withdrawalPlain:
       "Odstoupit od smlouvy můžete do 14 dnů od převzetí (netýká se zboží vyrobeného na zakázku).",
-    contact: "Kdyby cokoli, napište mi na info@eshop.example — odpovídám sama.",
-    closing: "Děkuji a těším se,",
+    contact: "Kdyby cokoli, napište nám na eshop@familyofmove.cz.",
+    closing: "Děkujeme a těšíme se,",
     orderNumberNote: "Číslo objednávky pro případnou komunikaci:",
     legal: {
       eyebrow: "Smlouva a poučení",
@@ -173,8 +173,8 @@ export const COPY: Localized<OrderPlacedCopy> = {
       termsAttached: "obchodní podmínky platné pro tuto smlouvu",
       withdrawalAttached: "poučení o odstoupení od smlouvy s formulářem",
       and: " a ",
-      intro: "Tímto e-mailem potvrzuji vaši objednávku a uzavření kupní smlouvy.",
-      attachedSentence: (list) => ` V příloze posílám ${list} (PDF) — uschovejte si je, prosím.`,
+      intro: "Tímto e-mailem potvrzujeme vaši objednávku a uzavření kupní smlouvy.",
+      attachedSentence: (list) => ` V příloze posíláme ${list} (PDF) — uschovejte si je, prosím.`,
       termsSentence: (version) =>
         ` Smlouva se řídí obchodními podmínkami ve znění platném od ${version}; najdete je na odkazu níže.`,
       docsNote: null,
@@ -192,11 +192,11 @@ export const COPY: Localized<OrderPlacedCopy> = {
       withdrawalLabel: "Poučení o odstoupení a formulář",
       complaintsLabel: "Reklamační řád",
       allMadeToOrder:
-        "Zboží v této objednávce vyrábím podle vašeho zadání, proto od smlouvy nelze odstoupit ve 14denní lhůtě (§ 1837 písm. d) občanského zákoníku). Práva z vadného plnění vám samozřejmě zůstávají — viz reklamační řád.",
+        "Zboží v této objednávce vyrábíme podle vašeho zadání, proto od smlouvy nelze odstoupit ve 14denní lhůtě (§ 1837 písm. d) občanského zákoníku). Práva z vadného plnění vám samozřejmě zůstávají — viz reklamační řád.",
       withdrawal: (formAttached) =>
-        `Od smlouvy můžete odstoupit bez udání důvodu do 14 dnů od převzetí zboží. Stačí mi to oznámit — e-mailem, dopisem nebo${
+        `Od smlouvy můžete odstoupit bez udání důvodu do 14 dnů od převzetí zboží. Stačí nám to oznámit — e-mailem, dopisem nebo${
           formAttached ? " formulářem z přílohy" : " vzorovým formulářem"
-        }, použít ho ale nemusíte. Peníze vám vrátím do 14 dnů od odstoupení stejným způsobem, jakým jste platili; podrobnosti jsou v poučení o odstoupení.`,
+        }, použít ho ale nemusíte. Peníze vám vrátíme do 14 dnů od odstoupení stejným způsobem, jakým jste platili; podrobnosti jsou v poučení o odstoupení.`,
       madeToOrderException: (items) =>
         ` Výjimkou je zboží vyrobené podle vašeho zadání (${items}) — u něj odstoupit nelze (§ 1837 písm. d) občanského zákoníku).`,
     },
@@ -248,7 +248,7 @@ export const COPY: Localized<OrderPlacedCopy> = {
     withdrawalOnlineAfter: " alebo e-mailom.",
     withdrawalPlain:
       "Od zmluvy môžete odstúpiť do 14 dní od prevzatia (netýka sa tovaru vyrobeného na zákazku).",
-    contact: "Keby čokoľvek, napíšte mi na info@eshop.example — odpovedám sama.",
+    contact: "Keby čokoľvek, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
     closing: "Ďakujem a teším sa,",
     orderNumberNote: "Číslo objednávky pre prípadnú komunikáciu:",
     legal: {
@@ -335,7 +335,7 @@ export const COPY: Localized<OrderPlacedCopy> = {
     withdrawalPlain:
       "Od umowy mogą Państwo odstąpić w ciągu 14 dni od otrzymania towaru (nie dotyczy wyrobów wykonanych na zamówienie indywidualne).",
     contact:
-      "W razie jakichkolwiek pytań proszę pisać na info@eshop.example — odpowiadam osobiście.",
+      "W razie jakichkolwiek pytań proszę pisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     closing: "Dziękuję i serdecznie pozdrawiam",
     orderNumberNote: "Numer zamówienia do ewentualnej korespondencji:",
     legal: {
@@ -421,7 +421,7 @@ export const COPY: Localized<OrderPlacedCopy> = {
     withdrawalOnlineAfter: " oder per E-Mail.",
     withdrawalPlain:
       "Sie können innerhalb von 14 Tagen nach Erhalt vom Vertrag zurücktreten (gilt nicht für Auftragsarbeiten).",
-    contact: "Wenn etwas ist, schreiben Sie mir an info@eshop.example – ich antworte selbst.",
+    contact: "Wenn etwas ist, schreiben Sie mir an eshop@familyofmove.cz – ich antworte selbst.",
     closing: "Vielen Dank und herzliche Grüße",
     orderNumberNote: "Bestellnummer für Rückfragen:",
     legal: {
@@ -508,7 +508,7 @@ export const COPY: Localized<OrderPlacedCopy> = {
     withdrawalOnlineAfter: ", or by e-mail.",
     withdrawalPlain:
       "You can withdraw from the contract within 14 days of receiving the goods (this does not apply to goods made to order).",
-    contact: "If there's anything at all, write to me at info@eshop.example — I answer every message myself.",
+    contact: "If there's anything at all, write to me at eshop@familyofmove.cz — I answer every message myself.",
     closing: "Thank you — I'm looking forward to it,",
     orderNumberNote: "Your order number, should you need to get in touch:",
     legal: {
@@ -1285,7 +1285,7 @@ const mockOrder = {
         "variant_id": "variant_01JSNXAQCZ5X81A3NRSVFJ3ZHQ",
         "product_id": "prod_01JSNXAQBQ6MFV5VHKN420NXQW",
         "product_title": "Ukázkový výrobek",
-        "product_description": "Ručně točená mísa z provozovny.",
+        "product_description": "Pohodlná mikina na trénink i ven.",
         "product_subtitle": null,
         "product_type": null,
         "product_type_id": null,
@@ -1587,25 +1587,25 @@ export default () => (
   <OrderPlacedEmailComponent
     {...mockOrder}
     payment_method="ComGate"
-    edit_order_url="https://eshop.example/cz/order/order_12345/edit?token=abc123"
-    refund_url="https://eshop.example/cz/order/order_12345/refund?token=abc123"
+    edit_order_url="https://familyofmove.cz/cz/order/order_12345/edit?token=abc123"
+    refund_url="https://familyofmove.cz/cz/order/order_12345/refund?token=abc123"
     legal={{
       seller: {
-        name: "Alex Novak",
-        address: "Ulice 1, 100 00 Praha",
+        name: "Radek Keclík",
+        address: "Mírové náměstí 1396, 397 01 Písek",
         ico: "12345678",
-        email: "info@eshop.example",
-        phone: "+420 000 000 000",
-        web: "eshop.example",
-        webUrl: "https://eshop.example",
+        email: "eshop@familyofmove.cz",
+        phone: "+420 728 181 288",
+        web: "familyofmove.cz",
+        webUrl: "https://familyofmove.cz",
       },
       terms: {
         slug: "obchodni-podminky",
         title: "Obchodní podmínky",
         version: "2026-11-03",
         version_label: "3. 11. 2026",
-        page_url: "https://eshop.example/cz/smluvni-podminky/2026-11-03",
-        pdf_url: "https://media.eshop.example/legal/obchodni-podminky-2026-11-03.pdf",
+        page_url: "https://familyofmove.cz/cz/smluvni-podminky/2026-11-03",
+        pdf_url: "https://media.familyofmove.cz/legal/obchodni-podminky-2026-11-03.pdf",
         pdf_draft: false,
         in_manifest: true,
         attached: true,
@@ -1615,16 +1615,16 @@ export default () => (
         title: "Odstoupení od smlouvy",
         version: "2026-11-03",
         version_label: "3. 11. 2026",
-        page_url: "https://eshop.example/cz/odstoupeni-od-smlouvy",
-        pdf_url: "https://media.eshop.example/legal/odstoupeni-od-smlouvy-2026-11-03.pdf",
+        page_url: "https://familyofmove.cz/cz/odstoupeni-od-smlouvy",
+        pdf_url: "https://media.familyofmove.cz/legal/odstoupeni-od-smlouvy-2026-11-03.pdf",
         pdf_draft: false,
         in_manifest: true,
         attached: true,
       },
-      terms_url: "https://eshop.example/cz/smluvni-podminky",
-      withdrawal_url: "https://eshop.example/cz/odstoupeni-od-smlouvy",
-      complaints_url: "https://eshop.example/cz/reklamacni-rad",
-      privacy_url: "https://eshop.example/cz/ochrana-osobnich-udaju",
+      terms_url: "https://familyofmove.cz/cz/smluvni-podminky",
+      withdrawal_url: "https://familyofmove.cz/cz/odstoupeni-od-smlouvy",
+      complaints_url: "https://familyofmove.cz/cz/reklamacni-rad",
+      privacy_url: "https://familyofmove.cz/cz/ochrana-osobnich-udaju",
       made_to_order_items: [],
       all_made_to_order: false,
     }}

@@ -21,7 +21,7 @@
 import * as React from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { toPlainText } from "@react-email/render"
-import { withEmailTextOverrides, withEmailLocale } from "./components/email-i18n"
+import { withEmailCopyMarks, withEmailTextOverrides, withEmailLocale } from "./components/email-i18n"
 import { withEmailLegalFacts } from "./components/email-ui"
 import { EMAIL_COPY } from "./copy"
 import { EMAIL_TEMPLATES } from "./registry"
@@ -59,6 +59,8 @@ export type RenderEmailInput = {
   texts?: Record<string, string> | null
   /** Živé právní údaje pro patičku; `null` = identita z manifestu. */
   legalFacts?: LiveLegalFacts | null
+  /** Náhled ve Studiu: texty šablony označené `data-copy-key` (úprava přímo v e-mailu). Nikdy při odeslání. */
+  markCopy?: boolean
 }
 
 export type RenderedEmail = {
@@ -99,6 +101,68 @@ export const stripImagePreloadLinks = (html: string): string =>
 export const renderEmailElement = (element: React.ReactNode): string =>
   DOCTYPE + stripImagePreloadLinks(renderToStaticMarkup(element as React.ReactElement))
 
+/**
+ * Značky textů (`useCopy` v náhledu s `markCopy`) → `<span data-copy-key="…">`.
+ * V textu stránky se každý souvislý kus textu obalí zvlášť (text rozdělený do
+ * více odstavců dostane span v každém se stejným klíčem — HTML zůstane platné).
+ * V atributech, `<title>`, `<style>` a `<script>` se značky jen smažou.
+ */
+const MARK_RE = /\uE000[^\uE001]*\uE001|\uE002/g
+export const stripCopyMarks = (s: string): string => s.replace(MARK_RE, "")
+export const markCopyHtml = (html: string): string => {
+  let out = ""
+  let key: string | null = null
+  let spanOpen = false
+  let raw: string | null = null
+  const open = () => {
+    out += `<span data-copy-key="${key}">`
+    spanOpen = true
+  }
+  const close = () => {
+    if (spanOpen) out += "</span>"
+    spanOpen = false
+  }
+  for (let i = 0; i < html.length; i++) {
+    const c = html[i]
+    if (c === "<") {
+      close()
+      let j = i + 1
+      let quote: string | null = null
+      while (j < html.length && (quote || html[j] !== ">")) {
+        if (quote) {
+          if (html[j] === quote) quote = null
+        } else if (html[j] === '"' || html[j] === "'") quote = html[j]
+        j++
+      }
+      const tag = html.slice(i, j + 1)
+      out += stripCopyMarks(tag)
+      const name = /^<\/?\s*([a-zA-Z0-9]+)/.exec(tag)?.[1]?.toLowerCase() ?? ""
+      if (["title", "style", "script"].includes(name)) raw = tag.startsWith("</") ? null : name
+      i = j
+      continue
+    }
+    if (c === "\uE000") {
+      const mid = html.indexOf("\uE001", i)
+      if (mid < 0) continue
+      const k = html.slice(i + 1, mid)
+      i = mid
+      if (raw) continue
+      close()
+      key = /^[A-Za-z0-9_.-]+$/.test(k) ? k : null
+      continue
+    }
+    if (c === "\uE002") {
+      close()
+      key = null
+      continue
+    }
+    if (key && !spanOpen && !raw && !/\s/.test(c)) open()
+    out += c
+  }
+  close()
+  return out
+}
+
 const nonEmpty = (value: unknown): string | null =>
   typeof value === "string" && value.trim().length ? value : null
 
@@ -134,17 +198,18 @@ export const renderEmail = (input: RenderEmailInput): RenderedEmail => {
       )
 
   const element = withEmailLocale(
-    withEmailLegalFacts(withEmailTextOverrides(body, textOverrides), input.legalFacts ?? null),
+    withEmailLegalFacts(withEmailCopyMarks(withEmailTextOverrides(body, textOverrides), input.markCopy ? ownCopy ?? null : null), input.legalFacts ?? null),
     emailLocale
   )
 
   // Odkazy, které šablona staví až při vykreslení (`storeLink()`…), do
   // země jazyka e-mailu — `withStorefrontCountry` drží zemi jen pro tenhle běh.
-  const html = withStorefrontCountry(emailLocale, () => renderEmailElement(element), linkCountry)
+  const rendered = withStorefrontCountry(emailLocale, () => renderEmailElement(element), linkCountry)
+  const html = input.markCopy ? markCopyHtml(rendered) : rendered
 
   const subject =
     (input.preview ? null : nonEmpty(raw.subject)) ??
     (ownTexts?.subject?.trim() || defaultSubject(input.template, emailLocale))
 
-  return { subject, html, text: toPlainText(html), locale: emailLocale }
+  return { subject, html, text: toPlainText(stripCopyMarks(rendered)), locale: emailLocale }
 }

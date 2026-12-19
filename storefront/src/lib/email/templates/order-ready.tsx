@@ -32,7 +32,7 @@ export const COPY: Localized<{
     title: "Zabaleno,",
     accent: "čeká jen na dopravce.",
     intro: (n) =>
-      `vaši objednávku ${n} mám zabalenou a připravenou k odeslání — teď už jen čeká, až ji předám dopravci. Jakmile ji podám, napíšu vám a pošlu číslo zásilky, abyste mohli sledovat, kde právě je.`,
+      `vaši objednávku ${n} máme zabalenou a připravenou k odeslání — teď už jen čeká, až ji předáme dopravci. Jakmile ji předáme, napíšeme vám a pošleme číslo zásilky, abyste mohli sledovat, kde právě je.`,
     order: "Objednávka",
     note: "Zabalené a připravené na cestu k vám.",
     viewOrder: "Zobrazit objednávku",
@@ -138,7 +138,7 @@ export const OrderReadyEmail = (props: OrderReadyEmailProps) => (
 const mockOrderReady: OrderReadyEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#12345",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
 }
 
 export default () => <OrderReadyEmailComponent {...mockOrderReady} />

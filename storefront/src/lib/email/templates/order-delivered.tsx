@@ -36,20 +36,20 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: (n) => `Objednávka ${n} je u vás — děkuji za důvěru.`,
+    preview: (n) => `Objednávka ${n} je u vás — děkujeme za důvěru.`,
     eyebrow: (n) => `Objednávka ${n}`,
     title: "Vaše kousky",
     accent: "jsou u vás.",
     intro: (n) =>
-      `vaše objednávka ${n} je u vás a z mé strany tím vyřízená. Přeji si, aby vám kousky dělaly radost — v zahradě i doma.`,
+      `vaše objednávka ${n} je u vás a z naší strany tím vyřízená. Přejeme si, aby vám dělala radost.`,
     order: "Objednávka",
-    thanks: "Děkuji, že jste si vybrali výrobky z mé dílny.",
+    thanks: "Děkujeme, že jste si vybrali náš e-shop.",
     care:
-      "Kdybyste s kousky potřebovali cokoli poradit — třeba jak o ně pečovat — napište mi na info@eshop.example, odpovídám sama.",
+      "Kdybyste s čímkoli potřebovali poradit, napište nám na eshop@familyofmove.cz.",
     browse: "Prohlédnout další kousky",
     damagedHeading: "Dorazila zásilka poškozená?",
     damagedText: (n) =>
-      ` Poškozená krabice je škoda dopravce: nahlaste ji prosím na kterékoli poště, nejlépe do dvou pracovních dnů od převzetí — náhradu vyplácí Česká pošta adresátovi, tedy vám. Vezměte s sebou zásilku i s obalem a výplní, nebo aspoň fotky. Je-li krabice v pořádku a rozbitý jen kousek, napište mi${n ? ` (objednávka ${n})` : ""} a přiložte fotky — vyměním ho nebo vám vrátím peníze. Obal si prosím schovejte, dokud se to nevyřeší.`,
+      ` Poškozená krabice je škoda dopravce: nahlaste ji prosím na kterékoli poště, nejlépe do dvou pracovních dnů od převzetí — náhradu vyplácí Česká pošta adresátovi, tedy vám. Vezměte s sebou zásilku i s obalem a výplní, nebo aspoň fotky. Je-li krabice v pořádku a rozbitý jen kousek, napište nám${n ? ` (objednávka ${n})` : ""} a přiložte fotky — vyměníme ho nebo vám vrátíme peníze. Obal si prosím schovejte, dokud se to nevyřeší.`,
     claimOnline: "Reklamaci můžete podat i online:",
     withdrawalBefore:
       "Od kupní smlouvy můžete odstoupit bez udání důvodu do 14 dnů od převzetí zboží, online přes tlačítko",
@@ -66,7 +66,7 @@ export const COPY: Localized<{
     order: "Objednávka",
     thanks: "Ďakujem, že ste si vybrali výrobky z mojej dielne.",
     care:
-      "Keby ste s kúskami potrebovali s čímkoľvek poradiť — napríklad ako sa o ne starať — napíšte mi na info@eshop.example, odpovedám sama.",
+      "Keby ste s kúskami potrebovali s čímkoľvek poradiť — napríklad ako sa o ne starať — napíšte mi na eshop@familyofmove.cz, odpovedám sama.",
     browse: "Pozrieť ďalšie kúsky",
     damagedHeading: "Dorazila zásielka poškodená?",
     damagedText: (n) =>
@@ -87,7 +87,7 @@ export const COPY: Localized<{
     order: "Zamówienie",
     thanks: "Dziękuję, że wybrali Państwo produkty z mojej pracowni.",
     care:
-      "Gdyby potrzebowali Państwo jakiejkolwiek porady — na przykład jak dbać o produkty — proszę napisać na info@eshop.example, odpowiadam osobiście.",
+      "Gdyby potrzebowali Państwo jakiejkolwiek porady — na przykład jak dbać o produkty — proszę napisać na eshop@familyofmove.cz, odpowiadam osobiście.",
     browse: "Zobacz inne wyroby",
     damagedHeading: "Przesyłka dotarła uszkodzona?",
     damagedText: (n) =>
@@ -108,7 +108,7 @@ export const COPY: Localized<{
     order: "Bestellung",
     thanks: "Danke, dass Sie sich für Produkte aus meiner Werkstatt entschieden haben.",
     care:
-      "Wenn Sie zu den Stücken einen Rat brauchen – etwa zur Pflege –, schreiben Sie mir an info@eshop.example, ich antworte persönlich.",
+      "Wenn Sie zu den Stücken einen Rat brauchen – etwa zur Pflege –, schreiben Sie mir an eshop@familyofmove.cz, ich antworte persönlich.",
     browse: "Weitere Stücke ansehen",
     damagedHeading: "Ist das Paket beschädigt angekommen?",
     damagedText: (n) =>
@@ -129,7 +129,7 @@ export const COPY: Localized<{
     order: "Order",
     thanks: "Thank you for choosing products from my studio.",
     care:
-      "If you ever need any advice about your pieces — how to look after them, for example — write to me at info@eshop.example; I answer every message myself.",
+      "If you ever need any advice about your pieces — how to look after them, for example — write to me at eshop@familyofmove.cz; I answer every message myself.",
     browse: "Browse more pieces",
     damagedHeading: "Did the parcel arrive damaged?",
     damagedText: (n) =>
@@ -250,8 +250,8 @@ const mockOrderDelivered: OrderDeliveredEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#12345",
   shippedByCarrier: true,
-  claimUrl: "https://eshop.example/cz/order/order_12345/refund?token=abc",
-  withdrawalUrl: "https://eshop.example/cz/order/order_12345/odstoupeni?token=abc",
+  claimUrl: "https://familyofmove.cz/cz/order/order_12345/refund?token=abc",
+  withdrawalUrl: "https://familyofmove.cz/cz/order/order_12345/odstoupeni?token=abc",
 };
 
 export default () => <OrderDeliveredEmailComponent {...mockOrderDelivered} />;

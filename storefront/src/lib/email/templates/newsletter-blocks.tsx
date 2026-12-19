@@ -36,9 +36,9 @@ import {
 
 /** Záloha identity odesílatele, když právní údaje nejsou k mání nebo chybí. */
 export const NEWSLETTER_SENDER = {
-  name: "Alex Novak",
-  address: process.env.SIDLO_ADRESA || "Ulice 1, 100 00 Praha",
-  registrationNumber: process.env.IDENTIFIKACNI_CISLO || "12345678",
+  name: "Radek Keclík",
+  address: process.env.SIDLO_ADRESA || "Mírové náměstí 1396, 397 01 Písek",
+  registrationNumber: process.env.IDENTIFIKACNI_CISLO || "04495233",
 } as const
 
 /**
@@ -592,7 +592,7 @@ export function NewsletterBlocksEmail({
         {unsubscribeLink ? (
           <P small style={{ margin: "16px 0 0" }}>
             Tento e-mail dostáváte, protože jste se přihlásili k odběru novinek
-            na eshop.example a odběr potvrdili. Odhlásit se můžete
+            na familyofmove.cz a odběr potvrdili. Odhlásit se můžete
             kdykoli{" "}
             <Link
               href={unsubscribeLink}
@@ -605,8 +605,8 @@ export function NewsletterBlocksEmail({
         ) : (
           <P small style={{ margin: "16px 0 0" }}>
             Tento e-mail dostáváte, protože jste se přihlásili k odběru novinek
-            na eshop.example a odběr potvrdili. Odhlásit se můžete
-            kdykoli — napište mi na info@eshop.example.
+            na familyofmove.cz a odběr potvrdili. Odhlásit se můžete
+            kdykoli — napište nám na eshop@familyofmove.cz.
           </P>
         )}
         <P small style={{ margin: "8px 0 0" }}>
@@ -620,29 +620,29 @@ export function NewsletterBlocksEmail({
 
 // Mock data for preview/development (`pnpm dev:email`).
 const mockBlocks: EmailNewsletterBlock[] = [
-  { type: "heading", text: "Nové objekty z pece", level: 1 },
+  { type: "heading", text: "Novinky v e-shopu", level: 1 },
   {
     type: "paragraph",
     runs: [
-      { text: "Tento týden vyjely z pece " },
-      { text: "nové kousky", bold: true },
-      { text: " — každý trochu jiný, jak už to u " },
-      { text: "dřevem pálené výrobků", url: "https://eshop.example/cz/o-mne" },
-      { text: " bývá." },
+      { text: "Tento týden přibyly do e-shopu " },
+      { text: "nové věci", bold: true },
+      { text: " — prohlédněte si je " },
+      { text: "v e-shopu", url: "https://familyofmove.cz/cz/store" },
+      { text: "." },
     ],
   },
   {
     type: "image",
-    src: "https://eshop.example/images/atelier.jpg",
-    alt: "Čerstvě vypálené objekty na polici provozovny",
-    link: "https://eshop.example/cz/store",
+    src: "https://familyofmove.cz/images/atelier.jpg",
+    alt: "Trénink Family of Move",
+    link: "https://familyofmove.cz/cz/store",
   },
   { type: "heading", text: "Co se povedlo", level: 3 },
   {
     type: "product",
     product_id: "prod_mock",
-    title: "Zahradní plastika — Strážce",
-    handle: "zahradni-plastika-strazce",
+    title: "Nová kolekce mikin",
+    handle: "nova-kolekce-mikin",
     thumbnail: undefined,
     price_text: "od 2 450 Kč",
   },
@@ -651,22 +651,22 @@ const mockBlocks: EmailNewsletterBlock[] = [
     products: [
       {
         product_id: "prod_mock_a",
-        title: "Miska se struhadlem",
-        handle: "miska-se-struhadlem",
+        title: "Tepláky Family of Move",
+        handle: "teplaky-family-of-move",
         thumbnail: null,
         price_text: "390 Kč",
       },
       {
         product_id: "prod_mock_b",
-        title: "Hrnek s ptáčkem",
-        handle: "hrnek-s-ptackem",
+        title: "Tričko Family of Move",
+        handle: "tricko-family-of-move",
         thumbnail: null,
         price_text: "420 Kč",
       },
       {
         product_id: "prod_mock_c",
-        title: "Kytička na drátě",
-        handle: "kyticka-na-drate",
+        title: "Pytel na záda",
+        handle: "pytel-na-zada",
         thumbnail: null,
         price_text: "180 Kč",
       },
@@ -674,21 +674,21 @@ const mockBlocks: EmailNewsletterBlock[] = [
   },
   {
     type: "promo",
-    title: "Podzimní sleva 15 % na všechny hrnky",
+    title: "Podzimní sleva 15 % na všechny mikiny",
     code: "PODZIM15",
     note: "Platí do konce října, nebo do vyprodání zásob.",
-    label: "Vybrat hrnek",
-    url: "https://eshop.example/cz/store",
+    label: "Vybrat mikinu",
+    url: "https://familyofmove.cz/cz/store",
   },
   { type: "divider" },
-  { type: "button", label: "Prohlédnout všechny objekty", url: "https://eshop.example/cz/store" },
+  { type: "button", label: "Prohlédnout e-shop", url: "https://familyofmove.cz/cz/store" },
 ]
 
 export default () => (
   <NewsletterBlocksEmail
-    subject="Nové objekty z pece"
-    preheader="Každý kus trochu jiný — jak už to u dřevem pálené výrobků bývá."
+    subject="Novinky v e-shopu"
+    preheader="Nové mikiny, trička a doplňky."
     blocks={mockBlocks}
-    unsubscribeLink="https://eshop.example/unsubscribe?token=abc123"
+    unsubscribeLink="https://familyofmove.cz/unsubscribe?token=abc123"
   />
 )

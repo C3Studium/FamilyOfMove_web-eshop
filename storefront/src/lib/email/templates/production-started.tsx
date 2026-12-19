@@ -62,12 +62,12 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: (n) => `Zakázka ${n} je ve výrobě — právě jsem se pustila do práce.`,
+    preview: (n) => `Zakázka ${n} je ve výrobě — právě jsme se pustili do práce.`,
     eyebrow: "Zakázka",
     title: "Zakázka je",
     accent: "ve výrobě.",
     intro: (n, title) =>
-      `právě jsem se pustila do výroby vaší zakázky ${n}${title ? ` — ${title}` : ""}. Každý kousek u mě vzniká rukama: modelování, sušení, dokončení si žádají svůj čas, tak prosím o trpělivost.`,
+      `právě jsme se pustili do výroby vaší zakázky ${n}${title ? ` — ${title}` : ""}. Výroba si žádá svůj čas, prosíme o trpělivost.`,
     imageAlt: "Zakázka",
     order: "Objednávka",
     product: "Výrobek",
@@ -75,13 +75,13 @@ export const COPY: Localized<{
     estimate: "Předpokládané dokončení",
     deposit: "Záloha",
     nonRefundable: (deposit) =>
-      `Od této chvíle — od odeslání tohoto e-mailu — se při zrušení zakázky záloha ${deposit} nevrací. Všechno, co jste zaplatili nad zálohu, vám vrátím do 14 dnů.`,
+      `Od této chvíle — od odeslání tohoto e-mailu — se při zrušení zakázky záloha ${deposit} nevrací. Všechno, co jste zaplatili nad zálohu, vám vrátíme do 14 dnů.`,
     terms:
-      "Tak to stojí v obchodních podmínkách (článek Výroba na zakázku), se kterými jste při objednávce souhlasili: záloha kryje materiál, návrh a čas, který už jsem do vašeho kousku vložila. Doplatek po vás při zrušení chtít nebudu.",
+      "Tak to stojí v obchodních podmínkách (článek Výroba na zakázku), se kterými jste při objednávce souhlasili: záloha kryje materiál, návrh a čas, který už jsme do vašeho kousku vložili. Doplatek po vás při zrušení chtít nebudeme.",
     next:
-      "Jakmile bude hotovo, napíšu vám a domluvíme se na odeslání nebo předání. Kdybyste mezitím cokoli potřebovali, napište mi na info@eshop.example — odpovídám sama.",
+      "Jakmile bude hotovo, napíšeme vám a domluvíme se na odeslání nebo předání. Kdybyste mezitím cokoli potřebovali, napište nám na eshop@familyofmove.cz.",
     viewOrder: "Zobrazit objednávku",
-    closing: "Děkuji a těším se,",
+    closing: "Děkujeme a těšíme se,",
   },
   sk: {
     preview: (n) => `Zákazka ${n} je vo výrobe — práve som sa pustila do práce.`,
@@ -101,7 +101,7 @@ export const COPY: Localized<{
     terms:
       "Tak to stojí v obchodných podmienkach (článok „Výroba na zakázku“), s ktorými ste pri objednávke súhlasili: záloha pokrýva materiál, návrh a čas, ktorý som už do vášho kúska vložila. Doplatok od vás pri zrušení žiadať nebudem.",
     next:
-      "Hneď ako bude hotovo, napíšem vám a dohodneme sa na odoslaní alebo odovzdaní. Keby ste medzitým čokoľvek potrebovali, napíšte mi na info@eshop.example — odpovedám sama.",
+      "Hneď ako bude hotovo, napíšem vám a dohodneme sa na odoslaní alebo odovzdaní. Keby ste medzitým čokoľvek potrebovali, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
     viewOrder: "Zobraziť objednávku",
     closing: "Ďakujem a teším sa,",
   },
@@ -124,7 +124,7 @@ export const COPY: Localized<{
     terms:
       "Tak stanowi regulamin sklepu (artykuł „Výroba na zakázku“ — wykonanie na zamówienie), który zaakceptowali Państwo przy składaniu zamówienia: zaliczka pokrywa materiał, projekt i czas, który już włożyłam w Państwa wyrób. Pozostałej kwoty w razie anulowania nie będę od Państwa żądać.",
     next:
-      "Gdy tylko skończę, napiszę do Państwa i ustalimy wysyłkę lub odbiór. Gdyby w międzyczasie czegoś Państwo potrzebowali, proszę napisać na info@eshop.example — odpowiadam osobiście.",
+      "Gdy tylko skończę, napiszę do Państwa i ustalimy wysyłkę lub odbiór. Gdyby w międzyczasie czegoś Państwo potrzebowali, proszę napisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     viewOrder: "Zobacz zamówienie",
     closing: "Dziękuję i serdecznie pozdrawiam",
   },
@@ -146,7 +146,7 @@ export const COPY: Localized<{
     terms:
       "So steht es in den Geschäftsbedingungen (Artikel „Výroba na zakázku“ – Herstellung auf Bestellung), denen Sie bei der Bestellung zugestimmt haben: Die Anzahlung deckt das Material, den Entwurf und die Zeit, die ich bereits in Ihr Stück gesteckt habe. Den Restbetrag werde ich bei einer Stornierung nicht von Ihnen verlangen.",
     next:
-      "Sobald alles fertig ist, schreibe ich Ihnen und wir vereinbaren den Versand oder die Übergabe. Wenn Sie in der Zwischenzeit etwas brauchen, schreiben Sie mir an info@eshop.example – ich antworte persönlich.",
+      "Sobald alles fertig ist, schreibe ich Ihnen und wir vereinbaren den Versand oder die Übergabe. Wenn Sie in der Zwischenzeit etwas brauchen, schreiben Sie mir an eshop@familyofmove.cz – ich antworte persönlich.",
     viewOrder: "Bestellung ansehen",
     closing: "Vielen Dank und herzliche Grüße",
   },
@@ -168,7 +168,7 @@ export const COPY: Localized<{
     terms:
       "This is set out in the terms and conditions (the article “Výroba na zakázku” — made-to-order production), which you agreed to when ordering: the deposit covers the materials, the design and the time I have already put into your piece. If the commission is cancelled, I won't ask you for the remaining balance.",
     next:
-      "As soon as it's finished, I'll write to you and we'll arrange delivery or collection. If you need anything in the meantime, just write to me at info@eshop.example — I answer every e-mail myself.",
+      "As soon as it's finished, I'll write to you and we'll arrange delivery or collection. If you need anything in the meantime, just write to me at eshop@familyofmove.cz — I answer every e-mail myself.",
     viewOrder: "View order",
     closing: "Thank you — I'm looking forward to it,",
   },
@@ -258,7 +258,7 @@ export const ProductionStartedEmail = (props: ProductionStartedEmailProps) => (
 const mockProductionStarted: ProductionStartedEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#0042",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   productTitle: "Domovní číslo s motivem levandule",
   startedAtText: "20. 10. 2026, 14:32",
   depositAmount: "1 250 Kč",

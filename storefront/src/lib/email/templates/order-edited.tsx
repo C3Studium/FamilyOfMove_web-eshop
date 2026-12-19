@@ -31,19 +31,19 @@ export const COPY: Localized<{
   notYou: string
 }> = {
   cs: {
-    preview: (n) => `Úpravu objednávky ${n} mám uloženou.`,
+    preview: (n) => `Úpravu objednávky ${n} máme uloženou.`,
     eyebrow: "Úprava objednávky",
     title: "Vaši úpravu",
-    accent: "mám uloženou.",
+    accent: "máme uloženou.",
     intro: (n) =>
-      `vaši úpravu objednávky ${n} mám uloženou a dál se řídím už jen podle ní. Takhle teď objednávka vypadá:`,
+      `vaši úpravu objednávky ${n} máme uloženou a dál se řídíme už jen podle ní. Takhle teď objednávka vypadá:`,
     order: "Objednávka",
     contents: "Obsah",
     before: "Původně",
     total: "Celkem",
     viewOrder: "Zobrazit objednávku",
     notYou:
-      "Pokud jste úpravu nedělali vy, napište mi prosím na info@eshop.example — dám to do pořádku.",
+      "Pokud jste úpravu nedělali vy, napište nám prosím na eshop@familyofmove.cz — dáme to do pořádku.",
   },
   sk: {
     preview: (n) => `Úpravu objednávky ${n} mám uloženú.`,
@@ -58,7 +58,7 @@ export const COPY: Localized<{
     total: "Celkom",
     viewOrder: "Zobraziť objednávku",
     notYou:
-      "Ak ste úpravu nerobili vy, napíšte mi, prosím, na info@eshop.example — dám to do poriadku.",
+      "Ak ste úpravu nerobili vy, napíšte mi, prosím, na eshop@familyofmove.cz — dám to do poriadku.",
   },
   pl: {
     preview: (n) => `Zmiana zamówienia ${n} została zapisana.`,
@@ -73,7 +73,7 @@ export const COPY: Localized<{
     total: "Razem",
     viewOrder: "Zobacz zamówienie",
     notYou:
-      "Jeśli to nie Państwo wprowadzili zmianę, proszę napisać na info@eshop.example — wszystko naprawię.",
+      "Jeśli to nie Państwo wprowadzili zmianę, proszę napisać na eshop@familyofmove.cz — wszystko naprawię.",
   },
   de: {
     preview: (n) => `Die Änderung von Bestellung ${n} ist gespeichert.`,
@@ -88,7 +88,7 @@ export const COPY: Localized<{
     total: "Gesamt",
     viewOrder: "Bestellung ansehen",
     notYou:
-      "Falls Sie die Änderung nicht selbst vorgenommen haben, schreiben Sie mir bitte an info@eshop.example – ich bringe das in Ordnung.",
+      "Falls Sie die Änderung nicht selbst vorgenommen haben, schreiben Sie mir bitte an eshop@familyofmove.cz – ich bringe das in Ordnung.",
   },
   en: {
     preview: (n) => `I've saved the changes to order ${n}.`,
@@ -103,7 +103,7 @@ export const COPY: Localized<{
     total: "Total",
     viewOrder: "View order",
     notYou:
-      "If you didn't make this change yourself, please write to me at info@eshop.example — I'll put it right.",
+      "If you didn't make this change yourself, please write to me at eshop@familyofmove.cz — I'll put it right.",
   },
 }
 
@@ -175,8 +175,8 @@ export const OrderEditedEmail = (props: OrderEditedEmailProps) => (
 const mockOrderEdited: OrderEditedEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#12345",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
-  items: "3× Dekorativní tyčky a zápichy\n1× Pítko pro ptáčky",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
+  items: "3× Tričko Family of Move\n1× Mikina s kapucí",
   totalBefore: "1 130 Kč",
   totalAfter: "1 160 Kč",
 }

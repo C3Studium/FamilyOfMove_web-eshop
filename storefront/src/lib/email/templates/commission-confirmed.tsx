@@ -55,24 +55,24 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: (n) => `Zadání zakázky ${n} je potvrzené — dám vědět, až se pustím do práce.`,
+    preview: (n) => `Zadání zakázky ${n} je potvrzené — dáme vědět, až se pustíme do práce.`,
     eyebrow: "Zakázka",
     title: "Zadání je",
     accent: "potvrzené.",
     intro: (n) =>
-      `prošla jsem si vaše zadání${n ? ` k objednávce ${n}` : ""} a všechno je jasné — zakázku potvrzuji a děkuji za ni. Jakmile se pustím do práce, napíšu vám e-mail; do té doby nemusíte nic dělat.`,
+      `prošli jsme si vaše zadání${n ? ` k objednávce ${n}` : ""} a všechno je jasné — zakázku potvrzujeme a děkujeme za ni. Jakmile se pustíme do práce, napíšeme vám e-mail; do té doby nemusíte nic dělat.`,
     imageAlt: "Vaše zakázka",
     commission: "Zakázka",
     agreedPrice: "Domluvená cena",
     depositPaid: "Zaplaceno zálohou",
     balanceDue: "Doplatíte po dokončení",
     estimate: "Předpokládané dokončení",
-    balanceNote: "Doplatek budete platit až po dokončení — pošlu vám výzvu s odkazem na platbu.",
-    paidNote: "Zakázka je zaplacená celá — teď je to na mně.",
+    balanceNote: "Doplatek budete platit až po dokončení — pošleme vám výzvu s odkazem na platbu.",
+    paidNote: "Zakázka je zaplacená celá — teď je to na nás.",
     viewOrder: "Zobrazit objednávku",
     questions:
-      "Kdybyste chtěli na zadání ještě něco upřesnit, napište mi na info@eshop.example — odpovídám sama.",
-    closing: "Děkuji a těším se,",
+      "Kdybyste chtěli na zadání ještě něco upřesnit, napište nám na eshop@familyofmove.cz.",
+    closing: "Děkujeme a těšíme se,",
   },
   sk: {
     preview: (n) => `Zadanie zákazky ${n} je potvrdené — dám vedieť, keď sa pustím do práce.`,
@@ -91,7 +91,7 @@ export const COPY: Localized<{
     paidNote: "Zákazka je zaplatená celá — teraz je to na mne.",
     viewOrder: "Zobraziť objednávku",
     questions:
-      "Keby ste chceli v zadaní ešte niečo upresniť, napíšte mi na info@eshop.example — odpovedám sama.",
+      "Keby ste chceli v zadaní ešte niečo upresniť, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
     closing: "Ďakujem a teším sa,",
   },
   pl: {
@@ -113,7 +113,7 @@ export const COPY: Localized<{
     paidNote: "Całość jest już zapłacona — teraz wszystko w moich rękach.",
     viewOrder: "Zobacz zamówienie",
     questions:
-      "Jeśli chcieliby Państwo jeszcze coś doprecyzować, proszę napisać na info@eshop.example — odpowiadam osobiście.",
+      "Jeśli chcieliby Państwo jeszcze coś doprecyzować, proszę napisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     closing: "Dziękuję i serdecznie pozdrawiam",
   },
   de: {
@@ -135,7 +135,7 @@ export const COPY: Localized<{
     paidNote: "Die Auftragsarbeit ist vollständig bezahlt – jetzt bin ich an der Reihe.",
     viewOrder: "Bestellung ansehen",
     questions:
-      "Wenn Sie an den Vorgaben noch etwas präzisieren möchten, schreiben Sie mir an info@eshop.example – ich antworte persönlich.",
+      "Wenn Sie an den Vorgaben noch etwas präzisieren möchten, schreiben Sie mir an eshop@familyofmove.cz – ich antworte persönlich.",
     closing: "Vielen Dank und herzliche Grüße",
   },
   en: {
@@ -157,7 +157,7 @@ export const COPY: Localized<{
     paidNote: "Your commission is fully paid — now it's over to me.",
     viewOrder: "View order",
     questions:
-      "If there's anything in the brief you'd like to clarify, just write to me at info@eshop.example — I answer every e-mail myself.",
+      "If there's anything in the brief you'd like to clarify, just write to me at eshop@familyofmove.cz — I answer every e-mail myself.",
     closing: "Thank you — I'm looking forward to it,",
   },
 }
@@ -244,7 +244,7 @@ export const CommissionConfirmedEmail = (props: CommissionConfirmedEmailProps) =
 const mockCommissionConfirmed: CommissionConfirmedEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#0050",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   productTitle: "Plastika — Pán lesa Dub",
   productImageUrl:
     "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",

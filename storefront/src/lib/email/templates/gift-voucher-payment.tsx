@@ -46,7 +46,7 @@ export const COPY: Localized<{
     title: "Poukaz je připravený,",
     accent: "zbývá jen zaplatit.",
     intro: (recipient) =>
-      `děkuji za objednávku dárkového poukazu${recipient ? ` pro ${recipient}` : ""}. Zaplatit ho můžete kartou, převodem nebo přes Apple Pay a Google Pay — tlačítko vás přesměruje na zabezpečenou platební bránu ComGate.`,
+      `děkujeme za objednávku dárkového poukazu${recipient ? ` pro ${recipient}` : ""}. Zaplatit ho můžete kartou, převodem nebo přes Apple Pay a Google Pay — tlačítko vás přesměruje na zabezpečenou platební bránu ComGate.`,
     forLabel: "Pro",
     valueLabel: "Hodnota",
     validLabel: "Platí do",
@@ -57,11 +57,11 @@ export const COPY: Localized<{
     afterElectronic: (sendTo) =>
       `Hned po zaplacení odejde poukaz s kódem e-mailem${sendTo ? ` na ${sendTo}` : ""}.`,
     afterPhysical:
-      "Po zaplacení poukaz vytisknu a pošlu poštou, nebo si ho vyzvednete u mě v dílně — jak jsme se domluvili.",
+      "Po zaplacení poukaz vytiskneme a pošleme poštou, nebo si ho vyzvednete u nás osobně — jak jsme se domluvili.",
     fallbackBefore: "Kdyby odkaz nefungoval, otevřete",
     voucherPage: "stránku poukazu",
-    fallbackAfter: (contact) => ` a zaplaťte odtud. S čímkoli dalším mi napište na ${contact} — odpovídám sama.`,
-    closing: "Děkuji a těším se,",
+    fallbackAfter: (contact) => ` a zaplaťte odtud. S čímkoli dalším nám napište na ${contact}.`,
+    closing: "Děkujeme a těšíme se,",
   },
   sk: {
     preview: (value) => `Darčekový poukaz na ${value} — zaplatíte jedným kliknutím.`,
@@ -232,7 +232,7 @@ const mockGiftVoucherPayment: GiftVoucherPaymentEmailProps = {
   sendTo: "anicka@example.com",
   validUntil: "24. 10. 2027",
   paymentUrl: "https://payments.comgate.cz/client/instructions/index?id=ABC",
-  voucherUrl: "https://eshop.example/cz/poukaz/gv_123?token=abc",
+  voucherUrl: "https://familyofmove.cz/cz/poukaz/gv_123?token=abc",
 }
 
 export default () => <GiftVoucherPaymentEmailComponent {...mockGiftVoucherPayment} />

@@ -87,19 +87,19 @@ export const COPY: Localized<{
   cs: {
     amountLabel: { full: "Částka", deposit: "Zaplacená záloha", balance: "Zaplacený doplatek" },
     leadDeposit:
-      "posílám fakturu za zálohu na vaši zakázku. Nic dalšího od vás teď nepotřebuji — doklad si jen uložte.",
+      "posíláme fakturu za zálohu na vaši zakázku. Nic dalšího od vás teď nepotřebujeme — doklad si jen uložte.",
     leadBalance:
-      "posílám fakturu za doplatek vaší zakázky. Nic dalšího od vás nepotřebuji — doklad si jen uložte.",
+      "posíláme fakturu za doplatek vaší zakázky. Nic dalšího od vás nepotřebujeme — doklad si jen uložte.",
     leadFull:
-      "posílám fakturu k vaší objednávce. Nic dalšího od vás nepotřebuji — doklad si jen uložte, kdybyste ho někdy potřebovali.",
+      "posíláme fakturu k vaší objednávce. Nic dalšího od vás nepotřebujeme — doklad si jen uložte, kdybyste ho někdy potřebovali.",
     leadFullNoPdf:
-      "k vaší objednávce jsem vystavila fakturu. Kdybyste doklad potřebovali v PDF, napište mi na info@eshop.example a pošlu vám ho.",
+      "k vaší objednávce jsme vystavili fakturu. Kdybyste doklad potřebovali v PDF, napište nám na eshop@familyofmove.cz a pošleme vám ho.",
     preview: (invoice, order) => `Faktura ${invoice} k objednávce ${order}.`,
     eyebrow: "Faktura",
     title: "Faktura",
     accent: "k vaší objednávce.",
     depositNote: (remaining) =>
-      `Tato faktura je za zaplacenou zálohu. Zbývá doplatit ${remaining} — o doplatek vás požádám, až bude kousek hotový, a pošlu k němu druhou fakturu.`,
+      `Tato faktura je za zaplacenou zálohu. Zbývá doplatit ${remaining} — o doplatek vás požádáme, až bude kousek hotový, a pošleme k němu druhou fakturu.`,
     order: "Objednávka",
     invoiceNumber: "Číslo faktury",
     commissionPayments: "Platby zakázky",
@@ -111,7 +111,7 @@ export const COPY: Localized<{
     itemsHeading: "Co jste si objednali",
     packaging: PACKAGING_TITLE,
     summary: "Souhrn",
-    pickupInWorkshop: "Osobní odběr v dílně",
+    pickupInWorkshop: "Osobní odběr",
     subtotal: "Mezisoučet",
     total: "Celkem",
     download: "Stáhnout fakturu (PDF)",
@@ -127,7 +127,7 @@ export const COPY: Localized<{
     leadFull:
       "posielam faktúru k vašej objednávke. Nič ďalšie od vás nepotrebujem — doklad si len uložte, keby ste ho niekedy potrebovali.",
     leadFullNoPdf:
-      "k vašej objednávke som vystavila faktúru. Keby ste doklad potrebovali v PDF, napíšte mi na info@eshop.example a pošlem vám ho.",
+      "k vašej objednávke som vystavila faktúru. Keby ste doklad potrebovali v PDF, napíšte mi na eshop@familyofmove.cz a pošlem vám ho.",
     preview: (invoice, order) => `Faktúra ${invoice} k objednávke ${order}.`,
     eyebrow: "Faktúra",
     title: "Faktúra",
@@ -161,7 +161,7 @@ export const COPY: Localized<{
     leadFull:
       "Przesyłam fakturę do Państwa zamówienia. Niczego więcej od Państwa nie potrzebuję — wystarczy zachować dokument, gdyby był kiedyś potrzebny.",
     leadFullNoPdf:
-      "Do Państwa zamówienia wystawiłam fakturę. Jeśli będą Państwo potrzebować dokumentu w PDF, proszę napisać na info@eshop.example — prześlę go.",
+      "Do Państwa zamówienia wystawiłam fakturę. Jeśli będą Państwo potrzebować dokumentu w PDF, proszę napisać na eshop@familyofmove.cz — prześlę go.",
     preview: (invoice, order) => `Faktura ${invoice} do zamówienia ${order}.`,
     eyebrow: "Faktura",
     title: "Faktura",
@@ -195,7 +195,7 @@ export const COPY: Localized<{
     leadFull:
       "anbei sende ich Ihnen die Rechnung zu Ihrer Bestellung. Mehr brauche ich nicht von Ihnen – bewahren Sie den Beleg einfach auf, falls Sie ihn einmal brauchen.",
     leadFullNoPdf:
-      "zu Ihrer Bestellung habe ich eine Rechnung ausgestellt. Wenn Sie den Beleg als PDF brauchen, schreiben Sie mir an info@eshop.example – ich schicke ihn Ihnen.",
+      "zu Ihrer Bestellung habe ich eine Rechnung ausgestellt. Wenn Sie den Beleg als PDF brauchen, schreiben Sie mir an eshop@familyofmove.cz – ich schicke ihn Ihnen.",
     preview: (invoice, order) => `Rechnung ${invoice} zu Ihrer Bestellung ${order}.`,
     eyebrow: "Rechnung",
     title: "Rechnung",
@@ -229,7 +229,7 @@ export const COPY: Localized<{
     leadFull:
       "Here is the invoice for your order. There's nothing else I need from you — just keep it in case you ever need it.",
     leadFullNoPdf:
-      "I have issued an invoice for your order. If you need it as a PDF, just write to me at info@eshop.example and I'll send it over.",
+      "I have issued an invoice for your order. If you need it as a PDF, just write to me at eshop@familyofmove.cz and I'll send it over.",
     preview: (invoice, order) => `Invoice ${invoice} for your order ${order}.`,
     eyebrow: "Invoice",
     title: "Invoice",
@@ -587,8 +587,8 @@ const mockInvoiceIssued: InvoiceIssuedEmailProps = {
   orderNumber: "#12345",
   invoiceNumber: "20260042",
   totalAmount: "1 225 Kč",
-  invoicePdfUrl: "https://eshop.example/faktura-20260042.pdf",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  invoicePdfUrl: "https://familyofmove.cz/faktura-20260042.pdf",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   invoiceKind: "deposit",
   balanceRemaining: "3 225 Kč",
   order: {
@@ -599,7 +599,7 @@ const mockInvoiceIssued: InvoiceIssuedEmailProps = {
       {
         id: "ordli_1",
         title: "Na míru",
-        product_title: "Zahradní mísa na míru",
+        product_title: "Mikina s vlastním potiskem",
         variant_title: "Ø 40 cm",
         thumbnail:
           "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",

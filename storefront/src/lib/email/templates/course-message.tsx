@@ -12,6 +12,7 @@ import {
   P,
   Signature,
 } from "../components/email-ui"
+import { csOnly, fill, useCopy } from "../components/email-i18n"
 
 /**
  * Zpráva majitelky všem účastníkům termínu („zpozdím se o 30 minut",
@@ -36,42 +37,55 @@ interface CourseMessageEmailProps {
   canReply?: boolean
 }
 
+/** Texty upravitelné ve Studiu → E-maily; `{značky}` doplňuje šablona. */
+export const COPY = csOnly({
+  preview: "Zpráva ke kurzu {kurz} — {termin}.",
+  eyebrow: "Kurz · zpráva z e-shopu",
+  courseLabel: "Kurz",
+  whenLabel: "Kdy",
+  placeLabel: "Kde",
+  whyCourse: "Píšeme vám, protože máte rezervaci na tenhle termín.",
+  replyHere: "Kdybyste se potřebovali ozvat, stačí na tento e-mail odpovědět.",
+  replyContact: "Kdybyste se potřebovali ozvat, napište nám na {email} nebo zavolejte na {telefon}.",
+  viewReservation: "Zobrazit rezervaci",
+  closing: "Těšíme se na vás,",
+})
+
 function CourseMessageEmailComponent({
   customerName = "Vážený zákazníku",
-  courseTitle = "Kurz točení pro dospělé",
+  courseTitle = "Parkour workshop pro dospělé",
   courseDate = "sobota 12. 9. 2026 10:00",
-  courseLocation = "Provozovna",
+  courseLocation = "Písek",
   message = "",
   reservationLink = "",
   canReply = false,
 }: CourseMessageEmailProps) {
+  const t = useCopy(COPY)
   return (
-    <EmailLayout preview={`Zpráva ke kurzu ${courseTitle} — ${courseDate}.`}>
-      <Eyebrow>Kurz · zpráva z dílny</Eyebrow>
+    <EmailLayout preview={fill(t.preview, { kurz: courseTitle, termin: courseDate })}>
+      <Eyebrow>{t.eyebrow}</Eyebrow>
       <EmailH1 accent={courseDate}>{courseTitle}</EmailH1>
 
       <Greeting name={customerName} />
       <P style={{ whiteSpace: "pre-line" }}>{message}</P>
 
-      <LedgerRow label="Kurz" value={courseTitle} />
-      <LedgerRow label="Kdy" value={courseDate} />
-      <LedgerRow label="Kde" value={courseLocation} />
+      <LedgerRow label={t.courseLabel} value={courseTitle} />
+      <LedgerRow label={t.whenLabel} value={courseDate} />
+      <LedgerRow label={t.placeLabel} value={courseLocation} />
       <LedgerEnd />
 
       <P small>
-        Píšu vám, protože máte rezervaci na tenhle termín.
-        {canReply
-          ? " Kdybyste se potřebovali ozvat, stačí na tento e-mail odpovědět."
-          : ` Kdybyste se potřebovali ozvat, napište mi na ${CONTACT_EMAIL} nebo zavolejte na ${CONTACT_PHONE}.`}
+        {t.whyCourse}{" "}
+        {canReply ? t.replyHere : fill(t.replyContact, { email: CONTACT_EMAIL, telefon: CONTACT_PHONE })}
       </P>
 
       {reservationLink ? (
         <ButtonRow>
-          <EmailButton href={reservationLink}>Zobrazit rezervaci</EmailButton>
+          <EmailButton href={reservationLink}>{t.viewReservation}</EmailButton>
         </ButtonRow>
       ) : null}
 
-      <Signature closing="Těším se na vás," />
+      <Signature closing={t.closing} />
     </EmailLayout>
   )
 }
@@ -83,14 +97,16 @@ export const CourseMessageEmail = (props: CourseMessageEmailProps) => (
 // Mock data for preview/development
 const mockCourseMessage: CourseMessageEmailProps = {
   customerName: "Jana Nováková",
-  courseTitle: "Kurz točení pro dospělé",
+  courseTitle: "Parkour workshop pro dospělé",
   courseDate: "sobota 12. 9. 2026 10:00",
-  courseLocation: "Provozovna",
+  courseLocation: "Písek",
   message:
-    "Omlouvám se — zdržím se asi o 30 minut. Začneme tedy v 10:30.\nPokud můžete, přineste si prosím vlastní zástěru.",
+    "Omlouváme se — zdržíme se asi o 30 minut. Začneme tedy v 10:30.\nPokud můžete, přineste si prosím vlastní zástěru.",
   reservationLink:
-    "https://eshop.example/cz/kurzy/rezervace/res_123?token=abc",
+    "https://familyofmove.cz/cz/kurzy/rezervace/res_123?token=abc",
   canReply: true,
 }
 
-export default () => <CourseMessageEmailComponent {...mockCourseMessage} />
+const Preview = () => <CourseMessageEmailComponent {...mockCourseMessage} />
+Preview.displayName = "Preview"
+export default Preview

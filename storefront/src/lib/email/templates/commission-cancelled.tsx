@@ -83,38 +83,38 @@ export const COPY: Localized<{
     title: "Zakázka je",
     accent: "zrušená.",
     unpaid: (n, title) =>
-      `doplatek za zakázku ${n}${title ? ` (${title})` : ""} nedorazil do 30 dnů od výzvy ani po připomenutí. Podle obchodních podmínek (článek Výroba na zakázku) se tím zakázka ruší stejně, jako kdybyste ji zrušili sám/sama po zahájení výroby. Doplatek už po vás nechci.`,
+      `doplatek za zakázku ${n}${title ? ` (${title})` : ""} nedorazil do 30 dnů od výzvy ani po připomenutí. Podle obchodních podmínek (článek Výroba na zakázku) se tím zakázka ruší stejně, jako kdybyste ji zrušili sám/sama po zahájení výroby. Doplatek už po vás nechceme.`,
     seller: (n, title) =>
-      `zakázku ${n}${title ? ` (${title})` : ""} musím zrušit ze své strany. Moc mě to mrzí — podle obchodních podmínek vám vracím všechno, co jste zaplatili.`,
+      `zakázku ${n}${title ? ` (${title})` : ""} musíme zrušit ze své strany. Moc nás to mrzí — podle obchodních podmínek vám vracíme všechno, co jste zaplatili.`,
     customer: (n, title) =>
-      `na vaši žádost jsem zrušila zakázku ${n}${title ? ` (${title})` : ""}. Níže píšu, jak to je s penězi — záleží na tom, zda už výroba začala (obchodní podmínky, článek Výroba na zakázku).`,
+      `na vaši žádost jsme zrušili zakázku ${n}${title ? ` (${title})` : ""}. Níže píšeme, jak to je s penězi — záleží na tom, zda už výroba začala (obchodní podmínky, článek Výroba na zakázku).`,
     order: "Objednávka",
     product: "Výrobek",
     cancelled: "Zrušeno",
     started: "Výroba zahájena",
     paid: "Zaplaceno",
     kept: "Záloha (nevrací se)",
-    refund: "Vrátím vám",
+    refund: "Vrátíme vám",
     nothingPaid: "Zakázka je zrušená. Zaplaceno nebylo nic, takže není co vracet.",
     beforeNote: (refund) =>
-      `Výroba ještě nezačala — vrátím vám všechno, ${refund}, do 14 dnů.`,
+      `Výroba ještě nezačala — vrátíme vám všechno, ${refund}, do 14 dnů.`,
     beforeHow: (method) =>
-      `Peníze pošlu ${method}. Kdy se připíšou, záleží na vaší bance — obvykle je to několik pracovních dnů.`,
+      `Peníze pošleme ${method}. Kdy se připíšou, záleží na vaší bance — obvykle je to několik pracovních dnů.`,
     startedSuffix: (at) => ` (e-mail z ${at})`,
     afterRefundNote: (started, kept, refund) =>
-      `Výroba už začala${started}, proto se záloha ${kept} nevrací. Všechno nad zálohu — ${refund} — vám vrátím do 14 dnů.`,
+      `Výroba už začala${started}, proto se záloha ${kept} nevrací. Všechno nad zálohu — ${refund} — vám vrátíme do 14 dnů.`,
     afterRefundHow: (method) =>
-      `Peníze pošlu ${method}. Záloha kryje materiál, návrh a čas, který už jsem do vašeho kousku vložila; doplatek po vás nechci a rozpracovaný výrobek zůstává u mě v dílně.`,
+      `Peníze pošleme ${method}. Záloha kryje materiál, návrh a čas, který už jsme do vašeho kousku vložili; doplatek po vás nechceme a rozpracovaný výrobek zůstává u nás.`,
     afterNothingNote: (started, kept) =>
       `Výroba už začala${started}, proto se záloha ${kept} nevrací. Nad zálohu nebylo zaplaceno nic — není co vracet.`,
-    afterNothingHow: "Doplatek po vás nechci a rozpracovaný výrobek zůstává u mě v dílně.",
-    defaultMethod: "stejnou cestou, jakou ke mně platba přišla",
+    afterNothingHow: "Doplatek po vás nechceme a rozpracovaný výrobek zůstává u nás.",
+    defaultMethod: "stejnou cestou, jakou k nám platba přišla",
     protocol: "Potvrzení o vyřízení (PDF):",
     questions:
-      "Pokud jste o zrušení nežádali nebo vám cokoli nesedí, napište mi na info@eshop.example, odpovídám sama.",
+      "Pokud jste o zrušení nežádali nebo vám cokoli nesedí, napište nám na eshop@familyofmove.cz.",
     viewOrder: "Zobrazit objednávku",
-    closingSeller: "Omlouvám se a děkuji za pochopení,",
-    closing: "Přeji hezký den,",
+    closingSeller: "Omlouváme se a děkujeme za pochopení,",
+    closing: "Přejeme hezký den,",
   },
   sk: {
     preview: (n) => `Zákazka ${n} je zrušená — tu je, ako je to s peniazmi.`,
@@ -150,7 +150,7 @@ export const COPY: Localized<{
     defaultMethod: "rovnakou cestou, akou ku mne platba prišla",
     protocol: "Potvrdenie o vybavení (PDF):",
     questions:
-      "Ak ste o zrušenie nežiadali alebo vám čokoľvek nesedí, napíšte mi na info@eshop.example, odpovedám sama.",
+      "Ak ste o zrušenie nežiadali alebo vám čokoľvek nesedí, napíšte mi na eshop@familyofmove.cz, odpovedám sama.",
     viewOrder: "Zobraziť objednávku",
     closingSeller: "Ospravedlňujem sa a ďakujem za pochopenie,",
     closing: "Prajem pekný deň,",
@@ -192,7 +192,7 @@ export const COPY: Localized<{
     defaultMethod: "tą samą drogą, którą dotarła do mnie płatność",
     protocol: "Potwierdzenie rozpatrzenia (PDF):",
     questions:
-      "Jeśli nie prosili Państwo o anulowanie albo coś się nie zgadza, proszę napisać na info@eshop.example — odpowiadam osobiście.",
+      "Jeśli nie prosili Państwo o anulowanie albo coś się nie zgadza, proszę napisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     viewOrder: "Zobacz zamówienie",
     closingSeller: "Przepraszam i dziękuję za zrozumienie",
     closing: "Serdecznie pozdrawiam",
@@ -233,7 +233,7 @@ export const COPY: Localized<{
     defaultMethod: "auf demselben Weg, auf dem Ihre Zahlung bei mir eingegangen ist",
     protocol: "Bestätigung der Erledigung (PDF):",
     questions:
-      "Falls Sie die Stornierung nicht beantragt haben oder etwas nicht stimmt, schreiben Sie mir an info@eshop.example – ich antworte persönlich.",
+      "Falls Sie die Stornierung nicht beantragt haben oder etwas nicht stimmt, schreiben Sie mir an eshop@familyofmove.cz – ich antworte persönlich.",
     viewOrder: "Bestellung ansehen",
     closingSeller: "Ich bitte um Entschuldigung und danke für Ihr Verständnis",
     closing: "Herzliche Grüße",
@@ -273,7 +273,7 @@ export const COPY: Localized<{
     defaultMethod: "the same way your payment reached me",
     protocol: "Confirmation of settlement (PDF):",
     questions:
-      "If you didn't ask for the cancellation or anything doesn't look right, please write to me at info@eshop.example — I answer every e-mail myself.",
+      "If you didn't ask for the cancellation or anything doesn't look right, please write to me at eshop@familyofmove.cz — I answer every e-mail myself.",
     viewOrder: "View order",
     closingSeller: "With my apologies, and thank you for your understanding,",
     closing: "Warm wishes,",
@@ -398,7 +398,7 @@ export const CommissionCancelledEmail = (props: CommissionCancelledEmailProps) =
 const mockCommissionCancelled: CommissionCancelledEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#0042",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   productTitle: "Domovní číslo s motivem levandule",
   phase: "after_production",
   trigger: "customer",

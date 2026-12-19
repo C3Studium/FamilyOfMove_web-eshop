@@ -35,7 +35,8 @@ pub struct Prepared {
     pub body: Value,
 }
 
-pub fn prepare(cfg: &Config, email: &Email) -> Result<Prepared, &'static str> {
+/// `texts` = vlastní znění z administrace → E-maily (předmět i věty).
+pub fn prepare(cfg: &Config, email: &Email, texts: Option<Value>) -> Result<Prepared, &'static str> {
     let base = cfg
         .storefront_internal_url
         .as_deref()
@@ -52,19 +53,39 @@ pub fn prepare(cfg: &Config, email: &Email) -> Result<Prepared, &'static str> {
     if let Some(k) = &email.idempotency_key {
         body.insert("idempotency_key".into(), Value::from(k.clone()));
     }
+    if let Some(t) = texts {
+        body.insert("texts".into(), t);
+    }
     Ok(Prepared { url: format!("{}/api/internal/email/send", base.trim_end_matches('/')), bearer, body: Value::Object(body) })
 }
 
+/// Vlastní znění šablony z nastavení obchodu — jen u českého e-mailu a jen když nějaké je.
+pub fn own_texts(all: &Map<String, Value>, email: &Email) -> Option<Value> {
+    if email.locale.as_deref().is_some_and(|l| l != "cs") {
+        return None;
+    }
+    all.get(&email.template).filter(|v| v.as_object().is_some_and(|o| !o.is_empty())).cloned()
+}
+
 /// Odešle na pozadí — chyba e-mailu nesmí shodit požadavek (jako subscriber v Meduse).
-pub fn send_later(http: reqwest::Client, cfg: &Config, email: Email) {
-    let prepared = match prepare(cfg, &email) {
-        Ok(p) => p,
-        Err(why) => {
-            tracing::warn!(template = %email.template, "e-mail neodeslán: {why}");
-            return;
-        }
-    };
+/// Vlastní znění z administrace se přečte tady; když nejde přečíst, odejde výchozí.
+pub fn send_later(http: reqwest::Client, db: sqlx::PgPool, cfg: &Config, email: Email) {
+    let cfg = cfg.clone();
     tokio::spawn(async move {
+        let texts = match crate::provoz::settings::load(&db).await {
+            Ok(s) => own_texts(&s.email_texts, &email),
+            Err(e) => {
+                tracing::warn!(template = %email.template, error = %e, "vlastní znění e-mailu nejde přečíst, odejde výchozí");
+                None
+            }
+        };
+        let prepared = match prepare(&cfg, &email, texts) {
+            Ok(p) => p,
+            Err(why) => {
+                tracing::warn!(template = %email.template, "e-mail neodeslán: {why}");
+                return;
+            }
+        };
         let res = http
             .post(&prepared.url)
             .bearer_auth(&prepared.bearer)
@@ -223,6 +244,7 @@ mod tests {
                 locale: Some("cs".into()),
                 idempotency_key: Some("password-reset:1".into()),
             },
+            None,
         )
         .unwrap();
         assert_eq!(p.url, "http://storefront.internal:8000/api/internal/email/send");
@@ -232,6 +254,27 @@ mod tests {
             json!({"template":"password-reset","to":"a@b.cz","data":{"reset_url":"u","email":"a@b.cz"},
                    "locale":"cs","idempotency_key":"password-reset:1"})
         );
+    }
+
+    #[test]
+    fn own_texts_only_czech_and_only_this_template() {
+        let all = json!({"welcome": {"subject": "Ahoj", "title": "Vítám vás"}, "password-reset": {}});
+        let all = all.as_object().unwrap();
+        let mail = |template: &str, locale: Option<&str>| Email {
+            template: template.into(),
+            to: "a@b.cz".into(),
+            data: json!({}),
+            locale: locale.map(Into::into),
+            idempotency_key: None,
+        };
+        let own = own_texts(all, &mail("welcome", Some("cs")));
+        assert_eq!(own, Some(json!({"subject": "Ahoj", "title": "Vítám vás"})));
+        assert_eq!(own_texts(all, &mail("welcome", None)), own);
+        assert_eq!(own_texts(all, &mail("welcome", Some("en"))), None);
+        assert_eq!(own_texts(all, &mail("password-reset", None)), None);
+        assert_eq!(own_texts(all, &mail("email-verification", None)), None);
+        let p = prepare(&cfg(), &mail("welcome", None), own).unwrap();
+        assert_eq!(p.body["texts"]["title"], "Vítám vás");
     }
 
     #[test]

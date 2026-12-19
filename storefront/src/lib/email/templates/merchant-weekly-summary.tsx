@@ -146,8 +146,8 @@ const mockWeeklySummary: MerchantWeeklySummaryProps = {
   paid_orders_prev: 6,
   top_products: [
     { title: "Ukázkový výrobek", quantity: 4 },
-    { title: "Hrnek", quantity: 3 },
-    { title: "Váza s engobou", quantity: 2 },
+    { title: "Mikina s kapucí", quantity: 3 },
+    { title: "Tepláky Family of Move", quantity: 2 },
   ],
   admin_url: "https://example.com",
 }

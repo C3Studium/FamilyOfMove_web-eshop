@@ -27,14 +27,14 @@ export const COPY: Localized<{
   viewOrder: string
 }> = {
   cs: {
-    preview: (n) => `Objednávku ${n} právě balím.`,
+    preview: (n) => `Objednávku ${n} právě balíme.`,
     eyebrow: "Objednávka",
     title: "Vaši objednávku",
-    accent: "právě balím.",
+    accent: "právě balíme.",
     intro: (n) =>
-      `vaši objednávku ${n} jsem vzala do ruky a balím ji. Každý kousek ještě prohlédnu a zabalím tak, aby cestu zvládl bez úhony. Jakmile objednávku předám dopravci, napíšu vám znovu.`,
+      `vaši objednávku ${n} právě balíme. Všechno ještě zkontrolujeme a zabalíme tak, aby cestu zvládlo bez úhony. Jakmile objednávku předáme dopravci, napíšeme vám znovu.`,
     order: "Objednávka",
-    note: "Balím a kontroluji každý kousek sama.",
+    note: "Každou věc před odesláním zkontrolujeme.",
     viewOrder: "Zobrazit objednávku",
   },
   sk: {
@@ -138,7 +138,7 @@ export const OrderPreparingEmail = (props: OrderPreparingEmailProps) => (
 const mockOrderPreparing: OrderPreparingEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#12345",
-  orderLink: "https://eshop.example/orders/12345",
+  orderLink: "https://familyofmove.cz/orders/12345",
 };
 
 export default () => <OrderPreparingEmailComponent {...mockOrderPreparing} />;

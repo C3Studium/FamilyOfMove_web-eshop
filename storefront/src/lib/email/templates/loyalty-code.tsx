@@ -70,7 +70,7 @@ export const COPY: Localized<{
     title: "Malé poděkování",
     accent: "za vaši přízeň.",
     intro:
-      "děkuji, že se ke mně vracíte. Moc si toho vážím — a tak pro vás mám slevový kód na další nákup.",
+      "děkujeme, že se k nám vracíte. Moc si toho vážíme — a tak pro vás máme slevový kód na další nákup.",
     codeLabel: "Kód",
     discountLabel: "Sleva",
     validLabel: "Platí do",
@@ -82,11 +82,11 @@ export const COPY: Localized<{
     exclusions:
       "Sleva se nevztahuje na poštovné, balné a dárkové poukazy ani na kusy, které už jsou zlevněné. U několika výrobků (třeba u zakázek) je vypnutá — kolik ušetříte, uvidíte v košíku hned po zadání kódu.",
     browse: "Prohlédnout nabídku",
-    why: "Tuto zprávu dostáváte, protože odebíráte novinky z mé dílny.",
+    why: "Tuto zprávu dostáváte, protože odebíráte novinky z našeho e-shopu.",
     unsubscribeBefore: "Odhlásit se můžete",
     unsubscribeLink: "zde",
     unsubscribeAfter: ".",
-    unsubscribeWrite: "Pokud podobné zprávy dostávat nechcete, napište mi na",
+    unsubscribeWrite: "Pokud podobné zprávy dostávat nechcete, napište nám na",
   },
   sk: {
     preview: (percentage, code) => `Zľavový kód na ${percentage} % len pre vás: ${code}`,
@@ -265,8 +265,8 @@ const mockLoyaltyCode: LoyaltyCodeEmailProps = {
   percentage: 10,
   expiresAt: "2026-12-31T12:00:00.000Z",
   registered: true,
-  shopLink: "https://eshop.example/cz/store",
-  unsubscribeLink: "https://eshop.example/newsletter/unsubscribe?token=abc123",
+  shopLink: "https://familyofmove.cz/cz/store",
+  unsubscribeLink: "https://familyofmove.cz/newsletter/unsubscribe?token=abc123",
 }
 
 export default () => <LoyaltyCodeEmailComponent {...mockLoyaltyCode} />

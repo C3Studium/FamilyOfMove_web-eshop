@@ -62,25 +62,25 @@ export const COPY: Localized<{
   adr: string
 }> = {
   cs: {
-    appeal: "Ozvat se mi můžete kdykoli — ráda to s vámi proberu",
+    appeal: "Ozvat se nám můžete kdykoli — rádi to s vámi probereme",
     eyebrowClaim: "Reklamace",
     eyebrowReturn: "Vrácení",
     h1Claim: "Reklamaci",
     h1Return: "Vrácení",
-    accent: "nemohu přijmout.",
+    accent: "nemůžeme přijmout.",
     introClaim:
-      "vaši reklamaci jsem pečlivě posoudila. Je mi líto, ale tentokrát ji nemohu uznat — proč, píšu níže.",
+      "vaši reklamaci jsme pečlivě posoudili. Je nám líto, ale tentokrát ji nemůžeme uznat — proč, píšeme níže.",
     introReturn:
-      "vaši žádost o vrácení jsem pečlivě posoudila. Je mi líto, ale tentokrát jí nemohu vyhovět — důvod uvádím níže.",
-    previewClaim: (order) => `Reklamaci k objednávce ${order} bohužel nemohu uznat.`,
-    previewReturn: (order) => `Žádosti o vrácení k objednávce ${order} bohužel nemohu vyhovět.`,
+      "vaši žádost o vrácení jsme pečlivě posoudili. Je nám líto, ale tentokrát jí nemůžeme vyhovět — důvod uvádíme níže.",
+    previewClaim: (order) => `Reklamaci k objednávce ${order} bohužel nemůžeme uznat.`,
+    previewReturn: (order) => `Žádosti o vrácení k objednávce ${order} bohužel nemůžeme vyhovět.`,
     order: "Objednávka",
     returnNo: "Vrácení",
     goods: "Zboží",
     reasonLabel: "Důvod zamítnutí",
-    keep: "Kousek zůstává váš. Pokud už ke mně doputoval, pošlu vám ho zpět na adresu z objednávky.",
+    keep: "Kousek zůstává váš. Pokud už k nám doputoval, pošleme vám ho zpět na adresu z objednávky.",
     sorry:
-      "Vím, že to není zpráva, kterou jste čekali. Pokud to vidíte jinak, napište mi — ráda si vaše důvody ještě vyslechnu.",
+      "Víme, že to není zpráva, kterou jste čekali. Pokud to vidíte jinak, napište nám — rádi si vaše důvody ještě vyslechneme.",
     write: "Napsat obchodu",
     viewOrder: "Zobrazit objednávku",
     downloadProtocol: "Stáhnout protokol (PDF)",
@@ -275,9 +275,9 @@ const mockReturnRejected: Localized<ReturnRejectedEmailProps> = {
     customerName: "Jan Novák",
     orderNumber: "#12345",
     kind: "reklamace",
-    rejectedItems: "Hrnek — modrý",
+    rejectedItems: "Mikina — černá",
     rejectionReason: "Kousek nese stopy mechanického poškození, nejde o vadu výrobku",
-    orderLink: "https://eshop.example/orders/12345",
+    orderLink: "https://familyofmove.cz/orders/12345",
     supportEmail: CONTACT_EMAIL,
   },
   sk: {
@@ -286,7 +286,7 @@ const mockReturnRejected: Localized<ReturnRejectedEmailProps> = {
     kind: "reklamace",
     rejectedItems: "Hrnček — modrý",
     rejectionReason: "Kúsok nesie stopy mechanického poškodenia, nejde o vadu výrobku",
-    orderLink: "https://eshop.example/orders/12345",
+    orderLink: "https://familyofmove.cz/orders/12345",
     supportEmail: CONTACT_EMAIL,
   },
   pl: {
@@ -295,7 +295,7 @@ const mockReturnRejected: Localized<ReturnRejectedEmailProps> = {
     kind: "reklamace",
     rejectedItems: "Kubek ceramiczny — niebieski",
     rejectionReason: "Egzemplarz nosi ślady uszkodzenia mechanicznego, to nie jest wada wyrobu",
-    orderLink: "https://eshop.example/orders/12345",
+    orderLink: "https://familyofmove.cz/orders/12345",
     supportEmail: CONTACT_EMAIL,
   },
   de: {
@@ -304,7 +304,7 @@ const mockReturnRejected: Localized<ReturnRejectedEmailProps> = {
     kind: "reklamace",
     rejectedItems: "Keramiktasse — blau",
     rejectionReason: "Das Stück weist Spuren einer mechanischen Beschädigung auf, es handelt sich nicht um einen Produktmangel",
-    orderLink: "https://eshop.example/orders/12345",
+    orderLink: "https://familyofmove.cz/orders/12345",
     supportEmail: CONTACT_EMAIL,
   },
   en: {
@@ -313,7 +313,7 @@ const mockReturnRejected: Localized<ReturnRejectedEmailProps> = {
     kind: "reklamace",
     rejectedItems: "mug — blue",
     rejectionReason: "The piece shows signs of mechanical damage; this is not a manufacturing defect",
-    orderLink: "https://eshop.example/orders/12345",
+    orderLink: "https://familyofmove.cz/orders/12345",
     supportEmail: CONTACT_EMAIL,
   },
 }

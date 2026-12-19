@@ -33,9 +33,9 @@ export const COPY: Localized<{
     title: "Odhlášení je",
     accent: "hotové.",
     removed: (email) =>
-      `${email ? `adresu ${email}` : "vaši adresu"} jsem právě vyřadila ze seznamu odběratelů. Žádné další novinky z dílny vám už chodit nebudou.`,
+      `${email ? `adresu ${email}` : "vaši adresu"} jsme právě vyřadili ze seznamu odběratelů. Žádné další novinky vám už chodit nebudou.`,
     thanks:
-      "Je to v pořádku — a děkuji za čas, který jste mým zprávám věnovali. Kdybyste se někdy chtěli vrátit, dveře zůstávají otevřené.",
+      "Je to v pořádku — a děkujeme za čas, který jste našim zprávám věnovali. Kdybyste se někdy chtěli vrátit, dveře zůstávají otevřené.",
     resubscribe: "Přihlásit se znovu",
     privacy:
       "Vaše údaje zůstávají chráněné podle zásad ochrany osobních údajů. Pokud šlo o omyl, stačí se na webu kdykoli přihlásit znovu.",

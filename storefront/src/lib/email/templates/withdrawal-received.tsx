@@ -52,7 +52,7 @@ export const COPY: Localized<{
     title: "Oznámení",
     accent: "přijato.",
     intro:
-      "potvrzuji, že jsme přijali vaše oznámení o odstoupení od smlouvy. Níže je jeho obsah a okamžik, kdy k nám dorazilo.",
+      "potvrzujeme, že jsme přijali vaše oznámení o odstoupení od smlouvy. Níže je jeho obsah a okamžik, kdy k nám dorazilo.",
     content: "Obsah oznámení",
     name: "Jméno",
     order: "Číslo objednávky",
@@ -177,7 +177,7 @@ const mock: WithdrawalReceivedEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "1234",
   email: "jana@example.cz",
-  note: "Odstupuji jen od vázy, pítko si nechám.",
+  note: "Odstupuji jen od mikiny, tričko si nechám.",
   submittedAt: "29. 11. 2026 v 14:32",
 }
 

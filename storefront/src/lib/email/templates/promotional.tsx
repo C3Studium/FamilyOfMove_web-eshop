@@ -12,6 +12,7 @@ import {
   P,
   Signature,
 } from "../components/email-ui"
+import { csOnly, fill, useCopy } from "../components/email-i18n"
 import { storeLink } from "../shared/storefront-url"
 import {
   NewsletterBlocksEmail,
@@ -45,9 +46,28 @@ interface PromotionalEmailProps {
   blocks?: EmailNewsletterBlock[];
 }
 
+/** Texty upravitelné ve Studiu → E-maily; `{značky}` doplňuje šablona. */
+export const COPY = csOnly({
+  previewCode: "Zboží za nižší cenu — s kódem {kod}.",
+  preview: "Zboží za nižší cenu.",
+  eyebrow: "Z e-shopu",
+  title: "Kousky za",
+  accent: "nižší cenu.",
+  intro: "na vybrané zboží teď platí nižší cena. Pokud jste některý delší dobu zvažovali, možná je ta chvíle se k němu vrátit.",
+  codeLabel: "Kód",
+  benefitLabel: "Zvýhodnění",
+  validLabel: "Platí do",
+  howTo: "Kód stačí zadat při objednávce. Platí na kousky, které máme právě skladem.",
+  browse: "Prohlédnout nabídku",
+  why: "Tuto zprávu dostáváte jako odběratel novinek z našeho e-shopu.",
+  unsubscribeBefore: "Odhlásit se můžete",
+  unsubscribeLinkText: "zde",
+  unsubscribeFooter: "Pokud podobné zprávy dostávat nechcete, napište nám na eshop@familyofmove.cz a už vám je posílat nebudeme.",
+})
+
 /**
  * Kód, zvýhodnění a platnost se vykreslí jen s reálnými hodnotami — routa
- * kampaní je vyžaduje, ale výchozí mockový kód („Výrobky20") nesmí mít
+ * kampaní je vyžaduje, ale výchozí mockový kód („FOM20") nesmí mít
  * šanci odejít ostrým e-mailem.
  */
 function PromotionalEmailComponent({
@@ -57,43 +77,41 @@ function PromotionalEmailComponent({
   expiryDate,
   productLink = "",
   unsubscribeLink = "",
-  receivingReason = "Tuto zprávu dostáváte jako odběratel novinek z mé dílny."
+  receivingReason
 }: PromotionalEmailProps) {
   const productUrl = productLink || storeLink()
+  const t = useCopy(COPY)
+  const why = receivingReason ?? t.why
   return (
     <EmailLayout
       preview={
-        discountCode
-          ? `Kousky z dílny za nižší cenu — s kódem ${discountCode}.`
-          : "Kousky z dílny za nižší cenu."
+        discountCode ? fill(t.previewCode, { kod: discountCode }) : t.preview
       }
     >
-      <Eyebrow>Z dílny</Eyebrow>
-      <EmailH1 accent="nižší cenu.">Kousky za</EmailH1>
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <EmailH1 accent={t.accent}>{t.title}</EmailH1>
 
       <Greeting name={customerName} />
       <P>
-        na kousky z mé dílny teď platí nižší cena. Pokud jste některý delší
-        dobu zvažovali, možná je ta chvíle se k němu vrátit.
+        {t.intro}
       </P>
 
-      {discountCode ? <LedgerRow label="Kód" value={discountCode} strong /> : null}
+      {discountCode ? <LedgerRow label={t.codeLabel} value={discountCode} strong /> : null}
       {discountPercentage ? (
-        <LedgerRow label="Zvýhodnění" value={discountPercentage} />
+        <LedgerRow label={t.benefitLabel} value={discountPercentage} />
       ) : null}
-      {expiryDate ? <LedgerRow label="Platí do" value={expiryDate} /> : null}
+      {expiryDate ? <LedgerRow label={t.validLabel} value={expiryDate} /> : null}
       <LedgerEnd />
 
       {discountCode ? (
         <P style={{ margin: "24px 0 16px" }}>
-          Kód stačí zadat při objednávce. Platí na kousky, které mám právě
-          skladem.
+          {t.howTo}
         </P>
       ) : null}
 
       {productUrl ? (
         <ButtonRow>
-          <EmailButton href={productUrl}>Prohlédnout nabídku</EmailButton>
+          <EmailButton href={productUrl}>{t.browse}</EmailButton>
         </ButtonRow>
       ) : null}
 
@@ -101,18 +119,18 @@ function PromotionalEmailComponent({
           link the honest opt-out is a reply — never a dead placeholder URL. */}
       {unsubscribeLink ? (
         <P small>
-          {receivingReason} Odhlásit se můžete{" "}
+          {why} {t.unsubscribeBefore}{" "}
           <Link
             href={unsubscribeLink}
             style={{ color: brand.ink, textDecoration: "underline" }}
           >
-            zde
+            {t.unsubscribeLinkText}
           </Link>
           .
         </P>
       ) : (
         <P small>
-          {receivingReason} Pokud podobné zprávy dostávat nechcete, napište mi na info@eshop.example a už vám je posílat nebudu.
+          {why} {t.unsubscribeFooter}
         </P>
       )}
       <P small style={{ margin: "8px 0 0" }}>
@@ -138,11 +156,13 @@ export const PromotionalEmail = (props: PromotionalEmailProps) =>
 // Mock data for preview/development
 const mockPromotional: PromotionalEmailProps = {
   customerName: "Jan Novák",
-  discountCode: "Výrobky20",
+  discountCode: "FOM20",
   discountPercentage: "20%",
   expiryDate: "31. prosince 2024",
-  productLink: "https://eshop.example/products",
-  unsubscribeLink: "https://eshop.example/unsubscribe"
+  productLink: "https://familyofmove.cz/products",
+  unsubscribeLink: "https://familyofmove.cz/unsubscribe"
 }
 
-export default () => <PromotionalEmailComponent {...mockPromotional} />
+const Preview = () => <PromotionalEmailComponent {...mockPromotional} />
+Preview.displayName = "Preview"
+export default Preview

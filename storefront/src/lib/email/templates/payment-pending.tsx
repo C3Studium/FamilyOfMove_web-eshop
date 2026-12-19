@@ -50,7 +50,7 @@ export const COPY: Localized<{
     title: "Prosím",
     accent: "o doplatek.",
     intro: (n) =>
-      `posílám odkaz k zaplacení doplatku za vaši zakázku${n ? ` ${n}` : ""}. Zaplatit můžete kartou nebo převodem — stačí kliknout na tlačítko níže.`,
+      `posíláme odkaz k zaplacení doplatku za vaši zakázku${n ? ` ${n}` : ""}. Zaplatit můžete kartou nebo převodem — stačí kliknout na tlačítko níže.`,
     order: "Objednávka",
     product: "Výrobek",
     depositPaid: "Zaplaceno zálohou",
@@ -59,16 +59,16 @@ export const COPY: Localized<{
     paidFor: "Za co platíte",
     invoiceBefore: (n) => `Zálohovou fakturu${n ? ` ${n}` : ""} si můžete stáhnout`,
     invoiceLink: "zde",
-    invoiceAfter: ". Fakturu na doplatek vám pošlu, jakmile ho zaplatíte.",
+    invoiceAfter: ". Fakturu na doplatek vám pošleme, jakmile ho zaplatíte.",
     yourCommission: "Vaše zakázka:",
     payAmount: (a) => `Zaplatit ${a}`,
     payBalance: "Zaplatit doplatek",
-    afterPayment: "Jakmile doplatek dorazí, potvrdím vám ho e-mailem a domluvíme se na předání.",
+    afterPayment: "Jakmile doplatek dorazí, potvrdíme vám ho e-mailem a domluvíme se na předání.",
     defaultMethod: "Platební karta nebo převod",
     defaultConfirmation: "Platba se obvykle potvrdí do několika minut.",
     help:
-      "Kdyby vám odkaz nefungoval nebo jste si s čímkoli nevěděli rady, napište mi na info@eshop.example — odpovídám sama.",
-    closing: "Děkuji a těším se,",
+      "Kdyby vám odkaz nefungoval nebo jste si s čímkoli nevěděli rady, napište nám na eshop@familyofmove.cz.",
+    closing: "Děkujeme a těšíme se,",
   },
   sk: {
     previewAmount: (a) => `Zostáva doplatok ${a} za vašu zákazku — zaplatíte jedným kliknutím.`,
@@ -94,7 +94,7 @@ export const COPY: Localized<{
     defaultMethod: "Platobná karta alebo prevod",
     defaultConfirmation: "Platba sa zvyčajne potvrdí do niekoľkých minút.",
     help:
-      "Keby vám odkaz nefungoval alebo ste si s čímkoľvek nevedeli rady, napíšte mi na info@eshop.example — odpovedám sama.",
+      "Keby vám odkaz nefungoval alebo ste si s čímkoľvek nevedeli rady, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
     closing: "Ďakujem a teším sa,",
   },
   pl: {
@@ -122,7 +122,7 @@ export const COPY: Localized<{
     defaultMethod: "Karta płatnicza lub przelew",
     defaultConfirmation: "Płatność jest zwykle potwierdzana w ciągu kilku minut.",
     help:
-      "Gdyby link nie działał albo coś było niejasne, proszę napisać na info@eshop.example — odpowiadam osobiście.",
+      "Gdyby link nie działał albo coś było niejasne, proszę napisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     closing: "Dziękuję i pozdrawiam serdecznie",
   },
   de: {
@@ -150,7 +150,7 @@ export const COPY: Localized<{
     defaultMethod: "Karte oder Überweisung",
     defaultConfirmation: "Die Zahlung wird in der Regel innerhalb weniger Minuten bestätigt.",
     help:
-      "Falls der Link nicht funktioniert oder Sie Fragen haben, schreiben Sie mir an info@eshop.example – ich antworte persönlich.",
+      "Falls der Link nicht funktioniert oder Sie Fragen haben, schreiben Sie mir an eshop@familyofmove.cz – ich antworte persönlich.",
     closing: "Vielen Dank und herzliche Grüße",
   },
   en: {
@@ -178,7 +178,7 @@ export const COPY: Localized<{
     defaultMethod: "Card or bank transfer",
     defaultConfirmation: "Payments are usually confirmed within a few minutes.",
     help:
-      "If the link doesn't work or anything is unclear, write to me at info@eshop.example — I answer every message myself.",
+      "If the link doesn't work or anything is unclear, write to me at eshop@familyofmove.cz — I answer every message myself.",
     closing: "Thank you, and warm wishes,",
   },
 }
@@ -283,7 +283,7 @@ function PaymentPendingEmailComponent({
           </P>
           <img
             src={makingPhotoUrl}
-            alt={t.yourCommission.replace(/:$/, "")}
+            alt={t.yourCommission.replace(/:(\uE002?)$/, "$1")}
             width="100%"
             style={{
               borderRadius: "8px",
@@ -322,16 +322,16 @@ const mockPaymentPending: PaymentPendingEmailProps = {
   customerName: "Jan Novák",
   orderNumber: "#12345",
   paymentAmount: "2 450 Kč",
-  paymentLink: "https://eshop.example/cz/order/order_12345/pay-balance?token=abc",
+  paymentLink: "https://familyofmove.cz/cz/order/order_12345/pay-balance?token=abc",
   makingPhotoUrl:
     "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
   depositPaid: "1 225 Kč",
-  depositInvoiceUrl: "https://eshop.example/faktura-20260002.pdf",
+  depositInvoiceUrl: "https://familyofmove.cz/faktura-20260002.pdf",
   depositInvoiceNumber: "20260002",
   paidFor: [
     {
-      title: "Pítko pro ptáky",
-      subtitle: "Modrá glazura",
+      title: "Mikina s kapucí",
+      subtitle: "Černá · M",
       quantity: 1,
       amount: "2 450 Kč",
       thumbnail:

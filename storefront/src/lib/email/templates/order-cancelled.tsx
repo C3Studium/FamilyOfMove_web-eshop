@@ -33,22 +33,22 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: (n) => `Objednávku ${n} jsem musela zrušit — omlouvám se.`,
+    preview: (n) => `Objednávku ${n} jsme museli zrušit — omlouváme se.`,
     eyebrow: (n) => `Objednávka ${n}`,
     title: "Objednávka",
     accent: "je zrušená.",
     intro: (n) =>
-      `mrzí mě to, ale vaši objednávku ${n} jsem zrušila. Pokud jste o zrušení nežádali nebo vám cokoli není jasné, napište mi na info@eshop.example a dáme to do pořádku.`,
+      `mrzí nás to, ale vaši objednávku ${n} jsme zrušili. Pokud jste o zrušení nežádali nebo vám cokoli není jasné, napište nám na eshop@familyofmove.cz a dáme to do pořádku.`,
     order: "Objednávka",
     reason: "Důvod zrušení",
     refunded: "Vráceno",
-    nothingNeeded: "Objednávka je zrušená, nic dalšího od vás nepotřebuji.",
+    nothingNeeded: "Objednávka je zrušená, nic dalšího od vás nepotřebujeme.",
     refundText: (a) =>
-      `Zaplacenou částku${a ? ` ${a}` : ""} jsem vám vrátila stejnou cestou, jakou ke mně platba přišla. Kdy se peníze objeví na účtu, záleží na vaší bance — obvykle do několika pracovních dnů.`,
+      `Zaplacenou částku${a ? ` ${a}` : ""} jsme vám vrátili stejnou cestou, jakou k nám platba přišla. Kdy se peníze objeví na účtu, záleží na vaší bance — obvykle do několika pracovních dnů.`,
     browse: "Prohlédnout nabídku",
-    sorry: "Omlouvám se za komplikace, které vám tím vznikly.",
-    questions: " Kdybyste měli k platbě nebo ke zrušení otázku, napište mi na info@eshop.example.",
-    closing: "Omlouvám se a děkuji za pochopení,",
+    sorry: "Omlouváme se za komplikace, které vám tím vznikly.",
+    questions: " Kdybyste měli k platbě nebo ke zrušení otázku, napište nám na eshop@familyofmove.cz.",
+    closing: "Omlouváme se a děkujeme za pochopení,",
   },
   sk: {
     preview: (n) => `Objednávku ${n} som musela zrušiť — ospravedlňujem sa.`,
@@ -56,7 +56,7 @@ export const COPY: Localized<{
     title: "Objednávka",
     accent: "je zrušená.",
     intro: (n) =>
-      `mrzí ma to, ale vašu objednávku ${n} som zrušila. Ak ste o zrušenie nežiadali alebo vám čokoľvek nie je jasné, napíšte mi na info@eshop.example a dáme to do poriadku.`,
+      `mrzí ma to, ale vašu objednávku ${n} som zrušila. Ak ste o zrušenie nežiadali alebo vám čokoľvek nie je jasné, napíšte mi na eshop@familyofmove.cz a dáme to do poriadku.`,
     order: "Objednávka",
     reason: "Dôvod zrušenia",
     refunded: "Vrátené",
@@ -65,7 +65,7 @@ export const COPY: Localized<{
       `Zaplatenú sumu${a ? ` ${a}` : ""} som vám vrátila rovnakou cestou, akou ku mne platba prišla. Kedy sa peniaze objavia na účte, závisí od vašej banky — zvyčajne do niekoľkých pracovných dní.`,
     browse: "Pozrieť ponuku",
     sorry: "Ospravedlňujem sa za komplikácie, ktoré vám tým vznikli.",
-    questions: " Keby ste mali k platbe alebo k zrušeniu otázku, napíšte mi na info@eshop.example.",
+    questions: " Keby ste mali k platbe alebo k zrušeniu otázku, napíšte mi na eshop@familyofmove.cz.",
     closing: "Ospravedlňujem sa a ďakujem za pochopenie,",
   },
   pl: {
@@ -74,7 +74,7 @@ export const COPY: Localized<{
     title: "Zamówienie",
     accent: "zostało anulowane.",
     intro: (n) =>
-      `Przykro mi, ale anulowałam Państwa zamówienie ${n}. Jeśli nie prosili Państwo o anulowanie albo coś jest niejasne, proszę napisać na info@eshop.example — wszystko wyjaśnimy.`,
+      `Przykro mi, ale anulowałam Państwa zamówienie ${n}. Jeśli nie prosili Państwo o anulowanie albo coś jest niejasne, proszę napisać na eshop@familyofmove.cz — wszystko wyjaśnimy.`,
     order: "Zamówienie",
     reason: "Powód anulowania",
     refunded: "Zwrócono",
@@ -83,7 +83,7 @@ export const COPY: Localized<{
       `Zapłaconą kwotę${a ? ` ${a}` : ""} zwróciłam tą samą drogą, którą do mnie dotarła płatność. Kiedy pieniądze pojawią się na koncie, zależy od Państwa banku — zwykle w ciągu kilku dni roboczych.`,
     browse: "Zobacz ofertę",
     sorry: "Przepraszam za związane z tym niedogodności.",
-    questions: " W razie pytań dotyczących płatności lub anulowania proszę pisać na info@eshop.example.",
+    questions: " W razie pytań dotyczących płatności lub anulowania proszę pisać na eshop@familyofmove.cz.",
     closing: "Przepraszam i dziękuję za zrozumienie",
   },
   de: {
@@ -92,7 +92,7 @@ export const COPY: Localized<{
     title: "Ihre Bestellung",
     accent: "ist storniert.",
     intro: (n) =>
-      `es tut mir leid, aber ich habe Ihre Bestellung ${n} storniert. Wenn Sie die Stornierung nicht gewünscht haben oder etwas unklar ist, schreiben Sie mir an info@eshop.example – wir bringen das in Ordnung.`,
+      `es tut mir leid, aber ich habe Ihre Bestellung ${n} storniert. Wenn Sie die Stornierung nicht gewünscht haben oder etwas unklar ist, schreiben Sie mir an eshop@familyofmove.cz – wir bringen das in Ordnung.`,
     order: "Bestellung",
     reason: "Grund der Stornierung",
     refunded: "Erstattet",
@@ -101,7 +101,7 @@ export const COPY: Localized<{
       `Den bezahlten Betrag${a ? ` von ${a}` : ""} habe ich Ihnen auf demselben Weg zurückerstattet, auf dem die Zahlung zu mir kam. Wann das Geld auf Ihrem Konto erscheint, hängt von Ihrer Bank ab – meist innerhalb weniger Werktage.`,
     browse: "Zum Sortiment",
     sorry: "Bitte entschuldigen Sie die Umstände.",
-    questions: " Falls Sie Fragen zur Zahlung oder zur Stornierung haben, schreiben Sie mir an info@eshop.example.",
+    questions: " Falls Sie Fragen zur Zahlung oder zur Stornierung haben, schreiben Sie mir an eshop@familyofmove.cz.",
     closing: "Mit der Bitte um Verständnis und herzlichen Grüßen",
   },
   en: {
@@ -110,7 +110,7 @@ export const COPY: Localized<{
     title: "Your order",
     accent: "has been cancelled.",
     intro: (n) =>
-      `I'm sorry, but I have cancelled your order ${n}. If you didn't ask for it to be cancelled, or anything is unclear, write to me at info@eshop.example and we'll put it right.`,
+      `I'm sorry, but I have cancelled your order ${n}. If you didn't ask for it to be cancelled, or anything is unclear, write to me at eshop@familyofmove.cz and we'll put it right.`,
     order: "Order",
     reason: "Reason for cancellation",
     refunded: "Refunded",
@@ -119,7 +119,7 @@ export const COPY: Localized<{
       `I have refunded the amount you paid${a ? ` (${a})` : ""} the same way the payment reached me. When it appears in your account depends on your bank — usually within a few working days.`,
     browse: "Browse the shop",
     sorry: "I'm sorry for any inconvenience this has caused.",
-    questions: " If you have any questions about the payment or the cancellation, write to me at info@eshop.example.",
+    questions: " If you have any questions about the payment or the cancellation, write to me at eshop@familyofmove.cz.",
     closing: "With apologies, and thank you for understanding,",
   },
 }

@@ -49,40 +49,40 @@ export const COPY: Localized<{
 }> = {
   cs: {
     preview: (n, paid) =>
-      `Zakázka ${n} je hotová${paid ? " — chystám ji k odeslání." : " — zbývá doplatek."}`,
+      `Zakázka ${n} je hotová${paid ? " — chystáme ji k odeslání." : " — zbývá doplatek."}`,
     eyebrow: "Zakázka",
     title: "Zakázka",
     accent: "je hotová.",
     intro: (n, title) =>
-      `mám radost — vaše zakázka${n ? ` ${n}` : ""}${title ? ` (${title})` : ""} je hotová. Vznikala u mě v dílně kousek po kousku a teď je na světě.`,
+      `máme radost — vaše zakázka${n ? ` ${n}` : ""}${title ? ` (${title})` : ""} je hotová.`,
     photoAlt: "Hotový kousek",
-    paidNote: "Je zaplacená celá — chystám ji k odeslání.",
-    paidNext: "Teď ji pečlivě zabalím a předám dopravci. Jakmile vyrazí na cestu, napíšu vám.",
+    paidNote: "Je zaplacená celá — chystáme ji k odeslání.",
+    paidNext: "Teď ji pečlivě zabalíme a předáme dopravci. Jakmile vyrazí na cestu, napíšeme vám.",
     balanceDue: "Zbývá doplatit",
     balanceNext:
-      "Zbývá doplatit zbytek ceny — výzvu k platbě s odkazem vám pošlu zvlášť. Jakmile doplatek dorazí, kousek zabalím a předám dopravci.",
+      "Zbývá doplatit zbytek ceny — výzvu k platbě s odkazem vám pošleme zvlášť. Jakmile doplatek dorazí, kousek zabalíme a předáme dopravci.",
     viewOrder: "Zobrazit objednávku",
     questions:
-      "Kdybyste chtěli cokoli domluvit jinak, napište mi na info@eshop.example — odpovídám sama.",
+      "Kdybyste chtěli cokoli domluvit jinak, napište nám na eshop@familyofmove.cz.",
     closing: "Mějte se krásně,",
   },
   sk: {
     preview: (n, paid) =>
-      `Zákazka ${n} je hotová${paid ? " — chystám ju na odoslanie." : " — zostáva doplatok."}`,
+      `Zákazka ${n} je hotová${paid ? " — chystáme ju na odoslanie." : " — zostáva doplatok."}`,
     eyebrow: "Zákazka",
     title: "Zákazka",
     accent: "je hotová.",
     intro: (n, title) =>
       `mám radosť — vaša zákazka${n ? ` ${n}` : ""}${title ? ` (${title})` : ""} je hotová. Vznikala u mňa v dielni kúsok po kúsku a teraz je na svete.`,
     photoAlt: "Hotový kúsok",
-    paidNote: "Je zaplatená celá — chystám ju na odoslanie.",
+    paidNote: "Je zaplatená celá — chystáme ju na odoslanie.",
     paidNext: "Teraz ju starostlivo zabalím a odovzdám prepravcovi. Hneď ako vyrazí na cestu, napíšem vám.",
     balanceDue: "Zostáva doplatiť",
     balanceNext:
       "Zostáva doplatiť zvyšok ceny — výzvu na platbu s odkazom vám pošlem zvlášť. Hneď ako doplatok dorazí, kúsok zabalím a odovzdám prepravcovi.",
     viewOrder: "Zobraziť objednávku",
     questions:
-      "Keby ste sa chceli na čomkoľvek dohodnúť inak, napíšte mi na info@eshop.example — odpovedám sama.",
+      "Keby ste sa chceli na čomkoľvek dohodnúť inak, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
     closing: "Majte sa krásne,",
   },
   pl: {
@@ -102,7 +102,7 @@ export const COPY: Localized<{
       "Pozostaje do zapłaty reszta ceny — prośbę o płatność z linkiem wyślę osobno. Gdy tylko dopłata dotrze, zapakuję wyrób i przekażę go przewoźnikowi.",
     viewOrder: "Zobacz zamówienie",
     questions:
-      "Jeśli chcieliby Państwo cokolwiek ustalić inaczej, proszę napisać na info@eshop.example — odpowiadam osobiście.",
+      "Jeśli chcieliby Państwo cokolwiek ustalić inaczej, proszę napisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     closing: "Serdecznie pozdrawiam",
   },
   de: {
@@ -122,7 +122,7 @@ export const COPY: Localized<{
       "Offen ist noch der Restbetrag – die Zahlungsaufforderung mit Link schicke ich Ihnen separat. Sobald die Restzahlung eingegangen ist, verpacke ich das Stück und übergebe es dem Versanddienst.",
     viewOrder: "Bestellung ansehen",
     questions:
-      "Wenn Sie etwas anders vereinbaren möchten, schreiben Sie mir an info@eshop.example – ich antworte persönlich.",
+      "Wenn Sie etwas anders vereinbaren möchten, schreiben Sie mir an eshop@familyofmove.cz – ich antworte persönlich.",
     closing: "Alles Gute und herzliche Grüße",
   },
   en: {
@@ -142,7 +142,7 @@ export const COPY: Localized<{
       "The rest of the price is still to be paid — I'll send you a separate payment request with a link. As soon as the balance payment arrives, I'll pack your piece and hand it over to the carrier.",
     viewOrder: "View order",
     questions:
-      "If you'd like to arrange anything differently, just write to me at info@eshop.example — I answer every e-mail myself.",
+      "If you'd like to arrange anything differently, just write to me at eshop@familyofmove.cz — I answer every e-mail myself.",
     closing: "All the best,",
   },
 }
@@ -227,7 +227,7 @@ export const CommissionCompletedEmail = (
 const mockCommissionCompleted: CommissionCompletedEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#0026",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   fullyPaid: false,
   balanceDue: "2 795 Kč",
   makingPhotoUrl:

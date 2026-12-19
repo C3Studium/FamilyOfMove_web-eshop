@@ -19,13 +19,13 @@ type UserInvitedEmailProps = {
 
 function UserInvitedEmailComponent({ invite_url, email }: UserInvitedEmailProps) {
   return (
-    <EmailLayout preview="Pozvánka do administrace obchodu Demo Shop.">
+    <EmailLayout preview="Pozvánka do administrace obchodu Family of Move.">
       <Eyebrow>Pozvánka</Eyebrow>
       <EmailH1 accent="do provozovny.">Pozvánka</EmailH1>
 
       <P>Dobrý den,</P>
       <P>
-        zveme vás do týmu obchodu Demo Shop. Tlačítkem níže pozvánku
+        zveme vás do týmu obchodu Family of Move. Tlačítkem níže pozvánku
         přijmete a nastavíte si přístup do administrace.
       </P>
 
@@ -68,7 +68,7 @@ export const userInvitedEmail = (props: UserInvitedEmailProps) => (
 
 // Mock data for preview/development
 const mockInvite: UserInvitedEmailProps = {
-  invite_url: "https://eshop.example/app/invite/sample-token-123",
+  invite_url: "https://familyofmove.cz/app/invite/sample-token-123",
   email: "user@example.com",
 }
 

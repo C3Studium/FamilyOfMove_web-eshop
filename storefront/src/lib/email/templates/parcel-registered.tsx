@@ -62,10 +62,10 @@ export const COPY: Localized<{
   cs: {
     preview: "Číslo zásilky a informace o vašich osobních údajích.",
     eyebrow: "Zásilka · Zapsaná u České pošty",
-    title: "Posílám vám",
+    title: "Posíláme vám",
     accent: "balík.",
     intro:
-      "zapsala jsem pro vás zásilku u České pošty. Jakmile ji pošta převezme, můžete ji sledovat pod číslem níže.",
+      "zapsali jsme pro vás zásilku u České pošty. Jakmile ji pošta převezme, můžete ji sledovat pod číslem níže.",
     number: "Číslo zásilky",
     to: "Kam jde",
     cod: "Dobírka při převzetí",
@@ -73,16 +73,16 @@ export const COPY: Localized<{
     check: "Pokud něco nesedí, odpovězte prosím na tento e-mail.",
     privacyTitle: "Vaše osobní údaje",
     privacyIntro:
-      "Podle čl. 13 a 14 nařízení (EU) 2016/679 (GDPR) vás informuji, jak s vašimi údaji zacházím. Je to jen informace, nemusíte nic dělat.",
+      "Podle čl. 13 a 14 nařízení (EU) 2016/679 (GDPR) vás informujeme, jak s vašimi údaji zacházíme. Je to jen informace, nemusíte nic dělat.",
     controller: "Správce údajů",
     source:
-      "Jaké údaje mám a odkud: jméno nebo firmu, doručovací adresu nebo výdejní místo, telefon, e-mail, údaje o balíku a u dobírky její částku. Dostala jsem je od vás, nejčastěji po telefonu. Pokud zásilku objednal někdo jiný, dal mi je on.",
+      "Jaké údaje máme a odkud: jméno nebo firmu, doručovací adresu nebo výdejní místo, telefon, e-mail, údaje o balíku a u dobírky její částku. Dostali jsme je od vás, nejčastěji po telefonu. Pokud zásilku objednal někdo jiný, máme je od něj.",
     purpose:
-      "Proč je potřebuji: abych vám zásilku doručila. Je to nezbytné pro splnění smlouvy (čl. 6 odst. 1 písm. b) GDPR); pokud zásilku objednal někdo jiný, je to můj oprávněný zájem ji doručit (písm. f)). Bez těchto údajů zásilku doručit nejde.",
+      "Proč je potřebujeme: abychom vám zásilku doručili. Je to nezbytné pro splnění smlouvy (čl. 6 odst. 1 písm. b) GDPR); pokud zásilku objednal někdo jiný, je to náš oprávněný zájem ji doručit (písm. f)). Bez těchto údajů zásilku doručit nejde.",
     recipients:
-      "Komu je předávám: České poště, s.p., která zásilku doručí, a poskytovatelům e-mailu a hostingu obchodu (Resend a Railway, USA; předání se opírá o EU–US Data Privacy Framework).",
+      "Komu je předáváme: České poště, s.p., která zásilku doručí, a poskytovatelům e-mailu a hostingu obchodu (Resend a Railway, USA; předání se opírá o EU–US Data Privacy Framework).",
     period:
-      "Jak dlouho je mám: 13 měsíců od zapsání zásilky, kvůli jejímu dohledání a reklamaci u pošty. Doklady po dobu stanovenou účetními a daňovými předpisy.",
+      "Jak dlouho je máme: 13 měsíců od zapsání zásilky, kvůli jejímu dohledání a reklamaci u pošty. Doklady po dobu stanovenou účetními a daňovými předpisy.",
     objection:
       "Právo vznést námitku: proti zpracování na základě oprávněného zájmu můžete kdykoli vznést námitku, stačí odpovědět na tento e-mail.",
     rights:

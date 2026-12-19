@@ -37,13 +37,13 @@ export const COPY: Localized<{
   defaultTime: string
 }> = {
   cs: {
-    previewAmount: (a, n) => `Vracím vám ${a} za objednávku ${n}.`,
-    preview: (n) => `Vracím vám platbu za objednávku ${n}.`,
+    previewAmount: (a, n) => `Vracíme vám ${a} za objednávku ${n}.`,
+    preview: (n) => `Vracíme vám platbu za objednávku ${n}.`,
     eyebrow: "Platba",
     title: "Platbu",
-    accent: "vám vracím.",
+    accent: "vám vracíme.",
     intro:
-      "vrácení platby za vaši objednávku jsem zadala. Peníze se k vám vrací stejnou cestou, jakou ke mně přišly. Kdyby za tím bylo něco, co jsem mohla udělat lépe, budu ráda, když mi napíšete.",
+      "vrácení platby za vaši objednávku jsme zadali. Peníze se k vám vrací stejnou cestou, jakou k nám přišly. Kdyby za tím bylo něco, co jsme mohli udělat lépe, napište nám.",
     order: "Objednávka",
     reason: "Důvod vrácení",
     method: "Způsob vrácení",
@@ -52,7 +52,7 @@ export const COPY: Localized<{
     orderContents: "Co bylo v objednávce",
     viewOrder: "Zobrazit objednávku",
     bankNote:
-      "Jak rychle se částka připíše, záleží na vaší bance a způsobu platby. Pokud se do uvedené lhůty neobjeví, napište mi na info@eshop.example — podívám se na to.",
+      "Jak rychle se částka připíše, záleží na vaší bance a způsobu platby. Pokud se do uvedené lhůty neobjeví, napište nám na eshop@familyofmove.cz — podíváme se na to.",
     defaultMethod: "Zpět na účet, ze kterého platba přišla",
     defaultTime: "Peníze by se na vašem účtu měly objevit do 3–5 pracovních dnů.",
   },
@@ -72,7 +72,7 @@ export const COPY: Localized<{
     orderContents: "Čo bolo v objednávke",
     viewOrder: "Zobraziť objednávku",
     bankNote:
-      "Ako rýchlo sa suma pripíše, závisí od vašej banky a spôsobu platby. Ak sa do uvedenej lehoty neobjaví, napíšte mi na info@eshop.example — pozriem sa na to.",
+      "Ako rýchlo sa suma pripíše, závisí od vašej banky a spôsobu platby. Ak sa do uvedenej lehoty neobjaví, napíšte mi na eshop@familyofmove.cz — pozriem sa na to.",
     defaultMethod: "Späť na účet, z ktorého platba prišla",
     defaultTime: "Peniaze by sa na vašom účte mali objaviť do 3–5 pracovných dní.",
   },
@@ -92,7 +92,7 @@ export const COPY: Localized<{
     orderContents: "Co było w zamówieniu",
     viewOrder: "Zobacz zamówienie",
     bankNote:
-      "To, jak szybko kwota zostanie zaksięgowana, zależy od Państwa banku i sposobu płatności. Jeśli nie pojawi się w podanym terminie, proszę napisać na info@eshop.example — sprawdzę to.",
+      "To, jak szybko kwota zostanie zaksięgowana, zależy od Państwa banku i sposobu płatności. Jeśli nie pojawi się w podanym terminie, proszę napisać na eshop@familyofmove.cz — sprawdzę to.",
     defaultMethod: "Z powrotem na konto, z którego wpłynęła płatność",
     defaultTime: "Pieniądze powinny pojawić się na Państwa koncie w ciągu 3–5 dni roboczych.",
   },
@@ -112,7 +112,7 @@ export const COPY: Localized<{
     orderContents: "Was in der Bestellung war",
     viewOrder: "Bestellung ansehen",
     bankNote:
-      "Wie schnell der Betrag gutgeschrieben wird, hängt von Ihrer Bank und der Zahlungsart ab. Falls er nicht innerhalb der genannten Frist erscheint, schreiben Sie mir an info@eshop.example – ich sehe nach.",
+      "Wie schnell der Betrag gutgeschrieben wird, hängt von Ihrer Bank und der Zahlungsart ab. Falls er nicht innerhalb der genannten Frist erscheint, schreiben Sie mir an eshop@familyofmove.cz – ich sehe nach.",
     defaultMethod: "Zurück auf das Konto, von dem die Zahlung kam",
     defaultTime: "Das Geld sollte innerhalb von 3–5 Werktagen auf Ihrem Konto sein.",
   },
@@ -132,7 +132,7 @@ export const COPY: Localized<{
     orderContents: "What was in the order",
     viewOrder: "View order",
     bankNote:
-      "How quickly the amount shows up depends on your bank and the payment method. If it hasn't appeared within that time, write to me at info@eshop.example and I'll look into it.",
+      "How quickly the amount shows up depends on your bank and the payment method. If it hasn't appeared within that time, write to me at eshop@familyofmove.cz and I'll look into it.",
     defaultMethod: "Back to the account the payment came from",
     defaultTime: "The money should reach your account within 3–5 working days.",
   },
@@ -230,11 +230,11 @@ const mockPaymentRefunded: PaymentRefundedEmailProps = {
   orderNumber: "#12345",
   refundAmount: "1 250 Kč",
   originalPaymentAmount: "2 450 Kč",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   paidFor: [
     {
-      title: "Pítko pro ptáky",
-      subtitle: "Modrá glazura",
+      title: "Mikina s kapucí",
+      subtitle: "Černá · M",
       quantity: 1,
       amount: "1 950 Kč",
       thumbnail:

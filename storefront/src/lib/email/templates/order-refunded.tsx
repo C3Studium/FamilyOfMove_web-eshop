@@ -68,9 +68,9 @@ export const COPY: Localized<{
     eyebrow: "Objednávka",
     title: "Peníze",
     accent: "na cestě zpět.",
-    introManual: "peníze za vaši objednávku vám vracím ručně — převodem na účet, nebo hotově.",
+    introManual: "peníze za vaši objednávku vám vracíme ručně — převodem na účet, nebo hotově.",
     introGateway:
-      "peníze za vaši objednávku jsem odeslala zpět. Vrací se k vám stejnou cestou, jakou ke mně přišly.",
+      "peníze za vaši objednávku jsme odeslali zpět. Vrací se k vám stejnou cestou, jakou k nám přišly.",
     order: "Objednávka",
     reason: "Důvod vrácení",
     lines: "Vrácené položky",
@@ -79,12 +79,12 @@ export const COPY: Localized<{
     creditNote: "Dobropis",
     creditNoteNo: (number) => `č. ${number}`,
     paidForHeading: "Za co vracíme peníze",
-    noteManual: "Pokud od vás budu potřebovat číslo účtu, ozvu se e-mailem.",
+    noteManual: "Pokud od vás budeme potřebovat číslo účtu, ozveme se e-mailem.",
     noteGateway: "Na účtu je uvidíte zpravidla do 3–5 pracovních dnů.",
     viewOrder: "Zobrazit objednávku",
     creditNotePdf: "Dobropis (PDF)",
     bankTiming: "Přesná doba připsání záleží na vaší bance. ",
-    contact: "Kdyby cokoli, napište mi na info@eshop.example — odpovídám sama.",
+    contact: "Kdyby cokoli, napište nám na eshop@familyofmove.cz.",
   },
   sk: {
     preview: (order) => `Peniaze za objednávku ${order} sú na ceste späť k vám.`,
@@ -107,7 +107,7 @@ export const COPY: Localized<{
     viewOrder: "Zobraziť objednávku",
     creditNotePdf: "Dobropis (PDF)",
     bankTiming: "Presná doba pripísania závisí od vašej banky. ",
-    contact: "Keby čokoľvek, napíšte mi na info@eshop.example — odpovedám sama.",
+    contact: "Keby čokoľvek, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
   },
   pl: {
     preview: (order) => `Pieniądze za zamówienie ${order} są już w drodze do Państwa.`,
@@ -130,7 +130,7 @@ export const COPY: Localized<{
     viewOrder: "Zobacz zamówienie",
     creditNotePdf: "Faktura korygująca (PDF)",
     bankTiming: "Dokładny termin zaksięgowania zależy od Państwa banku. ",
-    contact: "W razie pytań proszę pisać na info@eshop.example — odpowiadam osobiście.",
+    contact: "W razie pytań proszę pisać na eshop@familyofmove.cz — odpowiadam osobiście.",
   },
   de: {
     preview: (order) => `Ihr Geld für die Bestellung ${order} ist auf dem Weg zurück zu Ihnen.`,
@@ -153,7 +153,7 @@ export const COPY: Localized<{
     viewOrder: "Bestellung ansehen",
     creditNotePdf: "Gutschrift (PDF)",
     bankTiming: "Wann genau der Betrag gutgeschrieben wird, hängt von Ihrer Bank ab. ",
-    contact: "Bei Fragen schreiben Sie mir an info@eshop.example – ich antworte selbst.",
+    contact: "Bei Fragen schreiben Sie mir an eshop@familyofmove.cz – ich antworte selbst.",
   },
   en: {
     preview: (order) => `The money for order ${order} is on its way back to you.`,
@@ -176,7 +176,7 @@ export const COPY: Localized<{
     viewOrder: "View order",
     creditNotePdf: "Credit note (PDF)",
     bankTiming: "Exactly when it arrives depends on your bank. ",
-    contact: "If anything comes up, write to me at info@eshop.example — I answer every message myself.",
+    contact: "If anything comes up, write to me at eshop@familyofmove.cz — I answer every message myself.",
   },
 }
 
@@ -272,9 +272,9 @@ const mockOrderRefunded: Localized<OrderRefundedEmailProps> = {
     orderNumber: "#12345",
     refundAmount: "1 250 Kč",
     refundReason: "Vrácení rozdílu po úpravě objednávky",
-    orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+    orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
     paidFor: [
-      { title: "Pítko pro ptáky", subtitle: "Modrá glazura", quantity: 1, amount: "1 160 Kč", thumbnail: THUMB },
+      { title: "Mikina s kapucí", subtitle: "Černá · M", quantity: 1, amount: "1 160 Kč", thumbnail: THUMB },
       { title: "Poštovné", amount: "90 Kč", service: true },
     ],
   },
@@ -283,9 +283,9 @@ const mockOrderRefunded: Localized<OrderRefundedEmailProps> = {
     orderNumber: "#12345",
     refundAmount: "50,60 €",
     refundReason: "Vrátenie rozdielu po úprave objednávky",
-    orderLink: "https://eshop.example/sk/order/order_12345/confirmed",
+    orderLink: "https://familyofmove.cz/sk/order/order_12345/confirmed",
     paidFor: [
-      { title: "Napájadlo pre vtáky", subtitle: "Modrá glazúra", quantity: 1, amount: "46,90 €", thumbnail: THUMB },
+      { title: "Mikina s kapucňou", subtitle: "Čierna · M", quantity: 1, amount: "46,90 €", thumbnail: THUMB },
       { title: "Poštovné", amount: "3,70 €", service: true },
     ],
   },
@@ -294,7 +294,7 @@ const mockOrderRefunded: Localized<OrderRefundedEmailProps> = {
     orderNumber: "#12345",
     refundAmount: "219,00 zł",
     refundReason: "Zwrot różnicy po zmianie zamówienia",
-    orderLink: "https://eshop.example/pl/order/order_12345/confirmed",
+    orderLink: "https://familyofmove.cz/pl/order/order_12345/confirmed",
     paidFor: [
       { title: "poidełko dla ptaków", subtitle: "Niebieskie szkliwo", quantity: 1, amount: "203,00 zł", thumbnail: THUMB },
       { title: "Wysyłka", amount: "16,00 zł", service: true },
@@ -305,7 +305,7 @@ const mockOrderRefunded: Localized<OrderRefundedEmailProps> = {
     orderNumber: "#12345",
     refundAmount: "50,60 €",
     refundReason: "Erstattung der Differenz nach Änderung der Bestellung",
-    orderLink: "https://eshop.example/de/order/order_12345/confirmed",
+    orderLink: "https://familyofmove.cz/de/order/order_12345/confirmed",
     paidFor: [
       { title: "Vogeltränke aus Produkte", subtitle: "Blaue Glasur", quantity: 1, amount: "46,90 €", thumbnail: THUMB },
       { title: "Versand", amount: "3,70 €", service: true },
@@ -316,9 +316,9 @@ const mockOrderRefunded: Localized<OrderRefundedEmailProps> = {
     orderNumber: "#12345",
     refundAmount: "€50.60",
     refundReason: "Refund of the difference after your order was changed",
-    orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+    orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
     paidFor: [
-      { title: "bird bath", subtitle: "Blue glaze", quantity: 1, amount: "€46.90", thumbnail: THUMB },
+      { title: "Hoodie", subtitle: "Black · M", quantity: 1, amount: "€46.90", thumbnail: THUMB },
       { title: "Postage", amount: "€3.70", service: true },
     ],
   },

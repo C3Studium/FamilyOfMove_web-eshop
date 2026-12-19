@@ -222,6 +222,7 @@ pub async fn send_reset(state: &AppState, entity_id: &str) -> ApiResult<()> {
     data.insert("email".into(), Value::from(entity_id));
     email::send_later(
         state.http.clone(),
+        state.db.clone(),
         &state.cfg,
         Email {
             template: "password-reset".into(),

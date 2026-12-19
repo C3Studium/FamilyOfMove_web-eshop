@@ -40,17 +40,17 @@ export const COPY: Localized<{
   viewOrder: string
 }> = {
   cs: {
-    preview: (n) => `K zakázce ${n} přibyl příplatek — píšu vám, co a proč.`,
+    preview: (n) => `K zakázce ${n} přibyl příplatek — píšeme vám, co a proč.`,
     eyebrow: "Zakázka",
     title: "Příplatek",
     accent: "k vaší zakázce.",
     intro:
-      "při výrobě vašeho kousku se objevily práce navíc, a tak k ceně přibyl příplatek. Chci, abyste o tom věděli dřív, než vám pošlu výzvu k doplatku.",
+      "při výrobě vašeho kousku se objevily práce navíc, a tak k ceně přibyl příplatek. Chceme, abyste o tom věděli dřív, než vám pošleme výzvu k doplatku.",
     order: "Objednávka",
     surcharge: "Příplatek",
     balance: "Zbývá doplatit",
     next:
-      "Doplatek vám pošlu k zaplacení zvlášť, příplatek v něm bude jako samostatná položka. Kdyby vám cokoli nehrálo, napište mi na info@eshop.example — ráda to vysvětlím.",
+      "Doplatek vám pošleme k zaplacení zvlášť, příplatek v něm bude jako samostatná položka. Kdyby vám cokoli nehrálo, napište nám na eshop@familyofmove.cz — rádi to vysvětlíme.",
     viewOrder: "Zobrazit objednávku",
   },
   sk: {
@@ -64,7 +64,7 @@ export const COPY: Localized<{
     surcharge: "Príplatok",
     balance: "Zostáva doplatiť",
     next:
-      "Doplatok vám pošlem na zaplatenie zvlášť, príplatok v ňom bude ako samostatná položka. Keby vám čokoľvek nesedelo, napíšte mi na info@eshop.example — rada to vysvetlím.",
+      "Doplatok vám pošlem na zaplatenie zvlášť, príplatok v ňom bude ako samostatná položka. Keby vám čokoľvek nesedelo, napíšte mi na eshop@familyofmove.cz — rada to vysvetlím.",
     viewOrder: "Zobraziť objednávku",
   },
   pl: {
@@ -79,7 +79,7 @@ export const COPY: Localized<{
     surcharge: "Dopłata",
     balance: "Pozostało do zapłaty",
     next:
-      "Prośbę o zapłatę pozostałej kwoty wyślę osobno, dopłata będzie w niej osobną pozycją. Gdyby coś się nie zgadzało, proszę napisać na info@eshop.example — chętnie wyjaśnię.",
+      "Prośbę o zapłatę pozostałej kwoty wyślę osobno, dopłata będzie w niej osobną pozycją. Gdyby coś się nie zgadzało, proszę napisać na eshop@familyofmove.cz — chętnie wyjaśnię.",
     viewOrder: "Zobacz zamówienie",
   },
   de: {
@@ -93,7 +93,7 @@ export const COPY: Localized<{
     surcharge: "Aufpreis",
     balance: "Noch offen",
     next:
-      "Die Restzahlung schicke ich Ihnen separat, der Aufpreis steht darin als eigene Position. Wenn etwas für Sie nicht passt, schreiben Sie mir an info@eshop.example – ich erkläre es gern.",
+      "Die Restzahlung schicke ich Ihnen separat, der Aufpreis steht darin als eigene Position. Wenn etwas für Sie nicht passt, schreiben Sie mir an eshop@familyofmove.cz – ich erkläre es gern.",
     viewOrder: "Bestellung ansehen",
   },
   en: {
@@ -107,7 +107,7 @@ export const COPY: Localized<{
     surcharge: "Surcharge",
     balance: "Balance to pay",
     next:
-      "I'll send you the balance payment separately, with the surcharge shown as a separate item. If anything doesn't seem right to you, just write to me at info@eshop.example — I'll be glad to explain.",
+      "I'll send you the balance payment separately, with the surcharge shown as a separate item. If anything doesn't seem right to you, just write to me at eshop@familyofmove.cz — I'll be glad to explain.",
     viewOrder: "View order",
   },
 }
@@ -169,7 +169,7 @@ const mockSurchargeNotice: SurchargeNoticeEmailProps = {
   surchargeAmount: "250 Kč",
   newBalance: "3 475 Kč",
   reason: "Ruční zdobení navíc",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
 }
 
 export default () => <SurchargeNoticeEmailComponent {...mockSurchargeNotice} />

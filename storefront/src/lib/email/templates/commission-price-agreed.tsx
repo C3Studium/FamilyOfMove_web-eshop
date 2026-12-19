@@ -79,7 +79,7 @@ export const COPY: Localized<{
     title: "Tady je",
     accent: "domluvená cena.",
     intro: (title) =>
-      `děkuji za domluvu. Posílám cenu, na které jsme se shodli${title ? ` za ${title}` : ""}. Abych se mohla pustit do práce, potřebuji od vás zálohu — můžete ale rovnou zaplatit i celou částku, ať už pak nic neřešíte.`,
+      `děkujeme za domluvu. Posíláme cenu, na které jsme se shodli${title ? ` za ${title}` : ""}. Abychom se mohli pustit do práce, potřebujeme od vás zálohu — můžete ale rovnou zaplatit i celou částku, ať už pak nic neřešíte.`,
     product: "Výrobek",
     productPrice: "Cena výrobku",
     agreedPrice: "Domluvená cena",
@@ -91,12 +91,12 @@ export const COPY: Localized<{
     payDeposit: (amount) => `Zaplatit zálohu ${amount}`,
     payFull: (amount) => `Zaplatit celé ${amount}`,
     note:
-      "Záloha je povinná — výrobu začnu, až dorazí. Když zaplatíte jen zálohu, o doplatek vás požádám, až bude kousek hotový. Až výrobu začnu, napíšu vám; od té chvíle se záloha při zrušení zakázky nevrací (ostatní ano).",
+      "Záloha je povinná — výrobu začneme, až dorazí. Když zaplatíte jen zálohu, o doplatek vás požádáme, až bude kousek hotový. Až výrobu začneme, napíšeme vám; od té chvíle se záloha při zrušení zakázky nevrací (ostatní ano).",
     contract:
-      "V příloze posílám potvrzení zakázky s domluvenou cenou (PDF) — uschovejte si ho, prosím.",
+      "V příloze posíláme potvrzení zakázky s domluvenou cenou (PDF) — uschovejte si ho, prosím.",
     questions: (email, link) =>
-      `Kdyby vám cena nebo cokoli jiného nesedělo, napište mi na ${email}${link ? " — objednávku najdete i ve svém účtu." : "."}`,
-    closing: "Děkuji a těším se,",
+      `Kdyby vám cena nebo cokoli jiného nesedělo, napište nám na ${email}${link ? " — objednávku najdete i ve svém účtu." : "."}`,
+    closing: "Děkujeme a těšíme se,",
   },
   sk: {
     preview: (title, price) => `Dohodnutá cena za ${title ?? "vašu zákazku"}: ${price}.`,
@@ -205,7 +205,7 @@ export const COPY: Localized<{
 function CommissionPriceAgreedEmailComponent({
   customerName = "Marie Svobodová",
   orderNumber = "#1042",
-  orderLink = "https://eshop.example/cz/order/order_1/confirmed",
+  orderLink = "https://familyofmove.cz/cz/order/order_1/confirmed",
   productTitle = "Domovní znamení — liška s kopretinami",
   agreedPrice = "6 800 Kč",
   depositAmount = "1 700 Kč",
@@ -214,8 +214,8 @@ function CommissionPriceAgreedEmailComponent({
   packagingAmount = "100 Kč",
   totalAmount = "7 050 Kč",
   balanceAmount = "5 350 Kč",
-  payDepositUrl = "https://eshop.example/made-to-order/order_1/pay-balance?token=abc&castka=zaloha",
-  payFullUrl = "https://eshop.example/made-to-order/order_1/pay-balance?token=abc",
+  payDepositUrl = "https://familyofmove.cz/made-to-order/order_1/pay-balance?token=abc&castka=zaloha",
+  payFullUrl = "https://familyofmove.cz/made-to-order/order_1/pay-balance?token=abc",
   contractAttached = true,
   attachments_failed = false,
 }: CommissionPriceAgreedEmailProps) {

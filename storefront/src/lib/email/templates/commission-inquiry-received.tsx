@@ -86,12 +86,12 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: "Poptávka dorazila — ozvu se vám s nabídkou.",
+    preview: "Poptávka dorazila — ozveme se vám s nabídkou.",
     eyebrow: "Zakázka · Poptávka",
-    title: "Děkuji za",
+    title: "Děkujeme za",
     accent: "poptávku.",
     intro:
-      "vaše poptávka ke mně dorazila. Projdu si ji a ozvu se vám — zpravidla do dvou pracovních dnů — s nabídkou, nebo napřed s otázkami, které budu k návrhu potřebovat.",
+      "vaše poptávka k nám dorazila. Projdeme si ji a ozveme se vám — zpravidla do dvou pracovních dnů — s nabídkou, nebo napřed s otázkami, které budeme k návrhu potřebovat.",
     dimensions: "Rozměry",
     motif: "Motiv / text / číslo",
     deadline: "Termín",
@@ -103,22 +103,22 @@ export const COPY: Localized<{
     next: "Co bude dál",
     offerTitle: "Nabídka",
     offer:
-      "Pošlu vám nabídku s cenou, dodací lhůtou a výší zálohy — podle potřeby s náčrtem nebo popisem, jak to udělám.",
+      "Pošleme vám nabídku s cenou, dodací lhůtou a výší zálohy — podle potřeby s náčrtem nebo popisem, jak to uděláme.",
     confirmTitle: "Potvrzení",
     confirm:
       "Smlouva vzniká, až nabídku potvrdíte nebo zaplatíte zálohu. Do té doby vás poptávka k ničemu nezavazuje.",
     productionTitle: "Výroba",
-    production: "Do práce se pustím po připsání zálohy — a napíšu vám, že jsem začala.",
+    production: "Do práce se pustíme po připsání zálohy — a napíšeme vám, že jsme začali.",
     noWithdrawal:
       "Zakázku vyrobenou podle vašeho zadání nelze vrátit ve 14denní lhůtě pro odstoupení od smlouvy (§ 1837 písm. d) občanského zákoníku). Proto si všechno důležité — podobu, rozměry i barvy — domluvíme předem.",
     more:
-      "Chcete něco doplnit, třeba další fotku místa? Napište mi na info@eshop.example, odpovídám sama.",
+      "Chcete něco doplnit, třeba další fotku místa? Napište nám na eshop@familyofmove.cz.",
     termsWith: (label) =>
       label ? `obchodními podmínkami ve znění účinném od ${label}` : "obchodními podmínkami",
     consentBefore: "Odesláním poptávky jste vyjádřili souhlas s",
     dataUse: "Údaje z poptávky použiju jen k vypracování nabídky",
     privacy: "zásady ochrany osobních údajů",
-    closing: "Děkuji a těším se,",
+    closing: "Děkujeme a těšíme se,",
   },
   sk: {
     preview: "Dopyt dorazil — ozvem sa vám s ponukou.",
@@ -147,7 +147,7 @@ export const COPY: Localized<{
     noWithdrawal:
       "Zákazku vyrobenú podľa vášho zadania nie je možné vrátiť v 14-dňovej lehote na odstúpenie od zmluvy (§ 1837 písm. d) českého Občianskeho zákonníka a čl. 16 písm. c) smernice 2011/83/EÚ). Preto si všetko dôležité — podobu, rozmery aj farby — dohodneme vopred.",
     more:
-      "Chcete niečo doplniť, napríklad ďalšiu fotku miesta? Napíšte mi na info@eshop.example, odpovedám sama.",
+      "Chcete niečo doplniť, napríklad ďalšiu fotku miesta? Napíšte mi na eshop@familyofmove.cz, odpovedám sama.",
     termsWith: (label) =>
       label ? `obchodnými podmienkami v znení účinnom od ${label}` : "obchodnými podmienkami",
     consentBefore: "Odoslaním dopytu ste vyjadrili súhlas s",
@@ -186,7 +186,7 @@ export const COPY: Localized<{
     noWithdrawal:
       "Wyrobu wykonanego według Państwa wytycznych nie można zwrócić w 14-dniowym terminie na odstąpienie od umowy (§ 1837 lit. d) czeskiego kodeksu cywilnego oraz art. 16 lit. c) dyrektywy 2011/83/UE). Dlatego wszystkie ważne szczegóły — wygląd, wymiary i kolory — ustalimy z góry.",
     more:
-      "Chcą Państwo coś dodać, na przykład kolejne zdjęcie miejsca? Proszę napisać na info@eshop.example — odpowiadam osobiście.",
+      "Chcą Państwo coś dodać, na przykład kolejne zdjęcie miejsca? Proszę napisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     termsWith: (label) =>
       label ? `regulamin sklepu w brzmieniu obowiązującym od ${label}` : "regulamin sklepu",
     consentBefore: "Wysyłając zapytanie, zaakceptowali Państwo",
@@ -220,7 +220,7 @@ export const COPY: Localized<{
     noWithdrawal:
       "Eine nach Ihren Vorgaben angefertigte Auftragsarbeit kann nicht innerhalb der 14-tägigen Widerrufsfrist zurückgegeben werden (§ 1837 Buchst. d des tschechischen Bürgerlichen Gesetzbuchs und Art. 16 Buchst. c der Richtlinie 2011/83/EU). Deshalb besprechen wir alles Wichtige – Aussehen, Maße und Farben – im Voraus.",
     more:
-      "Möchten Sie etwas ergänzen, zum Beispiel ein weiteres Foto vom Ort? Schreiben Sie mir an info@eshop.example – ich antworte persönlich.",
+      "Möchten Sie etwas ergänzen, zum Beispiel ein weiteres Foto vom Ort? Schreiben Sie mir an eshop@familyofmove.cz – ich antworte persönlich.",
     termsWith: (label) =>
       label ? `den Geschäftsbedingungen in der ab ${label} gültigen Fassung` : "den Geschäftsbedingungen",
     consentBefore: "Mit dem Absenden der Anfrage haben Sie sich einverstanden erklärt mit",
@@ -254,7 +254,7 @@ export const COPY: Localized<{
     noWithdrawal:
       "A commission made to your specifications cannot be returned within the 14-day period for withdrawal from the contract (Section 1837(d) of the Czech Civil Code and Article 16(c) of Directive 2011/83/EU). That's why we'll agree on everything important — the look, the dimensions and the colours — in advance.",
     more:
-      "Would you like to add something, perhaps another photo of the spot? Just write to me at info@eshop.example — I answer every e-mail myself.",
+      "Would you like to add something, perhaps another photo of the spot? Just write to me at eshop@familyofmove.cz — I answer every e-mail myself.",
     termsWith: (label) =>
       label ? `the terms and conditions in the version effective from ${label}` : "the terms and conditions",
     consentBefore: "By sending your enquiry, you agreed to",
@@ -376,9 +376,9 @@ export const CommissionInquiryReceivedEmail = (props: CommissionInquiryReceivedE
 const mockInquiry: CommissionInquiryReceivedEmailProps = {
   customerName: "Jana Nováková",
   // Text zákazníka jde, jak ho napsal — v náhledu bez českých háčků navíc.
-  description: "Domovní číslo 229 s vlaštovkou, vedle vchodu.\nBarvou ladit k omítce.",
-  dimensions: "asi 30 × 20 cm",
-  motif: "„229“ a vlaštovka",
+  description: "Patnáct mikin s naším logem pro oddíl.\nVelikosti M a L, černá.",
+  dimensions: "M a L",
+  motif: "naše logo na zádech",
   deadline: "do Vánoc",
   phone: "+420 603 123 456",
   photoCount: 2,
@@ -386,8 +386,8 @@ const mockInquiry: CommissionInquiryReceivedEmailProps = {
   termsVersionLabel: "3. 11. 2026",
   consentedAt: "2026-10-14T13:32:10.000Z",
   consentedAtLabel: "14. 10. 2026 15:32",
-  termsUrl: "https://eshop.example/cz/smluvni-podminky#vyroba-na-zakazku",
-  privacyUrl: "https://eshop.example/cz/ochrana-osobnich-udaju",
+  termsUrl: "https://familyofmove.cz/cz/smluvni-podminky#vyroba-na-zakazku",
+  privacyUrl: "https://familyofmove.cz/cz/ochrana-osobnich-udaju",
 }
 
 export default () => <CommissionInquiryReceivedEmailComponent {...mockInquiry} />

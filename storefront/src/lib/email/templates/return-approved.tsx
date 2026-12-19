@@ -93,15 +93,15 @@ export const COPY: Localized<{
   cs: {
     nextStep: {
       repair:
-        "Kousek opravím a pošlu vám ho zpět. O přijetí zásilky i o odeslání opraveného kusu vám dám vědět e-mailem.",
+        "Kousek opravíme a pošleme vám ho zpět. O přijetí zásilky i o odeslání opraveného kusu vám dáme vědět e-mailem.",
       replace:
-        "Jakmile ke mně kousek dorazí, pošlu vám nový. O přijetí zásilky i o odeslání výměny vám dám vědět e-mailem.",
+        "Jakmile k nám kousek dorazí, pošleme vám nový. O přijetí zásilky i o odeslání výměny vám dáme vědět e-mailem.",
       discount:
-        "Kousek zůstává u vás a část ceny vám vrátím stejnou cestou, jakou ke mně platba přišla. Nic posílat nemusíte.",
+        "Kousek zůstává u vás a část ceny vám vrátíme stejnou cestou, jakou k nám platba přišla. Nic posílat nemusíte.",
       refund:
-        "Jakmile ke mně výrobky dorazí a prohlédnu si je, vrátím vám peníze stejnou cestou, jakou ke mně platba přišla.",
+        "Jakmile k nám výrobky dorazí a prohlédneme si je, vrátíme vám peníze stejnou cestou, jakou k nám platba přišla.",
     },
-    defaultReturnMethod: "Zásilka na adresu dílny",
+    defaultReturnMethod: "Zásilka na naši adresu",
     eyebrowClaim: "Reklamace",
     eyebrowReturn: "Vrácení",
     h1Claim: "Reklamace",
@@ -111,14 +111,14 @@ export const COPY: Localized<{
     accentCancelled: "zrušena.",
     accentReturn: "schváleno.",
     introClaim:
-      "vaši reklamaci jsem posoudila a uznávám ji. Níže najdete, jak ji vyřídím a co bude následovat.",
+      "vaši reklamaci jsme posoudili a uznáváme ji. Níže najdete, jak ji vyřídíme a co bude následovat.",
     introCancelled:
-      "vaší žádosti vyhovuji. Objednávka k vám ještě neodešla, takže nic posílat nemusíte — ruším ji.",
+      "vaší žádosti vyhovujeme. Objednávka k vám ještě neodešla, takže nic posílat nemusíte — rušíme ji.",
     introReturn:
-      "vaší žádosti o vrácení vyhovuji. Níže najdete vše potřebné — kam kousky poslat a dokdy.",
-    deadlineClaim: "vyřídím do 30 dnů od uplatnění",
-    deadlineReturn: "peníze vrátím do 14 dnů od přijetí zboží",
-    previewClaim: (order) => `Reklamaci k objednávce ${order} uznávám.`,
+      "vaší žádosti o vrácení vyhovujeme. Níže najdete vše potřebné — kam kousky poslat a dokdy.",
+    deadlineClaim: "vyřídíme do 30 dnů od uplatnění",
+    deadlineReturn: "peníze vrátíme do 14 dnů od přijetí zboží",
+    previewClaim: (order) => `Reklamaci k objednávce ${order} uznáváme.`,
     previewReturn: (order) => `Vrácení k objednávce ${order} je schválené.`,
     order: "Objednávka",
     returnNo: "Vrácení",
@@ -132,14 +132,14 @@ export const COPY: Localized<{
     address: "Adresa",
     deadline: "Lhůta",
     nothingToReturn:
-      "Nic posílat nemusíte. Pokud jste už něco zaplatili, vrátím to stejnou cestou, jakou ke mně platba přišla; jinak je tím vše vyřízené.",
-    carrierNote: " Poškození při přepravě řeším s dopravcem já — vy nic dalšího podávat nemusíte.",
+      "Nic posílat nemusíte. Pokud jste už něco zaplatili, vrátíme to stejnou cestou, jakou k nám platba přišla; jinak je tím vše vyřízené.",
+    carrierNote: " Poškození při přepravě řešíme s dopravcem já — vy nic dalšího podávat nemusíte.",
     trackClaim: "Sledovat stav žádosti",
     viewOrder: "Zobrazit objednávku",
     protocol: "Protokol (PDF)",
     downloadProtocol: "Stáhnout protokol (PDF)",
     packing:
-      "Kousky prosím pečlivě zabalte, ať cestu zpět přečkají ve zdraví, a přiložte číslo objednávky. Číslo zásilky mi můžete zapsat na stránce žádosti. Jakmile zásilka dorazí, dám vám vědět e-mailem.",
+      "Kousky prosím pečlivě zabalte, ať cestu zpět přečkají ve zdraví, a přiložte číslo objednávky. Číslo zásilky nám můžete zapsat na stránce žádosti. Jakmile zásilka dorazí, dáme vám vědět e-mailem.",
   },
   sk: {
     nextStep: {
@@ -482,8 +482,8 @@ const mockBase: ReturnApprovedEmailProps = {
   orderNumber: "#12345",
   kind: "vraceni",
   resolution: "refund",
-  returnAddress: "Demo Shop\nUlice 1\n100 00 Praha",
-  orderLink: "https://eshop.example/orders/12345",
+  returnAddress: "Family of Move\nMírové náměstí 1396\n397 01 Písek",
+  orderLink: "https://familyofmove.cz/orders/12345",
 }
 
 const mockReturnApproved: Localized<ReturnApprovedEmailProps> = {
@@ -491,10 +491,10 @@ const mockReturnApproved: Localized<ReturnApprovedEmailProps> = {
     ...mockBase,
     customerName: "Jan Novák",
     resolutionLabel: "vrácení peněz",
-    approvedItems: "Hrnek — modrý, Talíř — bílý",
+    approvedItems: "Mikina — černá, Tričko — bílé",
     returnReason: "Požadavek zákazníka",
-    returnMethod: "Zásilka na adresu dílny",
-    returnDeadline: "peníze vrátím do 14 dnů od přijetí zboží",
+    returnMethod: "Zásilka na naši adresu",
+    returnDeadline: "peníze vrátíme do 14 dnů od přijetí zboží",
     returnInstructions: "Přiložte prosím číslo objednávky.",
   },
   sk: {

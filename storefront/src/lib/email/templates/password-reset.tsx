@@ -43,7 +43,7 @@ export const COPY: Localized<{
     button: "Nastavit nové heslo",
     fallback: "Pokud tlačítko nefunguje, zkopírujte do prohlížeče tuto adresu:",
     safety:
-      "Odkaz je určený jen vám, nikomu ho prosím nepředávejte. Pokud jste o nové heslo nežádali, nic se neděje — vaše heslo zůstává, jak je. Kdyby vás to znepokojilo, napište mi na info@eshop.example.",
+      "Odkaz je určený jen vám, nikomu ho prosím nepředávejte. Pokud jste o nové heslo nežádali, nic se neděje — vaše heslo zůstává, jak je. Kdyby vás to znepokojilo, napište nám na eshop@familyofmove.cz.",
   },
   sk: {
     preview: "Nové heslo si nastavíte jedným kliknutím. Odkaz platí 15 minút.",
@@ -56,7 +56,7 @@ export const COPY: Localized<{
     button: "Nastaviť nové heslo",
     fallback: "Ak tlačidlo nefunguje, skopírujte do prehliadača túto adresu:",
     safety:
-      "Odkaz je určený len vám, nikomu ho, prosím, neposielajte. Ak ste o nové heslo nežiadali, nič sa nedeje — vaše heslo zostáva, ako je. Keby vás to znepokojilo, napíšte mi na info@eshop.example.",
+      "Odkaz je určený len vám, nikomu ho, prosím, neposielajte. Ak ste o nové heslo nežiadali, nič sa nedeje — vaše heslo zostáva, ako je. Keby vás to znepokojilo, napíšte mi na eshop@familyofmove.cz.",
   },
   pl: {
     preview: "Nowe hasło ustawią Państwo jednym kliknięciem. Link jest ważny 15 minut.",
@@ -69,7 +69,7 @@ export const COPY: Localized<{
     button: "Ustaw nowe hasło",
     fallback: "Jeśli przycisk nie działa, proszę skopiować ten adres do przeglądarki:",
     safety:
-      "Link jest przeznaczony tylko dla Państwa — proszę go nikomu nie przekazywać. Jeśli nie prosili Państwo o nowe hasło, nic się nie stało — dotychczasowe hasło pozostaje bez zmian. W razie niepokoju proszę napisać na info@eshop.example.",
+      "Link jest przeznaczony tylko dla Państwa — proszę go nikomu nie przekazywać. Jeśli nie prosili Państwo o nowe hasło, nic się nie stało — dotychczasowe hasło pozostaje bez zmian. W razie niepokoju proszę napisać na eshop@familyofmove.cz.",
   },
   de: {
     preview: "Ihr neues Passwort legen Sie mit einem Klick fest. Der Link gilt 15 Minuten.",
@@ -82,7 +82,7 @@ export const COPY: Localized<{
     button: "Neues Passwort festlegen",
     fallback: "Falls die Schaltfläche nicht funktioniert, kopieren Sie diese Adresse in Ihren Browser:",
     safety:
-      "Der Link ist nur für Sie bestimmt – bitte geben Sie ihn nicht weiter. Falls Sie kein neues Passwort angefordert haben, ist nichts passiert – Ihr bisheriges Passwort bleibt gültig. Wenn Sie das beunruhigt, schreiben Sie mir an info@eshop.example.",
+      "Der Link ist nur für Sie bestimmt – bitte geben Sie ihn nicht weiter. Falls Sie kein neues Passwort angefordert haben, ist nichts passiert – Ihr bisheriges Passwort bleibt gültig. Wenn Sie das beunruhigt, schreiben Sie mir an eshop@familyofmove.cz.",
   },
   en: {
     preview: "Set your new password in one click. The link is valid for 15 minutes.",
@@ -95,7 +95,7 @@ export const COPY: Localized<{
     button: "Set a new password",
     fallback: "If the button doesn't work, copy this address into your browser:",
     safety:
-      "This link is meant only for you — please don't share it. If you didn't ask for a new password, nothing has changed and your current password still works. If this worries you, write to me at info@eshop.example.",
+      "This link is meant only for you — please don't share it. If you didn't ask for a new password, nothing has changed and your current password still works. If this worries you, write to me at eshop@familyofmove.cz.",
   },
 }
 
@@ -147,7 +147,7 @@ export const passwordResetEmail = (props: PasswordResetEmailProps) => (
 
 // Mock data for preview/development
 const mockPasswordReset: PasswordResetEmailProps = {
-  reset_url: "https://eshop.example/reset-password?token=sample-reset-token-123",
+  reset_url: "https://familyofmove.cz/reset-password?token=sample-reset-token-123",
   email: "jana.novakova@example.cz",
 }
 

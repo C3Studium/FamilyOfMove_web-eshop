@@ -41,11 +41,11 @@ export const COPY: Localized<{
     eyebrow: "Recenze · Rozhodnutí",
     title: "Vaše",
     accent: "recenze.",
-    rejected: "děkuji za recenzi. Tentokrát jsem ji v e-shopu nezveřejnila",
-    hidden: "vaši recenzi jsem v e-shopu skryla",
+    rejected: "děkujeme za recenzi. Tentokrát jsme ji v e-shopu nezveřejnili",
+    hidden: "vaši recenzi jsme v e-shopu skryli",
     reasonLabel: "Důvod",
     appeal:
-      "Pokud s rozhodnutím nesouhlasíte, odpovězte prosím na tento e-mail — rozhodnutí ráda znovu posoudím. Recenzi můžete také upravit a poslat znovu.",
+      "Pokud s rozhodnutím nesouhlasíte, odpovězte prosím na tento e-mail — rozhodnutí rádi znovu posoudíme. Recenzi můžete také upravit a poslat znovu.",
     closing: "S pozdravem,",
   },
   sk: {
@@ -127,7 +127,7 @@ export const ReviewHiddenEmail = (props: ReviewHiddenEmailProps) => <ReviewHidde
 export default () => (
   <ReviewHiddenEmailComponent
     customerName="Jana"
-    productTitle="Pítko pro ptáčky"
+    productTitle="Mikina s kapucí"
     reviewTitle="Krásné"
     action="hidden"
     reason="Recenze obsahuje osobní údaje jiné osoby."

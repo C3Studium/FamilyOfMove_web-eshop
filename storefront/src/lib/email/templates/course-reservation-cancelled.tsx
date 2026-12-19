@@ -11,6 +11,7 @@ import {
   P,
   Signature,
 } from "../components/email-ui"
+import { csOnly, fill, useCopy } from "../components/email-i18n"
 import { storefrontBase } from "../shared/storefront-url"
 
 /**
@@ -43,11 +44,33 @@ interface CourseReservationCancelledEmailProps {
   cancelledByCustomer?: boolean
 }
 
+/** Texty upravitelné ve Studiu → E-maily; `{značky}` doplňuje šablona. */
+export const COPY = csOnly({
+  preview: "Rezervace kurzu {kurz} je zrušená.",
+  eyebrow: "Kurz · rezervace",
+  title: "Vaše rezervace",
+  accent: "je zrušená.",
+  introByCustomer: "vaši rezervaci kurzu jsme na vaši žádost zrušili. Pro pořádek, čeho se týkala:",
+  introByMe: "vaši rezervaci kurzu jsme zrušili. Pro pořádek, čeho se týkala:",
+  courseLabel: "Kurz",
+  termLabel: "Termín",
+  placeLabel: "Kde",
+  personsLabel: "Počet osob",
+  paidLabel: "Zaplaceno",
+  moneyBack: "Částku {castka} vám vracíme zpět na účet, ze kterého jste platili — obvykle dorazí do několika dní. Nemusíte nic dělat.",
+  moneyBackManual: "Zaplacenou částku {castka} vám vrátíme v plné výši. Ozveme se vám co nejdřív kvůli vrácení peněz — nemusíte nic dělat.",
+  nextTimeByCustomer: "Kdybyste si to rozmysleli, budeme rádi, když si vyberete z dalších termínů — a s jakýmkoli dotazem nám napište na eshop@familyofmove.cz.",
+  nextTimeByMe: "Kdyby šlo o nedorozumění nebo jste měli jakýkoli dotaz, napište nám na eshop@familyofmove.cz. A budeme rádi, když si vyberete z dalších termínů.",
+  pickNewTerm: "Vybrat nový termín",
+  closingByCustomer: "Přejeme hezký den,",
+  closingByMe: "Děkujeme za pochopení,",
+})
+
 function CourseReservationCancelledEmailComponent({
   customerName = "Vážený zákazníku",
-  courseTitle = "Kurz točení pro dospělé",
+  courseTitle = "Parkour workshop pro dospělé",
   courseDate = "sobota 12. 9. 2026 10:00",
-  courseLocation = "Provozovna",
+  courseLocation = "Písek",
   partySize = 1,
   totalAmount = "1 200 Kč",
   variant = "unpaid",
@@ -56,57 +79,54 @@ function CourseReservationCancelledEmailComponent({
   const base = storefrontBase()
   const coursesUrl = base ? `${base}/kurzy` : ""
   const paid = variant === "refunded" || variant === "manual_refund"
+  const t = useCopy(COPY)
   return (
-    <EmailLayout preview={`Rezervace kurzu ${courseTitle} je zrušená.`}>
-      <Eyebrow>Kurz · rezervace</Eyebrow>
-      <EmailH1 accent="je zrušená.">Vaše rezervace</EmailH1>
+    <EmailLayout preview={fill(t.preview, { kurz: courseTitle })}>
+      <Eyebrow>{t.eyebrow}</Eyebrow>
+      <EmailH1 accent={t.accent}>{t.title}</EmailH1>
 
       <Greeting name={customerName} />
       <P>
         {cancelledByCustomer
-          ? "vaši rezervaci kurzu jsem na vaši žádost zrušila. Pro pořádek, čeho se týkala:"
-          : "vaši rezervaci kurzu jsem zrušila. Pro pořádek, čeho se týkala:"}
+          ? t.introByCustomer : t.introByMe}
       </P>
 
-      <LedgerRow label="Kurz" value={courseTitle} />
-      <LedgerRow label="Termín" value={courseDate} />
-      <LedgerRow label="Kde" value={courseLocation} />
+      <LedgerRow label={t.courseLabel} value={courseTitle} />
+      <LedgerRow label={t.termLabel} value={courseDate} />
+      <LedgerRow label={t.placeLabel} value={courseLocation} />
       <LedgerRow
-        label="Počet osob"
+        label={t.personsLabel}
         value={`${partySize} ${partySize === 1 ? "osoba" : partySize < 5 ? "osoby" : "osob"}`}
       />
       {paid ? (
-        <LedgerRow label="Zaplaceno" value={totalAmount} strong tone="clay" />
+        <LedgerRow label={t.paidLabel} value={totalAmount} strong tone="clay" />
       ) : null}
       <LedgerEnd />
 
       {variant === "refunded" ? (
         <Note tone="clay">
-          Částku {totalAmount} vám vracím zpět na účet, ze kterého jste
-          platili — obvykle dorazí do několika dní. Nemusíte nic dělat.
+          {fill(t.moneyBack, { castka: totalAmount })}
         </Note>
       ) : variant === "manual_refund" ? (
         <Note tone="clay">
-          Zaplacenou částku {totalAmount} vám vrátím v plné výši. Ozvu se vám
-          co nejdřív kvůli vrácení peněz — nemusíte nic dělat.
+          {fill(t.moneyBackManual, { castka: totalAmount })}
         </Note>
       ) : null}
 
       <P>
         {cancelledByCustomer
-          ? "Kdybyste si to rozmysleli, budu ráda, když si vyberete z dalších termínů — a s jakýmkoli dotazem mi napište na info@eshop.example, odpovídám sama."
-          : "Kdyby šlo o nedorozumění nebo jste měli jakýkoli dotaz, napište mi na info@eshop.example, odpovídám sama. A budu ráda, když si vyberete z dalších termínů."}
+          ? t.nextTimeByCustomer : t.nextTimeByMe}
       </P>
 
       {coursesUrl ? (
         <ButtonRow>
           <EmailButton href={coursesUrl} variant="ghost">
-            Vybrat nový termín
+            {t.pickNewTerm}
           </EmailButton>
         </ButtonRow>
       ) : null}
 
-      <Signature closing={cancelledByCustomer ? "Přeji hezký den," : "Děkuji za pochopení,"} />
+      <Signature closing={cancelledByCustomer ? t.closingByCustomer : t.closingByMe} />
     </EmailLayout>
   )
 }
@@ -118,16 +138,18 @@ export const CourseReservationCancelledEmail = (
 // Mock data for preview/development
 const mockCourseReservationCancelled: CourseReservationCancelledEmailProps = {
   customerName: "Jana Nováková",
-  courseTitle: "Kurz točení pro dospělé",
+  courseTitle: "Parkour workshop pro dospělé",
   courseDate: "sobota 12. 9. 2026 10:00",
-  courseLocation: "Provozovna",
+  courseLocation: "Písek",
   partySize: 2,
   totalAmount: "2 200 Kč",
   variant: "refunded",
 }
 
-export default () => (
+const Preview = () => (
   <CourseReservationCancelledEmailComponent
     {...mockCourseReservationCancelled}
   />
 )
+Preview.displayName = "Preview"
+export default Preview

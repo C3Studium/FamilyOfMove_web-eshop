@@ -66,7 +66,7 @@ interface RefundRequestEmailProps {
   wholeOrder?: boolean;
   /** Zboží už odešlo → zákazník ho vrací; jinak nic neposílá. */
   goodsShipped?: boolean;
-  /** Kam zboží vrátit („Alex Novak, Ulice 1, 100 00 Praha"). */
+  /** Kam zboží vrátit („Radek Keclík, Mírové náměstí 1396, 397 01 Písek"). */
   returnAddress?: string;
   /** Jak se peníze vrátí (karta / převod na zamaskovaný účet / není co vracet). */
   refundMethodText?: string;
@@ -97,51 +97,51 @@ const KINDS: Localized<Record<"reklamace" | "vraceni" | "odstoupeni" | "fallback
   cs: {
     reklamace: {
       eyebrow: "Reklamace",
-      h1: "Reklamaci jsem",
-      accent: "přijala.",
-      preview: (order) => `Reklamaci k objednávce ${order} jsem přijala.`,
+      h1: "Reklamaci jsme",
+      accent: "přijali.",
+      preview: (order) => `Reklamaci k objednávce ${order} jsme přijali.`,
       intro:
-        "vaši reklamaci jsem přijala a začínám ji posuzovat. Mrzí mě, že vám kousek dělá starosti. Tento e-mail je písemným potvrzením o jejím uplatnění — níže najdete, kdy jste ji uplatnili, čeho se týká a co požadujete.",
+        "vaši reklamaci jsme přijali a začínáme ji posuzovat. Mrzí nás, že vám kousek dělá starosti. Tento e-mail je písemným potvrzením o jejím uplatnění — níže najdete, kdy jste ji uplatnili, čeho se týká a co požadujete.",
       submittedLabel: "Uplatněno",
       reasonLabel: "Popis vady",
-      deadlineLabel: "Vyřídím",
-      note: "Reklamaci vyřídím bez zbytečného odkladu, nejpozději do 30 dnů od jejího uplatnění. O výsledku vám dám vědět e-mailem.",
+      deadlineLabel: "Vyřídíme",
+      note: "Reklamaci vyřídíme bez zbytečného odkladu, nejpozději do 30 dnů od jejího uplatnění. O výsledku vám dáme vědět e-mailem.",
     },
     vraceni: {
       eyebrow: "Vrácení zboží",
       h1: "Žádost o vrácení",
-      accent: "jsem přijala.",
-      preview: (order) => `Žádost o vrácení zboží k objednávce ${order} jsem přijala.`,
+      accent: "jsme přijali.",
+      preview: (order) => `Žádost o vrácení zboží k objednávce ${order} jsme přijali.`,
       intro:
-        "vaši žádost o vrácení zboží jsem přijala. Jakmile ji posoudím, pošlu vám pokyny, kam zboží poslat.",
+        "vaši žádost o vrácení zboží jsme přijali. Jakmile ji posoudíme, pošleme vám pokyny, kam zboží poslat.",
       submittedLabel: "Odesláno",
       reasonLabel: "Důvod",
-      deadlineLabel: "Peníze vrátím",
-      note: "Peníze vrátím do 14 dnů; smím počkat, než se ke mně zboží vrátí, nebo než mi prokážete, že jste ho odeslali.",
+      deadlineLabel: "Peníze vrátíme",
+      note: "Peníze vrátíme do 14 dnů; smíme počkat, než se k nám zboží vrátí, nebo než nám prokážete, že jste ho odeslali.",
     },
     odstoupeni: {
       eyebrow: "Odstoupení od smlouvy",
-      h1: "Potvrzuji přijetí",
+      h1: "Potvrzujeme přijetí",
       accent: "odstoupení.",
       preview: (order) =>
-        `Potvrzuji přijetí vašeho odstoupení od smlouvy k objednávce ${order}.`,
+        `Potvrzujeme přijetí vašeho odstoupení od smlouvy k objednávce ${order}.`,
       intro:
-        "potvrzuji přijetí vašeho odstoupení od kupní smlouvy. Níže je celý obsah prohlášení, jak jsem ho od vás přijala, včetně data a času jeho odeslání.",
+        "potvrzujeme přijetí vašeho odstoupení od kupní smlouvy. Níže je celý obsah prohlášení, jak jsme ho od vás přijali, včetně data a času jeho odeslání.",
       submittedLabel: "Odesláno",
       reasonLabel: "Důvod",
-      deadlineLabel: "Peníze vrátím",
+      deadlineLabel: "Peníze vrátíme",
       note: "",
     },
     fallback: {
       eyebrow: "Vrácení peněz",
-      h1: "Žádost jsem",
-      accent: "přijala.",
-      preview: (order) => `Žádost o vrácení peněz k objednávce ${order} jsem přijala.`,
-      intro: "vaši žádost o vrácení peněz jsem přijala a začínám ji vyřizovat.",
+      h1: "Žádost jsme",
+      accent: "přijali.",
+      preview: (order) => `Žádost o vrácení peněz k objednávce ${order} jsme přijali.`,
+      intro: "vaši žádost o vrácení peněz jsme přijali a začínáme ji vyřizovat.",
       submittedLabel: "Odesláno",
       reasonLabel: "Důvod",
       deadlineLabel: "Doba vyřízení",
-      note: "Žádost je u mě — pracuji na ní a o vyřízení vám dám vědět.",
+      note: "Žádost je u nás — pracujeme na ní a o vyřízení vám dáme vědět.",
     },
   },
   sk: {
@@ -404,39 +404,39 @@ export const COPY: Localized<{
     refundMethod: "Vrácení peněz",
     refundAmount: "Částka k vrácení",
     autoCancelled:
-      "Objednávka je zrušená. Nic jste nezaplatili a zboží jsem ještě neodeslala — nic mi neposílejte, není co vracet.",
+      "Objednávka je zrušená. Nic jste nezaplatili a zboží jsme ještě neodeslali — nic nám neposílejte, není co vracet.",
     excludedNote:
-      "Zboží vyrobené na zakázku podle vašeho zadání z odstoupení vyjímám — u něj zákon odstoupení nepřipouští (§ 1837 písm. d) občanského zákoníku). Má-li vadu, můžete ho samozřejmě reklamovat.",
+      "Zboží vyrobené na zakázku podle vašeho zadání z odstoupení vyjímáme — u něj zákon odstoupení nepřipouští (§ 1837 písm. d) občanského zákoníku). Má-li vadu, můžete ho samozřejmě reklamovat.",
     protocolHint:
       "Protokol o uplatnění reklamace se stejnými údaji si můžete stáhnout jako PDF — tlačítko je níže.",
     trackClaim: "Sledovat stav žádosti",
     protocol: "Protokol (PDF)",
     viewOrder: "Zobrazit objednávku",
     downloadProtocol: "Stáhnout protokol (PDF)",
-    confirmLater: "Jakmile bude vše vyřízené, pošlu vám písemné potvrzení e-mailem.",
-    sameWay: "Peníze vracím stejnou cestou, jakou ke mně platba přišla.",
-    contact: "Kdyby cokoli, napište mi na info@eshop.example — odpovídám sama.",
+    confirmLater: "Jakmile bude vše vyřízené, pošleme vám písemné potvrzení e-mailem.",
+    sameWay: "Peníze vracíme stejnou cestou, jakou k nám platba přišla.",
+    contact: "Kdyby cokoli, napište nám na eshop@familyofmove.cz.",
     nextLabel: "Co bude dál:",
     nothingToRefund: "Zatím jste nic nezaplatili, takže není co vracet.",
     refundWhole:
-      "Peníze vrátím bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení — kupní cenu i náklady na dodání ve výši nejlevnějšího způsobu dodání, který nabízím.",
+      "Peníze vrátíme bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení — kupní cenu i náklady na dodání ve výši nejlevnějšího způsobu dodání, který nabízíme.",
     refundPartial:
-      "Peníze za uvedené zboží vrátím bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení.",
+      "Peníze za uvedené zboží vrátíme bez zbytečného odkladu, nejpozději do 14 dnů od odstoupení.",
     notShippedWhole:
-      "zboží jsem ještě neodeslala — objednávku zastavím a nic mi neposíláte.",
+      "zboží jsme ještě neodeslali — objednávku zastavíme a nic nám neposíláte.",
     notShippedPartial:
-      "zboží jsem ještě neodeslala — uvedené kusy vám neposílám, zbytek objednávky pošlu jako obvykle.",
+      "zboží jsme ještě neodeslali — uvedené kusy vám neposíláme, zbytek objednávky pošleme jako obvykle.",
     step1: (address) => (
       <>
-        1. Zboží mi prosím pošlete zpět nebo předejte nejpozději do 14 dnů od
+        1. Zboží nám prosím pošlete zpět nebo předejte nejpozději do 14 dnů od
         odstoupení na adresu <strong>{address}</strong>. Lhůta je
-        zachovaná, když zásilku odešlete před jejím uplynutím. Výrobky je
-        křehká, tak ji prosím pečlivě zabalte, nejlépe do původního obalu;
+        zachovaná, když zásilku odešlete před jejím uplynutím. Zboží
+        prosím pečlivě zabalte, nejlépe do původního obalu;
         přímé náklady na vrácení zboží nesete vy.
       </>
     ),
     step2Wait:
-      " Peníze smím vrátit až poté, co zboží dostanu zpět, nebo co mi prokážete, že jste ho odeslali — podle toho, co nastane dříve.",
+      " Peníze smíme vrátit až poté, co zboží dostaneme zpět, nebo co nám prokážete, že jste ho odeslali — podle toho, co nastane dříve.",
     step3:
       "3. Odpovídáte jen za snížení hodnoty zboží, které vzniklo nakládáním s ním jinak, než je nutné k seznámení se s jeho povahou, vlastnostmi a funkčností.",
   },
@@ -470,7 +470,7 @@ export const COPY: Localized<{
     downloadProtocol: "Stiahnuť protokol (PDF)",
     confirmLater: "Hneď ako bude všetko vybavené, pošlem vám písomné potvrdenie e-mailom.",
     sameWay: "Peniaze vraciam rovnakou cestou, akou ku mne platba prišla.",
-    contact: "Keby čokoľvek, napíšte mi na info@eshop.example — odpovedám sama.",
+    contact: "Keby čokoľvek, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
     nextLabel: "Čo bude ďalej:",
     nothingToRefund: "Zatiaľ ste nič nezaplatili, takže nie je čo vracať.",
     refundWhole:
@@ -525,7 +525,7 @@ export const COPY: Localized<{
     downloadProtocol: "Pobierz protokół (PDF)",
     confirmLater: "Gdy wszystko będzie załatwione, wyślę Państwu pisemne potwierdzenie e-mailem.",
     sameWay: "Pieniądze zwracam tą samą drogą, którą dotarła do mnie płatność.",
-    contact: "W razie pytań proszę pisać na info@eshop.example — odpowiadam osobiście.",
+    contact: "W razie pytań proszę pisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     nextLabel: "Co dalej:",
     nothingToRefund: "Na razie nic Państwo nie zapłacili, więc nie ma czego zwracać.",
     refundWhole:
@@ -581,7 +581,7 @@ export const COPY: Localized<{
     downloadProtocol: "Protokoll herunterladen (PDF)",
     confirmLater: "Sobald alles erledigt ist, schicke ich Ihnen eine schriftliche Bestätigung per E-Mail.",
     sameWay: "Den Betrag erstatte ich auf demselben Weg, auf dem Ihre Zahlung bei mir eingegangen ist.",
-    contact: "Bei Fragen schreiben Sie mir an info@eshop.example – ich antworte selbst.",
+    contact: "Bei Fragen schreiben Sie mir an eshop@familyofmove.cz – ich antworte selbst.",
     nextLabel: "Wie es weitergeht:",
     nothingToRefund: "Sie haben bisher nichts bezahlt, es gibt also nichts zu erstatten.",
     refundWhole:
@@ -637,7 +637,7 @@ export const COPY: Localized<{
     downloadProtocol: "Download the record (PDF)",
     confirmLater: "Once everything is settled, I'll send you written confirmation by e-mail.",
     sameWay: "I refund money the same way your payment reached me.",
-    contact: "If anything comes up, write to me at info@eshop.example — I answer every message myself.",
+    contact: "If anything comes up, write to me at eshop@familyofmove.cz — I answer every message myself.",
     nextLabel: "What happens next:",
     nothingToRefund: "You haven't paid anything yet, so there's nothing to refund.",
     refundWhole:
@@ -825,7 +825,7 @@ function RefundRequestEmailComponent({
         <WithdrawalNextSteps
           goodsShipped={goodsShipped}
           wholeOrder={wholeOrder}
-          returnAddress={returnAddress || "Alex Novak, Ulice 1, 100 00 Praha"}
+          returnAddress={returnAddress || "Radek Keclík, Mírové náměstí 1396, 397 01 Písek"}
           autoCancelled={autoCancelled}
           nothingToRefund={nothingToRefund}
         />
@@ -892,15 +892,15 @@ const mockRefundRequest: Localized<RefundRequestEmailProps> = {
     submittedChannel: "online na webu obchodu",
     orderDate: "3. 10. 2026",
     takeoverText: "7. 10. 2026",
-    items: "Zahradní mísa · Ø 32 cm · 1 ks · 1 305 Kč",
+    items: "Mikina s kapucí · M · 1 ks · 1 305 Kč",
     wholeOrder: true,
     goodsShipped: true,
-    returnAddress: "Alex Novak, Ulice 1, 100 00 Praha",
+    returnAddress: "Radek Keclík, Mírové náměstí 1396, 397 01 Písek",
     refundMethodText:
-      "Stejným platebním prostředkem, jakým jste platili — vrátím je stejnou cestou (přes ComGate).",
+      "Stejným platebním prostředkem, jakým jste platili — vrátíme je stejnou cestou (přes ComGate).",
     deadlineText: "nejpozději do 29. 10. 2026 (14 dnů od odstoupení)",
-    orderLink: "https://eshop.example/orders/12345",
-    claimsUrl: "https://eshop.example/cz/order/order_12345/claims?token=abc",
+    orderLink: "https://familyofmove.cz/orders/12345",
+    claimsUrl: "https://familyofmove.cz/cz/order/order_12345/claims?token=abc",
   },
   sk: {
     customerName: "Ján Novák",
@@ -913,12 +913,12 @@ const mockRefundRequest: Localized<RefundRequestEmailProps> = {
     items: "Záhradná misa · Ø 32 cm · 1 ks · 52,90 €",
     wholeOrder: true,
     goodsShipped: true,
-    returnAddress: "Alex Novak, Ulice 1, 100 00 Praha",
+    returnAddress: "Radek Keclík, Mírové náměstí 1396, 397 01 Písek",
     refundMethodText:
       "Rovnakým platobným prostriedkom, akým ste platili — vrátim ich rovnakou cestou (cez ComGate).",
     deadlineText: "najneskôr do 29. 10. 2026 (14 dní od odstúpenia)",
-    orderLink: "https://eshop.example/sk/orders/12345",
-    claimsUrl: "https://eshop.example/sk/order/order_12345/claims?token=abc",
+    orderLink: "https://familyofmove.cz/sk/orders/12345",
+    claimsUrl: "https://familyofmove.cz/sk/order/order_12345/claims?token=abc",
   },
   pl: {
     customerName: "Anna Nowak",
@@ -931,12 +931,12 @@ const mockRefundRequest: Localized<RefundRequestEmailProps> = {
     items: "Misa ogrodowa · Ø 32 cm · 1 szt. · 229,00 zł",
     wholeOrder: true,
     goodsShipped: true,
-    returnAddress: "Alex Novak, Ulice 1, 100 00 Praha",
+    returnAddress: "Radek Keclík, Mírové náměstí 1396, 397 01 Písek",
     refundMethodText:
       "Tym samym środkiem płatności, którym Państwo zapłacili — zwrócę je tą samą drogą (przez ComGate).",
     deadlineText: "najpóźniej do 29.10.2026 (14 dni od odstąpienia)",
-    orderLink: "https://eshop.example/pl/orders/12345",
-    claimsUrl: "https://eshop.example/pl/order/order_12345/claims?token=abc",
+    orderLink: "https://familyofmove.cz/pl/orders/12345",
+    claimsUrl: "https://familyofmove.cz/pl/order/order_12345/claims?token=abc",
   },
   de: {
     customerName: "Jana Neumann",
@@ -949,12 +949,12 @@ const mockRefundRequest: Localized<RefundRequestEmailProps> = {
     items: "Gartenschale · Ø 32 cm · 1 Stk. · 52,90 €",
     wholeOrder: true,
     goodsShipped: true,
-    returnAddress: "Alex Novak, Ulice 1, 100 00 Praha",
+    returnAddress: "Radek Keclík, Mírové náměstí 1396, 397 01 Písek",
     refundMethodText:
       "Über dasselbe Zahlungsmittel, mit dem Sie bezahlt haben – ich erstatte den Betrag auf demselben Weg (über ComGate).",
     deadlineText: "spätestens bis 29.10.2026 (14 Tage nach dem Widerruf)",
-    orderLink: "https://eshop.example/de/orders/12345",
-    claimsUrl: "https://eshop.example/de/order/order_12345/claims?token=abc",
+    orderLink: "https://familyofmove.cz/de/orders/12345",
+    claimsUrl: "https://familyofmove.cz/de/order/order_12345/claims?token=abc",
   },
   en: {
     customerName: "Emma Clarke",
@@ -967,12 +967,12 @@ const mockRefundRequest: Localized<RefundRequestEmailProps> = {
     items: "Garden bowl · Ø 32 cm · 1 pcs · €52.90",
     wholeOrder: true,
     goodsShipped: true,
-    returnAddress: "Alex Novak, Ulice 1, 100 00 Praha",
+    returnAddress: "Radek Keclík, Mírové náměstí 1396, 397 01 Písek",
     refundMethodText:
       "Using the same payment method you paid with — I will send it back the same way (via ComGate).",
     deadlineText: "by 29 October 2026 at the latest (14 days from your withdrawal)",
-    orderLink: "https://eshop.example/cz/orders/12345",
-    claimsUrl: "https://eshop.example/cz/order/order_12345/claims?token=abc",
+    orderLink: "https://familyofmove.cz/cz/orders/12345",
+    claimsUrl: "https://familyofmove.cz/cz/order/order_12345/claims?token=abc",
   },
 }
 

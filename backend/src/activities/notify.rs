@@ -1,7 +1,7 @@
 //! E-maily aktivit rodičům a upozornění správci.
 //!
-//! Rodičům jde šablona storefrontu `course-message` (předmět, oslovení, název, termín, místo, text,
-//! odkaz do účtu) — česky, jedna šablona pro všechny události aktivit, texty skládá Rust.
+//! Rodičům jde šablona storefrontu `activity-message` (předmět, oslovení, název, termín, místo, text,
+//! odkaz do účtu; odesílatel = spolek z `act_settings`, ne prodávající e-shopu) — česky, jedna šablona pro všechny události aktivit, texty skládá Rust.
 //! Správci jde běžné upozornění obchodu (`notify_merchant`: řádek v přehledu + e-mail majiteli).
 //! Odeslání nikdy neshodí akci: chyba se jen zaloguje. Klíč e-mailu brání dvojímu odeslání.
 
@@ -19,22 +19,42 @@ fn account_link(st: &AppState, page: &str) -> String {
     crate::email::storefront_base(&st.cfg).map(|b| format!("{b}/account{page}")).unwrap_or_default()
 }
 
+/// Spolek jako odesílatel (`act_settings.org_*`) — patička a kontakty v e-mailu, odpovědi na jeho adresu.
+pub async fn sender(db: &PgPool) -> Value {
+    let st = json_query(db, "select * from act_settings where id = 'fom'", &[]).await.ok().and_then(|mut v| v.pop()).unwrap_or(Value::Null);
+    let pick = |k: &str, def: &str| st[k].as_str().map(str::trim).filter(|x| !x.is_empty()).unwrap_or(def).to_string();
+    json!({
+        "name": pick("org_name", "Family of move, z.s."), "ico": pick("org_ico", "06262112"), "address": pick("org_address", "Otavská 1072/2, 397 01 Písek"),
+        "registry": pick("org_registry", ""), "email": pick("org_email", "info@familyofmove.cz"), "phone": pick("org_phone", ""),
+    })
+}
+
+/// Data šablony `activity-message`.
+#[allow(clippy::too_many_arguments)]
+pub async fn mail_data(db: &PgPool, subject: &str, name: &str, title: &str, when: &str, place: &str, text: &str, link: &str) -> Map<String, Value> {
+    let org = sender(db).await;
+    let mut data = Map::new();
+    data.insert("subject".into(), json!(subject));
+    data.insert("customerName".into(), json!(name));
+    data.insert("title".into(), json!(title));
+    data.insert("when".into(), json!(when));
+    data.insert("place".into(), json!(place));
+    data.insert("message".into(), json!(text));
+    data.insert("accountLink".into(), json!(link));
+    data.insert("reply_to".into(), org["email"].clone());
+    data.insert("sender".into(), org);
+    data
+}
+
 /// Pošle e-mail rodiči (`customer_id`). Vrátí, jestli odešel.
 pub async fn parent(st: &AppState, customer_id: &str, key: &str, subject: &str, title: &str, when: &str, place: &str, text: &str, page: &str) -> bool {
     let p = super::parents(&st.db, &[customer_id.to_string()]).await.ok().and_then(|mut m| m.remove(customer_id)).unwrap_or(json!({}));
     let Some(email) = p["email"].as_str().filter(|e| !e.is_empty()).map(String::from) else { return false };
-    let mut data = Map::new();
-    data.insert("subject".into(), json!(subject));
-    data.insert("customerName".into(), p["name"].clone());
-    data.insert("courseTitle".into(), json!(title));
-    data.insert("courseDate".into(), json!(when));
-    data.insert("courseLocation".into(), json!(place));
-    data.insert("message".into(), json!(text));
-    data.insert("reservationLink".into(), json!(account_link(st, page)));
+    let data = mail_data(super::act_db(st), subject, p["name"].as_str().unwrap_or(""), title, when, place, text, &account_link(st, page)).await;
     let ctx = crate::provoz::Ctx::new(st.db.clone(), st.http.clone(), st.cfg.clone());
     match crate::provoz::customer_email::send_customer_email(
         &ctx,
-        crate::provoz::customer_email::CustomerEmail { template: "course-message".into(), to: Some(email), key: key.to_string(), data, order_id: None, locale: None },
+        crate::provoz::customer_email::CustomerEmail { template: "activity-message".into(), to: Some(email), key: key.to_string(), data, order_id: None, locale: None },
     )
     .await
     {
@@ -48,18 +68,11 @@ pub async fn parent(st: &AppState, customer_id: &str, key: &str, subject: &str, 
 
 /// E-mail na adresu mimo účty (zkušební hodina, poptávka z webu).
 pub async fn guest(st: &AppState, email: &str, name: &str, key: &str, subject: &str, title: &str, when: &str, place: &str, text: &str) -> bool {
-    let mut data = Map::new();
-    data.insert("subject".into(), json!(subject));
-    data.insert("customerName".into(), json!(name));
-    data.insert("courseTitle".into(), json!(title));
-    data.insert("courseDate".into(), json!(when));
-    data.insert("courseLocation".into(), json!(place));
-    data.insert("message".into(), json!(text));
-    data.insert("reservationLink".into(), json!(crate::email::storefront_base(&st.cfg).unwrap_or_default()));
+    let data = mail_data(super::act_db(st), subject, name, title, when, place, text, "").await;
     let ctx = crate::provoz::Ctx::new(st.db.clone(), st.http.clone(), st.cfg.clone());
     crate::provoz::customer_email::send_customer_email(
         &ctx,
-        crate::provoz::customer_email::CustomerEmail { template: "course-message".into(), to: Some(email.to_string()), key: key.to_string(), data, order_id: None, locale: None },
+        crate::provoz::customer_email::CustomerEmail { template: "activity-message".into(), to: Some(email.to_string()), key: key.to_string(), data, order_id: None, locale: None },
     )
     .await
     .unwrap_or(false)

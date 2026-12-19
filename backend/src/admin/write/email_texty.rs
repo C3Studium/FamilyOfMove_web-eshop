@@ -362,7 +362,7 @@ Zakázka je zaplacená a připravená k odeslání." } }))
     };
     let body = match &variant {
         Some(v) => json!({ "template": "merchant-notification", "data": v.get("props").cloned().unwrap_or(json!({})), "legal_facts": legal }),
-        None => json!({ "template": template, "preview": true, "texts": cleaned, "legal_facts": legal }),
+        None => json!({ "template": template, "preview": true, "mark_copy": true, "texts": cleaned, "legal_facts": legal }),
     };
     let var = |k: &str| std::env::var(k).ok().map(|v| v.trim().to_string()).filter(|v| !v.is_empty());
     let (Some(base), Some(secret)) = (var("STOREFRONT_INTERNAL_URL").or_else(|| var("STOREFRONT_PUBLIC_URL")), var("SERVICE_PAIR_SECRET").or_else(|| var("REVALIDATE_SECRET"))) else {

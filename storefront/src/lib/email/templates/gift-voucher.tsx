@@ -52,15 +52,15 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: (value, code) => `Dárkový poukaz na ${value} do Demo Shop — kód ${code}.`,
+    preview: (value, code) => `Dárkový poukaz na ${value} do Family of Move — kód ${code}.`,
     eyebrow: "Dárkový poukaz",
     title: "Dárkový poukaz",
     accent: (value) => `na ${value}.`,
     recipientIntro: (buyer) =>
-      `${buyer ? `${buyer} vám posílá` : "dostáváte"} dárkový poukaz do mé dílny Demo Shop. Můžete si za něj vybrat výrobky z obchodu, nebo si u mě nechat vyrobit kousek na zakázku.`,
+      `${buyer ? `${buyer} vám posílá` : "dostáváte"} dárkový poukaz do e-shopu Family of Move. Můžete si za něj vybrat výrobky z obchodu, nebo si u nás nechat něco vyrobit na zakázku.`,
     recipientPdf: " Samotný poukaz najdete v příloze jako PDF — na vytištění i na ukázání v telefonu.",
     recipientPrint: " Druhá příloha je kartička k oboustrannému tisku.",
-    buyerIntro: (recipient) => `děkuji, posílám dárkový poukaz${recipient ? ` pro ${recipient}` : ""}.`,
+    buyerIntro: (recipient) => `děkujeme, posíláme dárkový poukaz${recipient ? ` pro ${recipient}` : ""}.`,
     buyerPdf: " Hotový poukaz máte v příloze jako PDF — můžete ho přeposlat, nebo vytisknout a darovat.",
     buyerNoPdf:
       " Můžete ho přeposlat, nebo vytisknout — tlačítko „Zobrazit a vytisknout“ níž otevře poukaz v podobě pro tisk.",
@@ -72,22 +72,22 @@ export const COPY: Localized<{
     remainingLabel: "Zbývá",
     validLabel: "Platí do",
     howTo:
-      "Jak ho uplatnit: v obchodě zadejte kód v košíku nebo v pokladně do pole „Slevový kód nebo dárkový poukaz“ — částka se odečte hned. Odečítá se ze zboží, které není ve slevě; poštovné doplatíte. V dílně stačí poukaz ukázat. Platí na výrobky i na zakázky, na kurzy zatím ne. Když utratíte méně, zbytek vám na poukazu zůstane.",
+      "Jak ho uplatnit: v obchodě zadejte kód v košíku nebo v pokladně do pole „Slevový kód nebo dárkový poukaz“ — částka se odečte hned. Odečítá se ze zboží, které není ve slevě; poštovné doplatíte. Při osobním odběru stačí poukaz ukázat. Platí na výrobky i na zakázky, na kurzy zatím ne. Když utratíte méně, zbytek vám na poukazu zůstane.",
     shop: "Vybrat výrobky",
     downloadPdf: "Stáhnout poukaz (PDF)",
     viewPrint: "Zobrazit a vytisknout",
     printCard: "Kartička k tisku (PDF)",
     small: (validUntil, contact) =>
-      `Poukaz nejde vyměnit za peníze a po ${validUntil} ho už uplatnit nepůjde. Kdybyste si nebyli jistí zůstatkem nebo čímkoli jiným, napište mi na ${contact} — odpovídám sama.`,
+      `Poukaz nejde vyměnit za peníze a po ${validUntil} ho už uplatnit nepůjde. Kdybyste si nebyli jistí zůstatkem nebo čímkoli jiným, napište nám na ${contact}.`,
     closing: "Ať vám udělá radost,",
   },
   sk: {
-    preview: (value, code) => `Darčekový poukaz na ${value} do Demo Shop — kód ${code}.`,
+    preview: (value, code) => `Darčekový poukaz na ${value} do Family of Move — kód ${code}.`,
     eyebrow: "Darčekový poukaz",
     title: "Darčekový poukaz",
     accent: (value) => `na ${value}.`,
     recipientIntro: (buyer) =>
-      `${buyer ? `${buyer} vám posiela` : "dostávate"} darčekový poukaz do mojej dielne Demo Shop. Môžete si zaň vybrať výrobky z obchodu alebo si u mňa nechať vyrobiť kúsok na zákazku.`,
+      `${buyer ? `${buyer} vám posiela` : "dostávate"} darčekový poukaz do mojej dielne Family of Move. Môžete si zaň vybrať výrobky z obchodu alebo si u mňa nechať vyrobiť kúsok na zákazku.`,
     recipientPdf: " Samotný poukaz nájdete v prílohe ako PDF — na vytlačenie aj na ukázanie v telefóne.",
     recipientPrint: " Druhá príloha je kartička na obojstrannú tlač.",
     buyerIntro: () => "ďakujem, posielam darčekový poukaz, ktorý ste kúpili.",
@@ -117,7 +117,7 @@ export const COPY: Localized<{
     title: "Bon podarunkowy",
     accent: (value) => `na ${value}.`,
     recipientIntro: (buyer) =>
-      `${buyer ? `${buyer} przesyła Państwu` : "Otrzymują Państwo"} bon podarunkowy do mojej pracowni Demo Shop. Można za niego wybrać produkty ze sklepu albo zlecić mi wykonanie czegoś na zamówienie.`,
+      `${buyer ? `${buyer} przesyła Państwu` : "Otrzymują Państwo"} bon podarunkowy do mojej pracowni Family of Move. Można za niego wybrać produkty ze sklepu albo zlecić mi wykonanie czegoś na zamówienie.`,
     recipientPdf: " Sam bon znajdą Państwo w załączniku jako PDF — do wydrukowania albo do pokazania w telefonie.",
     recipientPrint: " Drugi załącznik to karta do druku dwustronnego.",
     buyerIntro: () => "Dziękuję, przesyłam zakupiony bon podarunkowy.",
@@ -142,12 +142,12 @@ export const COPY: Localized<{
     closing: "Niech sprawi radość!",
   },
   de: {
-    preview: (value, code) => `Geschenkgutschein über ${value} für die Demo Shop – Code ${code}.`,
+    preview: (value, code) => `Geschenkgutschein über ${value} für die Family of Move – Code ${code}.`,
     eyebrow: "Geschenkgutschein",
     title: "Geschenkgutschein",
     accent: (value) => `über ${value}.`,
     recipientIntro: (buyer) =>
-      `${buyer ? `${buyer} schenkt Ihnen` : "Sie erhalten"} einen Geschenkgutschein für meine Werkstatt Demo Shop. Sie können damit Produkte aus dem Shop auswählen oder sich bei mir ein Stück auf Bestellung anfertigen lassen.`,
+      `${buyer ? `${buyer} schenkt Ihnen` : "Sie erhalten"} einen Geschenkgutschein für meine Werkstatt Family of Move. Sie können damit Produkte aus dem Shop auswählen oder sich bei mir ein Stück auf Bestellung anfertigen lassen.`,
     recipientPdf: " Den Gutschein selbst finden Sie im Anhang als PDF – zum Ausdrucken oder zum Vorzeigen auf dem Handy.",
     recipientPrint: " Der zweite Anhang ist eine Karte für den beidseitigen Druck.",
     buyerIntro: (recipient) =>
@@ -173,12 +173,12 @@ export const COPY: Localized<{
     closing: "Viel Freude damit!",
   },
   en: {
-    preview: (value, code) => `A ${value} gift voucher for Demo Shop — code ${code}.`,
+    preview: (value, code) => `A ${value} gift voucher for Family of Move — code ${code}.`,
     eyebrow: "Gift voucher",
     title: "Gift voucher",
     accent: (value) => `worth ${value}.`,
     recipientIntro: (buyer) =>
-      `${buyer ? `${buyer} is sending you` : "You have received"} a gift voucher for my studio, Demo Shop. You can spend it on products from the shop, or have me make a commissioned piece just for you.`,
+      `${buyer ? `${buyer} is sending you` : "You have received"} a gift voucher for my studio, Family of Move. You can spend it on products from the shop, or have me make a commissioned piece just for you.`,
     recipientPdf: " The voucher itself is attached as a PDF — print it out or simply show it on your phone.",
     recipientPrint: " The second attachment is a card for double-sided printing.",
     buyerIntro: (recipient) => `Thank you — here is your gift voucher${recipient ? ` for ${recipient}` : ""}.`,
@@ -358,9 +358,9 @@ const mockGiftVoucher: GiftVoucherEmailProps = {
   buyerName: "Babička Jana",
   dedication: "K narozeninám — ať ti kvete celý rok.",
   toRecipient: true,
-  voucherUrl: "https://eshop.example/cz/poukaz/gv_123?token=abc",
-  pdfUrl: "https://media.eshop.example/gift-vouchers/gv_123/poukaz-1a2b3c4d.pdf",
-  printPdfUrl: "https://media.eshop.example/gift-vouchers/gv_123/poukaz-k-tisku-5e6f7a8b.pdf",
+  voucherUrl: "https://familyofmove.cz/cz/poukaz/gv_123?token=abc",
+  pdfUrl: "https://media.familyofmove.cz/gift-vouchers/gv_123/poukaz-1a2b3c4d.pdf",
+  printPdfUrl: "https://media.familyofmove.cz/gift-vouchers/gv_123/poukaz-k-tisku-5e6f7a8b.pdf",
 }
 
 export default () => <GiftVoucherEmailComponent {...mockGiftVoucher} />

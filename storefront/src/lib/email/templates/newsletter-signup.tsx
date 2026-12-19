@@ -49,31 +49,31 @@ export const COPY: Localized<{
   unsubscribeWrite: string
 }> = {
   cs: {
-    confirmPreview: "Ještě jedno kliknutí, prosím — potvrďte, že novinky z dílny chcete.",
+    confirmPreview: "Ještě jedno kliknutí, prosím — potvrďte, že novinky chcete.",
     confirmTitle: "Ještě jedno",
     confirmAccent: "kliknutí.",
     confirmIntro:
-      "děkuji za zájem o novinky z mé dílny. Zbývá poslední krok: potvrďte prosím, že jste si odběr přáli právě vy.",
+      "děkujeme za zájem o naše novinky. Zbývá poslední krok: potvrďte prosím, že jste si odběr přáli právě vy.",
     confirmButton: "Potvrdit odběr",
     confirmPromise:
-      "Dokud odběr nepotvrdíte, nic vám posílat nebudu. Potom se ozvu, když z pece vyjdou nové kousky nebo když vypíšu termíny kurzů — a jinak mlčím.",
-    confirmNote: "Nové kousky a termíny kurzů bez zbytečného hluku, nejvýše jednou týdně.",
+      "Dokud odběr nepotvrdíte, nic vám posílat nebudeme. Potom se ozveme, jen když budeme mít něco nového.",
+    confirmNote: "Novinky bez zbytečného hluku, nejvýše jednou týdně.",
     confirmNotYou:
       "Pokud jste se k odběru nepřihlásili vy, tento e-mail klidně nechte být — bez potvrzení vám nic chodit nebude. Odkaz pro potvrzení:",
-    welcomePreview: "Novinky z dílny — nové kousky a termíny kurzů, bez zbytečného hluku.",
+    welcomePreview: "Novinky z Family of Move, bez zbytečného hluku.",
     welcomeTitle: "Novinky",
-    welcomeAccent: "z dílny.",
+    welcomeAccent: "z Family of Move.",
     welcomeIntro:
-      "děkuji, že jste se přidali k lidem, kterým píšu z dílny. Ozvu se, když z pece vyjdou nové kousky nebo když vypíšu termíny kurzů — a jinak mlčím.",
+      "děkujeme, že jste se přidali k lidem, kterým píšeme o novinkách. Ozveme se, jen když budeme mít něco nového.",
     welcomeFrequency:
-      "Píšu nejvýše jednou týdně, obvykle méně. Vaši adresu používám jen pro tyto zprávy a nikomu ji nepředávám.",
-    welcomeNote: "Nové kousky a termíny kurzů bez zbytečného hluku.",
+      "Píšeme nejvýše jednou týdně, obvykle méně. Vaši adresu používáme jen pro tyto zprávy a nikomu ji nepředáváme.",
+    welcomeNote: "Novinky bez zbytečného hluku.",
     browse: "Prohlédnout nabídku",
     unsubscribeLinkBefore:
       "Odhlásit se můžete kdykoli — odkaz najdete v patičce každé zprávy, nebo přímo",
     unsubscribeLinkText: "zde",
     unsubscribeWrite:
-      "Odhlásit se můžete kdykoli — odkaz najdete v patičce každé zprávy, nebo mi napište na info@eshop.example.",
+      "Odhlásit se můžete kdykoli — odkaz najdete v patičce každé zprávy, nebo nám napište na eshop@familyofmove.cz.",
   },
   sk: {
     confirmPreview: "Ešte jedno kliknutie, prosím — potvrďte, že novinky z dielne chcete.",
@@ -100,7 +100,7 @@ export const COPY: Localized<{
       "Odhlásiť sa môžete kedykoľvek — odkaz nájdete v päte každej správy, alebo priamo",
     unsubscribeLinkText: "tu",
     unsubscribeWrite:
-      "Odhlásiť sa môžete kedykoľvek — odkaz nájdete v päte každej správy, alebo mi napíšte na info@eshop.example.",
+      "Odhlásiť sa môžete kedykoľvek — odkaz nájdete v päte každej správy, alebo mi napíšte na eshop@familyofmove.cz.",
   },
   pl: {
     confirmPreview: "Jeszcze jedno kliknięcie — proszę potwierdzić, że chcą Państwo otrzymywać nowości z pracowni.",
@@ -127,7 +127,7 @@ export const COPY: Localized<{
       "Wypisać się można w każdej chwili — link jest w stopce każdej wiadomości, albo bezpośrednio",
     unsubscribeLinkText: "tutaj",
     unsubscribeWrite:
-      "Wypisać się można w każdej chwili — link jest w stopce każdej wiadomości; można też napisać na info@eshop.example.",
+      "Wypisać się można w każdej chwili — link jest w stopce każdej wiadomości; można też napisać na eshop@familyofmove.cz.",
   },
   de: {
     confirmPreview: "Nur noch ein Klick – bitte bestätigen Sie, dass Sie Neuigkeiten aus der Werkstatt erhalten möchten.",
@@ -154,7 +154,7 @@ export const COPY: Localized<{
       "Sie können sich jederzeit abmelden – den Link finden Sie in der Fußzeile jeder Nachricht oder direkt",
     unsubscribeLinkText: "hier",
     unsubscribeWrite:
-      "Sie können sich jederzeit abmelden – den Link finden Sie in der Fußzeile jeder Nachricht, oder schreiben Sie mir an info@eshop.example.",
+      "Sie können sich jederzeit abmelden – den Link finden Sie in der Fußzeile jeder Nachricht, oder schreiben Sie mir an eshop@familyofmove.cz.",
   },
   en: {
     confirmPreview: "Just one click — please confirm that you'd like news from my studio.",
@@ -181,7 +181,7 @@ export const COPY: Localized<{
       "You can unsubscribe at any time — you'll find the link in the footer of every message, or right",
     unsubscribeLinkText: "here",
     unsubscribeWrite:
-      "You can unsubscribe at any time — you'll find the link in the footer of every message, or just write to me at info@eshop.example.",
+      "You can unsubscribe at any time — you'll find the link in the footer of every message, or just write to me at eshop@familyofmove.cz.",
   },
 }
 
@@ -284,7 +284,7 @@ export const NewsletterSignupEmail = (props: NewsletterSignupEmailProps) =>
 // Mock data for preview/development
 const mockNewsletterSignup: NewsletterSignupEmailProps = {
   customerName: "Marie Svobodová",
-  confirmLink: "https://eshop.example/newsletter/confirm?token=abc123"
+  confirmLink: "https://familyofmove.cz/newsletter/confirm?token=abc123"
 }
 
 export default () => <NewsletterSignupEmail {...mockNewsletterSignup} />

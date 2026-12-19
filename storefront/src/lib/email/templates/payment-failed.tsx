@@ -48,7 +48,7 @@ export const COPY: Localized<{
     introCheckout:
       "platbu se nepodařilo dokončit, a tak objednávka zatím nevznikla. Nic se neděje — košík vám zůstal uložený, stačí se vrátit a platbu zopakovat.",
     intro:
-      "platbu za vaši objednávku se nepodařilo dokončit. Nic se neztratilo — objednávku vám podržím a platbu můžete zopakovat, až se vám to bude hodit.",
+      "platbu za vaši objednávku se nepodařilo dokončit. Nic se neztratilo — objednávku vám podržíme a platbu můžete zopakovat, až se vám to bude hodit.",
     order: "Objednávka",
     reason: "Důvod",
     amount: "Částka",
@@ -57,7 +57,7 @@ export const COPY: Localized<{
     nothingCharged: "Z vašeho účtu se nic nestrhlo — platba vůbec neproběhla.",
     finishOrder: "Dokončit objednávku",
     retry: "Zopakovat platbu",
-    helpBefore: "Kdyby se platba nedařila ani napodruhé, napište mi na",
+    helpBefore: "Kdyby se platba nedařila ani napodruhé, napište nám na",
     helpAfter: "a vyřešíme to spolu.",
   },
   sk: {
@@ -69,7 +69,7 @@ export const COPY: Localized<{
     introCheckout:
       "platbu sa nepodarilo dokončiť, a tak objednávka zatiaľ nevznikla. Nič sa nedeje — košík vám zostal uložený, stačí sa vrátiť a platbu zopakovať.",
     intro:
-      "platbu za vašu objednávku sa nepodarilo dokončiť. Nič sa nestratilo — objednávku vám podržím a platbu môžete zopakovať, keď sa vám to bude hodiť.",
+      "platbu za vašu objednávku sa nepodarilo dokončiť. Nič sa nestratilo — objednávku vám podržíme a platbu môžete zopakovať, keď sa vám to bude hodiť.",
     order: "Objednávka",
     reason: "Dôvod",
     amount: "Suma",
@@ -237,18 +237,18 @@ const mockPaymentFailed: PaymentFailedEmailProps = {
   orderNumber: "#12345",
   paymentAmount: "2 450 Kč",
   failureReason: "Karta zamítnuta bankou",
-  retryLink: "https://eshop.example/checkout/retry/12345",
-  supportEmail: "info@eshop.example",
+  retryLink: "https://familyofmove.cz/checkout/retry/12345",
+  supportEmail: "eshop@familyofmove.cz",
   paidFor: [
     {
-      title: "Pítko pro ptáky",
-      subtitle: "Modrá glazura",
+      title: "Mikina s kapucí",
+      subtitle: "Černá · M",
       quantity: 1,
       amount: "1 950 Kč",
       thumbnail:
         "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
     },
-    { title: "Balné — Pítko pro ptáky", amount: "30 Kč", service: true },
+    { title: "Balné — Mikina s kapucí", amount: "30 Kč", service: true },
   ],
 }
 

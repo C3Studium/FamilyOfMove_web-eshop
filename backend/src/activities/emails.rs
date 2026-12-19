@@ -6,7 +6,8 @@
 //!
 //! Každý e-mail má předmět a text s proměnnými `{{dite}}`, `{{castka}}`…; úpravy jsou v
 //! `act_settings.email_texts` (`{template: {subject?, text?}}`). Rodičům jde šablona storefrontu
-//! `course-message`, správci `merchant-notification`.
+//! `activity-message`, správci `merchant-notification`. Náhled označí text e-mailu značkami (`mark_copy`),
+//! storefront z nich udělá `data-copy-key="text"` — Studio pak pustí psaní přímo do e-mailu.
 
 use std::sync::Arc;
 
@@ -204,10 +205,13 @@ async fn preview(State(st): St, Extension(ctx): Extension<ActCtx>, body: Bytes) 
         let pick = |k: &str, def: &str| values.get(k).and_then(Value::as_str).map(str::trim).filter(|x| !x.is_empty()).unwrap_or(def).to_string();
         let vars = sample_vars();
         let (subject, text) = (fill(&pick("subject", m.subject), &vars), fill(&pick("text", m.text), &vars));
+        let marked = format!("\u{e000}text\u{e001}{text}\u{e002}");
         let (template, data) = if m.audience == "customer" {
-            ("course-message", json!({ "subject": subject, "customerName": "Jana Nováková", "courseTitle": "Parkourový kroužek · Začátečníci", "courseDate": "St 16:00", "courseLocation": "Písek · ZŠ E. Beneše", "message": text, "reservationLink": "" }))
+            let link = crate::email::storefront_base(&st.cfg).map(|b| format!("{b}/account")).unwrap_or_default();
+            let d = super::notify::mail_data(super::act_db(&st), &subject, "Jana Nováková", "Parkourový kroužek · Začátečníci", "St 16:00", "Písek · ZŠ E. Beneše", &marked, &link).await;
+            ("activity-message", Value::Object(d))
         } else {
-            ("merchant-notification", json!({ "title": subject, "description": text }))
+            ("merchant-notification", json!({ "title": subject, "description": marked }))
         };
         let var = |k: &str| std::env::var(k).ok().map(|v| v.trim().to_string()).filter(|v| !v.is_empty());
         let (Some(base), Some(secret)) = (var("STOREFRONT_INTERNAL_URL").or_else(|| var("STOREFRONT_PUBLIC_URL")), var("SERVICE_PAIR_SECRET").or_else(|| var("REVALIDATE_SECRET"))) else {
@@ -216,7 +220,7 @@ async fn preview(State(st): St, Extension(ctx): Extension<ActCtx>, body: Bytes) 
         let url = format!("{}/api/internal/email/render", base.trim_end_matches('/'));
         // Storefront nedostupný = náhled aspoň textem (Studio nesmí spadnout).
         let plain = format!("<div style=\"font-family:sans-serif;white-space:pre-wrap\">{}</div>", text.replace('&', "&amp;").replace('<', "&lt;"));
-        let html = match st.http.post(&url).bearer_auth(&secret).json(&json!({ "template": template, "data": data })).timeout(std::time::Duration::from_secs(30)).send().await {
+        let html = match st.http.post(&url).bearer_auth(&secret).json(&json!({ "template": template, "data": data, "mark_copy": true })).timeout(std::time::Duration::from_secs(30)).send().await {
             Ok(res) if res.status().is_success() => res.json::<Value>().await.ok().and_then(|v| v.get("html").cloned()).filter(|h| h.is_string()).unwrap_or(json!(plain)),
             Ok(res) => {
                 tracing::warn!("aktivity: náhled e-mailu {t}: storefront HTTP {}", res.status());

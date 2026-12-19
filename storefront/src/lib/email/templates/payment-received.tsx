@@ -40,14 +40,14 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: (n) => `Platba za objednávku ${n} dorazila, děkuji.`,
+    preview: (n) => `Platba za objednávku ${n} dorazila, děkujeme.`,
     eyebrow: "Platba",
     title: "Platba",
     accent: "dorazila.",
     introBalance:
-      "doplatek za vaši zakázku dorazil, děkuji — zakázka je teď zaplacená celá. Kousek pečlivě zabalím a jakmile zásilku předám dopravci, pošlu vám další zprávu.",
+      "doplatek za vaši zakázku dorazil, děkujeme — zakázka je teď zaplacená celá. Kousek pečlivě zabalíme a jakmile zásilku předáme dopravci, pošleme vám další zprávu.",
     intro:
-      "platba za vaši objednávku dorazila, děkuji. Teď je to na mně — kousky zabalím a jakmile zásilku předám dopravci, pošlu vám další zprávu.",
+      "platba za vaši objednávku dorazila, děkujeme. Teď je to na nás — kousky zabalíme a jakmile zásilku předáme dopravci, pošleme vám další zprávu.",
     order: "Objednávka",
     method: "Způsob platby",
     deposit: "Záloha",
@@ -60,8 +60,8 @@ export const COPY: Localized<{
     paidFor: "Za co jste zaplatili",
     viewOrder: "Zobrazit objednávku",
     footer:
-      "Stav objednávky vidíte kdykoli ve svém účtu na webu. Kdyby cokoli, napište mi na info@eshop.example — odpovídám sama.",
-    closing: "Děkuji a těším se,",
+      "Stav objednávky vidíte kdykoli ve svém účtu na webu. Kdyby cokoli, napište nám na eshop@familyofmove.cz.",
+    closing: "Děkujeme a těšíme se,",
   },
   sk: {
     preview: (n) => `Platba za objednávku ${n} dorazila, ďakujem.`,
@@ -84,7 +84,7 @@ export const COPY: Localized<{
     paidFor: "Za čo ste zaplatili",
     viewOrder: "Zobraziť objednávku",
     footer:
-      "Stav objednávky vidíte kedykoľvek vo svojom účte na webe. Keby čokoľvek, napíšte mi na info@eshop.example — odpovedám sama.",
+      "Stav objednávky vidíte kedykoľvek vo svojom účte na webe. Keby čokoľvek, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
     closing: "Ďakujem a teším sa,",
   },
   pl: {
@@ -108,7 +108,7 @@ export const COPY: Localized<{
     paidFor: "Za co Państwo zapłacili",
     viewOrder: "Zobacz zamówienie",
     footer:
-      "Stan zamówienia mogą Państwo w każdej chwili sprawdzić na swoim koncie na stronie. W razie pytań proszę pisać na info@eshop.example — odpowiadam osobiście.",
+      "Stan zamówienia mogą Państwo w każdej chwili sprawdzić na swoim koncie na stronie. W razie pytań proszę pisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     closing: "Dziękuję i pozdrawiam serdecznie",
   },
   de: {
@@ -132,7 +132,7 @@ export const COPY: Localized<{
     paidFor: "Wofür Sie bezahlt haben",
     viewOrder: "Bestellung ansehen",
     footer:
-      "Den Stand Ihrer Bestellung sehen Sie jederzeit in Ihrem Kundenkonto. Bei Fragen schreiben Sie mir an info@eshop.example – ich antworte persönlich.",
+      "Den Stand Ihrer Bestellung sehen Sie jederzeit in Ihrem Kundenkonto. Bei Fragen schreiben Sie mir an eshop@familyofmove.cz – ich antworte persönlich.",
     closing: "Vielen Dank und herzliche Grüße",
   },
   en: {
@@ -156,7 +156,7 @@ export const COPY: Localized<{
     paidFor: "What you paid for",
     viewOrder: "View order",
     footer:
-      "You can check the status of your order at any time in your account on the website. If anything comes up, write to me at info@eshop.example — I answer every message myself.",
+      "You can check the status of your order at any time in your account on the website. If anything comes up, write to me at eshop@familyofmove.cz — I answer every message myself.",
     closing: "Thank you, and warm wishes,",
   },
 }
@@ -268,17 +268,17 @@ const mockPaymentReceived: PaymentReceivedEmailProps = {
   orderNumber: "#12345",
   paymentAmount: "2 450 Kč",
   paymentMethod: "Kreditní karta",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   paidFor: [
     {
-      title: "Pítko pro ptáky",
-      subtitle: "Modrá glazura",
+      title: "Mikina s kapucí",
+      subtitle: "Černá · M",
       quantity: 1,
       amount: "1 950 Kč",
       thumbnail:
         "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
     },
-    { title: "Balné — Pítko pro ptáky", amount: "30 Kč", service: true },
+    { title: "Balné — Mikina s kapucí", amount: "30 Kč", service: true },
     { title: "Miska na mýdlo", quantity: 2, amount: "470 Kč", thumbnail: null },
   ],
 }

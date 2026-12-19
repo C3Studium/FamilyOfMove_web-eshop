@@ -37,12 +37,12 @@ export const COPY: Localized<{
   withdrawalLink: string
 }> = {
   cs: {
-    preview: (n) => `Objednávku ${n} jsem předala dopravci — je na cestě k vám.`,
+    preview: (n) => `Objednávku ${n} jsme předali dopravci — je na cestě k vám.`,
     eyebrow: "Zásilka",
     title: "Vaše objednávka",
     accent: "je na cestě k vám.",
     intro: (n) =>
-      `objednávku ${n} jsem předala dopravci. Každý kousek jsem zabalila ručně, aby k vám dorazil tak, jak odešel z dílny.`,
+      `objednávku ${n} jsme předali dopravci. Všechno jsme pečlivě zabalili, aby to k vám dorazilo v pořádku.`,
     order: "Objednávka",
     carrier: "Dopravce",
     tracking: "Číslo zásilky",
@@ -51,7 +51,7 @@ export const COPY: Localized<{
     viewOrder: "Zobrazit objednávku",
     fragile: "Výrobky jsou křehké, proto cestují v pořádném balení.",
     inspect:
-      "Až zásilka dorazí, prohlédněte si prosím obal ještě při převzetí. Je-li promáčklý, protržený nebo prosakuje, rozbalte balík rovnou před doručovatelem a poškození s ním sepište — se záznamem vyřídí pošta reklamaci nejsnáz. Poškozený obal totiž hlásíte na kterékoli poště, nejlépe do dvou pracovních dnů od převzetí; náhradu vyplácí Česká pošta adresátovi, tedy vám. Je-li obal v pořádku a rozbitý jen kousek, napište mi a přiložte fotky — vyměním ho nebo vám vrátím peníze. Obal si prosím v obou případech schovejte.",
+      "Až zásilka dorazí, prohlédněte si prosím obal ještě při převzetí. Je-li promáčklý, protržený nebo prosakuje, rozbalte balík rovnou před doručovatelem a poškození s ním sepište — se záznamem vyřídí pošta reklamaci nejsnáz. Poškozený obal totiž hlásíte na kterékoli poště, nejlépe do dvou pracovních dnů od převzetí; náhradu vyplácí Česká pošta adresátovi, tedy vám. Je-li obal v pořádku a rozbitý jen kousek, napište nám a přiložte fotky — vyměníme ho nebo vám vrátíme peníze. Obal si prosím v obou případech schovejte.",
     carrierNotice:
       "O doručení vám dá dopravce vědět SMS nebo e-mailem. Když vás nezastihne, zásilku uloží k vyzvednutí.",
     withdrawalBefore:
@@ -265,8 +265,8 @@ const mockOrderShipment: OrderShipmentEmailProps = {
   carrierName: "Česká pošta",
   estimatedDelivery: "2-3 pracovní dny",
   trackingLink: "https://www.postaonline.cz/trackandtrace/-/zasilka/cislo?parcelNumbers=CZ123456789",
-  orderLink: "https://eshop.example/orders/12345",
-  withdrawalUrl: "https://eshop.example/cz/order/order_12345/odstoupeni?token=abc",
+  orderLink: "https://familyofmove.cz/orders/12345",
+  withdrawalUrl: "https://familyofmove.cz/cz/order/order_12345/odstoupeni?token=abc",
 }
 
 export default () => <OrderShipmentEmailComponent {...mockOrderShipment} />

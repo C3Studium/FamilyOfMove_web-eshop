@@ -28,14 +28,14 @@ export const COPY: Localized<{
   why: string
 }> = {
   cs: {
-    preview: "Kousek, který jste sledovali, mám zase skladem.",
+    preview: "Kousek, který jste sledovali, máme zase skladem.",
     eyebrow: "Znovu skladem",
     title: "Je zpátky",
     accent: "skladem.",
-    intro: "kousek, který jste si uložili mezi oblíbené, mám zase skladem. Tak vám dávám vědět.",
-    note: "Můžete si ho rovnou objednat — u zboží skladem předám balíček dopravci do 3 pracovních dnů.",
+    intro: "kousek, který jste si uložili mezi oblíbené, máme zase skladem. Tak vám dáváme vědět.",
+    note: "Můžete si ho rovnou objednat — u zboží skladem předáme balíček dopravci do 3 pracovních dnů.",
     view: "Zobrazit výrobek",
-    why: "Tento e-mail vám posílám, protože jste si výrobek uložili mezi oblíbené.",
+    why: "Tento e-mail vám posíláme, protože jste si výrobek uložili mezi oblíbené.",
   },
   sk: {
     preview: "Kúsok, ktorý ste sledovali, mám znova na sklade.",
@@ -191,13 +191,13 @@ export const variantRestockEmail = (props: RestockEmailProps) => (
 
 // Mock data for preview/development
 const mockRestock: RestockEmailProps = {
-  product_title: "Hrnek",
+  product_title: "Mikina s kapucí",
   variant_title: "modrý",
   description:
-    "Ručně malovaný hrnek v krásné modré barvě. Ideální pro ranní kávu nebo čaj.",
+    "Pohodlná mikina na trénink i ven.",
   thumbnail:
     "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
-  product_url: "https://eshop.example/products/keramicky-hrnek",
+  product_url: "https://familyofmove.cz/products/mikina-s-kapuci",
 }
 
 export default () => <RestockEmailComponent {...mockRestock} />

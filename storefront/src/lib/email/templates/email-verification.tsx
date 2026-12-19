@@ -43,7 +43,7 @@ export const COPY: Localized<{
     confirm: "Potvrdit e-mail",
     fallback: "Pokud tlačítko nefunguje, zkopírujte do prohlížeče tuto adresu:",
     notYou:
-      "Pokud jste si u mě účet nezakládali, nic se neděje — bez potvrzení se nic nestane. Kdybyste si nebyli jistí, napište mi na info@eshop.example.",
+      "Pokud jste si u nás účet nezakládali, nic se neděje — bez potvrzení se nic nestane. Kdybyste si nebyli jistí, napište nám na eshop@familyofmove.cz.",
   },
   sk: {
     preview: "Zostáva jediný krok — potvrdiť, že je táto adresa vaša. Odkaz platí 24 hodín.",
@@ -56,7 +56,7 @@ export const COPY: Localized<{
     confirm: "Potvrdiť e-mail",
     fallback: "Ak tlačidlo nefunguje, skopírujte do prehliadača túto adresu:",
     notYou:
-      "Ak ste si u mňa účet nezakladali, nič sa nedeje — bez potvrdenia sa nič nestane. Keby ste si neboli istí, napíšte mi na info@eshop.example.",
+      "Ak ste si u mňa účet nezakladali, nič sa nedeje — bez potvrdenia sa nič nestane. Keby ste si neboli istí, napíšte mi na eshop@familyofmove.cz.",
   },
   pl: {
     preview: "Został ostatni krok — potwierdzenie, że ten adres należy do Państwa. Link jest ważny 24 godziny.",
@@ -69,7 +69,7 @@ export const COPY: Localized<{
     confirm: "Potwierdź e-mail",
     fallback: "Jeśli przycisk nie działa, proszę skopiować ten adres do przeglądarki:",
     notYou:
-      "Jeśli nie zakładali Państwo u mnie konta, nic się nie stało — bez potwierdzenia konto nie zostanie aktywowane. W razie wątpliwości proszę napisać na info@eshop.example.",
+      "Jeśli nie zakładali Państwo u mnie konta, nic się nie stało — bez potwierdzenia konto nie zostanie aktywowane. W razie wątpliwości proszę napisać na eshop@familyofmove.cz.",
   },
   de: {
     preview: "Nur noch ein Schritt – bestätigen Sie, dass diese Adresse Ihnen gehört. Der Link gilt 24 Stunden.",
@@ -82,7 +82,7 @@ export const COPY: Localized<{
     confirm: "E-Mail bestätigen",
     fallback: "Falls die Schaltfläche nicht funktioniert, kopieren Sie diese Adresse in Ihren Browser:",
     notYou:
-      "Falls Sie bei mir kein Konto angelegt haben, ist nichts passiert – ohne Bestätigung geschieht nichts. Wenn Sie unsicher sind, schreiben Sie mir an info@eshop.example.",
+      "Falls Sie bei mir kein Konto angelegt haben, ist nichts passiert – ohne Bestätigung geschieht nichts. Wenn Sie unsicher sind, schreiben Sie mir an eshop@familyofmove.cz.",
   },
   en: {
     preview: "Just one more step — please confirm this address is yours. The link is valid for 24 hours.",
@@ -95,7 +95,7 @@ export const COPY: Localized<{
     confirm: "Confirm my e-mail",
     fallback: "If the button doesn't work, copy this address into your browser:",
     notYou:
-      "If you didn't create an account with me, don't worry — nothing happens without confirmation. If you're unsure, write to me at info@eshop.example.",
+      "If you didn't create an account with me, don't worry — nothing happens without confirmation. If you're unsure, write to me at eshop@familyofmove.cz.",
   },
 }
 
@@ -147,7 +147,7 @@ export const emailVerificationEmail = (props: EmailVerificationProps) => (
 
 // Mock data for preview/development
 const mockVerification: EmailVerificationProps = {
-  verification_url: "https://eshop.example/verify-email?token=sample-verification-token-123",
+  verification_url: "https://familyofmove.cz/verify-email?token=sample-verification-token-123",
   email: "jana.novakova@example.cz",
 }
 

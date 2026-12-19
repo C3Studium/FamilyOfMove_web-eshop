@@ -35,21 +35,21 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: "Kousek z mé dílny je u vás už týden — jak se vám s ním žije?",
+    preview: "Vaše objednávka je u vás už týden — jak jste spokojení?",
     eyebrow: "Vaše dojmy",
     title: "Jak se vám",
     accent: "s ním žije?",
     intro:
-      "kousek z mé dílny je u vás už týden. Ráda bych věděla, jak se vám s ním žije — vaše dojmy pomůžou mně i lidem, kteří si výrobky teprve vybírají.",
+      "vaše objednávka je u vás už týden. Rádi bychom věděli, jak jste spokojení — vaše dojmy pomůžou nám i lidem, kteří si výrobky teprve vybírají.",
     yourPiece: "váš kousek",
     order: (n) => `Objednávka ${n}`,
     googleWhy:
-      "Pár slov na Googlu mi pomůže nejvíc — podle nich mě najdou další lidé, kterým by výrobky z dílny udělala radost.",
+      "Pár slov na Googlu nám pomůže nejvíc — podle nich nás najdou další lidé.",
     reviewGoogle: "Napsat recenzi na Google",
     review: "Napsat recenzi",
     rateOnSite: "Ohodnotit na webu",
     viewProduct: "Zobrazit výrobek",
-    problem: "Pokud něco nesedí, napište mi rovnou na info@eshop.example a společně to vyřešíme.",
+    problem: "Pokud něco nesedí, napište nám rovnou na eshop@familyofmove.cz a společně to vyřešíme.",
     closing: "Mějte se krásně,",
   },
   sk: {
@@ -67,7 +67,7 @@ export const COPY: Localized<{
     review: "Napísať recenziu",
     rateOnSite: "Ohodnotiť na webe",
     viewProduct: "Zobraziť výrobok",
-    problem: "Ak niečo nesedí, napíšte mi rovno na info@eshop.example a spoločne to vyriešime.",
+    problem: "Ak niečo nesedí, napíšte mi rovno na eshop@familyofmove.cz a spoločne to vyriešime.",
     closing: "Majte sa krásne,",
   },
   pl: {
@@ -85,7 +85,7 @@ export const COPY: Localized<{
     review: "Napisz opinię",
     rateOnSite: "Oceń na stronie",
     viewProduct: "Zobacz produkt",
-    problem: "Jeśli coś jest nie tak, proszę napisać bezpośrednio na info@eshop.example — razem to rozwiążemy.",
+    problem: "Jeśli coś jest nie tak, proszę napisać bezpośrednio na eshop@familyofmove.cz — razem to rozwiążemy.",
     closing: "Wszystkiego dobrego",
   },
   de: {
@@ -103,7 +103,7 @@ export const COPY: Localized<{
     review: "Bewertung schreiben",
     rateOnSite: "Auf der Website bewerten",
     viewProduct: "Zum Produkt",
-    problem: "Wenn etwas nicht passt, schreiben Sie mir direkt an info@eshop.example – wir finden gemeinsam eine Lösung.",
+    problem: "Wenn etwas nicht passt, schreiben Sie mir direkt an eshop@familyofmove.cz – wir finden gemeinsam eine Lösung.",
     closing: "Alles Gute",
   },
   en: {
@@ -121,7 +121,7 @@ export const COPY: Localized<{
     review: "Write a review",
     rateOnSite: "Rate it on the website",
     viewProduct: "View product",
-    problem: "If anything isn't right, write to me directly at info@eshop.example and we'll sort it out together.",
+    problem: "If anything isn't right, write to me directly at eshop@familyofmove.cz and we'll sort it out together.",
     closing: "All the very best,",
   },
 }
@@ -283,12 +283,12 @@ export const OrderReviewEmail = (props: OrderReviewEmailProps) => (
 const mockOrderReview: OrderReviewEmailProps = {
   customerName: "Jan Novák",
   orderNumber: "#12345",
-  productName: "Hrnek - modrý",
+  productName: "Mikina s kapucí - černá",
   productImage: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
-  productLink: "https://eshop.example/products/hrnek-modry",
-  reviewLink: "https://eshop.example/products/hrnek-modry#hodnoceni",
+  productLink: "https://familyofmove.cz/products/mikina-s-kapuci",
+  reviewLink: "https://familyofmove.cz/products/mikina-s-kapuci#hodnoceni",
   googleReviewLink: "https://search.google.com/local/writereview?placeid=ChIJexample",
-  orderLink: "https://eshop.example/orders/12345"
+  orderLink: "https://familyofmove.cz/orders/12345"
 }
 
 export default () => <OrderReviewEmailComponent {...mockOrderReview} />

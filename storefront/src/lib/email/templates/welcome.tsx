@@ -30,69 +30,69 @@ export const COPY: Localized<{
   why: string
 }> = {
   cs: {
-    preview: "Účet máte hotový. Pár slov od mě, než se porozhlédnete.",
+    preview: "Účet máte hotový. Můžete začít nakupovat.",
     eyebrow: "Váš účet",
     title: "Vítejte v",
-    accent: "Demo Shop",
+    accent: "Family of Move",
     thanks:
-      "děkuji, že jste si u mě založili účet. Objednávky, adresy i oblíbené kousky teď najdete na jednom místě.",
+      "děkujeme, že jste si u nás založili účet. Objednávky, adresy i oblíbené kousky teď najdete na jednom místě.",
     about:
       "Děkujeme za registraci. Tady napište pár vět o obchodě — kdo za ním stojí a co v něm zákazník najde.",
-    note: "Každý kousek je trochu jiný než ten na fotce — tak to u ruční práce chodí.",
+    note: "Kdybyste s čímkoli potřebovali poradit, stačí napsat.",
     browse: "Prohlédnout nabídku",
-    why: "Tento e-mail vám posílám, protože jste si vytvořili účet na eshop.example.",
+    why: "Tento e-mail vám posíláme, protože jste si vytvořili účet na familyofmove.cz.",
   },
   sk: {
     preview: "Účet máte hotový. Pár slov odo mňa, kým sa porozhliadnete.",
     eyebrow: "Váš účet",
     title: "Vitajte v",
-    accent: "Demo Shop",
+    accent: "Family of Move",
     thanks:
       "ďakujem, že ste si u mňa založili účet. Objednávky, adresy aj obľúbené kúsky teraz nájdete na jednom mieste.",
     about:
       "Ďakujeme za registráciu. Sem napíšte pár viet o obchode.",
     note: "Každý kúsok je trochu iný ako ten na fotke — tak to pri ručnej práci chodí.",
     browse: "Pozrieť ponuku",
-    why: "Tento e-mail vám posielam, pretože ste si vytvorili účet na eshop.example.",
+    why: "Tento e-mail vám posielam, pretože ste si vytvorili účet na familyofmove.cz.",
   },
   pl: {
     preview: "Konto jest gotowe. Kilka słów ode mnie, zanim się Państwo rozejrzą.",
     eyebrow: "Państwa konto",
     title: "Witamy w",
-    accent: "Demo Shop",
+    accent: "Family of Move",
     thanks:
       "Dziękuję za założenie konta. Zamówienia, adresy i ulubione egzemplarze znajdą Państwo teraz w jednym miejscu.",
     about:
       "Dziękujemy za rejestrację. Tutaj proszę wpisać kilka zdań o sklepie.",
     note: "Każdy egzemplarz jest trochę inny niż ten na zdjęciu — tak to już jest z ręczną pracą.",
     browse: "Zobacz ofertę",
-    why: "Wysyłam tę wiadomość, ponieważ założyli Państwo konto na eshop.example.",
+    why: "Wysyłam tę wiadomość, ponieważ założyli Państwo konto na familyofmove.cz.",
   },
   de: {
     preview: "Ihr Konto ist eingerichtet. Ein paar Worte von mir, bevor Sie sich umsehen.",
     eyebrow: "Ihr Konto",
     title: "Willkommen im",
-    accent: "Demo Shop",
+    accent: "Family of Move",
     thanks:
       "vielen Dank, dass Sie bei mir ein Konto angelegt haben. Bestellungen, Adressen und Lieblingsstücke finden Sie jetzt an einem Ort.",
     about:
       "Danke für die Registrierung. Hier stehen ein paar Sätze über den Shop.",
     note: "Jedes Stück sieht ein wenig anders aus als auf dem Foto – so ist das bei Handarbeit.",
     browse: "Zum Angebot",
-    why: "Sie erhalten diese E-Mail, weil Sie ein Konto auf eshop.example angelegt haben.",
+    why: "Sie erhalten diese E-Mail, weil Sie ein Konto auf familyofmove.cz angelegt haben.",
   },
   en: {
     preview: "Your account is ready. A few words from me before you have a look around.",
     eyebrow: "Your account",
     title: "Welcome to",
-    accent: "Demo Shop",
+    accent: "Family of Move",
     thanks:
       "Thank you for creating an account with me. Your orders, addresses and favourite pieces are now all in one place.",
     about:
       "Thank you for registering. Write a few sentences about the shop here.",
     note: "Every piece looks a little different from the photo — that's the nature of handmade work.",
     browse: "Browse the shop",
-    why: "You're receiving this e-mail because you created an account at eshop.example.",
+    why: "You're receiving this e-mail because you created an account at familyofmove.cz.",
   },
 }
 

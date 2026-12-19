@@ -29,18 +29,18 @@ export const COPY: Localized<{
   help: string
 }> = {
   cs: {
-    preview: "Zapomněli jste na něco? Košík mám pro vás schovaný — dokončit ho můžete jedním kliknutím.",
+    preview: "Zapomněli jste na něco? Košík máme pro vás schovaný — dokončit ho můžete jedním kliknutím.",
     eyebrow: "Váš košík",
     title: "Zapomněli jste",
     accent: "na něco?",
     intro:
-      "při poslední návštěvě vám v košíku zůstalo pár kousků z mé dílny. Nechala jsem vám ho tak, jak jste ho opustili — stačí objednávku dokončit a já se o zabalení postarám.",
+      "při poslední návštěvě vám v košíku zůstalo pár věcí z našeho e-shopu. Nechali jsme vám ho tak, jak jste ho opustili — stačí objednávku dokončit a my se o zabalení postaráme.",
     inCart: "V košíku",
     finish: "Dokončit objednávku",
     handmade:
-      "Každý kousek vzniká u mě v dílně ručně, a tak žádný není úplně stejný jako ten na fotce — to je na ruční práci to hezké. Nikam vás netlačím; jen vám chci říct, že u zboží skladem předám balíček dopravci do 3 pracovních dnů od objednání.",
+      "Nikam vás netlačíme. U zboží skladem předáme balíček dopravci do 3 pracovních dnů od objednání.",
     help:
-      "Kdyby vás cokoli zarazilo, třeba u dopravy nebo platby, napište mi na info@eshop.example — odpovídám sama.",
+      "Kdyby vás cokoli zarazilo, třeba u dopravy nebo platby, napište nám na eshop@familyofmove.cz.",
   },
   sk: {
     preview: "Nezabudli ste na niečo? Košík mám pre vás odložený — dokončiť ho môžete jedným kliknutím.",
@@ -54,7 +54,7 @@ export const COPY: Localized<{
     handmade:
       "Každý kúsok vzniká v mojej dielni ručne, a tak žiadny nie je úplne rovnaký ako ten na fotke — to je na ručnej práci to pekné. Nikam vás netlačím; chcem vám len povedať, že tovar na sklade odovzdám prepravcovi do 3 pracovných dní od objednania.",
     help:
-      "Keby vás čokoľvek zarazilo, napríklad pri doprave alebo platbe, napíšte mi na info@eshop.example — odpovedám sama.",
+      "Keby vás čokoľvek zarazilo, napríklad pri doprave alebo platbe, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
   },
   pl: {
     preview: "Czy czegoś Państwo nie zapomnieli? Koszyk czeka — zamówienie można dokończyć jednym kliknięciem.",
@@ -68,7 +68,7 @@ export const COPY: Localized<{
     handmade:
       "Każdy egzemplarz powstaje ręcznie w mojej pracowni, więc żaden nie jest identyczny jak ten na zdjęciu — i właśnie to jest piękne w ręcznej pracy. Niczego nie narzucam; chcę tylko dać znać, że towar dostępny od ręki przekazuję przewoźnikowi w ciągu 3 dni roboczych od zamówienia.",
     help:
-      "Gdyby coś budziło wątpliwości, na przykład dostawa albo płatność, proszę napisać na info@eshop.example — odpowiadam osobiście.",
+      "Gdyby coś budziło wątpliwości, na przykład dostawa albo płatność, proszę napisać na eshop@familyofmove.cz — odpowiadam osobiście.",
   },
   de: {
     preview: "Haben Sie etwas vergessen? Ich habe Ihren Warenkorb aufgehoben – Sie können die Bestellung mit einem Klick abschließen.",
@@ -82,7 +82,7 @@ export const COPY: Localized<{
     handmade:
       "Jedes Stück entsteht bei mir in der Werkstatt von Hand, deshalb gleicht keines genau dem auf dem Foto – das ist das Schöne an Handarbeit. Ich will Sie zu nichts drängen; nur so viel: Vorrätige Ware übergebe ich innerhalb von 3 Werktagen nach der Bestellung an den Versanddienst.",
     help:
-      "Falls Sie etwas zögern lässt, etwa beim Versand oder bei der Zahlung, schreiben Sie mir an info@eshop.example – ich antworte selbst.",
+      "Falls Sie etwas zögern lässt, etwa beim Versand oder bei der Zahlung, schreiben Sie mir an eshop@familyofmove.cz – ich antworte selbst.",
   },
   en: {
     preview: "Did you forget something? I've kept your basket for you — you can finish your order in one click.",
@@ -96,7 +96,7 @@ export const COPY: Localized<{
     handmade:
       "Every piece is made by hand in my studio, so none is quite the same as the one in the photo — that's the lovely thing about handmade work. I don't want to rush you; I just wanted to let you know that I hand items in stock over to the courier within 3 working days of your order.",
     help:
-      "If anything is holding you back, such as delivery or payment, just write to me at info@eshop.example — I answer every message myself.",
+      "If anything is holding you back, such as delivery or payment, just write to me at eshop@familyofmove.cz — I answer every message myself.",
   },
 }
 
@@ -263,13 +263,13 @@ const mockCustomer = {
 const mockItems = [
   {
     thumbnail: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
-    product_title: "Hrnek",
+    product_title: "Mikina s kapucí",
     quantity: 2,
     unit_price: 250 // 250 Kč — major units, like the real cart items
   },
   {
     thumbnail: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
-    product_title: "Mísa",
+    product_title: "Tričko Family of Move",
     quantity: 1,
     unit_price: 450 // 450 Kč
   }

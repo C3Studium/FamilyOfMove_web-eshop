@@ -53,18 +53,18 @@ export const COPY: Localized<{
 }> = {
   cs: {
     next: {
-      repair: "Kousek teď opravím a pošlu vám ho zpět. Jakmile bude na cestě, dám vám vědět.",
-      replace: "Připravuji pro vás nový kus. Jakmile bude na cestě, dám vám vědět.",
-      discount: "Prohlédnu si ho a vrátím vám dohodnutou část ceny.",
-      refund: "Prohlédnu si ho a vrátím vám peníze stejnou cestou, jakou ke mně platba přišla.",
+      repair: "Kousek teď opravíme a pošleme vám ho zpět. Jakmile bude na cestě, dáme vám vědět.",
+      replace: "Připravujeme pro vás nový kus. Jakmile bude na cestě, dáme vám vědět.",
+      discount: "Prohlédneme si ho a vrátíme vám dohodnutou část ceny.",
+      refund: "Prohlédneme si ho a vrátíme vám peníze stejnou cestou, jakou k nám platba přišla.",
     },
-    preview: (order) => `Zásilka k objednávce ${order} ke mně dorazila.`,
+    preview: (order) => `Zásilka k objednávce ${order} k nám dorazila.`,
     eyebrowClaim: "Reklamace",
     eyebrowReturn: "Vrácení",
-    title: "Zboží ke mně",
+    title: "Zboží k nám",
     accent: "dorazilo.",
     intro:
-      "vrácená zásilka ke mně v pořádku dorazila — nic se neztratilo. Kousek si teď prohlédnu a pokračuji ve vyřízení.",
+      "vrácená zásilka k nám v pořádku dorazila — nic se neztratilo. Kousek si teď prohlédneme a pokračujeme ve vyřízení.",
     order: "Objednávka",
     received: "Přijato",
     resolution: "Způsob vyřízení",
@@ -73,8 +73,8 @@ export const COPY: Localized<{
     viewOrder: "Zobrazit objednávku",
     protocol: "Protokol (PDF)",
     outro:
-      "O vyřízení vám pošlu písemné potvrzení e-mailem. Kdyby cokoli, napište mi na info@eshop.example — odpovídám sama.",
-    closing: "Děkuji za trpělivost,",
+      "O vyřízení vám pošleme písemné potvrzení e-mailem. Kdyby cokoli, napište nám na eshop@familyofmove.cz.",
+    closing: "Děkujeme za trpělivost,",
   },
   sk: {
     next: {
@@ -98,7 +98,7 @@ export const COPY: Localized<{
     viewOrder: "Zobraziť objednávku",
     protocol: "Protokol (PDF)",
     outro:
-      "O vybavení vám pošlem písomné potvrdenie e-mailom. Keby čokoľvek, napíšte mi na info@eshop.example — odpovedám sama.",
+      "O vybavení vám pošlem písomné potvrdenie e-mailom. Keby čokoľvek, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
     closing: "Ďakujem za trpezlivosť,",
   },
   pl: {
@@ -123,7 +123,7 @@ export const COPY: Localized<{
     viewOrder: "Zobacz zamówienie",
     protocol: "Protokół (PDF)",
     outro:
-      "Gdy sprawa będzie załatwiona, wyślę Państwu pisemne potwierdzenie e-mailem. W razie pytań proszę pisać na info@eshop.example — odpowiadam osobiście.",
+      "Gdy sprawa będzie załatwiona, wyślę Państwu pisemne potwierdzenie e-mailem. W razie pytań proszę pisać na eshop@familyofmove.cz — odpowiadam osobiście.",
     closing: "Dziękuję za cierpliwość",
   },
   de: {
@@ -149,7 +149,7 @@ export const COPY: Localized<{
     viewOrder: "Bestellung ansehen",
     protocol: "Protokoll (PDF)",
     outro:
-      "Über die Erledigung schicke ich Ihnen eine schriftliche Bestätigung per E-Mail. Bei Fragen schreiben Sie mir an info@eshop.example – ich antworte selbst.",
+      "Über die Erledigung schicke ich Ihnen eine schriftliche Bestätigung per E-Mail. Bei Fragen schreiben Sie mir an eshop@familyofmove.cz – ich antworte selbst.",
     closing: "Danke für Ihre Geduld",
   },
   en: {
@@ -174,7 +174,7 @@ export const COPY: Localized<{
     viewOrder: "View order",
     protocol: "Record (PDF)",
     outro:
-      "Once it's all settled, I'll send you written confirmation by e-mail. If anything comes up, write to me at info@eshop.example — I answer every message myself.",
+      "Once it's all settled, I'll send you written confirmation by e-mail. If anything comes up, write to me at eshop@familyofmove.cz — I answer every message myself.",
     closing: "Thank you for your patience,",
   },
 }
@@ -248,7 +248,7 @@ const mockBase: ReturnReceivedEmailProps = {
   orderNumber: "#12345",
   kind: "reklamace",
   resolution: "repair",
-  orderLink: "https://eshop.example/orders/12345",
+  orderLink: "https://familyofmove.cz/orders/12345",
 }
 
 const mockReturnReceived: Localized<ReturnReceivedEmailProps> = {

@@ -41,14 +41,14 @@ export const COPY: Localized<{
   defaultLocation: string
 }> = {
   cs: {
-    preview: (n) => `Objednávka ${n} je zabalená a čeká na vás v dílně.`,
+    preview: (n) => `Objednávka ${n} je zabalená a čeká na vás.`,
     eyebrow: "Osobní odběr",
     title: "Zabaleno,",
-    accent: "čeká na vás v dílně.",
+    accent: "čeká na vás.",
     introVoucher: (n) =>
-      `vaše objednávka ${n} je vyřízená — dárkový poukaz mám vytištěný a čeká na vás u mě v dílně. Kde a kdy si ho můžete vyzvednout, najdete níže.`,
+      `vaše objednávka ${n} je vyřízená — dárkový poukaz máme vytištěný a čeká na vás. Kde a kdy si ho můžete vyzvednout, najdete níže.`,
     intro: (n) =>
-      `vaši objednávku ${n} mám zabalenou a čeká na vás u mě v dílně. Kde a kdy si ji můžete vyzvednout, najdete níže.`,
+      `vaši objednávku ${n} máme zabalenou a čeká na vás. Kde a kdy si ji můžete vyzvednout, najdete níže.`,
     order: "Objednávka",
     place: "Místo",
     address: "Adresa",
@@ -59,14 +59,14 @@ export const COPY: Localized<{
     payCashBefore: "Objednávku budete platit až při vyzvednutí — připravte si prosím",
     payCash: (a) => `${a} v hotovosti`,
     payTransfer: (acc, n) =>
-      `, nebo mi částku pošlete převodem na účet ${acc} ještě před vyzvednutím (do zprávy pro příjemce napište ${n}).`,
+      `, nebo nám částku pošlete převodem na účet ${acc} ještě před vyzvednutím (do zprávy pro příjemce napište ${n}).`,
     payAgree: ", nebo se se mnou předem domluvte na převodu na účet.",
     paid: "Objednávka je zaplacená, stačí si pro ni přijít.",
     viewOrder: "Zobrazit objednávku",
     arrange:
-      "Termín vyzvednutí si prosím domluvíme — napište mi na info@eshop.example nebo mi zavolejte. ",
-    canWait: "Kdyby se vám to teď nehodilo, napište mi; objednávka u mě počká.",
-    defaultLocation: "Dílna Demo Shop, Praha",
+      "Termín vyzvednutí si prosím domluvíme — napište nám na eshop@familyofmove.cz nebo nám zavolejte. ",
+    canWait: "Kdyby se vám to teď nehodilo, napište nám; objednávka u nás počká.",
+    defaultLocation: "Family of Move, Mírové náměstí 1396, 397 01 Písek",
   },
   sk: {
     preview: (n) => `Objednávka ${n} je zabalená a čaká na vás v dielni.`,
@@ -92,9 +92,9 @@ export const COPY: Localized<{
     paid: "Objednávka je zaplatená, stačí si po ňu prísť.",
     viewOrder: "Zobraziť objednávku",
     arrange:
-      "Termín vyzdvihnutia si, prosím, dohodneme — napíšte mi na info@eshop.example alebo mi zavolajte. ",
+      "Termín vyzdvihnutia si, prosím, dohodneme — napíšte mi na eshop@familyofmove.cz alebo mi zavolajte. ",
     canWait: "Keby sa vám to teraz nehodilo, napíšte mi; objednávka u mňa počká.",
-    defaultLocation: "Dielňa Demo Shop, Praha",
+    defaultLocation: "Dielňa Family of Move, Praha",
   },
   pl: {
     preview: (n) => `Zamówienie ${n} jest zapakowane i czeka na Państwa w pracowni.`,
@@ -120,9 +120,9 @@ export const COPY: Localized<{
     paid: "Zamówienie jest opłacone, wystarczy po nie przyjść.",
     viewOrder: "Zobacz zamówienie",
     arrange:
-      "Termin odbioru ustalimy indywidualnie — proszę napisać na info@eshop.example albo zadzwonić. ",
+      "Termin odbioru ustalimy indywidualnie — proszę napisać na eshop@familyofmove.cz albo zadzwonić. ",
     canWait: "Jeśli teraz Państwu nie pasuje, proszę dać znać; zamówienie u mnie poczeka.",
-    defaultLocation: "Pracownia Demo Shop, Praha",
+    defaultLocation: "Pracownia Family of Move, Praha",
   },
   de: {
     preview: (n) => `Bestellung ${n} ist verpackt und wartet in der Werkstatt auf Sie.`,
@@ -148,9 +148,9 @@ export const COPY: Localized<{
     paid: "Die Bestellung ist bezahlt – Sie müssen sie nur noch abholen.",
     viewOrder: "Bestellung ansehen",
     arrange:
-      "Den Abholtermin vereinbaren wir gern individuell – schreiben Sie mir an info@eshop.example oder rufen Sie mich an. ",
+      "Den Abholtermin vereinbaren wir gern individuell – schreiben Sie mir an eshop@familyofmove.cz oder rufen Sie mich an. ",
     canWait: "Wenn es Ihnen gerade nicht passt, sagen Sie mir Bescheid; die Bestellung wartet bei mir.",
-    defaultLocation: "Werkstatt Demo Shop, Praha",
+    defaultLocation: "Werkstatt Family of Move, Praha",
   },
   en: {
     preview: (n) => `Order ${n} is packed and waiting for you at the studio.`,
@@ -176,9 +176,9 @@ export const COPY: Localized<{
     paid: "Your order is paid — just come and pick it up.",
     viewOrder: "View order",
     arrange:
-      "Let's arrange a time for you to collect it — write to me at info@eshop.example or give me a call. ",
+      "Let's arrange a time for you to collect it — write to me at eshop@familyofmove.cz or give me a call. ",
     canWait: "If now isn't a good time, just let me know; your order can wait for you here.",
-    defaultLocation: "Demo Shop studio, Praha",
+    defaultLocation: "Family of Move studio, Praha",
   },
 }
 
@@ -209,7 +209,7 @@ function OrderReadyPickupEmailComponent({
   customerName,
   orderNumber = "",
   pickupLocation,
-  pickupAddress = "Ulice 1, 100 00 Praha",
+  pickupAddress = "Mírové náměstí 1396, 397 01 Písek",
   pickupHours,
   readyDate,
   pickupDeadline,
@@ -281,9 +281,9 @@ export const OrderReadyPickupEmail = (props: OrderReadyPickupEmailProps) => (
 const mockOrderReadyPickup: OrderReadyPickupEmailProps = {
   customerName: "Jan Novák",
   orderNumber: "#12345",
-  pickupAddress: "Ulice 1, 100 00 Praha",
+  pickupAddress: "Mírové náměstí 1396, 397 01 Písek",
   readyDate: "2. 11. 2026",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   // Náhled ukazuje ten horší případ — nezaplacenou objednávku.
   amountDue: "1 290 Kč",
   bankAccount: "1234567890/2010",

@@ -3,12 +3,22 @@
  *
  * Šablona → její objekt `COPY` (texty po jazycích). Upravuje se jen čeština
  * a jen textová pole; funkce (např. skloňování) zůstávají v kódu. Šablony
- * bez `COPY` (kurzy, souhrny pro majitelku) tu nejsou — u nich jde upravit
+ * bez `COPY` (souhrny pro majitelku) tu nejsou — u nich jde upravit
  * jen předmět.
  *
  * Seznam odpovídá souborům `emails/*.tsx` s `export const COPY`.
  */
 import type { Localized } from "./shared/email-locale"
+import { COPY as COPY_BUNDLE_PUBLISHED } from "./templates/bundle-published"
+import { COPY as COPY_COURSE_MESSAGE } from "./templates/course-message"
+import { COPY as COPY_COURSE_PAYMENT_EXPIRED } from "./templates/course-payment-expired"
+import { COPY as COPY_COURSE_REMINDER } from "./templates/course-reminder"
+import { COPY as COPY_COURSE_REQUEST } from "./templates/course-request"
+import { COPY as COPY_COURSE_RESERVATION_CANCELLED } from "./templates/course-reservation-cancelled"
+import { COPY as COPY_COURSE_RESERVATION_CONFIRMED } from "./templates/course-reservation-confirmed"
+import { COPY as COPY_COURSE_TERM_CANCELLED } from "./templates/course-term-cancelled"
+import { COPY as COPY_COURSE_WAITLIST_SPOT } from "./templates/course-waitlist-spot"
+import { COPY as COPY_PROMOTIONAL } from "./templates/promotional"
 import { COPY as COPY_ABANDONED_CART } from "./templates/abandoned-cart"
 import { COPY as COPY_ACCOUNT_DELETED } from "./templates/account-deleted"
 import { COPY as COPY_COMMISSION_CANCELLED } from "./templates/commission-cancelled"
@@ -111,4 +121,14 @@ export const EMAIL_COPY: Record<string, Localized<Record<string, unknown>>> = {
   "surcharge-confirmed": COPY_SURCHARGE_CONFIRMED as unknown as Localized<Record<string, unknown>>,
   "surcharge-notice": COPY_SURCHARGE_NOTICE as unknown as Localized<Record<string, unknown>>,
   "welcome": COPY_WELCOME as unknown as Localized<Record<string, unknown>>,
+  "bundle-published": COPY_BUNDLE_PUBLISHED as unknown as Localized<Record<string, unknown>>,
+  "course-message": COPY_COURSE_MESSAGE as unknown as Localized<Record<string, unknown>>,
+  "course-payment-expired": COPY_COURSE_PAYMENT_EXPIRED as unknown as Localized<Record<string, unknown>>,
+  "course-reminder": COPY_COURSE_REMINDER as unknown as Localized<Record<string, unknown>>,
+  "course-request": COPY_COURSE_REQUEST as unknown as Localized<Record<string, unknown>>,
+  "course-reservation-cancelled": COPY_COURSE_RESERVATION_CANCELLED as unknown as Localized<Record<string, unknown>>,
+  "course-reservation-confirmed": COPY_COURSE_RESERVATION_CONFIRMED as unknown as Localized<Record<string, unknown>>,
+  "course-term-cancelled": COPY_COURSE_TERM_CANCELLED as unknown as Localized<Record<string, unknown>>,
+  "course-waitlist-spot": COPY_COURSE_WAITLIST_SPOT as unknown as Localized<Record<string, unknown>>,
+  "promotional": COPY_PROMOTIONAL as unknown as Localized<Record<string, unknown>>,
 }

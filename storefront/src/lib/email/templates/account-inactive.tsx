@@ -41,7 +41,7 @@ export const COPY: Localized<{
     title: "Účet",
     accent: "zrušíme.",
     intro:
-      "váš zákaznický účet v Demo Shop jste tři roky nepoužili. Údaje, které nepotřebujeme, zbytečně neuchováváme, proto účet zrušíme",
+      "váš zákaznický účet v Family of Move jste tři roky nepoužili. Údaje, které nepotřebujeme, zbytečně neuchováváme, proto účet zrušíme",
     keep: "Chcete si ho nechat? Stačí se do něj do té doby přihlásit — tím upozornění padá.",
     button: "Přihlásit se do účtu",
     orders: "Doklady k dřívějším objednávkám uchováváme dál, jak nám ukládá zákon.",
@@ -53,7 +53,7 @@ export const COPY: Localized<{
     title: "Účet",
     accent: "zrušíme.",
     intro:
-      "váš zákaznícky účet v Demo Shop ste tri roky nepoužili. Údaje, ktoré nepotrebujeme, zbytočne neuchovávame, preto účet zrušíme",
+      "váš zákaznícky účet v Family of Move ste tri roky nepoužili. Údaje, ktoré nepotrebujeme, zbytočne neuchovávame, preto účet zrušíme",
     keep: "Chcete si ho ponechať? Stačí sa doň dovtedy prihlásiť — tým upozornenie padá.",
     button: "Prihlásiť sa do účtu",
     orders: "Doklady k skorším objednávkam uchovávame ďalej, ako nám ukladá zákon.",
@@ -65,7 +65,7 @@ export const COPY: Localized<{
     title: "Konto",
     accent: "usuniemy.",
     intro:
-      "Państwa konto klienta w Demo Shop nie było używane od trzech lat. Nie przechowujemy niepotrzebnych danych, dlatego konto usuniemy",
+      "Państwa konto klienta w Family of Move nie było używane od trzech lat. Nie przechowujemy niepotrzebnych danych, dlatego konto usuniemy",
     keep: "Chcą je Państwo zachować? Wystarczy do tego czasu się zalogować — powiadomienie wtedy przestaje obowiązywać.",
     button: "Zaloguj się",
     orders: "Dokumenty do wcześniejszych zamówień przechowujemy nadal, zgodnie z przepisami.",
@@ -77,7 +77,7 @@ export const COPY: Localized<{
     title: "Konto",
     accent: "wird gelöscht.",
     intro:
-      "Ihr Kundenkonto bei Demo Shop wurde drei Jahre nicht genutzt. Daten, die wir nicht brauchen, bewahren wir nicht auf, deshalb löschen wir das Konto",
+      "Ihr Kundenkonto bei Family of Move wurde drei Jahre nicht genutzt. Daten, die wir nicht brauchen, bewahren wir nicht auf, deshalb löschen wir das Konto",
     keep: "Möchten Sie es behalten? Melden Sie sich bis dahin einfach an — damit ist der Hinweis erledigt.",
     button: "Anmelden",
     orders: "Belege zu früheren Bestellungen bewahren wir weiterhin auf, wie es das Gesetz verlangt.",
@@ -89,7 +89,7 @@ export const COPY: Localized<{
     title: "Account",
     accent: "to be closed.",
     intro:
-      "your customer account at Demo Shop has not been used for three years. We do not keep data we no longer need, so we will close the account",
+      "your customer account at Family of Move has not been used for three years. We do not keep data we no longer need, so we will close the account",
     keep: "Want to keep it? Just sign in before then — that cancels this notice.",
     button: "Sign in",
     orders: "Documents for earlier orders are kept as the law requires.",
@@ -123,5 +123,5 @@ function AccountInactiveEmailComponent({ customerName, deletionDate, accountLink
 export const AccountInactiveEmail = (props: AccountInactiveEmailProps) => <AccountInactiveEmailComponent {...props} />
 
 export default () => (
-  <AccountInactiveEmailComponent customerName="Jana" deletionDate="29. 12. 2029" accountLink="https://eshop.example/cz/account" />
+  <AccountInactiveEmailComponent customerName="Jana" deletionDate="29. 12. 2029" accountLink="https://familyofmove.cz/cz/account" />
 )

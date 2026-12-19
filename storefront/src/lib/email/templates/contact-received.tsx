@@ -36,15 +36,15 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: "Vaše zpráva ke mně dorazila — ozvu se do dvou pracovních dnů.",
+    preview: "Vaše zpráva k nám dorazila — ozveme se do dvou pracovních dnů.",
     eyebrow: "Kontakt · Zpráva přijata",
     title: "Zprávu",
-    accent: "mám.",
+    accent: "máme.",
     intro:
-      "děkuji za zprávu — dorazila v pořádku. Ozvu se vám zpravidla do dvou pracovních dnů; když stojím u pece, může to výjimečně trvat o kousek déle.",
+      "děkujeme za zprávu — dorazila v pořádku. Ozveme se vám zpravidla do dvou pracovních dnů.",
     yours: "Vaše zpráva",
     more: "Chcete něco doplnit? Stačí na tento e-mail odpovědět.",
-    closing: "Děkuji a ozvu se,",
+    closing: "Děkujeme a ozveme se,",
   },
   sk: {
     preview: "Vaša správa ku mne dorazila — ozvem sa do dvoch pracovných dní.",

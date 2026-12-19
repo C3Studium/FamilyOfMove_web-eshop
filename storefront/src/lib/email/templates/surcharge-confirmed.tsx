@@ -52,17 +52,17 @@ export const COPY: Localized<{
     title: "Příplatek",
     accent: "jak jsme se domluvili.",
     intro: (n, title) =>
-      `potvrzuji, že k vaší zakázce${n ? ` ${n}` : ""}${title ? ` (${title})` : ""} přibyl příplatek, na kterém jsme se spolu domluvili — po telefonu, e-mailem nebo zprávou. Tímto e-mailem vám ho jen písemně potvrzuji, ať to máte černé na bílém.`,
+      `potvrzujeme, že k vaší zakázce${n ? ` ${n}` : ""}${title ? ` (${title})` : ""} přibyl příplatek, na kterém jsme se spolu domluvili — po telefonu, e-mailem nebo zprávou. Tímto e-mailem vám ho jen písemně potvrzujeme, ať to máte černé na bílém.`,
     order: "Objednávka",
     product: "Výrobek",
     surcharge: "Příplatek",
     balance: "Zbývá doplatit",
     invoice:
-      "Příplatek je součástí doplatku, který vám pošlu k zaplacení zvlášť — na faktuře ho uvidíte jako samostatnou položku.",
+      "Příplatek je součástí doplatku, který vám pošleme k zaplacení zvlášť — na faktuře ho uvidíte jako samostatnou položku.",
     disagree: (email, phone) => (
       <>
-        Kdybyste s příplatkem nesouhlasili nebo si nebyli čímkoli jistí, napište mi na {email}{" "}
-        nebo zavolejte na {phone}. Ráda to s vámi proberu.
+        Kdybyste s příplatkem nesouhlasili nebo si nebyli čímkoli jistí, napište nám na {email}{" "}
+        nebo zavolejte na {phone}. Rádi to s vámi probereme.
       </>
     ),
     viewOrder: "Zobrazit objednávku",
@@ -221,7 +221,7 @@ const mockSurchargeConfirmed: SurchargeConfirmedEmailProps = {
   surchargeAmount: "250 Kč",
   newBalance: "3 475 Kč",
   reason: "Telefon 5. 10. — ruční zdobení navíc",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
 }
 
 export default () => (

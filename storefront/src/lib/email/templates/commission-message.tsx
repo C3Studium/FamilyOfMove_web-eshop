@@ -42,16 +42,16 @@ export const COPY: Localized<{
   replyButton: string
 }> = {
   cs: {
-    preview: (n) => `Píšu vám z dílny k zakázce ${n}.`,
+    preview: (n) => `Píšeme vám k zakázce ${n}.`,
     eyebrow: "Zakázka",
-    title: "Zpráva z dílny",
+    title: "Zpráva z e-shopu",
     accent: "k vaší zakázce.",
     intro: (n, title) =>
-      `píšu vám k vaší zakázce${n ? ` ${n}` : ""}${title ? ` (${title})` : ""}:`,
-    photoOnly: "Posílám fotku z výroby — podívejte se, jak to zatím vypadá.",
+      `píšeme vám k vaší zakázce${n ? ` ${n}` : ""}${title ? ` (${title})` : ""}:`,
+    photoOnly: "Posíláme fotku z výroby — podívejte se, jak to zatím vypadá.",
     photoAlt: "Fotka z výroby",
     reply:
-      "Odpovědět mi můžete přímo u své objednávky — napište mi tam, nebo přiložte vlastní fotku. Celé naše vlákno tam uvidíte pohromadě.",
+      "Odpovědět nám můžete přímo u své objednávky — napište nám tam, nebo přiložte vlastní fotku. Celé naše vlákno tam uvidíte pohromadě.",
     replyButton: "Odpovědět obchodu",
   },
   sk: {
@@ -173,7 +173,7 @@ export const CommissionMessageEmail = (props: CommissionMessageEmailProps) => (
 const mockCommissionMessage: CommissionMessageEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#0026",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
   photoUrl:
     "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
 }

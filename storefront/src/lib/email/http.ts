@@ -216,6 +216,8 @@ export type RenderRequest = {
   locale: string | null
   preview: boolean
   texts: Record<string, string> | null
+  /** Náhled ve Studiu: `data-copy-key` u textů šablony. */
+  mark_copy: boolean
   legal_facts?: LiveLegalFacts | null
 }
 
@@ -230,6 +232,7 @@ export const parseRenderBody = (body: unknown): RenderRequest => {
     locale: optionalString(body, "locale", 16),
     preview,
     texts: textsOf(body),
+    mark_copy: body.mark_copy === true,
     ...(legalFacts !== undefined ? { legal_facts: legalFacts } : {}),
   }
 }
@@ -334,6 +337,7 @@ export const handleEmailRequest = async (
       locale: parsed.locale,
       preview: parsed.preview,
       texts: parsed.texts,
+      markCopy: parsed.mark_copy,
       legalFacts,
     })
     return json(200, { subject: rendered.subject, html: rendered.html, text: rendered.text })

@@ -45,20 +45,20 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: (n) => `Zakázka ${n} je ve výrobě — právě jsem se pustila do práce.`,
+    preview: (n) => `Zakázka ${n} je ve výrobě — právě jsme se pustili do práce.`,
     eyebrow: "Zakázka",
     title: "Výroba",
     accent: "začíná.",
     intro: (n) =>
-      `právě se pouštím do výroby vaší zakázky ${n}. Každý kousek u mě vzniká rukama — modelování, sušení, dokončení si žádají svůj čas, tak prosím o trpělivost.`,
+      `právě se pouštíme do výroby vaší zakázky ${n}. Výroba si žádá svůj čas, prosíme o trpělivost.`,
     order: "Objednávka",
     estimate: "Předpokládané dokončení",
     started: "Výroba právě začala — od této chvíle běží i lhůta dokončení.",
     deposit:
-      "Od odeslání tohoto e-mailu platí, že při zrušení zakázky se záloha nevrací; všechno, co jste zaplatili nad zálohu, vám vrátím do 14 dnů. Tak to stojí v obchodních podmínkách (článek Výroba na zakázku), se kterými jste při objednávce souhlasili: záloha kryje materiál, návrh a čas, který už jsem do vašeho kousku vložila.",
-    next: "Jakmile bude hotovo, napíšu vám a domluvíme se na odeslání nebo předání.",
+      "Od odeslání tohoto e-mailu platí, že při zrušení zakázky se záloha nevrací; všechno, co jste zaplatili nad zálohu, vám vrátíme do 14 dnů. Tak to stojí v obchodních podmínkách (článek Výroba na zakázku), se kterými jste při objednávce souhlasili: záloha kryje materiál, návrh a čas, který už jsme do vašeho kousku vložili.",
+    next: "Jakmile bude hotovo, napíšeme vám a domluvíme se na odeslání nebo předání.",
     viewOrder: "Zobrazit objednávku",
-    closing: "Děkuji a těším se,",
+    closing: "Děkujeme a těšíme se,",
   },
   sk: {
     preview: (n) => `Zákazka ${n} je vo výrobe — práve som sa pustila do práce.`,
@@ -186,7 +186,7 @@ export const OrderProcessingEmail = (props: OrderProcessingEmailProps) => (
 const mockOrderProcessing: OrderProcessingEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "#12345",
-  orderLink: "https://eshop.example/orders/12345",
+  orderLink: "https://familyofmove.cz/orders/12345",
 };
 
 export default () => <OrderProcessingEmailComponent {...mockOrderProcessing} />;

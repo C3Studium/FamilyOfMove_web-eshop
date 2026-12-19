@@ -66,23 +66,23 @@ export const COPY: Localized<{
   privacy: string
 }> = {
   cs: {
-    preview: "Odběr novinek je potvrzený — děkuji.",
+    preview: "Odběr novinek je potvrzený — děkujeme.",
     title: "Odběr",
     accent: "je potvrzený.",
     recorded: (email, confirmedOn) =>
-      `děkuji — ${email ? `adresu ${email} ` : "vaši adresu "}jsem zapsala mezi odběratele${
+      `děkujeme — ${email ? `adresu ${email} ` : "vaši adresu "}jsme zapsali mezi odběratele${
         confirmedOn ? `, potvrzeno ${confirmedOn}` : ""
-      }. Od téhle chvíle vám budu posílat novinky z dílny.`,
+      }. Od téhle chvíle vám budeme posílat novinky.`,
     frequency:
-      "Nebude jich moc. Píšu, když z pece vyjde něco nového, když otevřu termín kurzu nebo když mám v dílně něco, co stojí za řeč — tedy několikrát do roka, ne každý týden.",
+      "Nebude jich moc. Píšeme, jen když máme něco nového — několikrát do roka, ne každý týden.",
     browse: "Prohlédnout nabídku",
     unsubscribeBefore: "Odhlásit se můžete kdykoli a zdarma — stačí jedno kliknutí",
     unsubscribeLinkText: "zde",
     unsubscribeAfter: ". Nic vysvětlovat nemusíte.",
     unsubscribeFooter:
-      "Odhlásit se můžete kdykoli a zdarma — odkaz najdete v patičce každé zprávy, kterou od mě dostanete.",
+      "Odhlásit se můžete kdykoli a zdarma — odkaz najdete v patičce každé zprávy, kterou od nás dostanete.",
     privacy:
-      "Vaši adresu používám jen k posílání těchto novinek a nikomu ji nepředávám. Víc najdete v zásadách ochrany osobních údajů.",
+      "Vaši adresu používáme jen k posílání těchto novinek a nikomu ji nepředáváme. Víc najdete v zásadách ochrany osobních údajů.",
   },
   sk: {
     preview: "Odber noviniek je potvrdený — ďakujem.",
@@ -213,7 +213,7 @@ export const NewsletterWelcomeEmail = (props: NewsletterWelcomeEmailProps) => (
 const mockNewsletterWelcome: NewsletterWelcomeEmailProps = {
   customerName: "Petr Novotný",
   email: "petr.novotny@email.cz",
-  unsubscribeLink: "https://eshop.example/newsletter/unsubscribe?token=abc123",
+  unsubscribeLink: "https://familyofmove.cz/newsletter/unsubscribe?token=abc123",
   confirmedOn: "20. 10. 2026",
 }
 

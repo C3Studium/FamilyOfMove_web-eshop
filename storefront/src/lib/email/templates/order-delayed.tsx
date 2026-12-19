@@ -46,27 +46,27 @@ export const COPY: Localized<{
   soon: string
 }> = {
   cs: {
-    preview: (c, n) => `${c ? "Zakázka" : "Objednávka"} ${n} se zdrží — omlouvám se a děkuji za trpělivost.`,
+    preview: (c, n) => `${c ? "Zakázka" : "Objednávka"} ${n} se zdrží — omlouváme se a děkujeme za trpělivost.`,
     eyebrow: (c, n) => `${c ? "Zakázka" : "Objednávka"} ${n}`,
-    title: "Omlouvám se,",
+    title: "Omlouváme se,",
     accent: (c) => `${c ? "zakázka" : "objednávka"} se zdrží.`,
     intro: (c, n) =>
-      `omlouvám se — vaše ${c ? "zakázka" : "objednávka"} ${n} se zdrží. Ruční výroba má svůj rytmus a tentokrát si vyžádala víc času, než jsem počítala. Nový termín najdete níže; kdyby vám nevyhovoval, napište mi a domluvíme se, co dál.`,
-    stillMakingOne: "Ještě dodělávám tenhle kousek:",
-    stillMakingMany: "Ještě dodělávám tyhle kousky:",
+      `omlouváme se — vaše ${c ? "zakázka" : "objednávka"} ${n} se zdrží. Příprava si vyžádala víc času, než jsme počítali. Nový termín najdete níže; kdyby vám nevyhovoval, napište nám a domluvíme se, co dál.`,
+    stillMakingOne: "Ještě doděláváme tenhle kousek:",
+    stillMakingMany: "Ještě doděláváme tyhle kousky:",
     sendWhole: (many) =>
-      `Objednávku vám pošlu celou, jakmile ${many ? "budou hotové" : "bude hotový"}. Kdybyste chtěli zbytek poslat dřív, napište mi.`,
+      `Objednávku vám pošleme celou, jakmile ${many ? "budou hotové" : "bude hotový"}. Kdybyste chtěli zbytek poslat dřív, napište nám.`,
     noun: (c) => (c ? "Zakázka" : "Objednávka"),
     product: "Výrobek",
     originalDate: "Původní termín",
     newDate: "Nový termín",
     reason: "Důvod",
-    note: "Raději pořádně než rychle — děkuji, že mi dáte ten čas.",
-    compensation: (o) => `Jako poděkování za trpělivost jsem pro vás připravila: ${o}.`,
+    note: "Raději pořádně než rychle — děkujeme, že nám dáte ten čas.",
+    compensation: (o) => `Jako poděkování za trpělivost jsme pro vás připravili: ${o}.`,
     track: "Sledovat objednávku",
     viewOrder: "Zobrazit objednávku",
-    questions: "Kdybyste chtěli cokoli vědět, napište mi na",
-    closing: "Děkuji za trpělivost,",
+    questions: "Kdybyste chtěli cokoli vědět, napište nám na",
+    closing: "Děkujeme za trpělivost,",
     soon: "co nevidět",
   },
   sk: {
@@ -287,9 +287,9 @@ const mockOrderDelayed: OrderDelayedEmailProps = {
   orderNumber: "#12345",
   originalDeliveryDate: "15. 10. 2026",
   newDeliveryDate: "22. 10. 2026",
-  orderLink: "https://eshop.example/cz/order/order_12345/confirmed",
-  supportEmail: "info@eshop.example",
-  delayedItems: ["Pítko pro ptáky — List velký 44 cm", "Vlčí mák červeno oranžový · 3 ks"],
+  orderLink: "https://familyofmove.cz/cz/order/order_12345/confirmed",
+  supportEmail: "eshop@familyofmove.cz",
+  delayedItems: ["Mikina s kapucí — černá · M", "Tričko Family of Move — bílé · 3 ks"],
   wholeOrder: false,
 }
 

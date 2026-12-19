@@ -199,8 +199,8 @@ const mock: ContractResentEmailProps = {
   customerName: "Jana Nováková",
   orderNumber: "1240",
   documentTitle: "Potvrzení objednávky",
-  documentUrl: "https://media.eshop.example/orders/order_1/potvrzeni-objednavky.pdf",
-  orderLink: "https://eshop.example/cz/order/order_1/confirmed",
+  documentUrl: "https://media.familyofmove.cz/orders/order_1/potvrzeni-objednavky.pdf",
+  orderLink: "https://familyofmove.cz/cz/order/order_1/confirmed",
 }
 
 export default () => <ContractResentEmailComponent {...mock} />

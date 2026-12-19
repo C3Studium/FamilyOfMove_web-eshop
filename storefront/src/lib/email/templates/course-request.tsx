@@ -11,6 +11,7 @@ import {
   P,
   Signature,
 } from "../components/email-ui"
+import { csOnly, fill, useCopy } from "../components/email-i18n"
 import { storefrontBase } from "../shared/storefront-url"
 
 /**
@@ -41,12 +42,41 @@ interface CourseRequestEmailProps {
 
 const persons = (count: number) => (count === 1 ? "1 osoba" : count < 5 ? `${count} osoby` : `${count} osob`)
 
+/** Texty upravitelné ve Studiu → E-maily; `{značky}` doplňuje šablona. */
+export const COPY = csOnly({
+  previewApproved: "Místo na kurzu {kurz} pro vás máme — stačí vybrat platbu.",
+  previewDenied: "Na kurzu {kurz} vám bohužel místo nabídnout nemůžeme.",
+  previewReceived: "Žádost o místo na kurzu {kurz} máme — ozveme se vám.",
+  eyebrowApproved: "Kurz · žádost schválena",
+  eyebrowDenied: "Kurz · žádost",
+  eyebrowReceived: "Kurz · žádost o místo",
+  titleApproved: "Dobrá zpráva,",
+  accentApproved: "místo pro vás máme.",
+  titleDenied: "Je nám líto,",
+  accentDenied: "tentokrát to nepůjde.",
+  titleReceived: "Žádost máme,",
+  accentReceived: "ozveme se vám.",
+  introApproved: "termín byl plně obsazený, ale uděláme pro vás výjimku. Rezervaci jsme vám připravili — stačí v ní vybrat, jak zaplatíte, a potvrdit podmínky.",
+  introDenied: "děkujeme za zájem o kurz. Na tenhle termín vám bohužel místo navíc nabídnout nemůžeme — kapacita je opravdu plná.",
+  introReceived: "děkujeme za žádost o místo na kurzu. Termín je plně obsazený, takže se podíváme, jestli pro vás můžeme udělat výjimku, a ozveme se — e-mailem, nebo vám zavoláme. Zatím nic neplatíte.",
+  courseLabel: "Kurz",
+  whenLabel: "Kdy",
+  placeLabel: "Kde",
+  personsLabel: "Počet osob",
+  priceLabel: "Cena",
+  howToPay: "Zaplatit můžete hned kartou, nebo až na místě před začátkem kurzu. Místo vám držíme 24 hodin — když se do té doby rezervace nepotvrdí, nabídneme ho dalším zájemcům.",
+  confirmReservation: "Potvrdit rezervaci",
+  otherTerm: "Rezervovat si můžete jiný termín — nové termíny pravidelně vypisujeme.",
+  pickOtherTerm: "Vybrat jiný termín",
+  spotNote: "Kdyby se mezitím místo uvolnilo, napíšeme vám i tak.",
+})
+
 function CourseRequestEmailComponent({
   variant = "received",
   customerName = "Vážený zákazníku",
-  courseTitle = "Kurz točení pro dospělé",
+  courseTitle = "Parkour workshop pro dospělé",
   courseDate = "sobota 12. 9. 2026 10:00",
-  courseLocation = "Provozovna",
+  courseLocation = "Písek",
   partySize = 1,
   totalAmount = "",
   reservationLink = "",
@@ -56,36 +86,33 @@ function CourseRequestEmailComponent({
   const coursesUrl = base ? `${base}/kurzy#rezervace` : ""
   const approved = variant === "approved"
   const denied = variant === "denied"
+  const t = useCopy(COPY)
 
   return (
     <EmailLayout
       preview={
-        approved
-          ? `Místo na kurzu ${courseTitle} pro vás mám — stačí vybrat platbu.`
-          : denied
-            ? `Na kurzu ${courseTitle} vám bohužel místo nabídnout nemohu.`
-            : `Žádost o místo na kurzu ${courseTitle} mám — ozvu se vám.`
+        fill(approved ? t.previewApproved : denied ? t.previewDenied : t.previewReceived, { kurz: courseTitle })
       }
     >
-      <Eyebrow>{approved ? "Kurz · žádost schválena" : denied ? "Kurz · žádost" : "Kurz · žádost o místo"}</Eyebrow>
-      <EmailH1 accent={approved ? "místo pro vás mám." : denied ? "tentokrát to nepůjde." : "ozvu se vám."}>
-        {approved ? "Dobrá zpráva," : denied ? "Je mi líto," : "Žádost mám,"}
+      <Eyebrow>{approved ? t.eyebrowApproved : denied ? t.eyebrowDenied : t.eyebrowReceived}</Eyebrow>
+      <EmailH1 accent={approved ? t.accentApproved : denied ? t.accentDenied : t.accentReceived}>
+        {approved ? t.titleApproved : denied ? t.titleDenied : t.titleReceived}
       </EmailH1>
 
       <Greeting name={customerName} />
       <P>
         {approved
-          ? "termín byl plně obsazený, ale udělám pro vás výjimku. Rezervaci jsem vám připravila — stačí v ní vybrat, jak zaplatíte, a potvrdit podmínky."
+          ? t.introApproved
           : denied
-            ? "děkuji za zájem o kurz. Na tenhle termín vám bohužel místo navíc nabídnout nemohu — kapacita dílny je opravdu plná."
-            : "děkuji za žádost o místo na kurzu. Termín je plně obsazený, takže se podívám, jestli pro vás můžu udělat výjimku, a ozvu se — e-mailem, nebo vám zavolám. Zatím nic neplatíte."}
+            ? t.introDenied
+            : t.introReceived}
       </P>
 
-      <LedgerRow label="Kurz" value={courseTitle} />
-      <LedgerRow label="Kdy" value={courseDate} />
-      <LedgerRow label="Kde" value={courseLocation} />
-      <LedgerRow label="Počet osob" value={persons(partySize)} />
-      {approved && totalAmount ? <LedgerRow label="Cena" value={totalAmount} strong tone="olive" /> : null}
+      <LedgerRow label={t.courseLabel} value={courseTitle} />
+      <LedgerRow label={t.whenLabel} value={courseDate} />
+      <LedgerRow label={t.placeLabel} value={courseLocation} />
+      <LedgerRow label={t.personsLabel} value={persons(partySize)} />
+      {approved && totalAmount ? <LedgerRow label={t.priceLabel} value={totalAmount} strong tone="olive" /> : null}
       <LedgerEnd />
 
       {decisionNote ? <Note>{decisionNote}</Note> : null}
@@ -93,27 +120,25 @@ function CourseRequestEmailComponent({
       {approved ? (
         <>
           <P>
-            Zaplatit můžete hned kartou, nebo až na místě před začátkem kurzu.
-            Místo vám držím 24 hodin — když se do té doby rezervace nepotvrdí,
-            nabídnu ho dalším zájemcům.
+            {t.howToPay}
           </P>
           {reservationLink ? (
             <ButtonRow>
-              <EmailButton href={reservationLink}>Potvrdit rezervaci</EmailButton>
+              <EmailButton href={reservationLink}>{t.confirmReservation}</EmailButton>
             </ButtonRow>
           ) : null}
         </>
       ) : denied ? (
         <>
-          <P>Rezervovat si můžete jiný termín — nové termíny pravidelně vypisuji.</P>
+          <P>{t.otherTerm}</P>
           {coursesUrl ? (
             <ButtonRow>
-              <EmailButton href={coursesUrl}>Vybrat jiný termín</EmailButton>
+              <EmailButton href={coursesUrl}>{t.pickOtherTerm}</EmailButton>
             </ButtonRow>
           ) : null}
         </>
       ) : (
-        <Note>Kdyby se mezitím místo uvolnilo, napíšu vám i tak.</Note>
+        <Note>{t.spotNote}</Note>
       )}
 
       <Signature />
@@ -126,12 +151,14 @@ export const CourseRequestEmail = (props: CourseRequestEmailProps) => <CourseReq
 const mock: CourseRequestEmailProps = {
   variant: "approved",
   customerName: "Jana Nováková",
-  courseTitle: "Kurz točení pro dospělé",
+  courseTitle: "Parkour workshop pro dospělé",
   courseDate: "sobota 12. 9. 2026 10:00",
-  courseLocation: "Provozovna",
+  courseLocation: "Písek",
   partySize: 3,
   totalAmount: "3 000 Kč",
-  reservationLink: "https://eshop.example/cz/kurzy/rezervace/res_123?token=abc",
+  reservationLink: "https://familyofmove.cz/cz/kurzy/rezervace/res_123?token=abc",
 }
 
-export default () => <CourseRequestEmailComponent {...mock} />
+const Preview = () => <CourseRequestEmailComponent {...mock} />
+Preview.displayName = "Preview"
+export default Preview

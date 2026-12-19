@@ -36,12 +36,12 @@ export const COPY: Localized<{
     title: "Oblíbený kousek má",
     accent: "nižší cenu.",
     intro:
-      "kousek, který máte mezi oblíbenými, jsem zlevnila. Nikam nespěchám — jen jsem si řekla, že byste to rádi věděli.",
-    piece: "Kousek z dílny",
+      "kousek, který máte mezi oblíbenými, jsme zlevnili. Napadlo nás, že byste to rádi věděli.",
+    piece: "Z e-shopu",
     lowest30: "nejnižší cena za 30 dní před snížením",
     validUntil: (date) => `Tato cena platí do ${date}.`,
     view: "Zobrazit výrobek",
-    why: "Tuto zprávu vám posílám, protože máte výrobek uložený mezi oblíbenými.",
+    why: "Tuto zprávu vám posíláme, protože máte výrobek uložený mezi oblíbenými.",
   },
   sk: {
     preview: (product, price) => `${product} je teraz za ${price}.`,
@@ -263,12 +263,12 @@ export const PriceDropEmail = (props: PriceDropEmailProps) => (
 // Mock data for preview/development
 const mockPriceDrop: PriceDropEmailProps = {
   customerName: "Jan Novák",
-  productName: "Hrnek - modrý",
+  productName: "Mikina s kapucí - černá",
   productImage: "https://medusa-public-images.s3.eu-west-1.amazonaws.com/sweatshirt-vintage-front.png",
   originalPrice: "450 Kč",
   newPrice: "360 Kč",
   discountPercentage: "20%",
-  productLink: "https://eshop.example/products/hrnek-modry",
+  productLink: "https://familyofmove.cz/products/mikina-s-kapuci",
   timeLimited: true,
   expiryDate: "31. 10. 2025"
 }

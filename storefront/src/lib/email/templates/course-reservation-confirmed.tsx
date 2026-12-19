@@ -13,6 +13,7 @@ import {
   P,
   Signature,
 } from "../components/email-ui"
+import { csOnly, fill, useCopy } from "../components/email-i18n"
 import {
   COURSE_NO_WITHDRAWAL_NOTICE,
   COURSE_TERMS_ARTICLE,
@@ -78,6 +79,65 @@ interface CourseReservationConfirmedEmailProps {
   attachments_failed?: boolean
 }
 
+/** Texty upravitelné ve Studiu → E-maily; `{značky}` doplňuje šablona. */
+export const COPY = csOnly({
+  previewPaid: "Platba za kurz {kurz} ({termin}) dorazila, rezervace je potvrzená.",
+  previewFailed: "Platba za kurz {kurz} ({termin}) neprošla. Místo vám držíme, zkuste to prosím znovu.",
+  previewAwaiting: "Rezervaci kurzu {kurz} ({termin}) máme, platba zatím nedorazila.",
+  previewOnSite: "Rezervace kurzu {kurz} ({termin}) je potvrzená, platíte na místě.",
+  eyebrowChange: "Kurz · úprava rezervace",
+  eyebrowPaid: "Kurz · platba přijata",
+  eyebrowFailed: "Kurz · platba neprošla",
+  eyebrow: "Kurz · rezervace",
+  title: "Vaše rezervace",
+  titleFailed: "Platba neprošla,",
+  titleSupplement: "Změna rezervace",
+  titleChanged: "Rezervace je upravená,",
+  accentPaid: "je zaplacená a potvrzená.",
+  accentOnSite: "je potvrzená.",
+  accentAwaiting: "čeká na platbu.",
+  accentFailed: "místo vám pořád držíme.",
+  accentSupplement: "čeká na doplatek.",
+  accentRefund: "rozdíl vám vracíme.",
+  introPaid: "platba dorazila, děkujeme. Rezervace kurzu je tím potvrzená a místo je vaše. Tady je přehled:",
+  introOnSite: "děkujeme za rezervaci kurzu, je potvrzená. Zaplatíte na místě, hotově nebo kartou. Tady je přehled:",
+  introAwaiting: "děkujeme za rezervaci kurzu. Platba kartou k nám zatím nedorazila; místo vám mezitím držíme. Tady je přehled:",
+  introFailed: "platba za rezervaci kurzu neprošla nebo byla zrušená — nic jsme vám nestrhli. Místo vám ale pořád držíme, stačí zaplatit znovu. Tady je přehled:",
+  introSupplement: "změnu počtu osob máme. Platit začne, jakmile doplatíte rozdíl {rozdil} — tlačítkem níž. Do té doby platí rezervace, jak byla. Přehled po změně:",
+  introRefund: "změnu počtu osob máme. Rozdíl {rozdil} vám vracíme stejnou cestou, jakou jste platili — obvykle dorazí do několika dní. Tady je přehled:",
+  introRefundManual: "změnu počtu osob máme. Rozdíl {rozdil} vám vrátíme — automaticky to tentokrát nešlo, ozveme se vám. Tady je přehled:",
+  courseLabel: "Kurz",
+  whenLabel: "Kdy",
+  placeLabel: "Kde",
+  durationLabel: "Délka",
+  personsLabel: "Počet osob",
+  totalPriceLabel: "Cena celkem",
+  paidLabel: "Zaplaceno",
+  toPayExtraLabel: "K doplacení",
+  refundingLabel: "Vracíme",
+  toPayLabel: "K zaplacení",
+  onSitePriceLabel: "Cena (na místě)",
+  justCome: "Teď už stačí jen přijít. Vezměte si pohodlné oblečení, kterému se může ušpinit; vše ostatní máme připravené.",
+  attachedBoth: "V příloze najdete pozvánku na kurz a fakturu (PDF).",
+  attachedInvitation: "V příloze najdete pozvánku na kurz (PDF).",
+  attachedInvoice: "V příloze najdete fakturu (PDF).",
+  invitationHow: "Pozvánku si můžete vytisknout, nebo ji jen mít v telefonu.",
+  failedHow: "Tlačítkem Zaplatit níž otevřete novou platbu. Jakmile projde, pošleme vám potvrzení s pozvánkou a fakturou.",
+  failedHold: "Místo vám držíme 24 hodin od rezervace, potom ho nabídneme dalším zájemcům. Kdyby platba kartou nešla, napište nám a domluvíme se.",
+  awaitingHow: "Pokud jste platbu kartou dokončili, nemusíte nic dělat. Jakmile ji banka potvrdí, pošleme vám potvrzení s pozvánkou a fakturou.",
+  awaitingHold: "Kdyby platba neprošla nebo jste ji nestihli dokončit, zaplatíte tlačítkem níž. Místo vám držíme 24 hodin, potom ho nabídneme dalším zájemcům.",
+  onSiteHow: "Kurz zaplatíte na místě, hotově nebo kartou. Vezměte si pohodlné oblečení, kterému se může ušpinit; vše ostatní máme připravené.",
+  ifCannotCome: "Kdyby vám termín nevyšel.",
+  payExtra: "Doplatit {castka}",
+  payAgain: "Zaplatit znovu",
+  payNow: "Zaplatit",
+  viewReservation: "Zobrazit rezervaci",
+  viewAndPay: "Zobrazit rezervaci a zaplatit",
+  invitationPdf: "Pozvánka (PDF)",
+  invoicePdf: "Stáhnout fakturu (PDF)",
+  closing: "Děkujeme a těšíme se,",
+})
+
 /** Věta o přílohách — jen o tom, co opravdu přišlo. */
 function AttachmentsNote({
   invitationAttached,
@@ -86,26 +146,21 @@ function AttachmentsNote({
   invitationAttached: boolean
   invoiceAttached: boolean
 }) {
+  const t = useCopy(COPY)
   if (!invitationAttached && !invoiceAttached) return null
-  const what =
-    invitationAttached && invoiceAttached
-      ? "pozvánku na kurz a fakturu"
-      : invitationAttached
-        ? "pozvánku na kurz"
-        : "fakturu"
   return (
     <Note>
-      V příloze najdete {what} (PDF).
-      {invitationAttached ? " Pozvánku si můžete vytisknout, nebo ji jen mít v telefonu." : ""}
+      {invitationAttached && invoiceAttached ? t.attachedBoth : invitationAttached ? t.attachedInvitation : t.attachedInvoice}
+      {invitationAttached ? <> {t.invitationHow}</> : null}
     </Note>
   )
 }
 
 function CourseReservationConfirmedEmailComponent({
   customerName = "Vážený zákazníku",
-  courseTitle = "Kurz točení pro dospělé",
+  courseTitle = "Parkour workshop pro dospělé",
   courseDate = "sobota 12. 9. 2026 10:00",
-  courseLocation = "Provozovna",
+  courseLocation = "Písek",
   courseDuration = "",
   partySize = 1,
   totalAmount = "1 200 Kč",
@@ -146,76 +201,74 @@ function CourseReservationConfirmedEmailComponent({
   const termsReady = hasCourseCancellationTerms(cancellationTerms)
   const attached = termsAttached && !attachments_failed
   const versionSuffix = termsVersionLabel ? ` (znění od ${termsVersionLabel})` : ""
+  const t = useCopy(COPY)
   return (
     <EmailLayout
       preview={
-        paid
-          ? `Platba za kurz ${courseTitle} (${courseDate}) dorazila, rezervace je potvrzená.`
-          : failed
-            ? `Platba za kurz ${courseTitle} (${courseDate}) neprošla. Místo vám držím, zkuste to prosím znovu.`
-            : awaiting
-            ? `Rezervaci kurzu ${courseTitle} (${courseDate}) mám, platba zatím nedorazila.`
-            : `Rezervace kurzu ${courseTitle} (${courseDate}) je potvrzená, platíte na místě.`
+        fill(paid ? t.previewPaid : failed ? t.previewFailed : awaiting ? t.previewAwaiting : t.previewOnSite, {
+          kurz: courseTitle,
+          termin: courseDate,
+        })
       }
     >
       <Eyebrow>
-        {changed ? "Kurz · úprava rezervace" : paid ? "Kurz · platba přijata" : failed ? "Kurz · platba neprošla" : "Kurz · rezervace"}
+        {changed ? t.eyebrowChange : paid ? t.eyebrowPaid : failed ? t.eyebrowFailed : t.eyebrow}
       </Eyebrow>
       <EmailH1
         accent={
           supplement
-            ? "čeká na doplatek."
+            ? t.accentSupplement
             : refund
-              ? "rozdíl vám vracím."
+              ? t.accentRefund
               : paid
-            ? "je zaplacená a potvrzená."
-            : failed
-              ? "místo vám pořád držím."
-              : awaiting
-                ? "čeká na platbu."
-                : "je potvrzená."
+                ? t.accentPaid
+                : failed
+                  ? t.accentFailed
+                  : awaiting
+                    ? t.accentAwaiting
+                    : t.accentOnSite
         }
       >
-        {supplement ? "Změna rezervace" : changed ? "Rezervace je upravená," : failed ? "Platba neprošla," : "Vaše rezervace"}
+        {supplement ? t.titleSupplement : changed ? t.titleChanged : failed ? t.titleFailed : t.title}
       </EmailH1>
 
       <Greeting name={customerName} />
       <P>
         {supplement
-          ? `změnu počtu osob mám. Platit začne, jakmile doplatíte rozdíl ${changeAmount} — tlačítkem níž. Do té doby platí rezervace, jak byla. Přehled po změně:`
+          ? fill(t.introSupplement, { rozdil: changeAmount })
           : changeKind === "refund"
-            ? `změnu počtu osob mám. Rozdíl ${changeAmount} vám vracím stejnou cestou, jakou jste platili — obvykle dorazí do několika dní. Tady je přehled:`
+            ? fill(t.introRefund, { rozdil: changeAmount })
             : changeKind === "refund_manual"
-              ? `změnu počtu osob mám. Rozdíl ${changeAmount} vám vrátím — automaticky to tentokrát nešlo, ozvu se vám. Tady je přehled:`
-        : paid
-          ? "platba dorazila, děkuji. Rezervace kurzu je tím potvrzená a místo je vaše. Tady je přehled:"
-          : failed
-            ? "platba za rezervaci kurzu neprošla nebo byla zrušená — nic jsme vám nestrhli. Místo vám ale pořád držím, stačí zaplatit znovu. Tady je přehled:"
-            : awaiting
-            ? "děkuji za rezervaci kurzu. Platba kartou k nám zatím nedorazila; místo vám mezitím držím. Tady je přehled:"
-            : "děkuji za rezervaci kurzu, je potvrzená. Zaplatíte na místě, hotově nebo kartou. Tady je přehled:"}
+              ? fill(t.introRefundManual, { rozdil: changeAmount })
+              : paid
+                ? t.introPaid
+                : failed
+                  ? t.introFailed
+                  : awaiting
+                    ? t.introAwaiting
+                    : t.introOnSite}
       </P>
 
-      <LedgerRow label="Kurz" value={courseTitle} />
-      <LedgerRow label="Kdy" value={courseDate} />
-      <LedgerRow label="Kde" value={courseLocation} />
+      <LedgerRow label={t.courseLabel} value={courseTitle} />
+      <LedgerRow label={t.whenLabel} value={courseDate} />
+      <LedgerRow label={t.placeLabel} value={courseLocation} />
       {courseDuration ? (
-        <LedgerRow label="Délka" value={courseDuration} />
+        <LedgerRow label={t.durationLabel} value={courseDuration} />
       ) : null}
       <LedgerRow
-        label="Počet osob"
+        label={t.personsLabel}
         value={`${partySize} ${partySize === 1 ? "osoba" : partySize < 5 ? "osoby" : "osob"}`}
       />
       {changed ? (
         <>
-          <LedgerRow label="Cena celkem" value={totalAmount} />
-          <LedgerRow label="Zaplaceno" value={paidAmount} />
-          {supplement ? <LedgerRow label="K doplacení" value={amountDue} strong tone="olive" /> : null}
-          {refund ? <LedgerRow label="Vracím" value={changeAmount} strong tone="olive" /> : null}
+          <LedgerRow label={t.totalPriceLabel} value={totalAmount} />
+          <LedgerRow label={t.paidLabel} value={paidAmount} />
+          {supplement ? <LedgerRow label={t.toPayExtraLabel} value={amountDue} strong tone="olive" /> : null}
+          {refund ? <LedgerRow label={t.refundingLabel} value={changeAmount} strong tone="olive" /> : null}
         </>
       ) : (
         <LedgerRow
-          label={paid ? "Zaplaceno" : unpaid ? "K zaplacení" : "Cena (na místě)"}
+          label={paid ? t.paidLabel : unpaid ? t.toPayLabel : t.onSitePriceLabel}
           value={totalAmount}
           strong
           tone="olive"
@@ -226,8 +279,7 @@ function CourseReservationConfirmedEmailComponent({
       {paid ? (
         <>
           <P>
-            Teď už stačí jen přijít. Vezměte si pohodlné oblečení, kterému
-            se může ušpinit; vše ostatní máme v dílně připravené.
+            {t.justCome}
           </P>
           <AttachmentsNote
             invitationAttached={invitationAttached}
@@ -237,32 +289,25 @@ function CourseReservationConfirmedEmailComponent({
       ) : failed ? (
         <>
           <P>
-            Tlačítkem Zaplatit níž otevřete novou platbu. Jakmile projde, pošlu
-            vám potvrzení s pozvánkou a fakturou.
+            {t.failedHow}
           </P>
           <Note>
-            Místo vám držím 24 hodin od rezervace, potom ho nabídnu dalším
-            zájemcům. Kdyby platba kartou nešla, napište mi a domluvíme se.
+            {t.failedHold}
           </Note>
         </>
       ) : awaiting ? (
         <>
           <P>
-            Pokud jste platbu kartou dokončili, nemusíte nic dělat. Jakmile ji
-            banka potvrdí, pošlu vám potvrzení s pozvánkou a fakturou.
+            {t.awaitingHow}
           </P>
           <Note>
-            Kdyby platba neprošla nebo jste ji nestihli dokončit, zaplatíte
-            tlačítkem níž. Místo vám držím 24 hodin, potom ho nabídnu dalším
-            zájemcům.
+            {t.awaitingHold}
           </Note>
         </>
       ) : (
         <>
           <P>
-            Kurz zaplatíte na místě, hotově nebo kartou. Vezměte si pohodlné
-            oblečení, kterému se může ušpinit; vše ostatní máme
-            v dílně připravené.
+            {t.onSiteHow}
           </P>
           <AttachmentsNote invitationAttached={invitationAttached} invoiceAttached={false} />
         </>
@@ -273,7 +318,7 @@ function CourseReservationConfirmedEmailComponent({
           písm. j) OZ), a storno podmínky, které platí místo toho. Dokud
           nejsou doplněné, odkaz na jejich místo v OP — ne zástupný text. */}
       <P>
-        <strong>Kdyby vám termín nevyšel.</strong> {noWithdrawalNotice}
+        <strong>{t.ifCannotCome}</strong> {noWithdrawalNotice}
       </P>
       {termsReady ? (
         <>
@@ -340,20 +385,20 @@ function CourseReservationConfirmedEmailComponent({
           {unpaid && paymentLink ? (
             <>
               <EmailButton href={paymentLink}>
-                {supplement ? `Doplatit ${amountDue}` : failed ? "Zaplatit znovu" : "Zaplatit"}
+                {supplement ? fill(t.payExtra, { castka: amountDue }) : failed ? t.payAgain : t.payNow}
               </EmailButton>{" "}
             </>
           ) : null}
           {reservationLink ? (
             <EmailButton href={reservationLink} variant={unpaid && paymentLink ? "ghost" : undefined}>
-              {unpaid && !paymentLink ? "Zobrazit rezervaci a zaplatit" : "Zobrazit rezervaci"}
+              {unpaid && !paymentLink ? t.viewAndPay : t.viewReservation}
             </EmailButton>
           ) : null}
           {invitationUrl && !invitationAttached ? (
             <>
               {" "}
               <EmailButton href={invitationUrl} variant="ghost">
-                Pozvánka (PDF)
+                {t.invitationPdf}
               </EmailButton>
             </>
           ) : null}
@@ -361,14 +406,14 @@ function CourseReservationConfirmedEmailComponent({
             <>
               {" "}
               <EmailButton href={invoicePdfUrl} variant="ghost">
-                Stáhnout fakturu (PDF)
+                {t.invoicePdf}
               </EmailButton>
             </>
           ) : null}
         </ButtonRow>
       ) : null}
 
-      <Signature closing="Děkuji a těším se," />
+      <Signature closing={t.closing} />
     </EmailLayout>
   )
 }
@@ -380,23 +425,25 @@ export const CourseReservationConfirmedEmail = (
 // Mock data for preview/development
 const mockCourseReservationConfirmed: CourseReservationConfirmedEmailProps = {
   customerName: "Jana Nováková",
-  courseTitle: "Kurz točení pro dospělé",
+  courseTitle: "Parkour workshop pro dospělé",
   courseDate: "sobota 12. 9. 2026 10:00",
-  courseLocation: "Provozovna",
+  courseLocation: "Písek",
   courseDuration: "3 hodiny",
   partySize: 2,
   totalAmount: "2 200 Kč",
   variant: "paid",
-  reservationLink: "https://eshop.example/cz/kurzy/rezervace/res_123?token=abc",
-  invoicePdfUrl: "https://eshop.example/faktura-20260042.pdf",
+  reservationLink: "https://familyofmove.cz/cz/kurzy/rezervace/res_123?token=abc",
+  invoicePdfUrl: "https://familyofmove.cz/faktura-20260042.pdf",
   invoiceAttached: true,
-  invitationUrl: "https://media.eshop.example/courses/res_123/pozvanka.pdf",
+  invitationUrl: "https://media.familyofmove.cz/courses/res_123/pozvanka.pdf",
   invitationAttached: true,
-  termsLink: "https://eshop.example/cz/smluvni-podminky#kurzy",
+  termsLink: "https://familyofmove.cz/cz/smluvni-podminky#kurzy",
 }
 
-export default () => (
+const Preview = () => (
   <CourseReservationConfirmedEmailComponent
     {...mockCourseReservationConfirmed}
   />
 )
+Preview.displayName = "Preview"
+export default Preview

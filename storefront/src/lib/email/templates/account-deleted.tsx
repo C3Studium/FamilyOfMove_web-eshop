@@ -36,17 +36,17 @@ export const COPY: Localized<{
   closing: string
 }> = {
   cs: {
-    preview: "Váš účet jsem smazala. Děkuji za důvěru.",
+    preview: "Váš účet jsme smazali. Děkujeme za důvěru.",
     eyebrow: "Váš účet",
     title: "Na shledanou",
-    accent: "a děkuji.",
+    accent: "a děkujeme.",
     intro:
-      "váš účet jsem smazala. Osobní údaje jsem odstranila podle zásad ochrany osobních údajů; historii objednávek uchovávám jen tam, kde mi to ukládá zákon.",
+      "váš účet jsme smazali. Osobní údaje jsme odstranili podle zásad ochrany osobních údajů; historii objednávek uchováváme jen tam, kde nám to ukládá zákon.",
     account: "Účet",
     deletedOn: "Smazán dne",
-    thanks: "Děkuji za důvěru i za čas, který jste u mě strávili.",
-    note: "Dveře dílny zůstávají otevřené — nový účet si můžete založit kdykoli.",
-    notYouBefore: "Pokud jste o smazání účtu nežádali, napište mi prosím na",
+    thanks: "Děkujeme za důvěru i za čas, který jste s námi strávili.",
+    note: "Nový účet si můžete založit kdykoli.",
+    notYouBefore: "Pokud jste o smazání účtu nežádali, napište nám prosím na",
     closing: "Mějte se krásně,",
   },
   sk: {

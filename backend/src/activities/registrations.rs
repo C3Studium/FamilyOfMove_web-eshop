@@ -661,7 +661,7 @@ async fn open_payments(State(s): St, Extension(ctx): Extension<ActCtx>, Path(id)
 
 // ── zprávy rodičům ───────────────────────────────────────────────────────────
 
-/// Pošle zprávu rodičům (šablona `course-message` storefrontu: název, termín, místo, text).
+/// Pošle zprávu rodičům (šablona `activity-message` storefrontu: název, termín, místo, text).
 async fn send_message(s: &AppState, ctx: &ActCtx, entity: &str, id: &str, title: String, when: String, place: String, parents_of: Vec<String>, body: &[u8]) -> Result<Value, ApiError> {
     let b = body_obj(body)?;
     let text = b.get("text").and_then(Value::as_str).unwrap_or("").trim().to_string();
@@ -684,18 +684,11 @@ async fn send_message(s: &AppState, ctx: &ActCtx, entity: &str, id: &str, title:
             without.push(if name.is_empty() { cid.clone() } else { name });
             continue;
         };
-        let mut data = Obj::new();
-        data.insert("subject".into(), json!(subject));
-        data.insert("customerName".into(), json!(name));
-        data.insert("courseTitle".into(), json!(title));
-        data.insert("courseDate".into(), json!(when));
-        data.insert("courseLocation".into(), json!(place));
-        data.insert("message".into(), json!(text));
-        data.insert("reservationLink".into(), json!(account));
+        let data = super::notify::mail_data(super::act_db(s), &subject, &name, &title, &when, &place, &text, &account).await;
         let res = crate::provoz::customer_email::send_customer_email(
             &pctx,
             crate::provoz::customer_email::CustomerEmail {
-                template: "course-message".into(),
+                template: "activity-message".into(),
                 to: Some(email),
                 key: format!("act-message:{entity}:{id}:{stamp}:{cid}"),
                 data,

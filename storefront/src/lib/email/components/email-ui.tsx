@@ -53,7 +53,7 @@ const UI_COPY: Localized<{
     paidFor: "Za co platíte",
     hello: "Dobrý den,",
     helloName: (name) => `Dobrý den, ${name},`,
-    closing: "Přeji hezký den,",
+    closing: "Přejeme hezký den,",
     optOutQuestion: "Nechcete tyto e-maily?",
     optOutLink: "Odhlásit je jedním kliknutím",
     optOutWritePrefix: "Napište nám na",
@@ -63,9 +63,9 @@ const UI_COPY: Localized<{
     complaints: "Reklamační řád",
     privacy: "Ochrana osobních údajů",
     docsLanguageNote: null,
-    workshop: "Dílna Alex Novak · Praha",
+    workshop: "Parkour a freerun · Písek",
     tagline:
-      "Krátká věta o obchodě.",
+      "Parkourové kroužky, tábory, workshopy, komunita a merch.",
     needHelp: "Potřebujete poradit? Napište na",
     rights: "Všechna práva vyhrazena.",
   },
@@ -78,14 +78,14 @@ const UI_COPY: Localized<{
     optOutLink: "Odhláste sa jedným kliknutím",
     optOutWritePrefix: "Napíšte nám na",
     optOutWriteSuffix: "a už vám ich posielať nebudeme.",
-    seller: "Predávajúca",
+    seller: "Predávajúci",
     terms: "Obchodné podmienky",
     complaints: "Reklamačný poriadok",
     privacy: "Ochrana osobných údajov",
     docsLanguageNote: null,
-    workshop: "Dielňa Alex Novak · Praha",
+    workshop: "Parkour a freerun · Písek",
     tagline:
-      "Krátka veta o obchode.",
+      "Parkourové krúžky, tábory, workshopy, komunita a merch.",
     needHelp: "Potrebujete poradiť? Napíšte na",
     rights: "Všetky práva vyhradené.",
   },
@@ -103,9 +103,9 @@ const UI_COPY: Localized<{
     complaints: "Zasady reklamacji",
     privacy: "Ochrona danych osobowych",
     docsLanguageNote: "dokumenty w języku czeskim",
-    workshop: "Pracownia Alex Novak · Praha",
+    workshop: "Parkour i freerun · Písek",
     tagline:
-      "Krótkie zdanie o sklepie.",
+      "Zajęcia parkour, obozy, warsztaty, społeczność i merch.",
     needHelp: "Potrzebują Państwo porady? Proszę napisać na",
     rights: "Wszelkie prawa zastrzeżone.",
   },
@@ -118,14 +118,14 @@ const UI_COPY: Localized<{
     optOutLink: "Mit einem Klick abmelden",
     optOutWritePrefix: "Schreiben Sie uns an",
     optOutWriteSuffix: "– dann senden wir sie nicht mehr.",
-    seller: "Verkäuferin",
+    seller: "Verkäufer",
     terms: "AGB",
     complaints: "Reklamationsordnung",
     privacy: "Datenschutz",
     docsLanguageNote: "Dokumente auf Tschechisch",
-    workshop: "Werkstatt von Alex Novak · Praha",
+    workshop: "Parkour & Freerunning · Písek",
     tagline:
-      "Ein kurzer Satz über den Shop.",
+      "Parkour-Kurse, Camps, Workshops, Community und Merch.",
     needHelp: "Haben Sie Fragen? Schreiben Sie an",
     rights: "Alle Rechte vorbehalten.",
   },
@@ -143,9 +143,9 @@ const UI_COPY: Localized<{
     complaints: "Complaints Policy",
     privacy: "Privacy Policy",
     docsLanguageNote: "documents in Czech",
-    workshop: "Alex Novak's studio · Praha",
+    workshop: "Parkour & freerunning · Písek",
     tagline:
-      "A short sentence about the shop.",
+      "Parkour classes, camps, workshops, community and merch.",
     needHelp: "Need any help? Write to",
     rights: "All rights reserved.",
   },
@@ -197,8 +197,8 @@ export const brand = {
  * Záložní kontakt pro texty šablon. Patička (`EmailLayout`) bere e-mail
  * a telefon z živých právních údajů a na tyhle konstanty sahá jen bez nich.
  */
-export const CONTACT_EMAIL = "info@eshop.example"
-export const CONTACT_PHONE = "+420 000 000 000"
+export const CONTACT_EMAIL = "eshop@familyofmove.cz"
+export const CONTACT_PHONE = "+420 728 181 288"
 
 /**
  * Živé právní údaje (administrace → Právní údaje) pro patičku a identitu
@@ -222,6 +222,21 @@ export const withEmailLegalFacts = (
   ) : (
     email
   )
+
+/**
+ * Odesílatel, když e-mail neposílá e-shop — aktivity pořádá spolek, ne prodávající
+ * e-shopu. Patička, podpis i kontakt pak nesou jeho údaje a odkazy na obchodní
+ * podmínky e-shopu zmizí.
+ */
+export type EmailSender = {
+  name: string
+  address?: string
+  ico?: string
+  registry?: string
+  email: string
+  phone?: string
+}
+export const EmailSenderContext = React.createContext<EmailSender | null>(null)
 
 /** Živé údaje z kontextu (nebo `null`) — pro šablony, které skládají vlastní řádek. */
 export const useEmailLegalFacts = (): LiveLegalFacts | null =>
@@ -700,6 +715,7 @@ export const Note = ({
  */
 export const Signature = ({ closing }: { closing?: string }) => {
   const ui = useUiCopy()
+  const sender = React.useContext(EmailSenderContext)
   /* Adresa provozovny z backendu (Právní údaje v adminu), ne napevno (19. 11. 2026). */
   const seller = useSellerFacts()
   return (
@@ -725,7 +741,7 @@ export const Signature = ({ closing }: { closing?: string }) => {
         margin: "2px 0 0",
       }}
     >
-      Alex Novak
+      Family of Move
     </Text>
     <Text
       style={{
@@ -738,7 +754,9 @@ export const Signature = ({ closing }: { closing?: string }) => {
         margin: "6px 0 0",
       }}
     >
-      Demo Shop · {seller.address || "Ulice 1, 100 00 Praha"}
+      {sender
+        ? [sender.name, sender.address].filter(Boolean).join(" · ")
+        : `${seller.name || "Radek Keclík"} · ${seller.address || "Mírové náměstí 1396, 397 01 Písek"}`}
     </Text>
   </Section>
   )
@@ -794,7 +812,16 @@ export const OptOutLine = ({ url }: { url?: string | null }) => {
  */
 export const LegalFooter = () => {
   const ui = useUiCopy()
+  const sender = React.useContext(EmailSenderContext)
   const identity = sellerIdentityLine(LEGAL_MANIFEST, useEmailLegalFacts())
+  if (sender) {
+    const parts = [sender.name, sender.address, sender.ico ? `IČO ${sender.ico}` : null, sender.registry]
+    return (
+      <Text style={{ fontFamily: brand.sans, fontSize: "11px", lineHeight: "18px", color: brand.faint, margin: "10px 0 0" }}>
+        {parts.filter(Boolean).join(" · ")}
+      </Text>
+    )
+  }
   // Odkazy vedou na česká znění — jiná nejsou (překlad právních dokumentů
   // je rozhodnutí majitele a advokáta, ne věc e-mailu).
   const links = [
@@ -846,12 +873,13 @@ export const EmailLayout = ({
   children: React.ReactNode
 }) => {
   const seller = useSellerFacts()
+  const sender = React.useContext(EmailSenderContext)
   const ui = useUiCopy()
   const locale = useEmailLocale()
   // Kontakt musí v patičce být vždy — nevyplněný e-mail spadne na záložní
   // adresu; telefon se bez údaje vynechá.
-  const contactEmail = seller.email || CONTACT_EMAIL
-  const contactPhone = seller.phone
+  const contactEmail = sender ? sender.email : seller.email || CONTACT_EMAIL
+  const contactPhone = sender ? sender.phone : seller.phone
   return (
     <Html lang={locale}>
       <Head />
@@ -907,8 +935,8 @@ export const EmailLayout = ({
                 margin: "8px 0 0",
               }}
             >
-              Demo{" "}
-              <em style={{ color: brand.olive }}>Shop</em>
+              Family of{" "}
+              <em style={{ color: brand.olive }}>Move</em>
             </Text>
           </Section>
 
@@ -962,7 +990,7 @@ export const EmailLayout = ({
                 margin: "10px 0 0",
               }}
             >
-              © {new Date().getFullYear()} Demo Shop · Alex Novak.{" "}
+              © {new Date().getFullYear()} {(sender?.name || "Family of Move · Radek Keclík").replace(/\.$/, "")}.{" "}
               {ui.rights}
             </Text>
           </Section>

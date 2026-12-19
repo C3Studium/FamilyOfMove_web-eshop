@@ -93,12 +93,12 @@ export const COPY: Localized<{
   cs: {
     outcome: {
       repair: "Kousek je opravený a míří k vám zpět.",
-      replace: "Posílám vám nový kus.",
-      discount: "Část ceny vám vracím — kousek zůstává u vás.",
-      refund: "Peníze vám vracím stejnou cestou, jakou ke mně platba přišla.",
+      replace: "Posíláme vám nový kus.",
+      discount: "Část ceny vám vracíme — kousek zůstává u vás.",
+      refund: "Peníze vám vracíme stejnou cestou, jakou k nám platba přišla.",
     },
     previewClaim: (order) => `Reklamace k objednávce ${order} je vyřízená.`,
-    previewEdit: (order) => `Rozdíl po úpravě objednávky ${order} jsem vám vrátila.`,
+    previewEdit: (order) => `Rozdíl po úpravě objednávky ${order} jsme vám vrátili.`,
     previewReturn: (order) => `Vrácení k objednávce ${order} je vyřízené.`,
     eyebrowClaim: "Reklamace",
     eyebrowEdit: "Úprava objednávky",
@@ -112,8 +112,8 @@ export const COPY: Localized<{
     introClaim:
       "vaše reklamace je vyřízená. Toto je písemné potvrzení o datu a způsobu vyřízení.",
     introEdit:
-      "po vaší úpravě vyšla objednávka levněji — rozdíl jsem vám vrátila. Níže je shrnutí.",
-    introReturn: "vaše vrácení je vyřízené. Níže je shrnutí, jak jsem je uzavřela.",
+      "po vaší úpravě vyšla objednávka levněji — rozdíl jsme vám vrátili. Níže je shrnutí.",
+    introReturn: "vaše vrácení je vyřízené. Níže je shrnutí, jak jsme je uzavřeli.",
     order: "Objednávka",
     goods: "Zboží",
     cause: "Příčina",
@@ -133,9 +133,9 @@ export const COPY: Localized<{
     creditNotePdf: "Dobropis (PDF)",
     cardTiming: "Připsání peněz na účet záleží na vaší bance, obvykle do 3–5 pracovních dnů. ",
     manualRefund:
-      "Peníze vracím ručně (převodem na účet nebo hotově); pokud od vás budu potřebovat číslo účtu, ozvu se. ",
+      "Peníze vracíme ručně (převodem na účet nebo hotově); pokud od vás budeme potřebovat číslo účtu, ozveme se. ",
     adr: "Nesouhlasíte-li s vyřízením, máte právo obrátit se na Českou obchodní inspekci (www.coi.cz), případně na soud. ",
-    contact: "Kdyby cokoli, napište mi na info@eshop.example — odpovídám sama.",
+    contact: "Kdyby cokoli, napište nám na eshop@familyofmove.cz.",
   },
   sk: {
     outcome: {
@@ -182,7 +182,7 @@ export const COPY: Localized<{
     manualRefund:
       "Peniaze vraciam ručne (prevodom na účet alebo v hotovosti); ak od vás budem potrebovať číslo účtu, ozvem sa. ",
     adr: "Ak nesúhlasíte s vybavením, máte právo obrátiť sa na Českú obchodnú inšpekciu (www.coi.cz), prípadne na súd. Pri cezhraničnom spore vám bezplatne pomôže aj Európske spotrebiteľské centrum. ",
-    contact: "Keby čokoľvek, napíšte mi na info@eshop.example — odpovedám sama.",
+    contact: "Keby čokoľvek, napíšte mi na eshop@familyofmove.cz — odpovedám sama.",
   },
   pl: {
     outcome: {
@@ -229,7 +229,7 @@ export const COPY: Localized<{
     manualRefund:
       "Pieniądze zwracam ręcznie (przelewem na konto lub gotówką); jeśli będę potrzebować numeru konta, odezwę się. ",
     adr: "Jeśli nie zgadzają się Państwo z rozstrzygnięciem, mogą Państwo zwrócić się do Czeskiej Inspekcji Handlowej (www.coi.cz) lub do sądu. W sporze transgranicznym bezpłatnie pomoże też Europejskie Centrum Konsumenckie. ",
-    contact: "W razie pytań proszę pisać na info@eshop.example — odpowiadam osobiście.",
+    contact: "W razie pytań proszę pisać na eshop@familyofmove.cz — odpowiadam osobiście.",
   },
   de: {
     outcome: {
@@ -277,7 +277,7 @@ export const COPY: Localized<{
     manualRefund:
       "Den Betrag erstatte ich manuell (per Überweisung oder bar); falls ich Ihre Kontonummer brauche, melde ich mich. ",
     adr: "Wenn Sie mit der Erledigung nicht einverstanden sind, können Sie sich an die Tschechische Handelsinspektion (www.coi.cz) oder an ein Gericht wenden. Bei grenzüberschreitenden Streitfällen hilft Ihnen auch das Europäische Verbraucherzentrum kostenlos. ",
-    contact: "Bei Fragen schreiben Sie mir an info@eshop.example – ich antworte selbst.",
+    contact: "Bei Fragen schreiben Sie mir an eshop@familyofmove.cz – ich antworte selbst.",
   },
   en: {
     outcome: {
@@ -324,7 +324,7 @@ export const COPY: Localized<{
     manualRefund:
       "I'm refunding the money manually (by bank transfer or in cash); if I need your account number, I'll be in touch. ",
     adr: "If you disagree with the outcome, you have the right to contact the Czech Trade Inspection Authority (www.coi.cz) or the courts. For cross-border disputes, the European Consumer Centre can also help you free of charge. ",
-    contact: "If anything comes up, write to me at info@eshop.example — I answer every message myself.",
+    contact: "If anything comes up, write to me at eshop@familyofmove.cz — I answer every message myself.",
   },
 }
 
@@ -469,7 +469,7 @@ const mockBase: ReturnResolvedEmailProps = {
   orderNumber: "#12345",
   kind: "odstoupeni",
   resolution: "refund",
-  orderLink: "https://eshop.example/orders/12345",
+  orderLink: "https://familyofmove.cz/orders/12345",
 }
 
 const mockReturnResolved: Localized<ReturnResolvedEmailProps> = {

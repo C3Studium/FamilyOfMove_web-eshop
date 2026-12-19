@@ -159,10 +159,10 @@ export const LOCALIZED_SUBJECTS: Record<string, Record<Exclude<EmailLocale, "cs"
     en: "I'm sorry, your order will be delayed",
   },
   welcome: {
-    sk: "Vitajte v Demo Shop",
+    sk: "Vitajte v Family of Move",
     pl: "Witamy w Keramickiej Zahradzie",
-    de: "Willkommen in der Demo Shop",
-    en: "Welcome to Demo Shop",
+    de: "Willkommen in der Family of Move",
+    en: "Welcome to Family of Move",
   },
   "account-deleted": {
     sk: "Váš účet som zmazala",
@@ -273,10 +273,10 @@ export const LOCALIZED_SUBJECTS: Record<string, Record<Exclude<EmailLocale, "cs"
     en: "Thank you for your enquiry — I'll be in touch with an offer",
   },
   "gift-voucher": {
-    sk: "Darčekový poukaz do Demo Shop",
-    pl: "Bon podarunkowy do Demo Shop",
-    de: "Geschenkgutschein für die Demo Shop",
-    en: "A gift voucher for Demo Shop",
+    sk: "Darčekový poukaz do Family of Move",
+    pl: "Bon podarunkowy do Family of Move",
+    de: "Geschenkgutschein für die Family of Move",
+    en: "A gift voucher for Family of Move",
   },
   "gift-voucher-payment": {
     sk: "Darčekový poukaz — odkaz na zaplatenie",
@@ -332,8 +332,8 @@ export const localizedSubject = (
  * přednost (`render.ts`).
  */
 export const DEFAULT_SUBJECTS_CS: Record<string, string> = {
-  "order-placed": "Objednávku mám, děkuji",
-  "user-invited": "Pozvánka do administrace Demo Shop",
+  "order-placed": "Objednávku máme, děkujeme",
+  "user-invited": "Pozvánka do administrace Family of Move",
   "password-reset": "Nové heslo — odkaz platí 15 minut",
   "email-verification": "Potvrďte svou e-mailovou adresu",
   "variant-restock": "Váš oblíbený kousek je zpátky skladem",
@@ -342,78 +342,80 @@ export const DEFAULT_SUBJECTS_CS: Record<string, string> = {
   "merchant-daily-summary": "Denní souhrn",
   "merchant-weekly-summary": "Týdenní souhrn",
   // §16 subjects, verbatim.
-  "payment-received": "Platba dorazila, děkuji",
+  "payment-received": "Platba dorazila, děkujeme",
   "payment-failed": "Platba neprošla — zkuste to prosím znovu",
   // The one send site is the made-to-order balance request — the subject
   // says what is wanted, not a vague „odkaz k platbě".
   "payment-pending": "Prosím o doplatek za vaši zakázku",
-  "payment-refunded": "Vracím vám peníze",
+  "payment-refunded": "Vracíme vám peníze",
   "order-shipment": "Objednávka je na cestě k vám",
   "order-cancelled": "Vaše objednávka je zrušená",
   // OP čl. IX a FAQ jmenují tento e-mail „Zakázka je ve výrobě“ — předmět
   // tak musí začínat, od něj běží lhůta a nevratnost zálohy (Z3).
-  "order-processing": "Zakázka je ve výrobě — pustila jsem se do ní",
+  "order-processing": "Zakázka je ve výrobě — pustili jsme se do ní",
   // Z3: zahájení výroby platí od tohoto e-mailu — předmět říká přímo, co se stalo.
-  "production-started": "Zakázka je ve výrobě — pustila jsem se do ní",
+  "production-started": "Zakázka je ve výrobě — pustili jsme se do ní",
   "commission-cancelled": "Zakázka je zrušená — jak je to s penězi",
   "commission-confirmed": "Zadání vaší zakázky je potvrzené",
-  "order-preparing": "Vaši objednávku právě balím",
-  "order-edited": "Úpravu objednávky mám uloženou",
+  "order-preparing": "Vaši objednávku právě balíme",
+  "order-edited": "Úpravu objednávky máme uloženou",
   "order-ready": "Zabaleno, čeká jen na dopravce",
   "commission-completed": "Vaše zakázka je hotová",
   "order-refunded": "Peníze jsou na cestě zpět k vám",
-  "order-review": "Jak se vám s ním žije?",
+  "order-review": "Jak jste s nákupem spokojení?",
   // Personal pickup at the atelier — nothing was posted, so no „zásilka".
-  "order-ready-pickup": "Objednávka na vás čeká v dílně",
+  "order-ready-pickup": "Objednávka na vás čeká k vyzvednutí",
   // Sent on the personal-pickup handover (delivery.created) — the
   // customer just carried the objects home themselves.
-  "order-delivered": "Kousky jsou u vás — děkuji",
-  "order-delayed": "Omlouvám se, objednávka se zdrží",
-  "welcome": "Vítejte v Demo Shop",
-  "account-deleted": "Váš účet jsem smazala",
-  "return-approved": "Vaši žádost jsem schválila",
-  "newsletter-signup": "Novinky z dílny — potvrďte prosím odběr",
+  "order-delivered": "Objednávka je u vás — děkujeme",
+  "order-delayed": "Omlouváme se, objednávka se zdrží",
+  "welcome": "Vítejte v Family of Move",
+  "account-deleted": "Váš účet jsme smazali",
+  "return-approved": "Vaši žádost jsme schválili",
+  "newsletter-signup": "Novinky z Family of Move — potvrďte prosím odběr",
   "newsletter-unsubscribe": "Odhlášení z novinek je hotové",
-  "newsletter-welcome": "Odběr novinek je potvrzený — děkuji",
-  "promotional": "Kousky z dílny za nižší cenu",
-  "bundle-published": "Nový balíček z dílny",
+  "newsletter-welcome": "Odběr novinek je potvrzený — děkujeme",
+  "promotional": "Zboží za nižší cenu",
+  "bundle-published": "Nový balíček v e-shopu",
   // Výchozí; intake posílá předmět podle druhu v `data.subject`
   // („Reklamaci jsme přijali" / „Odstoupení od smlouvy jsme přijali").
-  "refund-request": "Vaši žádost jsem přijala",
-  "return-rejected": "Žádosti bohužel nemohu vyhovět",
-  "return-received": "Zboží ke mně dorazilo",
+  "refund-request": "Vaši žádost jsme přijali",
+  "return-rejected": "Žádosti bohužel nemůžeme vyhovět",
+  "return-received": "Zboží k nám dorazilo",
   "return-resolved": "Potvrzení o vyřízení",
   "price-drop": "Oblíbený kousek má nižší cenu",
   "invoice-issued": "Faktura k vaší objednávce",
   "contract-resent": "Potvrzení smlouvy k vaší objednávce",
   // Výchozí; potvrzení posílá předmět podle stavu v `data.subject` (course-emails.ts).
-  "course-reservation-confirmed": "Rezervace kurzu výrobků",
-  "course-term-cancelled": "Termín kurzu se ruší — omlouvám se",
+  "course-reservation-confirmed": "Rezervace kurzu",
+  "course-term-cancelled": "Termín kurzu se ruší — omlouváme se",
   "course-payment-expired": "Rezervace kurzu vypršela — platba nedorazila",
-  "course-reminder": "Připomínka: kurz výrobků už za pár dní",
+  "course-reminder": "Připomínka: kurz už za pár dní",
   "course-waitlist-spot": "Na kurzu je volné místo",
   "course-reservation-cancelled": "Rezervace kurzu je zrušená",
   // Výchozí; odesílatel posílá předmět podle stavu v `data.subject`.
   "course-request": "Žádost o místo na kurzu",
   // Výchozí; rozeslání posílá předmět (vlastní nebo s názvem kurzu) v `data.subject`.
-  "course-message": "Zpráva ke kurzu výrobků",
-  "commission-inquiry-received": "Děkuji za poptávku — ozvu se s nabídkou",
-  "contact-received": "Vaše zpráva dorazila — ozvu se do dvou pracovních dnů",
+  "course-message": "Zpráva ke kurzu",
+  // Výchozí; backend posílá předmět z textů aktivit v `data.subject`.
+  "activity-message": "Zpráva z Family of Move",
+  "commission-inquiry-received": "Děkujeme za poptávku — ozveme se s nabídkou",
+  "contact-received": "Vaše zpráva dorazila — ozveme se do dvou pracovních dnů",
   "withdrawal-received": "Potvrzení přijetí oznámení o odstoupení od smlouvy",
   "account-inactive": "Váš účet tři roky nikdo nepoužil — zrušíme ho",
   "review-hidden": "Vaše recenze v e-shopu není — důvod",
-  "parcel-registered": "Posílám vám balík — číslo zásilky",
-  "gift-voucher": "Dárkový poukaz do Demo Shop",
+  "parcel-registered": "Posíláme vám balík — číslo zásilky",
+  "gift-voucher": "Dárkový poukaz do Family of Move",
   "gift-voucher-payment": "Dárkový poukaz — odkaz k zaplacení",
   "commission-price-agreed": "Domluvená cena za vaši zakázku",
   "loyalty-code": "Malé poděkování — slevový kód jen pro vás",
   "surcharge-notice": "K vaší zakázce přibyl příplatek",
   "surcharge-confirmed": "Příplatek k zakázce — jak jsme se domluvili",
-  "commission-message": "Zpráva z dílny k vaší zakázce",
+  "commission-message": "Zpráva k vaší zakázce",
 }
 
 /** Předmět, když šablona žádný nemá. */
-export const FALLBACK_SUBJECT = "Zpráva z Demo Shop"
+export const FALLBACK_SUBJECT = "Zpráva z Family of Move"
 
 /** Výchozí předmět v jazyce e-mailu: překlad, jinak čeština, jinak obecný. */
 export const defaultSubject = (template: string, locale?: EmailLocale | null): string =>
