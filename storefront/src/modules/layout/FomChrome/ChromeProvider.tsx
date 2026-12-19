@@ -33,6 +33,7 @@ import type { ChromeData, Panel } from "./types"
 
 import styles from "./style.module.scss"
 import { shopHref, withoutCountry } from "@lib/util/shop-path"
+import { anchorStopY } from "@modules/home/Scroll/chapterStop"
 
 /** Okna, která vyjíždějí (dojezd 0,5 s); ostatní se zavírají hned. */
 const LOCKING: Panel[] = ["menu", "search", "cart", "quick", "faq", "about", "activity"]
@@ -176,6 +177,25 @@ export default function ChromeProvider({
     showActivity(key, null)
   }, [pathname, showActivity])
 
+  /* Příchod na kotvu úvodu z jiné stránky („/#tym"): kapitoly se po vykreslení
+     ještě přeměří, tak se doskočí víckrát — dokud do toho člověk nesáhne.
+     První načtení webu řeší Preloader. */
+  const anchorPath = useRef(pathname)
+  useEffect(() => {
+    if (anchorPath.current === pathname) return
+    anchorPath.current = pathname
+    const hash = window.location.hash
+    if (!isHome || hash.length < 2) return
+    const timers = [60, 300, 800, 1600].map((ms) => window.setTimeout(() => scrollToAnchor(hash, true), ms))
+    const stop = () => timers.forEach((t) => window.clearTimeout(t))
+    const signals = ["wheel", "touchstart", "keydown", "pointerdown"] as const
+    signals.forEach((name) => window.addEventListener(name, stop, { passive: true, once: true }))
+    return () => {
+      stop()
+      signals.forEach((name) => window.removeEventListener(name, stop))
+    }
+  }, [pathname, isHome])
+
   /* ── oznámení ─────────────────────────────────────────────── */
   const [toastText, setToastText] = useState("")
   const [toastOn, setToastOn] = useState(false)
@@ -211,8 +231,11 @@ export default function ChromeProvider({
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       event.preventDefault()
       hide({ now: true, focus: false })
-      if (path.startsWith("#") && isHome) {
-        window.setTimeout(() => scrollToAnchor(path), 80)
+      // Na úvodu je „/#tym" (patička) totéž co „#tym": Next by skočil na polohu
+      // prvku, jenže ta u přišpendlené kapitoly leží ještě pod předchozí.
+      const hash = path.replace(/^\/(?=#)/, "")
+      if (isHome && hash.startsWith("#") && (path === hash || document.getElementById(hash.slice(1)))) {
+        window.setTimeout(() => scrollToAnchor(hash), 80)
         return
       }
       if (path === "/" && isHome) {
@@ -263,12 +286,14 @@ function activityFrom(el: HTMLElement): ActivityKey | null {
 }
 
 /** Dojezd ke kotvě úvodní stránky, s odstupem pod hlavičkou. */
-function scrollToAnchor(hash: string) {
+function scrollToAnchor(hash: string, immediate = false) {
   const el = document.getElementById(hash.slice(1))
   if (!el) return
   const margin = Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0
   const header = document.querySelector<HTMLElement>("[data-fom-header]")
   const offset = margin || header?.getBoundingClientRect().height || 0
-  scrollWithLenis(el, { offset: -offset })
+  // Číslem, ne prvkem: od prvku si Lenis odečítá scroll-margin ještě jednou.
+  const y = anchorStopY(el) ?? Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset)
+  scrollWithLenis(y, { offset: 0, immediate })
   history.replaceState(history.state, "", hash)
 }

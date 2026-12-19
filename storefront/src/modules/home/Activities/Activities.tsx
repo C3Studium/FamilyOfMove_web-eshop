@@ -352,7 +352,7 @@ export default function Activities({ block, cards, button, buttonLabel, buttonHr
   }, [])
   const running = inView && !docHidden && !chapterOff
 
-  /* Příjezd z týmu (Scroll/Pan.tsx): karty doskáčou po obloucích. */
+  /* Příjezd (Scroll/Chapter.tsx, `enter="rise"`): karty doskáčou po obloucích. */
   useCardFlight({ panIn: chapter?.panIn, on: stage && !reduced, pinRef, trackRef, arcsRef })
 
   /* Svislý scroll → posun řady (kapitola drží sekci přilepenou). */
@@ -506,7 +506,7 @@ export default function Activities({ block, cards, button, buttonLabel, buttonHr
         }, 700)
       }, 1500)
     }
-    // Úvodní stránka: až po dohraném příjezdu z týmu (dřív šťouchlo do
+    // Úvodní stránka: až po dohraném příjezdu (dřív šťouchlo do
     // karet uprostřed jejich skoků).
     const ch = chapterRef.current
     const pan = ch?.trackOn ? ch.panIn : null
@@ -611,7 +611,7 @@ export default function Activities({ block, cards, button, buttonLabel, buttonHr
     const SKIP = 1200
     const STEP_MS = 380
     const settled = () => {
-      // Úvodní stránka: příjezd z týmu musí dohrát a stránka už stát v úseku
+      // Úvodní stránka: příjezd musí dohrát a stránka už stát v úseku
       // řady. Dřív stačilo, že řada svisle sedí v okně — to platí i během
       // jízdy, takže kolečko nad kartami listovalo (seekTrack) a stránka
       // skočila přes celý nástup.
@@ -620,6 +620,10 @@ export default function Activities({ block, cards, button, buttonLabel, buttonHr
         if (ch.panIn.get() < 0.999) return false
         const y0 = ch.trackY(0)
         if (Number.isFinite(y0) && window.scrollY < y0 - 4) return false
+        // za řadou (zastavení a jízda do strany na tým) jede stránka — jinak by
+        // kolečko zpátky uprostřed jízdy skočilo rovnou na předposlední kartu
+        const y1 = ch.trackY(1)
+        if (Number.isFinite(y1) && window.scrollY > y1 + 4) return false
       }
       const r = railRef.current?.getBoundingClientRect()
       const vh = document.documentElement.clientHeight

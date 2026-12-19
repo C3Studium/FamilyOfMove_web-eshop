@@ -5,6 +5,7 @@ import { usePageScrollY } from "@/motion/page-scroll"
 import { useEffect, useRef, useState } from "react"
 
 import { askCenterChapter } from "./centerChapter"
+import { chapterStopY } from "./chapterStop"
 import s from "./tape.module.scss"
 
 type Item = { el: HTMLElement; name: string }
@@ -84,16 +85,8 @@ export default function ChapterRail({
   const jump = (i: number) => {
     const el = itemsRef.current[i]?.el
     if (!el) return
-    // Cíl = chvíle, kdy sekce dojela a zastavila: rozpěrka (poslední potomek
-    // obalu) dosáhne spodní hrany zastavené sekce (`--top` + výška obsahu) —
-    // stejný bod, odkud Chapter počítá vlastní úsek (`track`). Aktivity tam
-    // mají doletěné karty a první vybranou. Čísla se lepí přes hero během
-    // jeho úseku a hotová jsou na začátku vlastní rozpěrky.
-    const spacer = (el.lastElementChild as HTMLElement | null) ?? el
-    const spTop = spacer.getBoundingClientRect().top + window.scrollY
-    const edge = (parseFloat(el.style.getPropertyValue("--top")) || 0) + ((el.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0)
-    const at = el.hasAttribute("data-paste-in") ? spTop : spTop - edge
-    const y = i === 0 ? 0 : Math.max(0, Math.round(at) + 2)
+    // Cíl = chvíle, kdy sekce dojela, zastavila a má dohraný nástup.
+    const y = i === 0 ? 0 : chapterStopY(el)
     const lenis = (window as unknown as { lenisInstance?: { scrollTo: (y: number, o?: object) => void } }).lenisInstance
     if (lenis) lenis.scrollTo(y, { duration: 1.4, force: true })
     else window.scrollTo({ top: y, behavior: "smooth" })

@@ -8,7 +8,7 @@ import { sfx } from "@/motion/sound/engine"
 
 /**
  * Vodorovná předávka (`<Chapter exit="pan">` → další `<Chapter enter="pan">`,
- * tým → aktivity): kamera „přejede po plátně" doprava. Obě kapitoly stojí
+ * aktivity → tým): kamera „přejede po plátně" doprava. Obě kapitoly stojí
  * přišpendlené vedle sebe a svislý scroll je posouvá doleva — stará odjede,
  * nová přijede, mezi nimi je chvíli vidět scéna HomeStage (ta se posune
  * pomaleji, paralaxa). Uprostřed jízdy kamera lehce odjede (obě se o kus
@@ -16,22 +16,22 @@ import { sfx } from "@/motion/sound/engine"
  *
  * Nová kapitola se přišpendlí ve stejné chvíli jako předchozí (záporný horní
  * okraj jako u Paste) a pod sebou má „předsádku" stejně dlouhou jako
- * rozpěrka předchozí — její vlastní úsek (karty aktivit) začne až po jízdě.
+ * rozpěrka předchozí — její vlastní úsek (nástup lidí týmu) začne až po jízdě.
  * Předchozí má před jízdou krátké zastavení (PAN_DWELL), ať se dá dočíst.
  *
- * Průběh nástupu (jízda + úvod PAN_INTRO, 0–1) dostane sekce přes `panIn` (karty aktivit z něj skládají
- * skoky) a scéna přes `pan` z HomeStage.
+ * Průběh jízdy (0–1) dostane sekce přes `panIn` (tým podle něj pozná, že je
+ * v záběru) a scéna přes `pan` z HomeStage.
  */
 
 /** Zastavení před jízdou (podíl výšky okna scrollu). */
 export const PAN_DWELL = 0.45
 /**
- * Úsek po jízdě (podíl výšky okna scrollu), kdy příchozí sekce stojí a dohrává
- * nástup (`progress` dojede do 1). Teprve pak začne její vlastní úsek.
+ * Úsek po zastavení (podíl výšky okna scrollu), kdy sekce s `enter="rise"`
+ * stojí a dohrává nástup (`panIn` dojede do 1). Teprve pak začne její vlastní úsek.
  */
 export const PAN_INTRO = 1.1
 /** Část úvodu, kdy nástup už je hotový a sekce jen stojí (než se rozjede řada). */
-const INTRO_REST = 0.18
+export const INTRO_REST = 0.18
 /** Mezera mezi kapitolami při jízdě (podíl šířky okna). */
 const GAP = 0.1
 
@@ -56,7 +56,6 @@ export function usePanIn({
   scale,
   progress,
   stagePan,
-  intro = 0,
 }: {
   on: boolean
   wrapRef: RefObject<HTMLDivElement | null>
@@ -71,12 +70,10 @@ export function usePanIn({
   progress: MotionValue<number>
   /** Průběh jízdy pro scénu HomeStage. */
   stagePan?: MotionValue<number>
-  /** Úsek po jízdě (px dokumentu), kdy sekce dohrává nástup (`PAN_INTRO`). */
-  intro?: number
 }) {
   const scrollY = usePageScrollY()
   /** Scroll, kdy jízda začne, a její délka (px dokumentu). */
-  const geo = useRef({ start: Infinity, len: 1, w: 0, intro: 0 })
+  const geo = useRef({ start: Infinity, len: 1, w: 0 })
   /** Poslední průběh — svist kamery, když jízda vyrazí (tam i zpět). */
   const lastP = useRef(-1)
 
@@ -85,8 +82,6 @@ export function usePanIn({
       const g = geo.current
       if (g.start === Infinity) return
       const p = Math.max(0, Math.min(1, (sy - g.start) / g.len))
-      // nástup sekce: jízda + úvod (bez klidného konce úvodu)
-      const q = Math.max(0, Math.min(1, (sy - g.start) / (g.len + g.intro * (1 - INTRO_REST))))
       const lp = lastP.current
       if (lp >= 0 && sfx.on) {
         if (lp <= 0.02 && p > 0.02) sfx.whoosh(1, 1.1, 0.24)
@@ -96,7 +91,7 @@ export function usePanIn({
       const e = panEase(p)
       x.set(panShift(1 - e, g.w))
       scale.set(panScale(e))
-      progress.set(q)
+      progress.set(p)
       stagePan?.set(p)
       const inner = innerRef.current
       // jen při změně: i stejná hodnota nutí prohlížeč přepočítat styly sekce
@@ -129,7 +124,6 @@ export function usePanIn({
         start: pinAt + prevTrack,
         len: Math.max(1, spacerH - prevTrack),
         w: document.documentElement.clientWidth,
-        intro,
       }
       paint(scrollY.get())
     }
@@ -138,7 +132,7 @@ export function usePanIn({
     ro.observe(stage)
     return () => {
       ro.disconnect()
-      geo.current = { start: Infinity, len: 1, w: 0, intro: 0 }
+      geo.current = { start: Infinity, len: 1, w: 0 }
       wrap.style.marginTop = ""
       lead.style.height = ""
       x.set(0)
@@ -147,5 +141,5 @@ export function usePanIn({
       stagePan?.set(0)
       if (inner) inner.inert = false
     }
-  }, [on, top, intro, wrapRef, innerRef, leadRef, scrollY, paint, x, scale, progress, stagePan])
+  }, [on, top, wrapRef, innerRef, leadRef, scrollY, paint, x, scale, progress, stagePan])
 }

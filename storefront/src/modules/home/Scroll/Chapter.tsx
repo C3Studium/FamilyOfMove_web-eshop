@@ -12,7 +12,7 @@ import { sfx } from "@/motion/sound/engine"
 
 import { ChapterContext, type ChapterCtx, ChapterOffContext, HIDE_EVENT, type Tone, useHomeStage } from "./context"
 import { GateMarks, useGate } from "./Gate"
-import { PAN_DWELL, PAN_INTRO, panEase, panScale, panShift, usePanIn } from "./Pan"
+import { INTRO_REST, PAN_DWELL, PAN_INTRO, panEase, panScale, panShift, usePanIn } from "./Pan"
 import { usePasteIn } from "./Paste"
 import { useTearIn } from "./Tear"
 import s from "./style.module.scss"
@@ -55,18 +55,20 @@ export default function Chapter({
    * Odchod: `recede` = zmenší se a zmizí; `dim` = stojí a pohasne (před `gate`);
    * `tear` = stojí, další kapitola ji utrhne (viz `useTearIn`);
    * `stay` = stojí, další kapitola ji přetře štětcem (viz `usePasteIn`, hero);
-   * `pan` = kamera přejede doprava, kapitola odjede doleva (viz `usePanIn`, tým);
+   * `pan` = kamera přejede doprava, kapitola odjede doleva (viz `usePanIn`, aktivity);
    * `scroll` = žádná předávka: po vlastním úseku (`track`) prostě odjede
-   * nahoru obyčejným scrollem a další jde hned pod ní (čísla → tým).
+   * nahoru obyčejným scrollem a další jde hned pod ní (čísla → aktivity, tým → e-shop).
    */
   exit?: "recede" | "dim" | "tear" | "stay" | "pan" | "scroll"
   /**
    * Příchod: `slide` = vyjede zdola; `gate` = filmová clona (viz `useGate`);
    * `tear` = utrhne předchozí kapitolu a ukáže se pod ní (viz `useTearIn`);
    * `paste` = přetře předchozí štětcem a ukáže se v tazích (viz `usePasteIn`, čísla);
-   * `pan` = přijede zprava vedle předchozí (viz `usePanIn`, aktivity).
+   * `pan` = přijede zprava vedle předchozí (viz `usePanIn`, tým);
+   * `rise` = přijede obyčejným scrollem, pak chvíli stojí a dohrává nástup
+   * podle `panIn` (aktivity: karty doskáčou).
    */
-  enter?: "slide" | "gate" | "tear" | "paste" | "pan"
+  enter?: "slide" | "gate" | "tear" | "paste" | "pan" | "rise"
   /** Klapka clony („02 · Tým"). */
   label?: string
   /** Název záběru v rámečku kazety (TapeFrame): „Čísla", „Tým" … */
@@ -114,10 +116,10 @@ export default function Chapter({
   const dwellK = exitStyle === "tear" ? TEAR_VH : exitStyle === "pan" ? PAN_DWELL : 0
   const dwellPx = stagePin && vh && dwellK ? Math.round((vh * dwellK) / 1.5) : 0
   const trackPx = ownPx + dwellPx
-  /* Příjezd zprava (`enter="pan"`): po jízdě ještě úsek, kdy sekce stojí
-     a dohrává nástup (karty doskáčou, texty dojedou). Vlastní úsek (řada
-     karet) začne až po něm — dřív se řada rozjela uprostřed skoků. */
-  const introLen = stagePin && vh && enter === "pan" ? Math.round(vh * PAN_INTRO) : 0
+  /* `enter="rise"`: po zastavení ještě úsek, kdy sekce stojí a dohrává
+     nástup (karty doskáčou, texty dojedou). Vlastní úsek (řada karet) začne
+     až po něm — dřív se řada rozjela uprostřed skoků. */
+  const introLen = stagePin && vh && enter === "rise" ? Math.round(vh * PAN_INTRO) : 0
   const pin = stagePin && h > 0 && vh > 0 && hold + trackPx + introLen > 0
   // Nízká sekce se zastaví uprostřed mezi hlavičkou a spodní lištou dotazů
   // (--fom-bar), vysoká spodní hranou na spodku okna.
@@ -125,8 +127,9 @@ export default function Chapter({
   const top = Math.round(h > 0 && h < room ? nav + (room - h) / 2 : Math.min(nav, vh - h))
   const edge = top + h
   const trackLen = Math.round(trackPx * 1.5) + introLen
-  /** Délka vlastního úseku bez úvodu příjezdu. */
-  const ownLen = trackLen - introLen
+  /** Délka vlastního úseku: bez úvodu příjezdu a bez zastavení před jízdou
+      (to je až za ním — řada karet stojí na poslední, pak se jede). */
+  const ownLen = trackLen - introLen - (exitStyle === "pan" ? Math.round(dwellPx * 1.5) : 0)
 
   /* ── průběh rozpěrky: 0 = sekce právě zastavila, 1 = odjela ── */
   // = useScroll({ target: spacer, offset: [start edge, end edge] }) bez měření ve snímku
@@ -152,7 +155,7 @@ export default function Chapter({
   /** `recede`: sklopení dozadu (stupně), jak přes ni jede další list. Bez ztmavnutí:
       `filter: brightness()` na celé sekci ji při každém snímku scrollu znovu rastroval. */
   const rotateX = useMotionValue(0)
-  /** Průběh příjezdu zprava (`enter="pan"`), jinak 1. */
+  /** Průběh nástupu (`enter="pan"` / `"rise"`), jinak 1. */
   const panIn = useMotionValue(1)
   const apply = useCallback(
     (p: number) => {
@@ -323,8 +326,29 @@ export default function Chapter({
     scale,
     progress: panIn,
     stagePan: stage?.pan,
-    intro: introLen,
   })
+
+  /* ── nástup po obyčejném příjezdu (jen `enter="rise"`) ──
+     Stejné časování, jako když sekce přijížděla zprava: poslední kus příjezdu
+     (délka `hold`) a pak úvod, kdy stojí — hlavička dojede s příjezdem, karty
+     skáčou do stojící sekce. Konec úvodu je klid (INTRO_REST). */
+  const lead = stage?.hold ?? 0
+  const riseP = useDocProgress(
+    spacerRef,
+    (g) => [g.top - edge - lead, g.top - edge + introLen * (1 - INTRO_REST)],
+    [edge, lead, introLen]
+  )
+  const riseOn = pin && enter === "rise"
+  useEffect(() => {
+    if (!riseOn) return
+    const put = (v: number) => panIn.set(Math.max(0, Math.min(1, v)))
+    put(riseP.get())
+    const off = riseP.on("change", put)
+    return () => {
+      off()
+      panIn.set(1)
+    }
+  }, [riseOn, riseP, panIn])
 
   /* ── schovaná / mimo obraz → `off` ── */
   const [off, setOff] = useState(false)
@@ -447,6 +471,7 @@ export default function Chapter({
   const style = {
     "--top": `${top}px`,
     "--track": `${trackLen}px`,
+    "--intro": `${introLen}px`,
   } as CSSProperties
 
   return (

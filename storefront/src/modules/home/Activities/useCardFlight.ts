@@ -6,9 +6,9 @@ import { type RefObject, useEffect } from "react"
 import { sfx } from "@/motion/sound/engine"
 
 /**
- * Karty aktivit doskáčou na místo (vodorovná jízda z týmu, Scroll/Pan.tsx).
+ * Karty aktivit doskáčou na místo (příjezd `enter="rise"`, Scroll/Chapter.tsx).
  *
- * Sekce přijede zprava; karty za ní zaostávají a doletí každá po vlastní
+ * Sekce přijede scrollem zdola; karty doletí zprava každá po vlastní
  * balistické dráze jako parkourový skok — rozběh zespodu, oblouk nahoru,
  * dopad (karta se při něm krátce promáčkne). Za každou kartou se kreslí
  * přerušovaná dráha skoku (žlutá), která po dopadu vybledne.
@@ -17,7 +17,7 @@ import { sfx } from "@/motion/sound/engine"
  * trasa, boční nápis) přijedou po sobě: hlavička před kartami, trasa
  * a boční nápis až po nich (`TEXT_AT`).
  *
- * `panIn` = průběh celého nástupu: jízda zprava (~do 0,47) a pak úsek, kdy
+ * `panIn` = průběh celého nástupu: příjezd (~do 0,47) a pak úsek, kdy
  * sekce stojí (Scroll/Pan.tsx, PAN_INTRO) — karty skáčou až do stojící
  * sekce a řada karet se rozjede teprve po dopadu všeho.
  *

@@ -12,7 +12,6 @@ import { sfx } from "@/motion/sound/engine"
 import { tick as clock, type Lane, type TickHandle } from "@/motion/ticker"
 
 import { fxPool } from "../fxPool"
-import { PAN_DWELL } from "../Scroll/Pan"
 import { useChapter, useHomeStage } from "../Scroll/context"
 import { MAP, TRICKS, WORDS, type Member } from "./data"
 import { hurryAnimations, rushOf } from "./rush"
@@ -50,6 +49,9 @@ const BEAT_GAP_CATCHUP = 460
 const BEAT_SETTLE = 1150
 /** Pojistka zdi: nástup se tak dlouho nepohnul (ms) → pustit (nikdy nezaseknout stránku). */
 const WALL_STUCK = 4500
+/** Příjezd zprava (Scroll/Pan.tsx): úvod stěny (boční nápis, nadpis) začne, jakmile
+    stěna vjíždí do okna — jinak by přijela prázdná. */
+const PAN_SEEN = 0.25
 /** Kdy po přezdívce v pozadí plácne fotka (ms). */
 const BEAT_SLAP = 380
 /** Lidé až po úvodu stěny (nápis, linky, nadpis se dopíše) — ms od `entered`. */
@@ -129,9 +131,6 @@ export function useTeamWall({
     const n = photos.length
     if (!n) return
     wall.dataset.beats = ""
-    // podíl vlastního úseku na celém (za ním je zastavení před jízdou)
-    const dwell = Math.round((vh * PAN_DWELL) / 1.5)
-    const scale = (ownPx + dwell) / ownPx
     const total = BEAT_LEAD + BEAT_PER * n
     const at = photos.map(
       (_, i) => (BEAT_LEAD + BEAT_PER * i + BEAT_PER * 0.3) / total
@@ -234,7 +233,7 @@ export function useTeamWall({
       }
     }
     const sync = (v: number) => {
-      const p = Math.min(1, v * scale)
+      const p = v
       if (rushOf(p) > rush) {
         rush = rushOf(p)
         hurry()
@@ -252,8 +251,8 @@ export function useTeamWall({
     sync(track.get())
     const off = track.on("change", sync)
 
-    /* Zeď: dokud nejsou všichni na nástěnce, stránka nesjede za začátek jízdy
-       na aktivity (kolečkem / klávesami — skok z lišty kapitol ano). */
+    /* Zeď: dokud nejsou všichni na nástěnce, stránka z týmu neodjede
+       (kolečkem / klávesami — skok z lišty kapitol ano). */
     const release = holdScroll(() => {
       if (settled && shown === n) return Infinity
       if (performance.now() - movedAt > WALL_STUCK) return Infinity
@@ -269,7 +268,7 @@ export function useTeamWall({
       delete wall.dataset.beats
       ;[...photos, ...notes].forEach((el) => delete el.dataset.on)
     }
-  }, [beats, trackOn, track, wallRef, ownPx, vh])
+  }, [beats, trackOn, track, wallRef, ownPx])
 
   useEffect(() => {
     if (entered && !enteredAt.current) enteredAt.current = performance.now()
@@ -355,24 +354,32 @@ export function useTeamWall({
   }, [view, wallRef, members.length])
 
   /* Nástup: brána preloaderu + horní hrana stěny ve spodních dvou třetinách okna, jednou
-     (nástup je sekvence — ať se nespustí, když je vidět jen okraj). */
+     (nástup je sekvence — ať se nespustí, když je vidět jen okraj).
+     Na úvodní stránce přijíždí zprava: ještě musí dojet (`panIn`). */
+  const panIn = chapter?.panIn
   useEffect(() => {
     const wall = wallRef.current
     if (!wall || !go || entered) return
+    let near = false
+    const check = () => {
+      if (near && (!beats || !panIn || panIn.get() >= PAN_SEEN)) setEntered(true)
+    }
+    const offPan = panIn?.on("change", check)
     const io = new IntersectionObserver(
       (es) => {
-        if (es.some((e) => e.isIntersecting)) {
-          setEntered(true)
-          io.disconnect()
-        }
+        near = es[es.length - 1].isIntersecting
+        check()
       },
       // úvodní stránka (takt scrollem): až stěna dojede nahoru — nejdřív
       // přijede prázdná, pak se napíše nadpis a doběhne grafika
       { rootMargin: beats ? "0px 0px -87% 0px" : "0px 0px -32% 0px", threshold: 0 }
     )
     io.observe(wall)
-    return () => io.disconnect()
-  }, [wallRef, go, entered, beats])
+    return () => {
+      offPan?.()
+      io.disconnect()
+    }
+  }, [wallRef, go, entered, beats, panIn])
 
   /* Zvuky nástupu (jen se zapnutým zvukem): časy podle CSS animací v .wall.in
      (style.module.scss) — slova v pozadí vyjedou, nadpis se napíše, fotky

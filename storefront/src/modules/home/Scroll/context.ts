@@ -47,7 +47,7 @@ export type ChapterCtx = {
   seekTrack(f: number, immediate?: boolean): void
   /** `scrollY`, při kterém je vlastní úsek na `f` (0–1); NaN mimo režim pin. */
   trackY(f: number): number
-  /** Příjezd zprava (`enter="pan"`): 0 = ještě vpravo mimo obraz, 1 = nástup dohraný (jízda + úvod). Jinak vždy 1. */
+  /** Nástup: `enter="pan"` 0 = ještě vpravo mimo obraz, 1 = dojela; `enter="rise"` 1 = příjezd i úvod dohrané. Jinak vždy 1. */
   panIn: MotionValue<number>
   /**
    * Horní hrana obsahu kapitoly v okně (px), počítaná ze sdílené geometrie

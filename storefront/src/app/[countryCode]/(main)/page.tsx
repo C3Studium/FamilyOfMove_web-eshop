@@ -26,8 +26,8 @@ export async function generateMetadata(): Promise<Metadata> {
 /**
  * Hlavní stránka Family of Move (prototyp 01-hlavni-stranka).
  *
- * Sekce: hero + rychlý vstup, čísla / psali o nás / recenze, tým, aktivity,
- * výzva e-shopu. Sekce služeb z prototypu na stránce není (rozhodnutí klienta
+ * Sekce: hero + rychlý vstup, čísla / psali o nás / recenze, aktivity, tým
+ * (pořadí klient 19. 12. 2026), výzva e-shopu. Sekce služeb z prototypu na stránce není (rozhodnutí klienta
  * 3. 12. 2026; modul `home/Services` zůstává). Texty a fotky drží Studio
  * (bloky `index.*` — klíče u každé sekce), recenze klubu typ `review`,
  * výrobky Medusa. Prázdné CMS není chyba: každá sekce má výchozí obsah v kódu.
@@ -75,31 +75,32 @@ export default async function Home(props: { params: Promise<{ countryCode: strin
       tone: "light" as const,
       // Nalepí se přes hero jako plakát, části se pak plácnou na zeď (Scroll/Paste.tsx, Proof/useProofBeats).
       enter: "paste" as const,
-      // Po plácání zdi prostě odjede nahoru, tým jde hned pod ní (bez překrytí).
+      // Po plácání zdi prostě odjede nahoru, aktivity jdou hned pod ní (bez překrytí).
       exit: "scroll" as const,
       node: <HomeProof copy={copy} reviews={reviews} />,
-    },
-    on("tym") && {
-      key: "tym",
-      nav: "Tým",
-      shot: "Tým",
-      tone: "auto" as const,
-      // Přijede normálním scrollem pod čísly; nástup si dělá sama (Team/useTeamWall).
-      // Odchod: kamera přejede doprava na aktivity (Scroll/Pan.tsx).
-      exit: "pan" as const,
-      label: "Tým · od 2012",
-      node: <HomeTeam copy={copy} />,
     },
     on("aktivity") && {
       key: "aktivity",
       nav: "Aktivity",
       shot: "Aktivity",
       tone: "light" as const,
-      // Přijede zprava vedle týmu, karty doskáčou po obloucích (Activities/useCardFlight).
-      enter: "pan" as const,
-      // Odjede normálním scrollem, e-shop přijede pod ním (jako čísla → tým).
-      exit: "scroll" as const,
+      // Přijede normálním scrollem pod čísly, zastaví a karty doskáčou po obloucích (Activities/useCardFlight).
+      enter: "rise" as const,
+      // Za řadou karet kamera přejede doprava na tým (Scroll/Pan.tsx).
+      exit: on("tym") ? ("pan" as const) : ("scroll" as const),
       node: <HomeActivities copy={copy} />,
+    },
+    on("tym") && {
+      key: "tym",
+      nav: "Tým",
+      shot: "Tým",
+      tone: "auto" as const,
+      // Přijede zprava vedle aktivit; nástup si pak dělá sama (Team/useTeamWall).
+      enter: on("aktivity") ? ("pan" as const) : undefined,
+      // Odjede normálním scrollem, e-shop přijede pod ním (jako čísla → aktivity).
+      exit: "scroll" as const,
+      label: "Tým · od 2012",
+      node: <HomeTeam copy={copy} />,
     },
     on("eshop") && {
       key: "eshop",

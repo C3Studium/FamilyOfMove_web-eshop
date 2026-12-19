@@ -73,6 +73,7 @@ import { tornHalf, tornLine } from "./tear"
 import { tick as clock, type TickHandle } from "./ticker"
 import { EASE } from "./tokens"
 import styles from "./Preloader.module.scss"
+import { anchorStopY } from "@modules/home/Scroll/chapterStop"
 
 const TARGET = "main"
 /** Logo v hlavičce, kam značka doletí (Header.tsx). */
@@ -268,7 +269,7 @@ export default function Preloader() {
       const el = id ? document.getElementById(id) : null
       if (!el) return
       const margin = Number.parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0
-      const y = Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin)
+      const y = anchorStopY(el) ?? Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin)
       const lenis = findLenis()
       if (lenis && typeof lenis.scrollTo === "function") lenis.scrollTo(y, { immediate: true, force: true })
       else window.scrollTo(0, y)
