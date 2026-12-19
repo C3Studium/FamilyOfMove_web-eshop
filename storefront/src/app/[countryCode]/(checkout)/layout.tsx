@@ -1,6 +1,7 @@
 import { CONTACT_EMAILS_BLOCK, contactEmailsFrom } from "@lib/constants/contact"
 import { ContactEmailsProvider } from "@lib/context/contact-emails"
-import { TextyProvider } from "@lib/context/texty"
+import { texts } from "@lib/texts"
+import { TextsProvider } from "@c3studium/valecms/texts"
 import { getMerchantIdentity } from "@lib/data/merchant"
 import { getPageContentFull, getPageCopy } from "@lib/data/site-copy"
 import { getTexty } from "@lib/data/texty"
@@ -36,7 +37,7 @@ export default async function CheckoutLayout({ children }: { children: React.Rea
 
   return (
     <ContactEmailsProvider emails={contactEmails}>
-      <TextyProvider texty={texty}>
+      <TextsProvider texts={texts} saved={{ texty }}>
         <ContactDialogProvider merchant={merchant} copy={dialogCopy}>
           <div className={styles.root} data-fom-page="pokladna">
             {/* Pouliční scéna za pokladnou (prototyp fom-checkout) */}
@@ -59,7 +60,7 @@ export default async function CheckoutLayout({ children }: { children: React.Rea
             </footer>
           </div>
         </ContactDialogProvider>
-      </TextyProvider>
+      </TextsProvider>
     </ContactEmailsProvider>
   )
 }

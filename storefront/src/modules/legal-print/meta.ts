@@ -36,7 +36,7 @@ export const printPath = (slug: LegalSlug, version: string): string =>
  * se PDF tiskne). Doména je fakt `seller.webUrl`, ať je jen na jednom místě.
  */
 export const printSiteBase = (facts: LegalFacts): string =>
-  `${(fact("seller.webUrl", facts) ?? "https://eshop.example").replace(/\/+$/, "")}/${PRINT_COUNTRY}`
+  `${(fact("seller.webUrl", facts) ?? "https://familyofmove.cz").replace(/\/+$/, "")}/${PRINT_COUNTRY}`
 
 export const printHrefFor = (path: string, facts: LegalFacts): string =>
   `${printSiteBase(facts)}${path}`

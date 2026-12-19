@@ -125,12 +125,12 @@ export const NAVOD_OBCHOD: NavodObchodTema[] = [
     klic: "obchod.zakazka",
     nazev: "Výrobek na zakázku — zadání",
     proc:
-      "Kousek vyrobím až pro vás. V pokladně napíšete, co přesně chcete (barvy, rozměry, text) a můžete přiložit fotky. Platí se záloha, zbytek před odesláním. Zadání vám potvrdím e-mailem.",
+      "Výrobek připravíme až pro vás. V pokladně napíšete, co přesně chcete (barvy, rozměry, text) a můžete přiložit fotky. Platí se záloha, zbytek před odesláním. Zadání vám potvrdíme e-mailem.",
     klipy: [{ klic: "obchod.zakazka", popis: "Napsat zadání zakázky" }],
     kroky: [
       "V pokladně u výrobku na zakázku vyplňte zadání — bez něj nejde pokračovat.",
       "Přiložte fotky (místo, inspirace…), pokud pomohou.",
-      "Zaplaťte zálohu; o průběhu výroby vám budu psát.",
+      "Zaplaťte zálohu; o průběhu výroby vám budeme psát.",
     ],
   },
   {

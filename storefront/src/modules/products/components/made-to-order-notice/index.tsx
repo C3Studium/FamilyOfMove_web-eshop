@@ -3,11 +3,11 @@
 import { madeToOrderBadgeText } from "@lib/util/made-to-order"
 import { LEGAL_LINKS } from "@modules/checkout/components/legal-consent/labels"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import {
-  TEXTY_DEFAULTS,
   dosadZnacky,
   slozStitek,
+  type ShopTextKey,
   type ShopTexty,
 } from "@lib/constants/texty"
 
@@ -47,7 +47,12 @@ export function MadeToOrderBadge({
 }: TermsProps) {
   /* Skladba štítku i jeho části se mění v administraci; prázdná část
      z řádku sama vypadne (`slozStitek`). */
-  const texty = useTexty()
+  const texty = {
+    "zakazka.stitek_zaloha_po_domluve": useText("zakazka.stitek_zaloha_po_domluve"),
+    "zakazka.stitek_zaloha": useText("zakazka.stitek_zaloha"),
+    "zakazka.stitek_vyroba": useText("zakazka.stitek_vyroba"),
+    "zakazka.stitek": useText("zakazka.stitek"),
+  }
   const zaloha = priceOnRequest
     ? texty["zakazka.stitek_zaloha_po_domluve"]
     : depositPercentage != null && depositPercentage > 0
@@ -77,8 +82,6 @@ export function MadeToOrderBadge({
 
 /** Věta u tlačítka „Přidat do košíku". */
 export function MadeToOrderAddNotice() {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   return (
     <p className={styles.notice} data-testid="made-to-order-add-notice">
       Tenhle kus vyrobíme na zakázku přímo pro vás, a proto ho nelze vrátit ve
@@ -99,8 +102,8 @@ export function MadeToOrderAddNotice() {
  * že lhůta bude v potvrzení zakázky.
  */
 export const madeToOrderSteps = (
-  maxDays?: number | null,
-  texty: ShopTexty = TEXTY_DEFAULTS
+  maxDays: number | null | undefined,
+  texty: Pick<ShopTexty, Extract<ShopTextKey, `zakazka.krok_${string}`>>
 ) =>
   [
     {
@@ -131,7 +134,19 @@ export const madeToOrderSteps = (
 export function MadeToOrderSteps({ maxDays }: Pick<TermsProps, "maxDays">) {
   /* Znění kroků z administrace (Právní věci a texty → Texty obchodu) —
      právě tady se mění lhůta, která je na plastiky krátká. */
-  const texty = useTexty()
+  const texty = {
+    "zakazka.kroky_zruseni": useText("zakazka.kroky_zruseni"),
+    "zakazka.kroky_nadpis": useText("zakazka.kroky_nadpis"),
+    "zakazka.krok_zahajeni_nazev": useText("zakazka.krok_zahajeni_nazev"),
+    "zakazka.krok_zahajeni": useText("zakazka.krok_zahajeni"),
+    "zakazka.krok_dokonceni_nazev": useText("zakazka.krok_dokonceni_nazev"),
+    "zakazka.krok_dokonceni": useText("zakazka.krok_dokonceni"),
+    "zakazka.krok_dokonceni_bez_lhuty": useText("zakazka.krok_dokonceni_bez_lhuty"),
+    "zakazka.krok_schvaleni_nazev": useText("zakazka.krok_schvaleni_nazev"),
+    "zakazka.krok_schvaleni": useText("zakazka.krok_schvaleni"),
+    "zakazka.krok_odeslani_nazev": useText("zakazka.krok_odeslani_nazev"),
+    "zakazka.krok_odeslani": useText("zakazka.krok_odeslani"),
+  }
   const kroky = madeToOrderSteps(maxDays, texty)
   const zruseni = texty["zakazka.kroky_zruseni"]
   const nadpis = texty["zakazka.kroky_nadpis"]
@@ -165,7 +180,7 @@ export function MadeToOrderSteps({ maxDays }: Pick<TermsProps, "maxDays">) {
         <p className={styles.stepsTerms}>
           {zruseni}{" "}
           <LocalizedClientLink href={TERMS_ANCHOR} target="_blank" rel="noopener">
-            {texty["products.made_to_order_notice_1"]}</LocalizedClientLink>
+            <EditableText id="products.made_to_order_notice_1" /></LocalizedClientLink>
           .
         </p>
       ) : null}

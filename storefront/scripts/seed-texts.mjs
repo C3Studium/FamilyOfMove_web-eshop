@@ -370,12 +370,12 @@ const TEXT_BLOCKS = [
             items: [
                 item(
                     "email.dotazy",
-                    "info@eshop.example",
+                    "eshop@familyofmove.cz",
                     "Obecné dotazy — kontaktní okno, patička, newsletter, účet"
                 ),
                 item(
                     "email.objednavky",
-                    "info@eshop.example",
+                    "eshop@familyofmove.cz",
                     "Objednávky a zakázky — úprava, reklamace, odstoupení, platba, poukaz"
                 ),
             ],
@@ -448,7 +448,7 @@ const TEXT_BLOCKS = [
                 item("stazeni", "Ke stažení"),
                 item("stazeni.pdf", "Ke stažení (PDF)"),
                 // Bez „© rok" — rok počítá kód a dá ho před větu.
-                item("copyright", "Demo Shop. Všechna práva vyhrazena."),
+                item("copyright", "Family of Move. Všechna práva vyhrazena."),
             ],
         },
     },
@@ -817,9 +817,9 @@ const TEXT_BLOCKS = [
     },
 
     /* --------------------------------------------------------------- SEO -- */
-    // Titulek bez „| Demo Shop" — připojí ho kořenový layout. Úvodní
+    // Titulek bez „| Family of Move" — připojí ho kořenový layout. Úvodní
     // stránka je výjimka: je to značka sama a titulek se píše celý.
-    seoBlock("index", "Demo Shop", "Krátký popis e-shopu pro vyhledávače."),
+    seoBlock("index", "Family of Move", "Krátký popis e-shopu pro vyhledávače."),
     seoBlock("kurzy", "Kurzy", "Termíny a rezervace kurzů."),
     seoBlock("o-mne", "O nás", "Kdo za obchodem stojí."),
     seoBlock("vyroba", "Výroba", "Jak výrobky vznikají a jak si objednat výrobu na zakázku."),

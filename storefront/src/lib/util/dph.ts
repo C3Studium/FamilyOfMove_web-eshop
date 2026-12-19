@@ -3,7 +3,7 @@
  *
  * ## Dnes ne
  *
- * Alex Novak plátcem DPH není, takže žádnou daň neúčtuje. Souhrny přesto
+ * Radek Keclík plátcem DPH není, takže žádnou daň neúčtuje. Souhrny přesto
  * ukazovaly řádek „Daně 0,-" a pod součtem „včetně DPH" — obojí tvrdilo, že
  * v ceně nějaká daň je. To je pro neplátce nepravda, a u částky, kterou
  * zákazník platí, je nepravda navíc špatně vypadající: řádek s nulou vypadá
@@ -13,14 +13,11 @@
  *
  * Přepnout tuhle jedinou hodnotu na `true`. Vrátí se tím zpátky:
  *
- * - řádek „Daně" v souhrnu košíku (`common/components/cart-totals`),
- * - týž řádek v plovoucí liště košíku (`cart/templates/checkout-bar`),
- * - poznámka „včetně DPH" pod celkovou částkou tamtéž a v rozbaleném košíku
- *   (`layout/components/cart-dropdown`),
- * - věta „Včetně DPH … Tolik zaplatíte." ve shrnutí před odesláním
- *   (`checkout/components/review/recap`),
- * - řádek „Daně" u hotové objednávky (`order/components/order-summary`
- *   a `order/templates/order-completed-template`).
+ * - DPH v souhrnu košíku a v rozbaleném košíku (`cart/FomCart/Summary`,
+ *   `layout/FomChrome/CartDrawer`),
+ * - DPH v souhrnu pokladny (`checkout/FomCheckout/Summary`),
+ * - DPH u hotové objednávky (`order/FomResult/OrderConfirmed`,
+ *   `order/components/order-summary`).
  *
  * Samotné číslo počítá Medusa (`tax_total`) a je nedotčené — vypnutý je jen
  * jeho výpis. Není tedy co dopočítávat, jen zase ukázat.

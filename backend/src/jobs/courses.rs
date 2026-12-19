@@ -450,7 +450,7 @@ pub async fn send_confirmed_change(ctx: &Ctx, r: &Reservation, t: &Term, variant
     } else {
         match change {
             Some(c) if c.kind == "supplement" => format!("Změna rezervace kurzu {} — zbývá doplatit {}", t.title, money(c.amount)),
-            Some(_) => format!("Rezervace kurzu {} je upravená — rozdíl vám vracím", t.title),
+            Some(_) => format!("Rezervace kurzu {} je upravená — rozdíl vám vracíme", t.title),
             None => subject,
         }
     };

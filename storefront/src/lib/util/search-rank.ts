@@ -15,7 +15,7 @@
  *   kromě jednoho), jinak výrobek do výsledků nepatří.
  *
  * Čistá funkce bez Reactu a Medusy — používá ji obchod (`listStoreCatalogue`
- * přes `filterCatalogue`) i hledání v liště (`navbarSearch`).
+ * přes `filterCatalogue`) i hledání v liště.
  */
 
 export type SearchFields = {

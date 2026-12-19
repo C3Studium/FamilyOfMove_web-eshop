@@ -23,7 +23,7 @@ export type CookieEntry = {
   category: CookieCategory
   /** K čemu slouží — jedna věta pro zákazníka. */
   purpose: string
-  /** Kdo ji nastavuje: „Demo Shop" nebo třetí strana. */
+  /** Kdo ji nastavuje: „Family of Move" nebo třetí strana. */
   provider: string
   /** Jak dlouho vydrží. */
   duration: string
@@ -53,7 +53,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "cookie",
     category: "necessary",
     purpose: "Pamatuje si váš košík, aby se při procházení obchodu neztratil.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "7 dní",
   },
   {
@@ -61,7 +61,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "cookie",
     category: "necessary",
     purpose: "Košík rychlého nákupu jednoho výrobku.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "1 den",
   },
   {
@@ -69,7 +69,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "cookie",
     category: "necessary",
     purpose: "Udrží vás přihlášené do zákaznického účtu.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "7 dní",
   },
   {
@@ -77,7 +77,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "cookie",
     category: "necessary",
     purpose: "Technický identifikátor, aby se vám zobrazovaly aktuální ceny a dostupnost.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "24 hodin",
   },
   {
@@ -85,7 +85,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "cookie",
     category: "necessary",
     purpose: "Pamatuje si zemi, kterou jste si sami vybrali v přepínači zemí.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "180 dní",
     note: "Nastaví se, jen když zemi v přepínači změníte.",
   },
@@ -95,7 +95,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     category: "necessary",
     purpose:
       "Ukládá, jaké cookies jste povolili nebo odmítli, kdy jste se rozhodli, a náhodné označení volby, podle kterého jde volbu doložit.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "6 měsíců",
   },
   {
@@ -103,7 +103,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "localStorage",
     category: "necessary",
     purpose: "Pozná novou verzi webu, aby se košík nerozbil po aktualizaci.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "do smazání v prohlížeči",
   },
   {
@@ -112,7 +112,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     category: "necessary",
     purpose:
       "Dočasné údaje během návštěvy — rozpracovaná úprava objednávky, poloha ve výpisu obchodu, plynulost animací.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "do zavření okna",
   },
   {
@@ -120,7 +120,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "localStorage",
     category: "necessary",
     purpose: "Pamatuje si, že jste zavřeli informační pruh, aby se znovu neukazoval.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "do smazání v prohlížeči",
   },
 
@@ -158,7 +158,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "localStorage",
     category: "preferences",
     purpose: "Předvyplní při příštím nákupu způsob platby, který jste použili naposledy.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "do odvolání souhlasu",
     note: "Jen s preferenčním souhlasem; po jeho odvolání se hned smaže.",
   },
@@ -207,7 +207,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "cookie",
     category: "necessary",
     purpose: "Přihlášení majitelky obchodu do administrace.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "relace / do odhlášení",
     staffOnly: true,
   },
@@ -216,7 +216,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "localStorage",
     category: "necessary",
     purpose: "Pamatuje si, jestli majitelka skryla lištu administrace.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "do smazání v prohlížeči",
     staffOnly: true,
   },
@@ -225,7 +225,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "cookie",
     category: "necessary",
     purpose: "Přihlášení do redakčního systému webu.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "relace / do odhlášení",
     staffOnly: true,
   },
@@ -234,7 +234,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "localStorage",
     category: "necessary",
     purpose: "Rozložení redakčního systému (sbalený panel, náhled) a skryté nápovědy.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "do smazání v prohlížeči",
     staffOnly: true,
   },
@@ -243,7 +243,7 @@ export const COOKIE_INVENTORY: CookieEntry[] = [
     storage: "sessionStorage",
     category: "necessary",
     purpose: "Pamatuje si, že redaktor zavřel odznak pro úpravy webu.",
-    provider: "Demo Shop",
+    provider: "Family of Move",
     duration: "do zavření okna",
     staffOnly: true,
   },

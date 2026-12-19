@@ -540,7 +540,7 @@ async fn create_option(state: &AppState, data: &Value) -> ApiResult<(String, Str
         .find(|o| is_cp(o) && o.get("data").and_then(|d| d.get("id")).and_then(Value::as_str) == Some("cp-address"))
         .or_else(|| opts.iter().find(|o| is_cp(o) && !intl(o)));
     let Some(domestic) = domestic.filter(|d| wdb::s(d, "fulfillment_set_id").is_some()) else {
-        return Err(ApiError::Other(anyhow::anyhow!("Nenašla jsem tuzemskou Českou poštu, ke které bych dopravu do zahraničí připojila.")));
+        return Err(ApiError::Other(anyhow::anyhow!("Chybí tuzemská Česká pošta, ke které by se doprava do zahraničí připojila.")));
     };
     let set_id = wdb::s(domestic, "fulfillment_set_id").unwrap_or("").to_string();
     let mut tx = state.db.begin().await?;

@@ -35,9 +35,8 @@ Doplní se po dokončení přepisu, auditu a testu (seznam „co pořád chce Me
 ## 4. Nástroje v TypeScriptu (zůstávají mimo Rust)
 - Právní dokumenty: `legal:build` / `legal:upload` (backend skripty) + manifest
   `storefront/src/lib/email/shared/legal-manifest.json`.
-- Výchozí texty obchodu a právní fakta: zdroj `backend/src/lib/shop-texty.ts`, `legal-facts.ts`
-  → `backend-rs/tools/texts-snapshot.mjs` → `backend-rs/assets/vychozi-texty.json`. Až Medusa
-  zmizí, potřebují nový domov (návrh: Studio).
+- Texty obchodu: zdroj `storefront/src/lib/texts.ts` (`defineTexts`) → `pnpm texty` →
+  `backend/assets/texty-obchodu.json`. Výchozí právní údaje: `backend/assets/pravni-udaje.json`.
 - Seed obchodu (`pnpm seed`) a import katalogu jsou zatím v Meduse.
 
 ## 5. Obnova obchodu a Studio most (beze změny)

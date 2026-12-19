@@ -61,7 +61,7 @@ export const pscSMezerou = (psc: string): string => {
   return /^\d{5}$/.test(cislice) ? `${cislice.slice(0, 3)} ${cislice.slice(3)}` : psc.trim()
 }
 
-/** „Ulice 1, 100 00 Praha" → jméno / ulice / město / PSČ, jak to tiskne pošta. */
+/** „Mírové náměstí 1396, 397 01 Písek" → jméno / ulice / město / PSČ, jak to tiskne pošta. */
 export const radkyOdesilatele = (sender: { name: string; address: string }): string[] => {
   const casti = sender.address
     .split(",")

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 
 import { editable } from "@c3studium/valecms/edit"
 import { placeOrder } from "@lib/data/cart"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot } from "@c3studium/valecms/texts"
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
 import { itemText, type CopyBlock } from "@lib/util/site-copy"
 import { editableItem } from "@modules/common/components/cms-text"
@@ -50,17 +50,18 @@ export function CartCanceled({
   contact?: Contact
 }) {
   useEditRerender()
-  const texty = useTexty()
   const t = (label: keyof typeof CANCELED) => itemText(block, label, CANCELED[label])
   const ed = (label: keyof typeof CANCELED) => editableItem(block, label)
   const unfinished = variant === "nedokonceno"
 
-  const lead = unfinished
-    ? texty["kosik.platba_ceka_brana"]
-    : (duvod
-        ? `Platba se nedokončila — ${duvod}. Nic jsme vám nestrhli. `
-        : `${texty["kosik.platba_zrusena"]} `) +
-      (block?.bodyText?.trim() || texty["kosik.platba_zrusena_vyzva"])
+  const lead = unfinished ? (
+    <EditableText id="kosik.platba_ceka_brana" />
+  ) : (
+    <>
+      {duvod ? `Platba se nedokončila — ${duvod}. Nic jsme vám nestrhli.` : <EditableText id="kosik.platba_zrusena" />}{" "}
+      {block?.bodyText?.trim() || <EditableText id="kosik.platba_zrusena_vyzva" />}
+    </>
+  )
 
   const title = unfinished ? t("title.nedokoncena") : block?.title?.trim() || CANCELED.title
 
@@ -80,6 +81,7 @@ export function CartCanceled({
       >
         {/* Věta se skládá z údaje od brány a textu — needituje se v místě. */}
         <Lead>{lead}</Lead>
+        <TextSlot ids={["kosik.platba_zrusena", "kosik.platba_ceka_brana", "kosik.platba_ceka_obnova"]} className={s.lead2} />
         {!unfinished && (
           <Tips
             intro={t("tipy.uvod")}
@@ -141,7 +143,6 @@ export function CartPending({
   contact: Contact
 }) {
   useEditRerender()
-  const texty = useTexty()
   const router = useRouter()
   const t = (label: keyof typeof PENDING) => itemText(block, label, PENDING[label])
   const ed = (label: keyof typeof PENDING) => editableItem(block, label)
@@ -171,7 +172,7 @@ export function CartPending({
         }}
       >
         <Lead attrs={editable(block, "body")}>
-          {block?.bodyText?.trim() || texty["kosik.platba_ceka_prevod"]}
+          {block?.bodyText?.trim() || <EditableText id="kosik.platba_ceka_prevod" />}
         </Lead>
         <Next
           steps={([1, 2, 3] as const).map((n) => ({
@@ -181,7 +182,8 @@ export function CartPending({
             textAttrs: ed(`krok.${n}.text`),
           }))}
         />
-        <p className={s.note}>{texty["kosik.platba_ceka_obnova"]}</p>
+        <EditableText id="kosik.platba_ceka_obnova" as="p" className={s.note} />
+        <TextSlot id="kosik.platba_ceka_brana" className={s.note} />
         <dl className={s.ref}>
           <div>
             <dt>Číslo objednávky</dt>
@@ -235,7 +237,6 @@ export function CartConfirmed({
   preview?: boolean
 }) {
   useEditRerender()
-  const texty = useTexty()
   const [failed, setFailed] = useState(false)
   const startedRef = useRef(false)
   const t = (label: keyof typeof VERIFYING) => itemText(block, label, VERIFYING[label])
@@ -274,12 +275,12 @@ export function CartConfirmed({
       <ResultPage outcome="ok" lastLabel="Dořešíme" testId="payment-confirmed-failed">
         <Hero
           title="Platbu máme"
-          mark={{ before: "objednávku", hl: "dodělám ručně" }}
+          mark={{ before: "objednávku", hl: "dokončíme ručně" }}
           stamp={{ small: "Ještě to dořešíme", text: `košík ${id}` }}
         >
           {/* Peníze odešly — nikdy nenaznačit, že se má platit znovu. */}
           <Lead>
-            {`Platba prošla, ale objednávka se sama nedokončila. Znovu prosím neplaťte — platbu máme zaznamenanou a objednávku dodělám ručně. Napište nám na ${contact.supportEmail} nebo zavolejte na ${contact.supportPhone} a uveďte číslo ${id}. Ozveme se obratem.`}
+            {`Platba prošla, ale objednávka se sama nedokončila. Znovu prosím neplaťte — platbu máme zaznamenanou a objednávku dokončíme ručně. Napište nám na ${contact.supportEmail} nebo zavolejte na ${contact.supportPhone} a uveďte číslo ${id}. Ozveme se obratem.`}
           </Lead>
           <Contacts {...contact} />
           <Actions primary={{ href: "/store", label: "Pokračovat v obchodě" }} />
@@ -298,7 +299,7 @@ export function CartConfirmed({
         <div className={s.paying} role="status" aria-live="polite">
           <small {...ed("stitek")}>{t("stitek")}</small>
           <span {...editable(block, "body")}>
-            {block?.bodyText?.trim() || texty["kosik.platba_potvrzuje"]}
+            {block?.bodyText?.trim() || <EditableText id="kosik.platba_potvrzuje" />}
           </span>
           <i className={s.bar} aria-hidden="true">
             <i />

@@ -232,7 +232,7 @@ const PROTOCOL_COPY: Localized<ProtocolCopy> = {
     fallbackKind: "Erstattungsanfrage",
     confirmationPrefix: "Bestätigung der Erledigung",
     numberPrefix: "Nr.",
-    seller: "Verkäuferin",
+    seller: "Verkäufer",
     buyer: "Käufer",
     order: "Bestellung",
     kind: "Art der Anfrage",
@@ -256,11 +256,11 @@ const PROTOCOL_COPY: Localized<ProtocolCopy> = {
     legalResolvedClaim:
       "Dies ist die schriftliche Bestätigung über Datum und Art der Erledigung der Reklamation (§ 19 Abs. 3 des tschechischen Gesetzes Nr. 634/1992 Slg. über den Verbraucherschutz). Wenn Sie mit der Erledigung nicht einverstanden sind, können Sie sich an die Tschechische Handelsinspektion (www.coi.cz) oder an ein Gericht wenden.",
     legalResolvedOther:
-      "Dies ist die schriftliche Bestätigung über die Erledigung des Widerrufs / der Rücksendung. Erhaltene Zahlungen werden innerhalb von 14 Tagen erstattet (§ 1832 des tschechischen Bürgerlichen Gesetzbuchs und Art. 13 der Richtlinie 2011/83/EU); die Verkäuferin darf die Erstattung verweigern, bis sie die Ware zurückerhalten hat (§ 1832 Abs. 4 des tschechischen Bürgerlichen Gesetzbuchs und Art. 13 Abs. 3 der Richtlinie 2011/83/EU).",
+      "Dies ist die schriftliche Bestätigung über die Erledigung des Widerrufs / der Rücksendung. Erhaltene Zahlungen werden innerhalb von 14 Tagen erstattet (§ 1832 des tschechischen Bürgerlichen Gesetzbuchs und Art. 13 der Richtlinie 2011/83/EU); der Verkäufer darf die Erstattung verweigern, bis er die Ware zurückerhalten hat (§ 1832 Abs. 4 des tschechischen Bürgerlichen Gesetzbuchs und Art. 13 Abs. 3 der Richtlinie 2011/83/EU).",
     legalOpenClaim:
       "Die Reklamation wird ohne unnötige Verzögerung erledigt, spätestens innerhalb von 30 Tagen nach ihrer Geltendmachung (§ 19 des tschechischen Gesetzes Nr. 634/1992 Slg. über den Verbraucherschutz), sofern die Parteien nichts anderes vereinbaren.",
     legalOpenOther:
-      "Beim Widerruf erstattet die Verkäuferin alle erhaltenen Zahlungen innerhalb von 14 Tagen (§ 1832 des tschechischen Bürgerlichen Gesetzbuchs und Art. 13 der Richtlinie 2011/83/EU); bei Waren, die nach Kundenvorgaben angefertigt werden, besteht kein Widerrufsrecht (§ 1837 Buchst. d des tschechischen Bürgerlichen Gesetzbuchs und Art. 16 Buchst. c der Richtlinie 2011/83/EU).",
+      "Beim Widerruf erstattet der Verkäufer alle erhaltenen Zahlungen innerhalb von 14 Tagen (§ 1832 des tschechischen Bürgerlichen Gesetzbuchs und Art. 13 der Richtlinie 2011/83/EU); bei Waren, die nach Kundenvorgaben angefertigt werden, besteht kein Widerrufsrecht (§ 1837 Buchst. d des tschechischen Bürgerlichen Gesetzbuchs und Art. 16 Buchst. c der Richtlinie 2011/83/EU).",
   },
   en: {
     titles: {

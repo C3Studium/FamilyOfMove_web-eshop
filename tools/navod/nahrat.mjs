@@ -3,7 +3,7 @@
  * (na produkci R2), klíč → adresa do tabulky navod_klip.
  *
  *   node tools/navod/nahrat.mjs                       # sandbox
- *   CIL=https://admin.eshop.example EMAIL=… HESLO=… node tools/navod/nahrat.mjs
+ *   CIL=https://admin.familyofmove.cz EMAIL=… HESLO=… node tools/navod/nahrat.mjs
  *   … nahrat.mjs produkt.  # jen klíče obsahující text
  */
 import fs from 'node:fs';

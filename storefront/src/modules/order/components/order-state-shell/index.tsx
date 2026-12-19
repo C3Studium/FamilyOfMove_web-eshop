@@ -1,6 +1,8 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CmsText from "@modules/common/components/cms-text"
 import type { ReactNode } from "react"
+import { TextSlot } from "@c3studium/valecms/texts"
+import type { ShopTextKey } from "@lib/constants/texty"
 import s from "./style.module.scss"
 
 type OrderStateShellProps = {
@@ -24,6 +26,8 @@ type OrderStateShellProps = {
     label: string
   }
   children?: ReactNode
+  /** Věty, které stránka ukáže jen někdy: ve Studiu (Texty obchodu) se ukážou pod popisem. */
+  texts?: readonly ShopTextKey[]
   /**
    * Odkud texty přišly, pro „Upravit kontent" — `id` bloku z CMS a cesty
    * k polím, která tu stojí (`{ title: "title", description: "body" }`).
@@ -46,6 +50,7 @@ export default function OrderStateShell({
   primary,
   secondary,
   children,
+  texts,
   editDoc = null,
   editFields = {},
 }: OrderStateShellProps) {
@@ -53,7 +58,7 @@ export default function OrderStateShell({
     <main className={s.root} data-status={status}>
       <div className={s.header}>
         <CmsText doc={editDoc} field={editFields.eyebrow}>{eyebrow}</CmsText>
-        <span>Demo Shop</span>
+        <span>Family of Move</span>
       </div>
 
       {/*
@@ -104,6 +109,7 @@ export default function OrderStateShell({
           <CmsText as="p" className={s.description} doc={editDoc} field={editFields.description}>
             {description}
           </CmsText>
+          {texts ? <TextSlot ids={texts} className={s.description} /> : null}
 
           {(primary || secondary) && (
             <div className={s.actions}>
@@ -131,7 +137,7 @@ export default function OrderStateShell({
       <div className={s.footer}>
         <span>Bezpečná platba</span>
         <span>Ozveme se osobně</span>
-        <span>Provozovna</span>
+        <span>Písek</span>
       </div>
     </main>
   )

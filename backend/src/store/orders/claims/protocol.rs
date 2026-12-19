@@ -62,11 +62,11 @@ async fn seller(ctx: &Ctx) -> Value {
             .unwrap_or_else(|| d.into())
     };
     json!({
-        "name": pick("seller.name", "SELLER_NAME", "Demo Shop — Alex Novak"),
-        "address": pick("seller.address", "SELLER_ADDRESS", "Ulice 1, 100 00 Praha"),
+        "name": pick("seller.name", "SELLER_NAME", "Family of Move — Radek Keclík"),
+        "address": pick("seller.address", "SELLER_ADDRESS", "Mírové náměstí 1396, 397 01 Písek"),
         "ico": pick("seller.ico", "SELLER_ICO", ""),
-        "email": pick("seller.email", "SELLER_EMAIL", "info@eshop.example"),
-        "phone": pick("seller.phone", "SELLER_PHONE", "+420 000 000 000"),
+        "email": pick("seller.email", "SELLER_EMAIL", "eshop@familyofmove.cz"),
+        "phone": pick("seller.phone", "SELLER_PHONE", "+420 728 181 288"),
     })
 }
 

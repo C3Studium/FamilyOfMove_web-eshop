@@ -5,7 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot, useText } from "@c3studium/valecms/texts"
 import {
   dropShippingIfNotNeeded,
   mergeCartMetadata,
@@ -117,7 +117,12 @@ export default function DeliveryStep({
   packetaShippingMethodId: string | null
   kroky?: CopyBlock
 }) {
-  const texty = useTexty()
+  const texty = {
+    "checkout.shipping_1": useText("checkout.shipping_1"),
+    "checkout.shipping_2": useText("checkout.shipping_2"),
+    "pokladna.doprava_balikovna_vyber": useText("pokladna.doprava_balikovna_vyber"),
+    "pokladna.doprava_vydejni_vyber": useText("pokladna.doprava_vydejni_vyber"),
+  }
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -380,14 +385,13 @@ export default function DeliveryStep({
 
   const oboci = copyText(kroky, "doprava.oboci")
   const otazka = copyText(kroky, "doprava.otazka")
-  const restrictionText = restriction ? texty[DOPRAVA_TEXT_KEY[restriction]] : null
   const money = (amount: number) => convertToLocale({ amount, currency_code: cart.currency_code })
 
   if (!needsShipping) {
     return (
       <section className={s.step} data-testid="delivery-not-needed">
         <StepHead num="03" title="Doručení" />
-        <p className={s.sub2}>{texty["pokladna.doprava_poukaz"]}</p>
+        <EditableText id="pokladna.doprava_poukaz" as="p" className={s.sub2} />
       </section>
     )
   }
@@ -410,11 +414,13 @@ export default function DeliveryStep({
         <span {...otazka.attrs}>{otazka.text}</span>
       </StepHead>
 
-      {restrictionText ? (
-        <p className={f.notice} role="status">
-          {restrictionText}
-        </p>
+      {restriction ? (
+        <EditableText id={DOPRAVA_TEXT_KEY[restriction]} as="p" className={f.notice} role="status" />
       ) : null}
+      <TextSlot
+        ids={["pokladna.doprava_krehke", "pokladna.doprava_poukaz", "pokladna.doprava_balikovna_vyber", "pokladna.doprava_vydejni_vyber", "pokladna.odber_info"]}
+        className={f.notice}
+      />
 
       <div
         ref={optsRef}
@@ -506,7 +512,7 @@ export default function DeliveryStep({
               <div className={f.more} aria-hidden={!on}>
                 <div>
                   <div className={f.moreIn}>
-                    {isPickup && texty["pokladna.odber_info"] ? <p>{texty["pokladna.odber_info"]}</p> : null}
+                    {isPickup ? <EditableText id="pokladna.odber_info" as="p" /> : null}
                     {isPickup && pickupAddress ? (
                       <p>
                         <a

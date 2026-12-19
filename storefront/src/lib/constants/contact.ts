@@ -19,8 +19,8 @@ import type { CopyBlock } from "@lib/util/site-copy"
  * v administraci obchodu (identita prodávající na dokladech), viz `@lib/legal`.
  */
 export const CONTACT_EMAILS = {
-  dotazy: "info@eshop.example",
-  objednavky: "info@eshop.example",
+  dotazy: "eshop@familyofmove.cz",
+  objednavky: "eshop@familyofmove.cz",
 } as const
 
 export type ContactEmails = { dotazy: string; objednavky: string }
@@ -33,7 +33,7 @@ export const CONTACT_EMAIL_LABELS = {
 } as const
 
 /*
- * Jen hrubá kontrola tvaru. Překlep typu „info.eshop.example" by jinak
+ * Jen hrubá kontrola tvaru. Překlep typu „info.familyofmove.cz" by jinak
  * rozeslal po webu `mailto:` odkazy, které nikam nevedou — a nikdo by se to
  * nedozvěděl, protože zákazník, kterému e-mail neodejde, se neozve. Záloha
  * z kódu je v tu chvíli menší zlo.
@@ -65,5 +65,5 @@ export const contactEmailsFrom = (block: CopyBlock | undefined): ContactEmails =
  */
 export const SUPPORT_EMAIL = CONTACT_EMAILS.dotazy
 export const ORDER_EMAIL = CONTACT_EMAILS.objednavky
-export const SUPPORT_PHONE = "+420 000 000 000"
-export const SUPPORT_PHONE_DIAL = "+420 000 000 000"
+export const SUPPORT_PHONE = "+420 728 181 288"
+export const SUPPORT_PHONE_DIAL = "+420 728 181 288"

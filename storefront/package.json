@@ -18,6 +18,9 @@
     "lint": "next lint",
     "analyze": "ANALYZE=true next build",
     "test-e2e": "playwright test e2e",
+    "texty": "valecms texts --from=src/lib/texts.ts --out=../backend/assets/texty-obchodu.json",
+    "texty:check": "pnpm run texty --check",
+    "udaje": "node --import ./scripts/lib/ts-register.mjs scripts/pravni-udaje.mjs",
     "legal:build": "node scripts/legal-build.mjs",
     "prebuild": "valescss sync",
     "predev": "valescss sync"
@@ -26,7 +29,7 @@
     "webpack": "^5"
   },
   "dependencies": {
-    "@c3studium/valecms": "2.1.0-alpha.11",
+    "@c3studium/valecms": "2.1.0-alpha.18",
     "@headlessui/react": "^2.2.7",
     "@hookform/error-message": "^2.0.1",
     "@medusajs/icons": "2.18.0",

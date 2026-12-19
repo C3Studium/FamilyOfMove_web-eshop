@@ -9,7 +9,7 @@ import {
   type ProductionProfile,
 } from "@lib/util/made-to-order"
 import { convertToLocale } from "@lib/util/money"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import { dosadZnacky } from "@lib/constants/texty"
 
 import styles from "./style.module.scss"
@@ -59,7 +59,15 @@ export default function MadeToOrderPanel({
    * (Právní věci a texty → Texty obchodu). Prázdná věta se nevykreslí —
    * tak se projeví vypínač u každého textu.
    */
-  const texty = useTexty()
+  const texty = {
+    "zakazka.panel_lhuta": useText("zakazka.panel_lhuta"),
+    "zakazka.panel_lhuta_rozmezi": useText("zakazka.panel_lhuta_rozmezi"),
+    "zakazka.panel_zaloha_po_domluve": useText("zakazka.panel_zaloha_po_domluve"),
+    "zakazka.panel_zaloha": useText("zakazka.panel_zaloha"),
+    "zakazka.panel_nadpis": useText("zakazka.panel_nadpis"),
+    "zakazka.panel_kosik": useText("zakazka.panel_kosik"),
+    "zakazka.panel_bez_vraceni": useText("zakazka.panel_bez_vraceni"),
+  }
   const lhuta = maxDays
     ? dosadZnacky(texty["zakazka.panel_lhuta"], {
         dny: maxDays,
@@ -96,7 +104,7 @@ export default function MadeToOrderPanel({
     <section className={styles.root} aria-labelledby={`${fieldId}-title`}>
       {texty["zakazka.panel_nadpis"] ? (
         <p className={styles.eyebrow} id={`${fieldId}-title`}>
-          {texty["zakazka.panel_nadpis"]}
+          <EditableText id="zakazka.panel_nadpis" />
         </p>
       ) : null}
 
@@ -119,14 +127,14 @@ export default function MadeToOrderPanel({
       ) : null}
 
       {texty["zakazka.panel_kosik"] ? (
-        <p className={styles.lead}>{texty["zakazka.panel_kosik"]}</p>
+        <p className={styles.lead}><EditableText id="zakazka.panel_kosik" /></p>
       ) : null}
 
       {/* Poučení o vyloučení odstoupení PŘED objednávkou (§ 1820 odst. 1
           písm. j) OZ) — v pokladně ho zákazník ještě potvrdí zaškrtnutím. */}
       {texty["zakazka.panel_bez_vraceni"] ? (
         <p className={styles.lead} data-testid="made-to-order-no-return">
-          {texty["zakazka.panel_bez_vraceni"]}
+          <EditableText id="zakazka.panel_bez_vraceni" />
         </p>
       ) : null}
     </section>

@@ -16,7 +16,7 @@ import type { ProductPickMode } from "@modules/products/ProductPage/product/deta
 import PickBar, { type PickSwapInfo } from "./pick-bar"
 import { editPath, pickShopPath } from "./shared"
 import s from "./pick.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { useText } from "@c3studium/valecms/texts"
 
 /**
  * Stránka produktu v režimu výběru (mini obchod úpravy objednávky).
@@ -52,7 +52,10 @@ export default function OrderPickProduct({
   allowedVariantIds: string[]
 }) {
   /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+    "order.order_edit_22": useText("order.order_edit_22"),
+    "order.order_edit_23": useText("order.order_edit_23"),
+  }
   const router = useRouter()
 
   const pick = useMemo<ProductPickMode>(() => {

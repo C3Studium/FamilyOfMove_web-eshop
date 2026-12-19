@@ -7,8 +7,8 @@
 //!   503 s výchozími údaji a `no-store`.
 //! - `GET /store/legal/shipping-prices` — `legal/shipping-prices/route.ts` + `prices.ts`.
 //!
-//! Výchozí texty a údaje se v Rustu NEPÍŠÍ: `assets/vychozi-texty.json` je snímek
-//! z TS (`node backend-rs/tools/texts-snapshot.mjs`, `--check` ověří, že nezastaral).
+//! Výchozí znění se v Rustu NEPÍŠÍ. Texty obchodu: `assets/texty-obchodu.json`, generuje ho
+//! `pnpm texty` ve storefrontu ze `src/lib/texts.ts`. Právní údaje: `assets/pravni-udaje.json`.
 
 use std::{collections::HashMap, sync::{Arc, OnceLock}};
 
@@ -23,43 +23,48 @@ use sqlx::{PgPool, Row};
 
 use crate::{db::num_json, error::ApiResult, AppState};
 
-/// Snímek výchozích textů z TS (pořadí klíčů = pořadí objektu výchozích hodnot).
+/// Výchozí texty a právní údaje (pořadí klíčů = pořadí v definici).
 pub struct Vychozi {
     pub shop_text_keys: Vec<String>,
     pub shop_texts: Vec<(String, String)>,
-    pub legal_fact_keys: Vec<String>,
     pub legal_facts: Vec<(String, Option<String>)>,
-    /// `SHOP_TEXT_META`: klíč → (nejvyšší délka, název pole, povinné značky `(značka, popis)`).
+    /// Klíč → (nejvyšší délka, název pole, povinné značky `(značka, popis)`).
     pub shop_text_meta: HashMap<String, (usize, String, Vec<(String, String)>)>,
+}
+
+/// Seznam textů obchodu z `defineTexts` (`meta, oblasti, skupiny, vychozi, nahledy, nahledy_nazvy`).
+pub fn katalog() -> &'static Value {
+    static K: OnceLock<Value> = OnceLock::new();
+    K.get_or_init(|| serde_json::from_str(include_str!("../../assets/texty-obchodu.json")).expect("assets/texty-obchodu.json"))
+}
+
+/// Soubor právních údajů (`groups`, `facts`).
+pub fn pravni_udaje_soubor() -> &'static Value {
+    static U: OnceLock<Value> = OnceLock::new();
+    U.get_or_init(|| serde_json::from_str(include_str!("../../assets/pravni-udaje.json")).expect("assets/pravni-udaje.json"))
+}
+
+/// Právní údaje, které obchod zná: klíč → popis, omezení, stránka a výchozí hodnota.
+pub fn pravni_udaje() -> &'static Map<String, Value> {
+    pravni_udaje_soubor()["facts"].as_object().expect("assets/pravni-udaje.json: facts")
 }
 
 pub fn vychozi() -> &'static Vychozi {
     static V: OnceLock<Vychozi> = OnceLock::new();
     V.get_or_init(|| {
-        let raw: Value = serde_json::from_str(include_str!("../../assets/vychozi-texty.json")).expect("assets/vychozi-texty.json");
-        let keys = |k: &str| -> Vec<String> {
-            raw[k].as_array().expect("klíče").iter().map(|v| v.as_str().unwrap_or_default().to_string()).collect()
-        };
-        let pairs = |k: &str| -> Vec<(String, Value)> {
-            raw[k].as_array().expect("výchozí").iter().map(|p| (p[0].as_str().unwrap_or_default().to_string(), p[1].clone())).collect()
-        };
+        let txt = |v: &Value| v.as_str().unwrap_or_default().to_string();
+        let obchod = |k: &str| katalog()[k].as_object().expect("texty-obchodu.json");
         Vychozi {
-            shop_text_keys: keys("shop_text_keys"),
-            shop_texts: pairs("shop_text_defaults").into_iter().map(|(k, v)| (k, v.as_str().unwrap_or_default().to_string())).collect(),
-            legal_fact_keys: keys("legal_fact_keys"),
-            legal_facts: pairs("legal_fact_defaults").into_iter().map(|(k, v)| (k, v.as_str().map(String::from))).collect(),
-            shop_text_meta: raw["shop_text_meta"]
-                .as_array()
-                .map(|a| {
-                    a.iter()
-                        .map(|m| {
-                            let txt = |v: &Value| v.as_str().unwrap_or_default().to_string();
-                            let z = m[3].as_array().map(|z| z.iter().map(|p| (txt(&p[0]), txt(&p[1]))).collect()).unwrap_or_default();
-                            (txt(&m[0]), (m[1].as_u64().unwrap_or(0) as usize, txt(&m[2]), z))
-                        })
-                        .collect()
+            shop_text_keys: obchod("vychozi").keys().cloned().collect(),
+            shop_texts: obchod("vychozi").iter().map(|(k, v)| (k.clone(), txt(v))).collect(),
+            legal_facts: pravni_udaje().iter().map(|(k, f)| (k.clone(), f["default"].as_str().map(String::from))).collect(),
+            shop_text_meta: obchod("meta")
+                .iter()
+                .map(|(k, m)| {
+                    let z = m["znacky"].as_array().map(|z| z.iter().map(|p| (txt(&p["znacka"]), txt(&p["popis"]))).collect()).unwrap_or_default();
+                    (k.clone(), (m["maxLength"].as_u64().unwrap_or(0) as usize, txt(&m["label"]), z))
                 })
-                .unwrap_or_default(),
+                .collect(),
         }
     })
 }
@@ -433,9 +438,11 @@ mod tests {
     #[test]
     fn snapshot_is_complete_and_ordered() {
         let v = vychozi();
-        assert_eq!(v.shop_texts.len(), v.shop_text_keys.len());
-        assert_eq!(v.legal_facts.len(), 26);
-        assert_eq!(v.legal_facts[0], ("seller.name".to_string(), Some("Alex Novak".to_string())));
+        assert_eq!(v.shop_texts.len(), 186);
+        assert!(v.shop_text_keys.iter().all(|k| v.shop_text_meta.get(k).is_some_and(|m| m.0 > 0)));
+        assert_eq!(v.shop_text_meta["objednavka.potvrzeni"].2[0].0, "{{email}}");
+        assert_eq!(v.legal_facts.len(), 20);
+        assert_eq!(v.legal_facts[0], ("seller.name".to_string(), Some("Radek Keclík".to_string())));
     }
 
     #[test]

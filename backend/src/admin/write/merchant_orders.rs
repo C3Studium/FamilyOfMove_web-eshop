@@ -394,14 +394,14 @@ async fn customer_emails(ctx: &provoz::Ctx, order_id: &str, stage: &str) -> anyh
         let facts = crate::checkout::legal::live_facts(ctx).await.unwrap_or_else(|| crate::provoz::legal_facts::resolve(None));
         let fact = |k: &str| facts.get(k).and_then(Value::as_str).filter(|s| !s.is_empty()).map(str::to_string);
         let pickup_location = match locale {
-            "sk" => "Dielňa Demo Shop, Město",
-            "pl" => "Pracownia Demo Shop, Město",
-            "de" => "Werkstatt Demo Shop, Město",
-            "en" => "Demo Shop studio, Město",
-            _ => "Dílna Demo Shop, Město",
+            "sk" => "Family of Move, Písek",
+            "pl" => "Family of Move, Písek",
+            "de" => "Family of Move, Písek",
+            "en" => "Family of Move, Písek",
+            _ => "Family of Move, Písek",
         };
         data.insert("pickupLocation".into(), json!(pickup_location));
-        data.insert("pickupAddress".into(), json!(fact("seller.address").unwrap_or_else(|| "Ulice 1, 100 00 Praha".into())));
+        data.insert("pickupAddress".into(), json!(fact("seller.address").unwrap_or_else(|| "Mírové náměstí 1396, 397 01 Písek".into())));
         data.insert("readyDate".into(), json!(crate::jobs::privacy::email_date(chrono::Utc::now(), locale)));
         let printed: bool = sqlx::query_scalar(
             "select exists(select 1 from order_item oi join \"order\" o on o.id = oi.order_id and oi.version = o.version

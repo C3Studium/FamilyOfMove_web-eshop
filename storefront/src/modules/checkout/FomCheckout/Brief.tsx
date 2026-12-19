@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from "next/navigation"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 import { isMadeToOrderLine } from "@lib/util/commission"
 import { commissionPieceFilled, commissionPiecesOf } from "@lib/util/made-to-order"
 import CheckoutCommissionBriefs from "@modules/checkout/components/commission-briefs"
@@ -19,7 +19,6 @@ import s from "./style.module.scss"
  * `commission-briefs`; tady je jen rám kroku FoM.
  */
 export default function BriefStep({ cart }: { cart: any }) {
-  const texty = useTexty()
   const router = useRouter()
   const pathname = usePathname()
 
@@ -38,7 +37,7 @@ export default function BriefStep({ cart }: { cart: any }) {
   return (
     <section className={s.step} aria-labelledby="fom-step-zadani">
       <StepHead num="03" title="Zadání zakázky" titleId="fom-step-zadani" lead="Co si představuješ?">
-        {texty["zakazka.brief_uvod"]}
+        <EditableText id="zakazka.brief_uvod" />
       </StepHead>
 
       <div className={f.brief}>

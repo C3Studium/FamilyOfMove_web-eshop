@@ -720,7 +720,7 @@ pub fn refund_method_text(kind: &str, account: Option<&str>, locale: &str) -> St
     }
 }
 
-pub const WITHDRAWAL_RETURN_ADDRESS: &str = "Alex Novak, Ulice 1, 100 00 Praha";
+pub const WITHDRAWAL_RETURN_ADDRESS: &str = "Radek Keclík, Mírové náměstí 1396, 397 01 Písek";
 
 /// `withdrawalReturnAddress`.
 pub fn withdrawal_return_address(settings: Option<&str>) -> String {
@@ -941,7 +941,7 @@ pub fn request_refunded_total(r: &Value) -> f64 {
 
 pub const WITHDRAW_BLOCK_MADE_TO_ORDER: &str = "Zboží vyrobené na míru podle vašeho zadání nelze vrátit ani od smlouvy odstoupit (§ 1837 písm. d) občanského zákoníku). Má-li vadu, uplatněte prosím reklamaci, nebo se nám ozvěte.";
 pub const WITHDRAW_BLOCK_OPEN_REQUEST: &str = "K této objednávce už jedna žádost běží — jakmile ji vyřídíme, bude možné podat další.";
-pub const WITHDRAW_BLOCK_OPEN_WITHDRAWAL: &str = "Odstoupení (vrácení zboží) k této objednávce už evidujeme a vyřizujeme ho. Chcete-li odstoupit i od dalšího zboží, napište nám na info@eshop.example — e-mail platí stejně.";
+pub const WITHDRAW_BLOCK_OPEN_WITHDRAWAL: &str = "Odstoupení (vrácení zboží) k této objednávce už evidujeme a vyřizujeme ho. Chcete-li odstoupit i od dalšího zboží, napište nám na eshop@familyofmove.cz — e-mail platí stejně.";
 pub const WITHDRAW_BLOCK_CANCELLED: &str = "Objednávka je zrušená — od smlouvy už není potřeba odstupovat.";
 
 pub fn withdraw_block_deadline(deadline: DateTime<Utc>) -> String {

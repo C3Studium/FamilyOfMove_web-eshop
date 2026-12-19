@@ -3,7 +3,7 @@ import {
   deliveryAllowsCommission,
 } from "./commission"
 import { hasPriceOnRequestLine } from "./price-on-request"
-import { TEXTY_DEFAULTS, type ShopTextKey } from "@lib/constants/texty"
+import type { ShopTextKey } from "@lib/constants/texty"
 
 /**
  * Which deliveries may carry this basket, and why.
@@ -114,26 +114,13 @@ export const deliveryAllowedUnder = (
  * Který text z administrace patří ke kterému omezení (9. 11. 2026).
  *
  * Věty se mění v Právní věci a texty → Texty obchodu; tenhle převod je to
- * jediné, co o nich kód ví. Komponenta si vezme `useTexty()` a sáhne sem.
+ * jediné, co o nich kód ví.
  */
-export const DOPRAVA_TEXT_KEY: Record<
-  NonNullable<DeliveryRestriction>,
-  ShopTextKey
-> = {
+export const DOPRAVA_TEXT_KEY = {
   fragile: "pokladna.doprava_krehke",
   commission: "pokladna.doprava_zakazka",
   price_on_request: "pokladna.doprava_cena_po_domluve",
-}
-
-/** Výchozí znění — platí, dokud se texty nenačtou z backendu. */
-export const restrictionNotice: Record<
-  NonNullable<DeliveryRestriction>,
-  string
-> = {
-  fragile: TEXTY_DEFAULTS["pokladna.doprava_krehke"],
-  commission: TEXTY_DEFAULTS["pokladna.doprava_zakazka"],
-  price_on_request: TEXTY_DEFAULTS["pokladna.doprava_cena_po_domluve"],
-}
+} as const satisfies Record<NonNullable<DeliveryRestriction>, ShopTextKey>
 
 export const restrictionRowHint: Record<
   NonNullable<DeliveryRestriction>,

@@ -8,7 +8,7 @@
  *
  * Idempotentní: výrobek se stejným handle přeskočí.
  */
-const ZDROJ = process.env.ZDROJ ?? 'https://admin.eshop.example';
+const ZDROJ = process.env.ZDROJ ?? 'https://admin.familyofmove.cz';
 const ZDROJ_PK = process.env.ZDROJ_PK;
 const CIL = process.env.CIL ?? 'http://localhost:9100';
 if (!ZDROJ_PK) throw new Error('Chybí ZDROJ_PK (veřejný klíč obchodu).');

@@ -1,6 +1,7 @@
 import EditModeRemount from "@modules/common/components/cms-text/edit-remount"
 import { ContactEmailsProvider } from "@lib/context/contact-emails"
-import { TextyProvider } from "@lib/context/texty"
+import { texts } from "@lib/texts"
+import { TextsProvider } from "@c3studium/valecms/texts"
 import { getTexty } from "@lib/data/texty"
 import { getContactEmails } from "@lib/data/site-copy"
 import Image from "next/image"
@@ -23,14 +24,14 @@ export default async function Layout ({
 
   return (
     <ContactEmailsProvider emails={contactEmails}>
-    <TextyProvider texty={texty}>
+    <TextsProvider texts={texts} saved={{ texty }}>
       <section className={styles.shell}>
         <div className={styles.frame}>
           <header className={styles.brandHeader}>
             <Link
               href={`/${countryCode}`}
               className={styles.brand}
-              aria-label="Demo Shop — zpět do obchodu"
+              aria-label="Family of Move — zpět do obchodu"
             >
               <Image
                 src="/assets/icons/logo.svg"
@@ -39,7 +40,7 @@ export default async function Layout ({
                 height={32}
               />
               <span>
-                Demo <em>Shop</em>
+                Family of Move
               </span>
             </Link>
           </header>
@@ -49,7 +50,7 @@ export default async function Layout ({
           </div>
         </div>
       </section>
-    </TextyProvider>
+    </TextsProvider>
     </ContactEmailsProvider>
   )
 }

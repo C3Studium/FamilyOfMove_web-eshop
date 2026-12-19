@@ -195,7 +195,7 @@ function ProductCard({
   href,
   hideActions = false,
   fallbackType = "Výrobky",
-  fallbackDescription = "Ručně vyrobený originál z provozovny.",
+  fallbackDescription = "Family of Move — oblečení a doplňky.",
   compact = false,
 }: ProductCardProps) {
   const [isInteracting, setIsInteracting] = useState(false)

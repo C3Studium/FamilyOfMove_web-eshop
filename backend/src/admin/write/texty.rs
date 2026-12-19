@@ -19,7 +19,12 @@ use axum::{
 use serde_json::{json, Map, Value};
 
 use super::{products::raw, Raw};
-use crate::{admin::merchant_settings::parse, error::ApiResult, store::texty::vychozi, AppState};
+use crate::{
+    admin::merchant_settings::parse,
+    error::ApiResult,
+    store::texty::{katalog, vychozi},
+    AppState,
+};
 
 pub fn routes(r: Router<Arc<AppState>>) -> Router<Arc<AppState>> {
     r.route("/admin/texty", get(read).post(save))
@@ -38,12 +43,22 @@ fn resolve(stored: Option<&Value>) -> Map<String, Value> {
 fn odpoved(settings: &Map<String, Value>) -> Value {
     let off: Map<String, Value> = settings.get("shop_texts_off").and_then(Value::as_object).map(|o| o.iter().filter(|(_, v)| v.is_boolean()).map(|(k, v)| (k.clone(), v.clone())).collect()).unwrap_or_default();
     let updated = settings.get("shop_texts_updated_at").and_then(Value::as_str).filter(|s| !s.is_empty());
+    // Nabízejí se jen věty se stránkou; proč ostatní ne, stojí ve storefrontu `src/lib/texts.ts`.
+    let k = katalog();
+    let nabizene = |m: &Value| -> Map<String, Value> { m.as_object().into_iter().flatten().filter(|(key, _)| k["nahledy"].get(key.as_str()).is_some()).map(|(a, b)| (a.clone(), b.clone())).collect() };
     json!({
-        "texty": resolve(settings.get("shop_texts")),
+        "texty": nabizene(&Value::Object(resolve(settings.get("shop_texts")))),
+        "meta": nabizene(&k["meta"]),
+        "vychozi": nabizene(&k["vychozi"]),
+        "oblasti": k["oblasti"],
+        "skupiny": k["skupiny"],
         "ulozene": settings.get("shop_texts").cloned().unwrap_or(json!({})),
         "vypnute": off,
         "updated_at": updated,
         "storefront_url": storefront_url(),
+        // Kde se která věta ukazuje — stránka (u pokladny i krok) pro náhled ve Studiu.
+        "nahledy": k["nahledy"],
+        "nahledy_nazvy": k["nahledy_nazvy"],
     })
 }
 
@@ -112,5 +127,23 @@ async fn save(State(state): State<Arc<AppState>>, req: Request) -> Response {
         }
         Ok(_) => crate::error::ApiError::Other(anyhow::anyhow!("nastavení")).into_response(),
         Err(e) => e.into_response(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn nabizi_jen_vety_se_strankou() {
+        let o = odpoved(&Default::default());
+        let texty = o["texty"].as_object().unwrap();
+        assert_eq!(texty.len(), 111);
+        assert!(texty.get("kosik.prazdny").is_none());
+        assert_eq!(o["nahledy"]["pokladna.platba_uvod"], "/cz/checkout?step=payment&ukazka=1");
+        for k in texty.keys() {
+            let stranka = o["nahledy"][k].as_str().expect(k);
+            assert!(o["nahledy_nazvy"][stranka].is_string() && o["meta"][k]["label"].is_string() && o["vychozi"][k].is_string(), "{k}");
+        }
     }
 }

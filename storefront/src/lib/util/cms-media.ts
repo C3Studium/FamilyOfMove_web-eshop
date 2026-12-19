@@ -6,7 +6,7 @@
  * Supabase — a prohlížeč návštěvníka tak hned při načtení stránky, bez souhlasu,
  * posílal svou IP adresu Supabase (podle zásad mimo EU). Rewrite v `next.config.mjs`
  * (`/cms-media/*` → veřejný bucket `cms-media`) dělá z úložiště obyčejnou cestu
- * na našem webu; prohlížeč mluví jen s eshop.example.
+ * na našem webu; prohlížeč mluví jen s familyofmove.cz.
  */
 const PUBLIC_BUCKET = "/storage/v1/object/public/cms-media/"
 

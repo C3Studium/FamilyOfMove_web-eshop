@@ -15,7 +15,7 @@ import type { MetadataRoute } from "next"
 import { BLOCKED_BOTS, NO_PHOTO_BOTS } from "@lib/util/blocked-bots"
 
 export default function robots(): MetadataRoute.Robots {
-  const base = (process.env.NEXT_PUBLIC_BASE_URL || "https://shop.eshop.example").replace(/\/$/, "")
+  const base = (process.env.NEXT_PUBLIC_BASE_URL || "https://shop.familyofmove.cz").replace(/\/$/, "")
 
   const soukrome = [
           "/*/account",

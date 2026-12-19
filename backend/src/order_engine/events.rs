@@ -290,8 +290,8 @@ async fn on_return_requested(ctx: &provoz::Ctx, order_id: &str, return_id: &str)
     let raw = settings.as_ref().map(|s| s.raw.clone()).unwrap_or_default();
     let address = match raw.get("return_address") {
         Some(Value::String(a)) if !a.is_empty() => a.clone(),
-        Some(Value::String(_)) => "Demo Shop\nUlice 1\n100 00 Praha".to_string(),
-        _ => "Alex Novak\nUlice 1\n100 00 Praha".to_string(),
+        Some(Value::String(_)) => "Family of Move\nMírové náměstí 1396\n397 01 Písek".to_string(),
+        _ => "Radek Keclík\nMírové náměstí 1396\n397 01 Písek".to_string(),
     };
     data.insert("returnAddress".into(), json!(address));
     if let Some(i) = raw.get("return_instructions").and_then(Value::as_str).map(str::trim).filter(|i| !i.is_empty()) {

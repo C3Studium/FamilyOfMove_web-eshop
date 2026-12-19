@@ -118,8 +118,8 @@ export const generateAttendanceSheetPdf = async (input: AttendanceSheetInput): P
     bold: await doc.embedFont(Buffer.from(SANSATION_BOLD_BASE64, "base64"), { subset: true }),
   }
   doc.setTitle(`Prezenční listina — ${input.courseTitle}`)
-  doc.setCreator("Demo Shop")
-  doc.setProducer("Demo Shop")
+  doc.setCreator("Family of Move")
+  doc.setProducer("Family of Move")
   doc.setLanguage("cs-CZ")
 
   const summary = attendanceSummary(input.rows)
@@ -154,7 +154,7 @@ export const generateAttendanceSheetPdf = async (input: AttendanceSheetInput): P
     page.drawText(value, { x, y, size, font: opts.bold ? fonts.bold : fonts.regular, color: opts.color ?? CHARCOAL })
 
   /* Hlavička listiny — jen na první straně. */
-  draw("DEMO SHOP · PREZENČNÍ LISTINA", MARGIN, 8, { color: OLIVE })
+  draw("FAMILY OF MOVE · PREZENČNÍ LISTINA", MARGIN, 8, { color: OLIVE })
   y -= 24
   for (const line of wrap(input.courseTitle, fonts.bold, 18, CONTENT_W)) {
     draw(line, MARGIN, 18, { bold: true })

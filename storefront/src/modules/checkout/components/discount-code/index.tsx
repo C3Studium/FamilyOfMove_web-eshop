@@ -13,7 +13,7 @@ import PremiumActionButton from "@modules/common/components/premium-action-butto
 import ErrorMessage from "../error-message"
 import { AnimatePresence, motion } from "framer-motion"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 
 import styles from "./style.module.scss"
 
@@ -40,7 +40,12 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({
 }) => {
   const [isOpen, setIsOpen] = React.useState(false)
   /* Vysvětlivky pod políčkem — mění se v administraci (Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+    "checkout.discount_code_1": useText("checkout.discount_code_1"),
+    "slevy.jeden_kod": useText("slevy.jeden_kod"),
+    "slevy.poukaz": useText("slevy.poukaz"),
+    "slevy.zlevnene": useText("slevy.zlevnene"),
+  }
 
   const { items = [], promotions = [] } = cart
   const [removeError, setRemoveError] = React.useState<string | null>(null)
@@ -176,7 +181,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({
                 className={styles.poznamka}
                 data-testid="discount-replace-note"
               >
-                {texty["slevy.jeden_kod"]}
+                <EditableText id="slevy.jeden_kod" />
               </Text>
             )}
             {(isOpen || maPoukaz) && texty["slevy.poukaz"] && (
@@ -184,7 +189,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({
                 className={styles.poznamka}
                 data-testid="discount-voucher-note"
               >
-                {texty["slevy.poukaz"]}
+                <EditableText id="slevy.poukaz" />
               </Text>
             )}
             {/* Jen když člověk kód zadává nebo ho má — jinak to byl řádek navíc
@@ -194,7 +199,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({
                 className={styles.poznamka}
                 data-testid="discount-sale-note"
               >
-                {texty["slevy.zlevnene"]}
+                <EditableText id="slevy.zlevnene" />
               </Text>
             )}
           </div>

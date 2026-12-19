@@ -223,7 +223,7 @@ pub async fn ensure_invoice(ctx: &Ctx, r: &Reservation, t: &Term) -> InvoiceResu
             "NumericSequenceId": cfg.numeric_sequence_id.map(|n| json!(n)).or_else(|| defaults.get("NumericSequenceId").cloned()).unwrap_or(Value::Null),
             "PartnerId": contact.and_then(|c| c.get("Id").cloned()).unwrap_or(Value::Null),
             "PaymentOptionId": payment_option.or_else(|| defaults.get("PaymentOptionId").cloned()).unwrap_or(Value::Null),
-            "Note": "Vystaveno automaticky e-shopem Demo Shop.",
+            "Note": "Vystaveno automaticky e-shopem Family of Move.",
         });
         if let Some(m) = body.as_object_mut() {
             m.retain(|_, v| !v.is_null());
@@ -388,7 +388,7 @@ async fn ensure_supplement_invoice(ctx: &Ctx, request: &serde_json::Map<String, 
             "NumericSequenceId": cfg.numeric_sequence_id.map(|n| json!(n)).or_else(|| defaults.get("NumericSequenceId").cloned()).unwrap_or(Value::Null),
             "PartnerId": contact.and_then(|c| c.get("Id").cloned()).unwrap_or(Value::Null),
             "PaymentOptionId": payment_option.or_else(|| defaults.get("PaymentOptionId").cloned()).unwrap_or(Value::Null),
-            "Note": format!("Doplatek k rezervaci kurzu. Původní faktura: {}. Vystaveno automaticky e-shopem Demo Shop.", original.as_deref().unwrap_or("—")),
+            "Note": format!("Doplatek k rezervaci kurzu. Původní faktura: {}. Vystaveno automaticky e-shopem Family of Move.", original.as_deref().unwrap_or("—")),
         });
         if let Some(m) = body.as_object_mut() {
             m.retain(|_, v| !v.is_null());

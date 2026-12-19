@@ -54,7 +54,7 @@ function checkEnvVariables() {
     missingEnvs.push({
       key: ADRESA_BACKENDU.join(" nebo "),
       description:
-        "Adresa backendu i s protokolem, napr. https://admin.eshop.example. Bez ni obchod nema odkud cist data.",
+        "Adresa backendu i s protokolem, napr. https://admin.familyofmove.cz. Bez ni obchod nema odkud cist data.",
     })
   }
 
@@ -80,7 +80,7 @@ function checkEnvVariables() {
   }
 
   /*
-   * Protokol, ne jen adresa. new URL("admin.eshop.example") vyhodí —
+   * Protokol, ne jen adresa. new URL("admin.familyofmove.cz") vyhodí —
    * a vyhodí to až v běžícím prohlížeči nebo uprostřed buildu, kde se to
    * hledá hůř než tady.
    */

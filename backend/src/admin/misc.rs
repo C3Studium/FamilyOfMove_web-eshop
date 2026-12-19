@@ -161,7 +161,7 @@ pub async fn stahnout(State(state): State<Arc<AppState>>, req: Request) -> Respo
     let get = |k: &str| q.iter().find(|(a, _)| a == k).map(|(_, v)| v.clone());
     let url = get("url").unwrap_or_default();
     let Ok(cil) = url::Url::parse(&url) else { return msg(StatusCode::BAD_REQUEST, "Neplatná adresa fotky.") };
-    let mut hosty: Vec<String> = vec!["media.eshop.example".into()];
+    let mut hosty: Vec<String> = vec!["media.familyofmove.cz".into()];
     for k in ["R2_PUBLIC_URL", "MINIO_PUBLIC_URL", "MEDUSA_BACKEND_URL", "BACKEND_URL"] {
         if let Some(h) = std::env::var(k).ok().and_then(|v| host_of(&v)) {
             hosty.push(h);

@@ -11,7 +11,7 @@ import { useContactDialog } from "@modules/layout/ContactDialog"
 import OrderDeliverySection from "./delivery-section"
 import { refundPath } from "./shared"
 import s from "./style.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 import NavodTip from "@modules/common/components/navod-tip"
 
 /**
@@ -38,8 +38,6 @@ export default function OrderChangeOptions({
   token: string
   context: OrderEditContext
 }) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   const router = useRouter()
   const headingId = useId()
   const { openOrderChange } = useContactDialog()
@@ -53,12 +51,12 @@ export default function OrderChangeOptions({
   const statusTone = deliveryOpen ? "open" : "closed"
   const statusText = !deliveryOpen
     ? context.reason ??
-      texty["order.order_edit_3"]
+      <EditableText id="order.order_edit_3" />
     : shipsByCarrier
       ? method === "balikovna"
-        ? texty["order.order_edit_4"]
-        : texty["order.order_edit_5"]
-      : texty["order.order_edit_6"]
+        ? <EditableText id="order.order_edit_4" />
+        : <EditableText id="order.order_edit_5" />
+      : <EditableText id="order.order_edit_6" />
 
   const askForChange = () =>
     openOrderChange({
@@ -90,7 +88,7 @@ export default function OrderChangeOptions({
               : "Rozpracovaná úprava"}
           </p>
           <p className={s.noticeText}>
-            {texty["order.order_edit_1"]}</p>
+            <EditableText id="order.order_edit_1" /></p>
           <button
             type="button"
             className={s.pill}
@@ -118,7 +116,7 @@ export default function OrderChangeOptions({
           </h2>
         </header>
         <p className={s.sectionLead}>
-          {texty["order.order_edit_2"]}</p>
+          <EditableText id="order.order_edit_2" /></p>
         <div>
           <button type="button" className={s.primary} onClick={askForChange}>
             Potřebuji změnit objednávku

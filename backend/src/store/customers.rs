@@ -203,6 +203,7 @@ pub fn send_verification(state: &AppState, customer_id: &str, to: &str, token: &
     data.insert("email".into(), Value::from(to));
     email::send_later(
         state.http.clone(),
+        state.db.clone(),
         &state.cfg,
         Email {
             template: "email-verification".into(),

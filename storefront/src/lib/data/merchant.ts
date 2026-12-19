@@ -33,16 +33,16 @@ export type MerchantIdentity = {
  * a pevné hodnoty za nimi proto, aby blok nikdy nebyl prázdný.
  */
 export const merchantIdentityFrom = (facts: LegalFacts): MerchantIdentity => {
-  const phone = fact("seller.phone", facts) ?? "+420 000 000 000"
+  const phone = fact("seller.phone", facts) ?? "+420 728 181 288"
   return {
-    name: fact("seller.name", facts) ?? "Alex Novak",
-    address: fact("seller.address", facts) ?? (process.env.SIDLO_ADRESA || "Ulice 1, 100 00 Praha"),
+    name: fact("seller.name", facts) ?? "Radek Keclík",
+    address: fact("seller.address", facts) ?? (process.env.SIDLO_ADRESA || "Mírové náměstí 1396, 397 01 Písek"),
     registrationNumber:
-      fact("seller.ico", facts) ?? (process.env.IDENTIFIKACNI_CISLO || "12345678"),
-    email: fact("seller.email", facts) ?? "info@eshop.example",
+      fact("seller.ico", facts) ?? (process.env.IDENTIFIKACNI_CISLO || "04495233"),
+    email: fact("seller.email", facts) ?? "eshop@familyofmove.cz",
     phone,
     phoneDial: phone.replace(/[^\d+]/g, ""),
-    website: process.env.INTERNETOVA_ADRESA || "www.eshop.example",
+    website: process.env.INTERNETOVA_ADRESA || "www.familyofmove.cz",
   }
 }
 

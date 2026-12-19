@@ -6,7 +6,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { czk, signedCzk } from "./shared"
 import type { PreviewState } from "./use-edit-preview"
 import s from "./style.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 
 export type EditConfirmation = {
   message: string
@@ -48,8 +48,6 @@ export default function EditSummary({
   onSave: () => void
   onDismissConfirmation: () => void
 }) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   if (actionsCount === 0) {
     if (confirmation) {
       return (
@@ -79,7 +77,7 @@ export default function EditSummary({
     return (
       <section className={s.summary}>
         <p className={s.summaryText}>
-          {texty["order.order_edit_7"]}</p>
+          <EditableText id="order.order_edit_7" /></p>
       </section>
     )
   }
@@ -144,7 +142,7 @@ export default function EditSummary({
         )}
         {atLimit && (
           <p className={s.summaryMeta}>
-            {texty["order.order_edit_8"]}</p>
+            <EditableText id="order.order_edit_8" /></p>
         )}
       </div>
 

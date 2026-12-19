@@ -1,6 +1,6 @@
 "use client"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot } from "@c3studium/valecms/texts"
 import { scrollWithLenis } from "@lib/helpers/scrollWithLenis"
 import type { LegalFacts } from "@lib/legal/facts"
 import { renderInline } from "@lib/legal/inline"
@@ -212,7 +212,6 @@ export default function LegalViewClient({
   supplements,
   tab,
 }: Props) {
-  const texty = useTexty()
   const sections = doc.sections
   const [activeId, setActiveId] = useState(sections[0]?.id ?? "")
   const [tocOpen, setTocOpen] = useState(false)
@@ -412,7 +411,7 @@ export default function LegalViewClient({
                     <em>Tisk</em>
                     <span>
                       <b>Vytisknout {doc.title.toLocaleLowerCase("cs")}</b>
-                      {texty["legal.legaldocument_1"] ? <small>{texty["legal.legaldocument_1"]}</small> : null}
+                      <EditableText id="legal.legaldocument_1" as="small" />
                     </span>
                   </button>
                 )}
@@ -430,10 +429,11 @@ export default function LegalViewClient({
               ))}
             </ul>
 
+            <TextSlot ids={["legal.legaldocument_1", "legal.downloads_1"]} className={s.filesNote} />
             {files.length ? (
               <>
                 <h3 id="dalsi-soubory">Další soubory ke stažení</h3>
-                {texty["legal.downloads_1"] ? <p className={s.filesNote}>{texty["legal.downloads_1"]}</p> : null}
+                <EditableText id="legal.downloads_1" as="p" className={s.filesNote} />
                 <ul aria-labelledby="dalsi-soubory">
                   {files.map((file, index) => (
                     <li key={`${file.href}-${index}`}>

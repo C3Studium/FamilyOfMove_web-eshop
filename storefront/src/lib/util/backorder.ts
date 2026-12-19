@@ -14,21 +14,6 @@
  * guard, so a missing or malformed value renders the default instead of garbage.
  */
 
-import { TEXTY_DEFAULTS } from "@lib/constants/texty"
-
-/**
- * The shop's standard wait, said in the shop's voice.
- *
- * Phrased to be true of both kinds of „Na objednávku" the storefront shows — a
- * backordered piece that has run out, and an untracked one the atelier makes on
- * demand — because a customer cannot tell those apart and should not have to.
- *
- * Od 9. 11. 2026 si ji majitelka mění v administraci (Právní věci a texty →
- * Texty obchodu). Tohle je jen výchozí znění — kdo kreslí, bere větu
- * z `useTexty()`, aby se změna projevila bez nasazení.
- */
-export const DEFAULT_BACKORDER_NOTE = TEXTY_DEFAULTS["produkt.cekani"]
-
 /** The merchant's own sentence, when she wrote one on the product. */
 export const backorderNote = (
   product?: { metadata?: Record<string, unknown> | null } | null
@@ -56,19 +41,15 @@ export const backorderNote = (
  * owes the customer a timeframe.
  *
  * Pořadí je od nejkonkrétnějšího: věta napsaná u tohohle kusu, pak společná
- * věta z administrace, a teprve když se texty nedají načíst, výchozí znění
- * z kódu. Vlastní věta u produktu má přednost schválně — je o něm, ne o celém
+ * věta z Texty obchodu (`produkt.cekani`). Vlastní věta u produktu má přednost schválně — je o něm, ne o celém
  * obchodě.
  */
 export const backorderWaitNote = (
-  product?: { metadata?: Record<string, unknown> | null } | null,
-  spolecna?: string | null
+  product: { metadata?: Record<string, unknown> | null } | null | undefined,
+  spolecna: string
 ): string => {
   const vlastni = backorderNote(product)
   if (vlastni) return vlastni
-  /* `undefined` = volající texty nemá (starší volání) → výchozí znění.
-     `""` = majitelka větu vypnula nebo smazala → nic. Ten rozdíl je tu
-     podstatný: jinak by vypnutá věta vracela výchozí a vypínač by nefungoval. */
-  if (spolecna === undefined) return DEFAULT_BACKORDER_NOTE
-  return spolecna?.trim() ?? ""
+  /* Prázdná = majitelka větu vypnula nebo smazala → nic. */
+  return spolecna.trim()
 }

@@ -8,13 +8,12 @@ import {
 import { convertToLocale } from "@lib/util/money"
 import {
   isPriceOnRequest,
-  PRICE_ON_REQUEST_PRODUCT_NOTE,
 } from "@lib/util/price-on-request"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import styles from "./style.module.scss"
 import { usePriceReference } from "./use-price-reference"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import { packagingPriceCzkOf } from "@lib/util/packaging"
 
 /**
@@ -62,7 +61,9 @@ export default function ProductPrice({
   countryCode: string
 }) {
   /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+    "produkt.cena_po_domluve": useText("produkt.cena_po_domluve"),
+  }
   const { cheapestPrice, variantPrice } = getProductPrice({
     product,
     variantId: variant?.id,
@@ -140,7 +141,7 @@ export default function ProductPrice({
         {/* Cena po domluvě: do košíku za 0 Kč, cena přijde e-mailem. */}
         {priceOnRequest && texty["produkt.cena_po_domluve"] && (
           <p className={styles.line} data-testid="price-on-request-note">
-            <span className={styles.note}>{texty["produkt.cena_po_domluve"]}</span>
+            <span className={styles.note}><EditableText id="produkt.cena_po_domluve" /></span>
           </p>
         )}
 
@@ -193,7 +194,7 @@ export default function ProductPrice({
                 */}
               </>
             ) : (
-              texty["products.price_5"]
+              <EditableText id="products.price_5" />
             )}
           </p>
         )}

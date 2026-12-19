@@ -28,6 +28,7 @@
 import { defineGlobals, definePage, defineSite, defineSurface } from '@c3studium/valecms/site'
 
 import { studioPreviewListed } from './studio-preview/pages'
+import { texts } from './texts'
 
 /**
  * Úvodní stránka.
@@ -44,7 +45,7 @@ import { studioPreviewListed } from './studio-preview/pages'
  * `index.seo` — titulek stránky (`title`, celý, bez přípony — úvodní stránka je
  * značka sama) a popis pro vyhledávače (první odstavec `body`). Stejný blok
  * `<stránka>.seo` mají Kurzy, O mně, Výroba, Dotazy a Obchod; tam se k titulku
- * „| Demo Shop" připojí samo (`getPageSeo`).
+ * „| Family of Move" připojí samo (`getPageSeo`).
  */
 /*
  * ## Proč jsou routy s `/cz`, a ne `/`
@@ -465,6 +466,8 @@ const strankySkupinami = vsechnyStranky
     .map(({ page }) => page)
 
 export default defineSite({
+    // Texty obchodu (Právní věci a texty): věty, které se ve Studiu přepisují na stránce.
+    texts,
     pages: strankySkupinami,
     surfaces,
     /*

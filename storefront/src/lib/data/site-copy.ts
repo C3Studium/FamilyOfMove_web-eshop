@@ -416,11 +416,11 @@ export const getContactEmails = async (): Promise<ContactEmails> =>
 
 /*
  * Značka, kterou ke každému titulku přidá kořenový layout (`template`
- * „%s | Demo Shop"). Ve Studiu ji někdo napíše na konec, někdo na
- * začátek („Demo Shop | Obchod") — oboje by se zdvojilo, takže se
+ * „%s | Family of Move"). Ve Studiu ji někdo napíše na konec, někdo na
+ * začátek („Family of Move | Obchod") — oboje by se zdvojilo, takže se
  * z textu z CMS uřízne z kterékoli strany, s kterýmkoli běžným oddělovačem.
  */
-const BRAND = "Demo Shop"
+const BRAND = "Family of Move"
 const BRAND_SEP = "[|·–—-]"
 const BRAND_LEADING = new RegExp(`^\\s*${BRAND}\\s*${BRAND_SEP}\\s*`, "iu")
 const BRAND_TRAILING = new RegExp(`\\s*${BRAND_SEP}\\s*${BRAND}\\s*$`, "iu")
@@ -433,11 +433,11 @@ const BRAND_ONLY = new RegExp(`^\\s*${BRAND}\\s*$`, "iu")
  * výsledcích hledání. Prázdný blok (nebo výpadek CMS) = hodnoty z kódu, které
  * stránka předá jako `fallback` — tytéž, které tu dřív stály natvrdo.
  *
- * Kořenový layout k titulku sám připojí „| Demo Shop" (`template`).
+ * Kořenový layout k titulku sám připojí „| Family of Move" (`template`).
  * Kdo značku ve Studiu napíše taky (na začátek nebo na konec), dostal by ji
  * dvakrát, takže se z textu z CMS uřízne (BRAND_LEADING / BRAND_TRAILING).
  * Titulek, který je JEN značka, jde jako `absolute` — jinak by z něj bylo
- * „Demo Shop | Demo Shop". Úvodní stránka je značka sama
+ * „Family of Move | Family of Move". Úvodní stránka je značka sama
  * a jde jako `absolute` vždycky — tam se píše celý titulek.
  *
  * Volá se z `generateMetadata`, tedy zvlášť od vykreslení stránky — jedno

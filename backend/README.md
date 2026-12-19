@@ -53,7 +53,7 @@ node ../tools/engine-diff/diff.mjs --only=regions   # velký srovnávací test
 | `GET /store/shop-status` | Rust (nastavení obchodu ze `store.metadata`) |
 | `GET /store/products/:id/reviews` | Rust |
 | `GET /store/price-history/reference` | Rust (§ 12a — nejnižší cena za 30 dní) |
-| `GET /store/texty`, `/store/legal/facts`, `/store/legal/shipping-prices` | Rust (`store/texty.rs`). Výchozí texty a právní údaje = snímek z TS `assets/vychozi-texty.json` (`node tools/texts-snapshot.mjs`, `--check`), v Rustu se nepřepisují; srovnání `node tools/texty-check.mjs` |
+| `GET /store/texty`, `/store/legal/facts`, `/store/legal/shipping-prices` | Rust (`store/texty.rs`). Texty obchodu = `assets/texty-obchodu.json` (generuje `pnpm texty` ve storefrontu ze `src/lib/texts.ts`), výchozí právní údaje = `assets/pravni-udaje.json`; v Rustu se nepřepisují; srovnání `node tools/texty-check.mjs` |
 | `POST /auth/customer/emailpass` (+`/register`, `/reset-password`, `/update`) | Rust (`src/auth`) |
 | `POST/DELETE /auth/session`, `POST /auth/token/refresh` | Rust |
 | `POST /store/customers`, `GET/POST /store/customers/me`, `/me/addresses[/:id]` | Rust (`src/store/customers.rs`) |

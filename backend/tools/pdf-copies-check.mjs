@@ -70,7 +70,7 @@ globalThis.Date = class extends RealDate {
     return FIXED
   }
 }
-const seller = { name: "Dílna Demo", address: "Ulice 1, 100 00 Praha", ico: "12345678", email: "info@obchod.test", phone: "+420 777 000 000" }
+const seller = { name: "Dílna Demo", address: "Mírové náměstí 1396, 397 01 Písek", ico: "12345678", email: "info@obchod.test", phone: "+420 777 000 000" }
 const protocols = [
   { locale: "cs", protocolNumber: "REK-2026-75", kind: "reklamace", orderDisplayId: "75", customerName: "Řehoř Žluťoučký", email: "a@b.cz", createdAt: "2026-12-01T09:00:00.000Z", reason: "Prasklá glazura na dně.", items: "Krmítko · 1 ks · 1 274 Kč\nMísa · 2 ks · 900 Kč", damageCause: null, requestedResolution: "vrácení peněz", resolution: null, refunds: [], confirmation: false },
   { locale: "cs", protocolNumber: "ODS-2026-80-2", kind: "odstoupeni", orderDisplayId: "80", customerName: null, email: "c@d.cz", createdAt: "2026-12-02T09:00:00.000Z", reason: "Nelíbí se.", items: null, resolution: { outcome: "Schváleno — vrácení peněz", note: "Zboží v pořádku.", decidedAt: "2026-12-04T09:00:00.000Z" }, refunds: [{ amount: 1274, currency: "czk", method: "comgate", at: "2026-12-04T09:00:00.000Z", note: "celá objednávka", lines: ["Krmítko · 1 ks · 1 274 Kč"], creditNote: "č. D2026001" }, { amount: 90.5, currency: "czk", method: "manual", at: "2026-12-05T09:00:00.000Z", note: null, lines: null, creditNote: "Zkušební režim — dobropis se vystaví až v ostrém režimu." }], confirmation: true },

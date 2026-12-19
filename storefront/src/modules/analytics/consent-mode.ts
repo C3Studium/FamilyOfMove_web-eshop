@@ -140,7 +140,7 @@ export function analyticsCookieNames(cookieString: string): string[] {
  * Domény, na kterých může cookie `_ga` ležet.
  *
  * GA si cookie zapisuje na nejvyšší doménu, kam smí (`cookie_domain: "auto"`) — na
- * `www.eshop.example` tedy na `eshop.example`. Smazat ji jde jen se stejnou
+ * `www.familyofmove.cz` tedy na `familyofmove.cz`. Smazat ji jde jen se stejnou
  * doménou, jakou měla při zápisu, proto se zkouší všechny od aktuální výš (bez samotné
  * koncovky — tu prohlížeč odmítne). Prázdný řetězec = cookie jen pro tuto adresu (bez Domain).
  */

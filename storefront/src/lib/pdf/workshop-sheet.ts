@@ -86,8 +86,8 @@ export const generateWorkshopSheetPdf = async (
   const title = `Objednávka #${sheet.number} — list pro dílnu`
   const stamp = options.createdAt ?? new Date()
   doc.setTitle(clean(title))
-  doc.setAuthor("Demo Shop")
-  doc.setProducer("Demo Shop — e-shop")
+  doc.setAuthor("Family of Move")
+  doc.setProducer("Family of Move — e-shop")
   doc.setCreator("list pro dílnu (pdf-lib)")
   doc.setLanguage("cs-CZ")
   doc.setCreationDate(stamp)
@@ -258,7 +258,7 @@ export const generateWorkshopSheetPdf = async (
   }
 
   // ── Hlavička ──────────────────────────────────────────────────────────────
-  page.drawText("DEMO SHOP", { x: MARGIN, y: y - 9, size: 9, font: regular, color: MUTED })
+  page.drawText("FAMILY OF MOVE", { x: MARGIN, y: y - 9, size: 9, font: regular, color: MUTED })
   y -= 14
   for (const line of wrap({ text: title, bold: true, size: 20 }, CONTENT_W)) {
     y -= line.height
@@ -441,7 +441,7 @@ export const generateWorkshopSheetPdf = async (
   if (sheet.parcel_slip) {
     const slip = sheet.parcel_slip
     newPage()
-    page.drawText("DEMO SHOP", { x: MARGIN, y: y - 9, size: 9, font: regular, color: MUTED })
+    page.drawText("FAMILY OF MOVE", { x: MARGIN, y: y - 9, size: 9, font: regular, color: MUTED })
     y -= 14
     for (const line of wrap({ text: `Průvodní list k zásilce — objednávka #${sheet.number}`, bold: true, size: 18 }, CONTENT_W)) {
       y -= line.height

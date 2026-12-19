@@ -33,6 +33,8 @@ const pairs = [
   ["Alex Novak", config.owner],
   ["ALEX NOVAK", config.owner.toUpperCase()],
   ["Ulice 1, 100 00 Praha", config.address],
+  /* Adresa na řádky (zásilky, vrácení zboží): „ulice\\nPSČ město" v kódu. */
+  ["Ulice 1\\n100 00 Praha", config.address.replace(/,\s*/, "\\n")],
   ["+420 000 000 000", config.phone],
   ['User-Agent": "Eshop/1.0', `User-Agent": "${config.name.normalize("NFD").replace(/[^A-Za-z0-9]/g, "")}/1.0`],
 ]
@@ -43,11 +45,14 @@ const icoFiles = new Set([
   "medusa-backend/src/modules/resend/emails/newsletter-blocks.tsx",
   "storefront/src/lib/legal/facts.ts",
   "storefront/src/lib/data/merchant.ts",
+  "storefront/src/lib/email/shared/legal-manifest.json",
+  "backend/assets/legal-manifest.json",
+  "backend/assets/pravni-udaje.json",
 ])
 
-const SKIP_DIR = /^(node_modules|\.git|\.next.*|\.medusa|\.pgdata|\.cms-.*|__tests__|e2e|docs|sandbox)$/
-const SKIP_FILE = /(\.test\.|\.spec\.|pnpm-lock|package-lock|setup\.mjs|shop\.config\.json|psc-obce)/
-const TEXT = /\.(ts|tsx|js|mjs|cjs|json|scss|css|html|template)$/
+const SKIP_DIR = /^(node_modules|\.git|\.next.*|\.medusa|\.pgdata|\.cms-.*|__tests__|e2e|docs|sandbox|target|documents)$/
+const SKIP_FILE = /(\.test\.|\.spec\.|pnpm-lock|package-lock|setup\.mjs|shop\.config\.json|psc-obce|middleware\.ts$)/
+const TEXT = /\.(ts|tsx|js|mjs|cjs|json|scss|css|html|template|rs)$/
 
 let files = 0
 let hits = 0
@@ -60,20 +65,23 @@ const walk = (dir) => {
     }
     if (!TEXT.test(entry.name) || SKIP_FILE.test(entry.name)) continue
     const before = fs.readFileSync(full, "utf8")
-    let after = before
+    /* `let legacy = […]` ve Rustu poznává staré hodnoty šablony uložené v databázi — zůstává. */
+    const kept = []
+    let after = before.replace(/^.*let legacy = \[.*$/gm, (line) => `\u0000${kept.push(line) - 1}\u0000`)
     const rel = path.relative(ROOT, full).replaceAll("\\", "/")
     for (const [from, to] of icoFiles.has(rel) ? [...pairs, ["12345678", config.ico]] : pairs) {
       const parts = after.split(from)
       hits += parts.length - 1
       after = parts.join(to)
     }
+    after = after.replace(/\u0000(\d+)\u0000/g, (_, index) => kept[Number(index)])
     if (after !== before) {
       files += 1
       if (WRITE) fs.writeFileSync(full, after)
     }
   }
 }
-for (const dir of ["medusa-backend", "storefront", "tools"]) walk(path.join(ROOT, dir))
+for (const dir of ["medusa-backend", "backend", "storefront", "tools"]) walk(path.join(ROOT, dir))
 
 console.log(`${WRITE ? "Změněno" : "Změnilo by se"}: ${hits} míst v ${files} souborech.`)
 console.log(

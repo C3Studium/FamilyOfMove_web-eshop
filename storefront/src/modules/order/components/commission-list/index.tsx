@@ -14,7 +14,7 @@ import CommissionConversation from "@modules/order/components/commission-convers
 import CommissionPanel from "@modules/order/components/commission-panel"
 
 import s from "./style.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 
 type Props = {
   orderId: string
@@ -62,8 +62,6 @@ export default function CommissionList({
   notesById = null,
   className,
 }: Props) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   const commissions = commissionsOf(balance)
   if (!commissions.length) return null
 
@@ -105,7 +103,7 @@ export default function CommissionList({
             </div>
           </dl>
           <p className={s.hint}>
-            {texty["zakazka.seznam_uvod"]}</p>
+            <EditableText id="zakazka.seznam_uvod" /></p>
         </section>
       )}
 

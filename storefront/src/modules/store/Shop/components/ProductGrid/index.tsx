@@ -24,7 +24,7 @@ const GRID_DEFAULTS = {
   "chyba.text":
     "Vaše nastavené filtry zůstávají. Zkuste stránku načíst znovu, nebo se vraťte na celou nabídku.",
   "karta.druh": "Výrobky",
-  "karta.popis": "Ručně vyrobený originál z provozovny.",
+  "karta.popis": "Family of Move — oblečení a doplňky.",
 } as const
 
 /* Stable references: these are re-read by framer-motion on every grid render, and the grid

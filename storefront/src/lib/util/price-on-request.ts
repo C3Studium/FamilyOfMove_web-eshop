@@ -1,5 +1,5 @@
 import { isMadeToOrderLine } from "@lib/util/commission"
-import { TEXTY_DEFAULTS } from "@lib/constants/texty"
+import type { ShopTextKey } from "@lib/constants/texty"
 import { FOM_SHOP } from "@lib/fom-shop"
 
 /**
@@ -50,26 +50,6 @@ export const hasPriceOnRequestLine = (
 /** Text místo částky u řádku s cenou po domluvě. */
 export const PRICE_ON_REQUEST_LINE_LABEL = "Po domluvě"
 
-/** Věta pod cenou na stránce výrobku. */
-export const PRICE_ON_REQUEST_PRODUCT_NOTE =
-  TEXTY_DEFAULTS["produkt.cena_po_domluve"]
-
-/**
- * Věta v souhrnu košíku/pokladny, když je v něm kus s cenou po domluvě.
- *
- * O poštovném tu nic nestojí schválně: kdy se platí, závisí na zbytku košíku
- * (backendové `lib/deposit-split.ts`, `shippingTiming`) — sám se zakázkou až
- * v doplatku, s běžným zbožím hned. Dřív tu bylo „teď platíte jen ostatní
- * zboží a dopravu", což v košíku jen se zakázkou neplatilo. Kolik se opravdu
- * platí, říká krok Platba z částky spočítané serverem.
- */
-export const PRICE_ON_REQUEST_SUMMARY_NOTE =
-  TEXTY_DEFAULTS["kosik.cena_po_domluve"]
-
-/** Věta u tlačítka, když se při objednání neplatí nic. */
-export const PRICE_ON_REQUEST_ZERO_NOTE =
-  TEXTY_DEFAULTS["pokladna.cena_po_domluve_nula"]
-
 /**
  * Tlačítko odeslání objednávky za 0 Kč.
  *
@@ -107,9 +87,6 @@ export const isZeroChargeCart = (
   (cart?.items?.length ?? 0) > 0 &&
   Number(chargeNow ?? cart?.total ?? 0) <= 0.005
 
-/** Věta u tlačítka, když celou objednávku pokryl dárkový poukaz. */
-export const VOUCHER_ZERO_NOTE = TEXTY_DEFAULTS["kosik.poukaz_vse"]
-
 /** Název platby u objednávky zaplacené celou dárkovým poukazem. */
 export const VOUCHER_PAYMENT_TITLE = "Uhrazeno dárkovým poukazem"
 
@@ -120,16 +97,16 @@ export const zeroChargeCopy = (
   hasPriceOnRequestLine(cart?.items)
     ? {
         heading: "Teď nic neplatíte",
-        note: PRICE_ON_REQUEST_ZERO_NOTE,
+        noteId: "pokladna.cena_po_domluve_nula" as ShopTextKey,
         title: "Bez platby při objednání",
         reviewLabel: "Teď se nic neplatí",
         reviewNote:
-          "cenu výrobku po domluvě vám pošlu e-mailem, pak zaplatíte zálohu nebo celou částku online",
+          "cenu výrobku po domluvě vám pošleme e-mailem, pak zaplatíte zálohu nebo celou částku online",
         button: PRICE_ON_REQUEST_ZERO_BUTTON,
       }
     : {
         heading: "Zaplaceno dárkovým poukazem",
-        note: VOUCHER_ZERO_NOTE,
+        noteId: "kosik.poukaz_vse" as ShopTextKey,
         title: VOUCHER_PAYMENT_TITLE,
         reviewLabel: VOUCHER_PAYMENT_TITLE,
         reviewNote: "k úhradě nezbývá nic",
@@ -160,4 +137,4 @@ export const isZeroPayment = (
 
 /** Věta u souhrnu hotové objednávky, dokud cena po domluvě není zaplacená. */
 export const PRICE_ON_REQUEST_ORDER_NOTE =
-  "Cenu výrobku po domluvě vám pošlu e-mailem. Zálohu nebo celou částku pak zaplatíte přímo z odkazu v něm."
+  "Cenu výrobku po domluvě vám pošleme e-mailem. Zálohu nebo celou částku pak zaplatíte přímo z odkazu v něm."

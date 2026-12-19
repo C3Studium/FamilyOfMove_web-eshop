@@ -44,7 +44,7 @@ type Obj = Map<String, Value>;
 
 const INVALID: &str = "Zkontrolujte prosím vyplněné údaje — něco chybí, nebo je v jiném tvaru.";
 const TOO_MANY: &str = "Poptávek přišlo krátce po sobě příliš mnoho. Zkuste to prosím za chvíli, nebo napište rovnou na e-mail.";
-const BUSY: &str = "Poptávek teď chodí nezvykle mnoho, tak jsem příjem na chvíli přibrzdila. Napište mi prosím rovnou na e-mail.";
+const BUSY: &str = "Poptávek teď chodí nezvykle mnoho, tak jsme příjem na chvíli přibrzdili. Napište nám prosím rovnou na e-mail.";
 const SEND_FAILED: &str = "Poptávku se nepodařilo odeslat. Zkuste to prosím znovu, nebo napište rovnou na e-mail.";
 /// `bodyParser: { sizeLimit: "14mb" }`.
 const BODY_LIMIT: usize = 14 * 1024 * 1024;
@@ -669,7 +669,7 @@ pub async fn post(State(state): State<Arc<AppState>>, req: Request) -> Response 
     // Potvrzení zákazníkovi (výpadek se jen zaloguje).
     let facts = crate::checkout::legal::live_facts(&ctx).await.unwrap_or_else(|| crate::provoz::legal_facts::resolve(None));
     let live = facts.get("seller.email").and_then(Value::as_str).map(trim).filter(|s| !s.is_empty());
-    let reply_to = live.or_else(|| std::env::var("SELLER_EMAIL").ok().filter(|s| !s.trim().is_empty())).unwrap_or_else(|| "info@eshop.example".into());
+    let reply_to = live.or_else(|| std::env::var("SELLER_EMAIL").ok().filter(|s| !s.trim().is_empty())).unwrap_or_else(|| "eshop@familyofmove.cz".into());
     let data = customer_data(&ctx, &input, now, urls.len(), trim(&reply_to).as_str());
     let sent = ce::send_customer_email(
         &ctx,

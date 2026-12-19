@@ -216,13 +216,13 @@ pub fn confirmation_fields(ctx: &Ctx, order: &Obj, po: Option<&Value>, profile: 
         warnings.push("Právní údaj „seller.register\" (úřad vedoucí živnostenský rejstřík) chybí — dokument uvede zápis bez úřadu (§ 435 OZ).".into());
     }
     let seller = json!({
-        "brand": "Demo Shop",
+        "brand": "Family of Move",
         "name": or_default(facts.get("seller.name")),
         "address": or_default(facts.get("seller.address")),
         "ico": or_default(facts.get("seller.ico")),
         "email": or_default(facts.get("seller.email")),
         "phone": or_default(facts.get("seller.phone")),
-        "register": if register.is_empty() { "zapsaná v živnostenském rejstříku".to_string() } else { format!("zapsaná v živnostenském rejstříku vedeném {register}") },
+        "register": register_line(&register),
     });
     for k in ["seller.name", "seller.address", "seller.ico", "seller.email", "seller.phone"] {
         if text(facts.get(k)).is_empty() {
@@ -744,4 +744,16 @@ pub async fn build_commission_confirmation(ctx: &Ctx, order_id: &str, production
         production_order_id: Some(production_order_id.to_string()),
 
     })
+}
+
+/// Zápis prodávajícího (§ 435 OZ). Údaj z administrace bývá celá věta („Podnikatel zapsaný
+/// v živnostenském rejstříku, Městský úřad Písek“), nebo jen úřad v sedmém pádu.
+fn register_line(register: &str) -> String {
+    if register.is_empty() {
+        "podnikatel zapsaný v živnostenském rejstříku".into()
+    } else if register.to_lowercase().contains("rejstřík") {
+        register.to_string()
+    } else {
+        format!("podnikatel zapsaný v živnostenském rejstříku vedeném {register}")
+    }
 }

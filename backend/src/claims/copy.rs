@@ -283,7 +283,7 @@ pub fn resolved_subject(kind: Option<&str>, locale: &str) -> &'static str {
     let en = locale == "en";
     match kind {
         Some("reklamace") => if en { "Your complaint has been settled — confirmation" } else { "Reklamace je vyřízená — potvrzení" },
-        Some("uprava") => if en { "I've refunded the difference after your order change" } else { "Rozdíl po úpravě objednávky jsem vám vrátila" },
+        Some("uprava") => if en { "We've refunded the difference after your order change" } else { "Rozdíl po úpravě objednávky jsme vám vrátili" },
         _ => if en { "Your return has been completed — confirmation" } else { "Vrácení je vyřízené — potvrzení" },
     }
 }

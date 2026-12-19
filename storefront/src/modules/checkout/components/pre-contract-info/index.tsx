@@ -11,7 +11,7 @@ import {
 import { useLegalFacts } from "@lib/legal/facts-context"
 import { renderInline } from "@lib/legal/inline"
 import { backorderWaitNote } from "@lib/util/backorder"
-import { useTexty } from "@lib/context/texty"
+import { useText } from "@c3studium/valecms/texts"
 import {
   comgateMethodForOption,
   type ComgatePaymentMethod,
@@ -171,7 +171,9 @@ export default function PreContractInfo({
   compact = false,
 }: PreContractInfoProps) {
   const facts = useLegalFacts()
-  const texty = useTexty()
+  const texty = {
+    "produkt.cekani": useText("produkt.cekani"),
+  }
   // Jen fakta (bez odkazů) — odkazy jsou `DocLink`, aby se otevíraly vedle.
   const inline = (text: string) =>
     renderInline(text, { placeholderClassName: styles.placeholder, facts })
@@ -297,7 +299,7 @@ export default function PreContractInfo({
      cena i záloha přijdou e-mailem po objednávce. */
   if (commission && hasPriceOnRequestLine(madeToOrder)) {
     commissionLines.unshift(
-      "Cenu výrobku po domluvě vám pošlu e-mailem po objednávce; zálohu nebo celou částku zaplatíte až potom, výroba začne po zaplacení zálohy."
+      "Cenu výrobku po domluvě vám pošleme e-mailem po objednávce; zálohu nebo celou částku zaplatíte až potom, výroba začne po zaplacení zálohy."
     )
   }
 

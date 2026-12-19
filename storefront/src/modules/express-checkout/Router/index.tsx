@@ -330,7 +330,7 @@ export const Router = ({
       <footer className={styles.trust}>
         <span>Bezpečná platba</span>
         <span>Pečlivé balení</span>
-        <span>Poradíme z provozovny</span>
+        <span>Rádi poradíme</span>
       </footer>
     </>
   )

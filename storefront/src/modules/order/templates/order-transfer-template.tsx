@@ -192,7 +192,7 @@ export default function OrderTransferTemplate({
         <footer className={s.footer}>
           <span>Odkaz jen pro vás</span>
           <span>Nic se nestane bez potvrzení</span>
-          <span>Provozovna</span>
+          <span>Písek</span>
         </footer>
       </div>
     </main>

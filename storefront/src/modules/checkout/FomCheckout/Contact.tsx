@@ -13,7 +13,7 @@ import {
   type FormEvent,
 } from "react"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot, useText } from "@c3studium/valecms/texts"
 import { applySavedAddressToCart, setAddresses } from "@lib/data/cart"
 import { useAdresaNapoveda } from "@lib/hooks/use-adresa-napoveda"
 import { usePscMesto } from "@lib/hooks/use-psc-mesto"
@@ -54,7 +54,11 @@ export default function ContactStep({
   companyPurchase: boolean
   kroky?: CopyBlock
 }) {
-  const texty = useTexty()
+  const texty = {
+    "pokladna.firma_uvod": useText("pokladna.firma_uvod"),
+    "pokladna.firma_nazev": useText("pokladna.firma_nazev"),
+    "pokladna.firma_dic": useText("pokladna.firma_dic"),
+  }
   const router = useRouter()
   const pathname = usePathname()
   const routeCountry = countryCode.toLowerCase()
@@ -267,6 +271,7 @@ export default function ContactStep({
         </p>
       ) : null}
 
+      <TextSlot ids={["checkout.addresses_2", "checkout.shipping_address_1"]} className={f.who} />
       {shouldPrefill && savedDefault ? (
         <div className={f.prefill} aria-busy="true" role="status">
           <b>
@@ -275,7 +280,7 @@ export default function ContactStep({
           <span>
             {savedDefault.address_1}, {savedDefault.postal_code} {savedDefault.city}
           </span>
-          <small>{texty["checkout.addresses_2"]}</small>
+          <EditableText id="checkout.addresses_2" as="small" />
         </div>
       ) : (
         <form
@@ -410,7 +415,7 @@ export default function ContactStep({
             <div className={`${f.fd} ${f.w} ${f.country}`}>
               <span className={f.fdLabel}>Země doručení</span>
               <strong>{countryName}</strong>
-              {texty["checkout.shipping_address_1"] ? <small>{texty["checkout.shipping_address_1"]}</small> : null}
+              <EditableText id="checkout.shipping_address_1" as="small" />
             </div>
             <input
               type="hidden"
@@ -519,6 +524,7 @@ export default function ContactStep({
 
           {nabizetFirmu && (
             <section className={f.firma} aria-labelledby="fom-firma-popis">
+              <TextSlot ids={["pokladna.firma_nazev", "pokladna.firma_dic"]} />
               <Check
                 name="nakup_na_firmu"
                 checked={naFirmu}

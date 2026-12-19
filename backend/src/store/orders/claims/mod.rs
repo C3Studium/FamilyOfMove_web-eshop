@@ -95,7 +95,7 @@ pub fn order_customer_name(order: &Value) -> Option<String> {
 pub async fn return_settings(db: &sqlx::PgPool) -> (Option<String>, Option<String>) {
     match crate::provoz::settings::load(db).await {
         Ok(s) => {
-            let addr = s.raw.get("return_address").and_then(Value::as_str).map(String::from).unwrap_or_else(|| "Alex Novak\nUlice 1\n100 00 Praha".into());
+            let addr = s.raw.get("return_address").and_then(Value::as_str).map(String::from).unwrap_or_else(|| "Radek Keclík\nMírové náměstí 1396\n397 01 Písek".into());
             let instr = s.raw.get("return_instructions").and_then(Value::as_str).map(String::from).unwrap_or_default();
             (Some(addr), Some(instr))
         }

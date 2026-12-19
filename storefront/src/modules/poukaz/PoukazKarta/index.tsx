@@ -7,7 +7,7 @@ import type { PublicGiftVoucher } from "@lib/data/gift-vouchers"
 import { czk } from "../format"
 import { formatVoucherCode } from "@lib/util/gift-voucher-code"
 import styles from "./styles.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 
 /**
  * Karta zaplaceného poukazu — to, co obdarovaný uvidí a co si vytiskne.
@@ -18,8 +18,6 @@ import { useTexty } from "@lib/context/texty"
  * papír bez webu kolem musí stačit.
  */
 export default function PoukazKarta({ voucher }: { voucher: PublicGiftVoucher }) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   const [copied, setCopied] = useState<"ok" | "fail" | null>(null)
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -53,7 +51,7 @@ export default function PoukazKarta({ voucher }: { voucher: PublicGiftVoucher })
         <header className={styles.head}>
           <span>Dárkový poukaz</span>
           <span aria-hidden="true" className={styles.dot} />
-          <span>Demo Shop</span>
+          <span>Family of Move</span>
         </header>
 
         {voucher.recipient_name ? (
@@ -101,7 +99,7 @@ export default function PoukazKarta({ voucher }: { voucher: PublicGiftVoucher })
         </dl>
 
         <footer className={styles.foot}>
-          {texty["poukaz.poukazkarta_1"]}<span className={styles.signature}>Alex Novak</span>
+          <EditableText id="poukaz.poukazkarta_1" /><span className={styles.signature}>Radek Keclík</span>
         </footer>
       </div>
     </article>

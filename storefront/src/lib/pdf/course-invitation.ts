@@ -92,8 +92,8 @@ export const generateCourseInvitationPdf = async (input: CourseInvitationInput):
   }
   doc.setTitle(`Pozvánka na kurz — ${input.courseTitle}`)
   doc.setAuthor(input.sellerName)
-  doc.setCreator("Demo Shop")
-  doc.setProducer("Demo Shop")
+  doc.setCreator("Family of Move")
+  doc.setProducer("Family of Move")
   doc.setLanguage("cs-CZ")
 
   const page: PDFPage = doc.addPage([PAGE_W, PAGE_H])
@@ -124,7 +124,7 @@ export const generateCourseInvitationPdf = async (input: CourseInvitationInput):
   }
 
   /* Hlavička */
-  text("DEMO SHOP · ALEX NOVAK", { size: 8.5, color: OLIVE })
+  text("FAMILY OF MOVE · RADEK KECLÍK", { size: 8.5, color: OLIVE })
   y -= 46
   text("Pozvánka", { size: 40, bold: false })
   y -= 30

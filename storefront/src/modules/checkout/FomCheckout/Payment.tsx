@@ -10,7 +10,7 @@ import {
   isRetiredPayment,
   paymentInfoMap,
 } from "@lib/constants"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot } from "@c3studium/valecms/texts"
 import { initiatePaymentSession, syncPaymentChoice } from "@lib/data/cart"
 import { selectProductionPaymentMode } from "@lib/data/made-to-order-actions"
 import { useLegalFacts } from "@lib/legal/facts-context"
@@ -112,7 +112,6 @@ export default function PaymentStep({
   productionMode: ProductionPaymentMode | null
   kroky?: CopyBlock
 }) {
-  const texty = useTexty()
   const facts = useLegalFacts()
   const contact = useContactDialog()
   const router = useRouter()
@@ -199,13 +198,13 @@ export default function PaymentStep({
   const [openGroup, setOpenGroup] = useState<Group | null>(selectedMethod?.group ?? null)
   const [bankSearch, setBankSearch] = useState("")
 
-  const dobirkaDetail = texty["checkout.payment_1"]
+  const dobirkaDetail = <EditableText id="checkout.payment_1" />
   const extraDetail = (id: string) =>
     isPickupPayment(id)
-      ? texty["pokladna.platba_na_miste"]
+      ? <EditableText id="pokladna.platba_na_miste" />
       : isDobirkaPayment(id)
         ? dobirkaFeeCzk > 0
-          ? `${dobirkaDetail} · + ${dobirkaFeeCzk} Kč doběrečné`
+          ? <>{dobirkaDetail} · + {dobirkaFeeCzk} Kč doběrečné</>
           : dobirkaDetail
         : "Zaplatíte v dalším kroku"
 
@@ -316,11 +315,7 @@ export default function PaymentStep({
   const pomoc = copyText(kroky, "platba.pomoc")
   const napis = copyText(kroky, "platba.napis")
   const odpoved = copyText(kroky, "platba.odpoved")
-  const intro = depositByCard
-    ? texty["pokladna.platba_zaloha_kartou"]
-    : hasComgate
-      ? texty["pokladna.platba_uvod"]
-      : texty["checkout.payment_2"]
+  const intro = depositByCard ? "pokladna.platba_zaloha_kartou" : hasComgate ? "pokladna.platba_uvod" : "checkout.payment_2"
   const phone = String(facts["seller.phone"] ?? "").trim()
   const showPhone = phone && !phone.includes("DOPLNIT")
 
@@ -346,12 +341,16 @@ export default function PaymentStep({
         titleId="fom-step-platba"
         lead={<span {...otazka.attrs}>{otazka.text}</span>}
       >
-        {zeroCharge ? zeroCopy.heading : intro}
+        {zeroCharge ? zeroCopy.heading : <EditableText id={intro} />}
       </StepHead>
 
-      {!zeroCharge && dobirkaBlockedByPickupPoint && !depositByCard && texty["pokladna.platba_balikovna_karta"] ? (
-        <p className={f.notice}>{texty["pokladna.platba_balikovna_karta"]}</p>
+      {!zeroCharge && dobirkaBlockedByPickupPoint && !depositByCard ? (
+        <EditableText id="pokladna.platba_balikovna_karta" as="p" className={f.notice} />
       ) : null}
+      <TextSlot
+        ids={["pokladna.platba_uvod", "checkout.payment_2", "pokladna.platba_balikovna_karta", "kosik.poukaz_vse", "checkout.payment_1", "pokladna.platba_na_miste"]}
+        className={f.notice}
+      />
       {!zeroCharge && dobirkaPaused && !depositByCard ? (
         <p className={f.notice}>
           Dobírka je teď dočasně nedostupná — zaplaťte prosím kartou nebo zvolte osobní odběr.
@@ -361,7 +360,7 @@ export default function PaymentStep({
       {zeroCharge ? (
         <div className={f.prefill} data-testid="zero-charge-payment">
           <b>{zeroCopy.heading}</b>
-          <span>{zeroCopy.note}</span>
+          <EditableText id={zeroCopy.noteId} as="span" />
         </div>
       ) : null}
 

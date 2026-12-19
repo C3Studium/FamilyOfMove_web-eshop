@@ -1,9 +1,9 @@
 "use client"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText, TextSlot } from "@c3studium/valecms/texts"
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
 import { availabilityLabel, type Availability } from "@lib/util/availability"
-import { backorderNote as ownBackorderNote, backorderWaitNote } from "@lib/util/backorder"
+import { backorderNote as ownBackorderNote } from "@lib/util/backorder"
 import { FOM_SHOP } from "@lib/fom-shop"
 import { COMMISSION_CATEGORY_HANDLE } from "@lib/util/commission"
 import { DOBIRKA_COUNTRIES, productAllowsDobirka } from "@lib/util/dobirka"
@@ -143,7 +143,9 @@ export default function BuyBox(props: BuyBoxProps) {
     priceInfo,
   } = props
   useEditRerender()
-  const texty = useTexty()
+  const texty = {
+    "produkt.cekani": useText("produkt.cekani"),
+  }
   const chrome = useContext(ChromeContext)
   const { t, ed } = copyOf(blocks.nakup)
   const id = useId()
@@ -174,7 +176,7 @@ export default function BuyBox(props: BuyBoxProps) {
     !plainGoods
       ? null
       : availability === "made-to-order"
-        ? backorderWaitNote(product, texty["produkt.cekani"]) || null
+        ? own || (texty["produkt.cekani"] ? <EditableText id="produkt.cekani" /> : null)
         : own && selectedVariant?.allow_backorder && (availability === "in-stock" || availability === "last-one")
           ? `Další kusy na objednávku — ${own.charAt(0).toLocaleLowerCase("cs")}${own.slice(1)}`
           : null
@@ -399,7 +401,7 @@ export default function BuyBox(props: BuyBoxProps) {
                   <path d="M0 6h20M15 1l5 5-5 5" />
                 </svg>
               </LocalizedClientLink>
-              <p className={s.small}>{texty["products.details_3"]}</p>
+              <p className={s.small}><EditableText id="products.details_3" /></p>
             </div>
           ) : (
             <>
@@ -478,6 +480,7 @@ export default function BuyBox(props: BuyBoxProps) {
             </>
           )}
 
+          <TextSlot ids={["produkt.cekani", "products.bundle_actions_2"]} className={s.small} />
           {priceOnRequestFlag && (
             <p className={s.small} data-testid="price-on-request-inquiry">
               Nejdřív se zeptat?{" "}

@@ -2,7 +2,7 @@ import type { Certificates } from "@lib/data/certificates"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 import styles from "./style.module.scss"
-import { getTexty } from "@lib/data/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 
 const formatDate = (iso: string): string => {
   const [y, m, d] = iso.split("-").map(Number)
@@ -23,16 +23,14 @@ export default async function Certifikaty({
   email: string
   certificates: Certificates
 }) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = await getTexty()
   const { glazes, declarations } = certificates
   return (
     <main className={styles.page}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>Nezávadnost · doklady</p>
-        <h1 className={styles.title}>{texty["certifikaty.certifikaty_1"]}</h1>
+        <h1 className={styles.title}><EditableText id="certifikaty.certifikaty_1" /></h1>
         <p className={styles.lead}>
-          {texty["certifikaty.certifikaty_2"]}</p>
+          <EditableText id="certifikaty.certifikaty_2" /></p>
       </header>
 
       {glazes.length > 0 ? (
@@ -97,19 +95,19 @@ export default async function Certifikaty({
             ))}
           </ul>
           <p>
-            {texty["certifikaty.certifikaty_3"]}</p>
+            <EditableText id="certifikaty.certifikaty_3" /></p>
         </section>
       )}
 
       <section className={styles.notes}>
-        <h2 className={styles.subtitle}>{texty["certifikaty.certifikaty_4"]}</h2>
+        <h2 className={styles.subtitle}><EditableText id="certifikaty.certifikaty_4" /></h2>
         <ul>
           <li>
-            {texty["certifikaty.certifikaty_5"]}</li>
+            <EditableText id="certifikaty.certifikaty_5" /></li>
           <li>
-            {texty["certifikaty.certifikaty_6"]}</li>
+            <EditableText id="certifikaty.certifikaty_6" /></li>
           <li>
-            {texty["certifikaty.certifikaty_7"]}</li>
+            <EditableText id="certifikaty.certifikaty_7" /></li>
         </ul>
         <p>
           Další odpovědi jsou v{" "}

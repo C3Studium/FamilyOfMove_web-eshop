@@ -24,7 +24,7 @@ export default async function Page(props: { params: Promise<{ countryCode: strin
       tab="doprava"
       slug="doprava-a-platba"
       countryCode={countryCode}
-      presentation={{ code: "SERVIS · 04", eyebrow: "Od provozovny k vám", accent: "Zabalíme a pošleme." }}
+      presentation={{ code: "SERVIS · 04", eyebrow: "Od nás k vám", accent: "Zabalíme a pošleme." }}
       supplements={{
         cenik: <ShippingPrices countryCode={countryCode} />,
         // Loga plateb pod kapitolou „Jak můžete zaplatit" (znění dokumentu se nemění).

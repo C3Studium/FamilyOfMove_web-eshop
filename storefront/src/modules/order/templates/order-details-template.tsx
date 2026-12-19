@@ -33,7 +33,7 @@ import {
   AccountSectionReveal,
 } from "@modules/account/components/account-page-reveal"
 import s from "./styles/order-details.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot } from "@c3studium/valecms/texts"
 
 type OrderDetailsTemplateProps = {
   order: HttpTypes.StoreOrder
@@ -79,8 +79,6 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
   statusLabel = null,
   terms = null,
 }) => {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   return (
     <AccountPageReveal
       className={s.accountOrderDetailsRoot}
@@ -156,14 +154,15 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
             <div className={s.accountOrderEdit}>
               <p>
                 {edit.pending
-                  ? texty["order.templates_7"]
+                  ? <EditableText id="order.templates_7" />
                   : !ORDER_ITEM_EDITING_ENABLED
                     ? /* 12. 10. 2026, vývojář: zboží si zákazník sám neupravuje. */
-                      texty["order.templates_8"]
+                      <EditableText id="order.templates_8" />
                     : edit.mode === "swap_only"
-                      ? texty["order.templates_9"]
-                      : texty["order.templates_10"]}
+                      ? <EditableText id="order.templates_9" />
+                      : <EditableText id="order.templates_10" />}
               </p>
+              <TextSlot ids={["order.templates_7", "order.templates_9", "order.templates_10"]} />
               <LocalizedClientLink
                 className={s.accountOrderEditLink}
                 href={`/order/${order.id}/edit`}
@@ -184,7 +183,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
         <section
           className={`${s.accountOrderDetailsSection} ${s.accountOrderDetailsClaims}`}
         >
-          <span>{texty["order.templates_6"]}</span>
+          <span><EditableText id="order.templates_6" /></span>
           {selfServiceToken && claims ? (
             <>
               {/* § 1830a OZ — tlačítko „Odstoupit od smlouvy" po celou lhůtu

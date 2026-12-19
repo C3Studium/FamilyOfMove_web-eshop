@@ -5,7 +5,6 @@ import { motion } from "framer-motion"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import styles from "./style.module.scss"
-import { useTexty } from "@lib/context/texty"
 
 type BuyNowButtonProps = {
   variantId?: string
@@ -37,8 +36,6 @@ export default function BuyNowButton({
   initialEligible = false,
   disabled = false,
 }: BuyNowButtonProps) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   const router = useRouter()
   const [eligible, setEligible] = useState(initialEligible)
   const [isStarting, setIsStarting] = useState(false)

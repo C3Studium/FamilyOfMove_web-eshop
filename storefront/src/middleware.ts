@@ -44,6 +44,20 @@ const withCookies = (request: NextRequest, extra: Record<string, string> | undef
   return headers
 }
 
+/**
+ * Texty obchodu ve Studiu otevírají košík a pokladnu s `?ukazka=1`. Kroky
+ * pokladny dotaz z adresy zahodí, proto platí i hlavička, kterou přidává
+ * `@c3studium/valecms/texts`, a adresa, odkud požadavek přišel.
+ */
+const jeUkazkaTextu = (request: NextRequest): boolean => {
+  if (request.nextUrl.searchParams.has("ukazka") || request.headers.has("x-studio-ukazka")) return true
+  try {
+    return new URL(request.headers.get("referer") ?? "").searchParams.has("ukazka")
+  } catch {
+    return false
+  }
+}
+
 async function resolveStudioPreview(request: NextRequest): Promise<NextResponse | null> {
   // Ukázky mají vnitřní cesty (`/cz/products/ukazka`) — najdou se z obou tvarů adresy.
   const clean = withoutCountry(request.nextUrl.pathname)
@@ -53,8 +67,19 @@ async function resolveStudioPreview(request: NextRequest): Promise<NextResponse 
     return NextResponse.rewrite(new URL(page.fixed, request.nextUrl.origin))
   }
   if (!studioPreviewNeedsResolve(page) || !request.cookies.get("cms_session")?.value) return null
-  // Redaktor s vlastním košíkem vidí ten svůj.
-  if (page.cart && request.cookies.get("_medusa_cart_id")?.value) return null
+  // Košík a pokladna zůstávají na své stránce, jen s jinými cookies — vnitřní cesta má kód země.
+  const here = new URL(`${page.path}${request.nextUrl.search}`, request.nextUrl.origin)
+  const ukazkaTextu = Boolean(page.cart) && jeUkazkaTextu(request)
+  // V ukázce jde jen koukat: odeslaný formulář nesmí sáhnout na redaktorův
+  // košík ani na ten společný ukázkový.
+  if (ukazkaTextu && request.method !== "GET" && request.method !== "HEAD") {
+    return NextResponse.rewrite(here, {
+      request: { headers: withCookies(request, { _medusa_cart_id: "", _medusa_jwt: "" }) },
+    })
+  }
+  // Redaktor s vlastním košíkem vidí ten svůj — krom náhledu textů, kde by
+  // jiný obsah košíku otevřel jiné kroky a jiné věty.
+  if (page.cart && !ukazkaTextu && request.cookies.get("_medusa_cart_id")?.value) return null
 
   const origin = process.env.PORT ? `http://127.0.0.1:${process.env.PORT}` : request.nextUrl.origin
   let answer: { target?: string; cookies?: Record<string, string>; missing?: string } | null = null
@@ -76,7 +101,9 @@ async function resolveStudioPreview(request: NextRequest): Promise<NextResponse 
     })
   }
   if (answer.cookies) {
-    return NextResponse.next({ request: { headers: withCookies(request, answer.cookies) } })
+    // Věty pro hosta (přihlášení, adresa) by přihlášený redaktor neviděl.
+    const cookies = ukazkaTextu ? { ...answer.cookies, _medusa_jwt: "" } : answer.cookies
+    return NextResponse.rewrite(here, { request: { headers: withCookies(request, cookies) } })
   }
   const what = String(answer.missing ?? "ukázková data").replace(/[<>&"]/g, "")
   return new NextResponse(

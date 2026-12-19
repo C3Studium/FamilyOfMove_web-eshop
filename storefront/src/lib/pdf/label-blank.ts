@@ -27,7 +27,7 @@ export const generateBlankLabelPdf = async (stitek: PodobaStitku): Promise<Uint8
   const bold = await doc.embedFont(bajty(LIBERATION_BOLD_BASE64), { subset: true })
   const clean = makeSanitizer(regular)
   doc.setTitle("Prázdný štítek")
-  doc.setAuthor("Demo Shop")
+  doc.setAuthor("Family of Move")
   doc.setLanguage("cs-CZ")
 
   const obrazky = new Map<ObrazekStitku, PDFImage>()

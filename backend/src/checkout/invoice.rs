@@ -417,7 +417,7 @@ fn payload(order: &Obj, p: &Prepared, _vat_payer: bool, numeric_sequence: Option
     if !vs.is_empty() {
         m.insert("VariableSymbol".into(), json!(vs));
     }
-    m.insert("Note".into(), json!("Vystaveno automaticky e-shopem Demo Shop."));
+    m.insert("Note".into(), json!("Vystaveno automaticky e-shopem Family of Move."));
     if let Some(r) = &p.mena.exchange_rate {
         m.insert("ExchangeRate".into(), r.get("ExchangeRateValue").cloned().unwrap_or(Value::Null));
         m.insert("ExchangeRateAmount".into(), r.get("Amount").cloned().unwrap_or(Value::Null));

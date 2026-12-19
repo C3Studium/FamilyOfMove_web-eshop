@@ -1099,7 +1099,7 @@ async function uplatniPoukaz(
          kódů). majitelka ho pak odečte ručně. */
       return chyba(
         uplatnen
-          ? `Poukaz jde uplatnit jen na zboží, které není ve slevě. Napište mi na ${email}, odečtu ho ručně.`
+          ? `Poukaz jde uplatnit jen na zboží, které není ve slevě. Napište nám na ${email}, odečteme ho ručně.`
           : poukazNeprosel(email)
       )
     }

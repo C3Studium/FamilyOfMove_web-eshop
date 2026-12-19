@@ -341,7 +341,7 @@ pub async fn send_customer_email(ctx: &Ctx, input: CustomerEmail) -> Result<bool
         tracing::warn!("[emails] Přeskakuji „{}\" ({}) — objednávka nemá e-mailovou adresu.", input.template, input.key);
         return Ok(false);
     }
-    let czech_only = input.template.starts_with("course-");
+    let czech_only = input.template.starts_with("course-") || input.template.starts_with("activity-");
     let locale: Option<&str> = if czech_only {
         None
     } else if let Some(l) = input.locale {

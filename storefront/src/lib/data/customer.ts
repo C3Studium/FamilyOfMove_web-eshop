@@ -372,7 +372,7 @@ export async function login(_currentState: unknown, formData: FormData) {
  * preflight na `/auth/customer/emailpass/reset-password` se vrací 204, ale
  * BEZ `access-control-allow-origin`, takže požadavek prohlížeč zahodí ještě
  * před odesláním a uživatel vidí „Failed to fetch". Změřeno na produkčním
- * backendu pro localhost:8000, localhost:7001 i eshop.example —
+ * backendu pro localhost:8000, localhost:7001 i familyofmove.cz —
  * nepovolený je každý. `STORE_CORS` naopak localhost:8000 vrací, proto
  * zbytek webu chodí a rozbité je jen tohle.
  *

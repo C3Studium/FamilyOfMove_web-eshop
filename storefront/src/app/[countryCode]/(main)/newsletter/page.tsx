@@ -21,7 +21,7 @@ import OrderStateShell from "@modules/order/components/order-state-shell"
 
 export const metadata: Metadata = {
   title: "Odběr novinek",
-  description: "Stav vašeho odběru novinek z Demo Shop.",
+  description: "Stav vašeho odběru novinek z Family of Move.",
   robots: { index: false },
 }
 
@@ -38,9 +38,9 @@ const COPY: Record<string, StatusCopy> = {
     status: "success",
     kicker: "Odběr potvrzen",
     title: "Jste blízko",
-    accent: "provozovny.",
+    accent: "Family of Move.",
     description:
-      "Děkujeme za potvrzení. Ozveme se, když z pece vyjdou nové objekty nebo když vypíšeme termíny kurzů — a jinak mlčíme. Odhlásit se můžete kdykoli odkazem v patičce každé zprávy.",
+      "Děkujeme za potvrzení. Ozveme se, když přijde nová kolekce, vypíšeme tábor nebo otevřeme kroužek — a jinak mlčíme. Odhlásit se můžete kdykoli odkazem v patičce každé zprávy.",
   },
   odhlaseno: {
     status: "success",
@@ -48,7 +48,7 @@ const COPY: Record<string, StatusCopy> = {
     title: "Rozcházíme se",
     accent: "v dobrém.",
     description:
-      "Žádné další zprávy z provozovny už vám chodit nebudou. Kdybyste si to rozmysleli, formulář v patičce e-shopu na vás počká.",
+      "Žádné další novinky už vám chodit nebudou. Kdybyste si to rozmysleli, formulář v patičce e-shopu na vás počká.",
   },
   // Odmítnutí e-mailů z oprávněného zájmu (backend `GET /email-optout`):
   // prosby o hodnocení, upozornění na nižší cenu, připomenutí košíku. Popis
@@ -88,9 +88,9 @@ const COPY: Record<string, StatusCopy> = {
 
 const DEFAULT_COPY: StatusCopy = {
   status: "pending",
-  kicker: "Novinky z provozovny",
+  kicker: "Novinky Family of Move",
   title: "Zůstaňte blízko",
-  accent: "provozovny.",
+  accent: "Family of Move.",
   description:
     "K odběru novinek se přihlásíte formulářem v patičce e-shopu. Přijde vám e-mail s potvrzovacím odkazem — a teprve po jeho kliknutí se ozýváme.",
 }

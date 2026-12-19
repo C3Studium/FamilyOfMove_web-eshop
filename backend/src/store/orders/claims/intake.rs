@@ -255,10 +255,10 @@ fn resolution_text(v: Option<&str>, locale: &str) -> String {
 fn intake_subject(kind: Option<&str>, locale: &str) -> String {
     let en = locale == "en";
     match kind {
-        Some("reklamace") => if en { "I've received your complaint" } else { "Reklamaci jsem přijala" },
-        Some("vraceni") => if en { "I've received your request to return goods" } else { "Žádost o vrácení zboží jsem přijala" },
+        Some("reklamace") => if en { "We've received your complaint" } else { "Reklamaci jsme přijali" },
+        Some("vraceni") => if en { "We've received your request to return goods" } else { "Žádost o vrácení zboží jsme přijali" },
         Some("odstoupeni") => if en { "I confirm receipt of your withdrawal from the contract" } else { "Potvrzuji přijetí vašeho odstoupení od smlouvy" },
-        _ => if en { "I've received your request" } else { "Vaši žádost jsem přijala" },
+        _ => if en { "We've received your request" } else { "Vaši žádost jsme přijali" },
     }
     .into()
 }

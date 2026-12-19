@@ -54,9 +54,9 @@ const clampQty = (value: number, max: number) =>
 type Seller = { name: string; address: string; email: string }
 
 const sellerOf = (facts: LegalFacts): Seller => ({
-  name: fact("seller.name", facts) ?? "Alex Novak",
-  address: fact("seller.address", facts) ?? "Ulice 1, 100 00 Praha",
-  email: fact("seller.email", facts) ?? "info@eshop.example",
+  name: fact("seller.name", facts) ?? "Radek Keclík",
+  address: fact("seller.address", facts) ?? "Mírové náměstí 1396, 397 01 Písek",
+  email: fact("seller.email", facts) ?? "eshop@familyofmove.cz",
 })
 
 export default function WithdrawalFlow({

@@ -29,7 +29,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Thumbnail from "@modules/products/components/thumbnail"
 
 import styles from "./style.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 import NavodTip from "@modules/common/components/navod-tip"
 
 const MAX_PHOTOS = 6
@@ -103,7 +103,7 @@ const CAUSES: {
     value: "defect",
     // 12. 10. 2026, vývojář: místo „Vada nebo nefunkčnost" jen „Vada".
     label: "Vada",
-    help: "Praskliny, protéká, odprýsknutá glazura…",
+    help: "Povolený šev, díra, vada potisku, nefunkční zip…",
     photos: false,
   },
   {
@@ -205,8 +205,6 @@ export default function RefundRequest({
 }) {
   const router = useRouter()
   const { countryCode } = useParams<{ countryCode: string }>()
-  /* Poučení o poškozeném obalu z administrace (Texty obchodu). */
-  const texty = useTexty()
   const openClaim = findOpenClaim(claims)
   const withdrawBlocked = !claims.can_withdraw
   const blockText = withdrawBlockText(claims)
@@ -828,7 +826,7 @@ export default function RefundRequest({
           <p className={styles.carrierNoticeTitle}>
             Nahlaste to prosím i na poště
           </p>
-          <p>{texty["objednavka.poskozeny_obal"]}</p>
+          <p><EditableText id="objednavka.poskozeny_obal" /></p>
         </div>
       )}
 

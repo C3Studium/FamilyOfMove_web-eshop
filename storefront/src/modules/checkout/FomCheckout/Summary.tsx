@@ -4,7 +4,7 @@ import Image from "next/image"
 import { useSearchParams } from "next/navigation"
 import type { CSSProperties } from "react"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import { useLegalFacts } from "@lib/legal/facts-context"
 import type { ComgatePaymentMethod } from "@lib/util/comgate"
 import { isMadeToOrderLine } from "@lib/util/commission"
@@ -65,7 +65,9 @@ export default function Summary({
   comgateMethods: ComgatePaymentMethod[]
   copy?: CopyBlock
 }) {
-  const texty = useTexty()
+  const texty = {
+    "kosik.cena_po_domluve": useText("kosik.cena_po_domluve"),
+  }
   const facts = useLegalFacts()
   const searchParams = useSearchParams()
   const currency_code = cart.currency_code
@@ -229,13 +231,13 @@ export default function Summary({
               <b>{money(later)}</b>
             </div>
           ) : null}
-          <p>{later > 0 ? texty["zakazka.doplatek_recap"] : "Platíte celou částku — pak už nic neřešíte."}</p>
+          <p>{later > 0 ? <EditableText id="zakazka.doplatek_recap" /> : "Platíte celou částku — pak už nic neřešíte."}</p>
           {later > 0 && parcelNote(productionMode) ? <p>{parcelNote(productionMode)}</p> : null}
         </div>
       ) : null}
 
       {hasPriceOnRequestLine(cart.items) && texty["kosik.cena_po_domluve"] ? (
-        <p className={s.small}>{texty["kosik.cena_po_domluve"]}</p>
+        <p className={s.small}><EditableText id="kosik.cena_po_domluve" /></p>
       ) : null}
 
       <ActionButton className={last ? s.goLast : undefined} />

@@ -96,19 +96,19 @@ type ContactDialogPanelProps = {
 const TOPIC_LABELS = ["tema.obecny", "tema.zakazka", "tema.objednavka", "tema.kurzy"] as const
 
 const DIALOG_DEFAULTS: Record<string, string> = {
-  "hlavicka.stitek": "Kontakt · Provozovna",
-  "hlavicka.odpoved": "Ozvu se do dvou pracovních dnů",
-  "nadpis.oboci": "Napište přímo do provozovny",
-  nadpis: "Napište mi.",
+  "hlavicka.stitek": "Kontakt · Family of Move",
+  "hlavicka.odpoved": "Ozveme se do dvou pracovních dnů",
+  "nadpis.oboci": "Family of Move · Písek",
+  nadpis: "Napište nám.",
   "nadpis.zmena": "Co potřebujete změnit?",
-  "nadpis.zvyrazneni": "Ozvu se osobně.",
-  "temata.otazka": "S čím vám můžu pomoct?",
+  "nadpis.zvyrazneni": "Ozveme se osobně.",
+  "temata.otazka": "S čím vám můžeme pomoct?",
   "odeslano.nadpis": "Zpráva odešla.",
   "odeslano.text":
-    "Děkuju — ozvu se vám do dvou pracovních dnů. Když stojím u pece, může to výjimečně trvat o kousek déle. Potvrzení s kopií zprávy vám právě přišlo e-mailem; kdyby nedorazilo, mrkněte do spamu nebo mi napište na {email}.",
+    "Děkujeme — ozveme se vám do dvou pracovních dnů. Potvrzení s kopií zprávy vám právě přišlo e-mailem; kdyby nedorazilo, mrkněte do spamu nebo nám napište na {email}.",
   "zmena-odeslano.nadpis": "Žádost o změnu odešla.",
   "zmena-odeslano.text":
-    "Děkuju — změnu s vámi domluvím osobně: zavolám vám, nebo odepíšu e-mailem, zpravidla do dvou pracovních dnů. Objednávka zatím zůstává, jak byla. Kdybyste mezitím potřebovali cokoli doplnit, napište mi na {email}.",
+    "Děkujeme — změnu s vámi domluvíme osobně: zavoláme vám, nebo odepíšeme e-mailem, zpravidla do dvou pracovních dnů. Objednávka zatím zůstává, jak byla. Kdybyste mezitím potřebovali cokoli doplnit, napište nám na {email}.",
   faq: "Nejprve se podívat do FAQ",
   "pole.jmeno": "Jméno",
   "pole.jmeno.vzor": "Vaše jméno",
@@ -758,7 +758,7 @@ export default function ContactDialogPanel({
                 souhlasem — viz `./map-embed.tsx`. */}
             <MapEmbed
               address={merchant.address}
-              title="Mapa — provozovna Alex Novak, Město"
+              title="Mapa — Family of Move, Písek"
             />
 
             <motion.div
@@ -784,8 +784,8 @@ export default function ContactDialogPanel({
               <div>
                 <span>Prodávající</span>
                 <p>
-                  {merchant.name}, IČO {merchant.registrationNumber}, zapsaná v živnostenském
-                  rejstříku vedeném Městským úřadem Praha
+                  {merchant.name}, IČO {merchant.registrationNumber}, podnikatel zapsaný v živnostenském
+                  rejstříku vedeném Městským úřadem Písek
                 </p>
               </div>
               {/* Odkaz vede dovnitř webu — z CMS jde jen jeho text, cíl drží kód.

@@ -84,7 +84,7 @@ export default function PublicWithdrawalForm() {
   return (
     <form className={styles.box} onSubmit={submit} data-testid="public-withdrawal-form" noValidate={false}>
       <p className={styles.eyebrow}>Odstoupení od smlouvy</p>
-      <p>Oznamuji, že tímto odstupuji od smlouvy uzavřené v e-shopu eshop.example.</p>
+      <p>Oznamuji, že tímto odstupuji od smlouvy uzavřené v e-shopu familyofmove.cz.</p>
       <label className={styles.field}>
         <span>Jméno a příjmení</span>
         <input name="name" autoComplete="name" required maxLength={200} value={fields.name} onChange={set("name")} />

@@ -7,6 +7,12 @@ import OrderStateShell from "@modules/order/components/order-state-shell"
 import WithdrawalFlow from "@modules/order/components/withdrawal"
 import { Metadata } from "next"
 
+/** Věty z Texty obchodu, které jsou vidět jen v některém stavu. */
+const VETY = [
+  "order.withdrawal_1",
+  "order.withdrawal_2",
+] as const
+
 type Props = {
   params: Promise<{ id: string; countryCode: string }>
   searchParams: Promise<{ token?: string }>
@@ -50,6 +56,7 @@ export default async function OrderWithdrawalPage(props: Props) {
   if (!token || !claims) {
     return (
       <OrderStateShell
+        texts={VETY}
         eyebrow="Objednávka · odstoupení"
         kicker="Odstoupení od smlouvy"
         title={token ? "Teď to nejde načíst." : "Odkaz nejde otevřít."}
@@ -70,6 +77,7 @@ export default async function OrderWithdrawalPage(props: Props) {
 
   return (
     <OrderStateShell
+      texts={VETY}
       eyebrow="Objednávka · odstoupení"
       kicker={kicker}
       title="Odstoupení od smlouvy."

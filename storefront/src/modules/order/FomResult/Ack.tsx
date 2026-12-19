@@ -14,7 +14,7 @@ export default function Ack({
   children,
 }: {
   success: boolean
-  description: string
+  description: ReactNode
   children?: ReactNode
 }) {
   return (

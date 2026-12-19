@@ -19,7 +19,7 @@ type InputProps = Omit<
    * Dvojklik označí celou hodnotu, ne jedno slovo.
    *
    * Dvojklik v inputu označuje SLOVO a prohlížeč bere za jeho hranici i `@`
-   * a tečku — na `info@eshop.example` tak padne výběr na `info`,
+   * a tečku — na `eshop@familyofmove.cz` tak padne výběr na `info`,
    * ne na adresu, a vypadá to, jako by dvojklik nedělal nic.
    *
    * Volba, ne automatika podle typu: zapíná se jen na přihlášení a registraci,

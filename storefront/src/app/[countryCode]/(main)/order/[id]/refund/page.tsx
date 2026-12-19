@@ -11,6 +11,11 @@ import OrderStateShell from "@modules/order/components/order-state-shell"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
 
+/** Věty z Texty obchodu, které jsou vidět jen v některém stavu. */
+const VETY = [
+  "objednavka.poskozeny_obal",
+] as const
+
 type Props = {
   params: Promise<{ id: string; countryCode: string }>
   searchParams: Promise<{ token?: string; kind?: string }>
@@ -73,6 +78,7 @@ export default async function OrderRefundPage(props: Props) {
     const tokenOk = Boolean(token && context)
     return (
       <OrderStateShell
+        texts={VETY}
         eyebrow="Objednávka · reklamace"
         kicker={
           tokenOk && context
@@ -98,6 +104,7 @@ export default async function OrderRefundPage(props: Props) {
 
   return (
     <OrderStateShell
+      texts={VETY}
       eyebrow="Objednávka · reklamace"
       kicker={kicker}
       title={openClaim ? "Vaše žádost běží." : "Reklamace, vrácení nebo odstoupení."}

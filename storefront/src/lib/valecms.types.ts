@@ -21,9 +21,9 @@ import siteCopy from '@c3studium/valecms/schemas/siteCopy.js'
 import review from '@c3studium/valecms/schemas/review.js'
 // SEO a sdílení ve Studiu (popisy, obrázek pro WhatsApp/Messenger/X, ikony).
 import siteSeo from '@c3studium/valecms/schemas/siteSeo.js'
-// S příponou a atributem, ne `./legal/registry`: tenhle soubor čtou i Node
-// skripty (`--import @c3studium/valecms/register.mjs`) a relativní import bez
-// přípony by tam neprošel. JSON s `with { type: 'json' }` Node načte sám.
+// Node skripty čtou tenhle soubor přes `scripts/lib/ts-register.mjs`, který umí
+// import bez přípony; JSON s `with { type: 'json' }` načte Node sám.
+import { LEGAL_FACT_KEYS, missingFactLabel } from './legal/facts'
 import pdfManifest from './legal/pdf-manifest.json' with { type: 'json' }
 
 /**
@@ -335,34 +335,7 @@ const PRAVNI_DOKUMENTY = [
  * `lib/legal/facts.ts` (test hlídá, že tu žádný nechybí). Hodnoty se vyplňují
  * v administraci obchodu („Právní údaje"), ne tady.
  */
-const PRAVNI_UDAJE = [
-    ['seller.name', 'jméno prodávající'],
-    ['seller.address', 'adresa sídla'],
-    ['seller.register', 'úřad, který vede živnostenský rejstřík (sedmý pád: „Městským úřadem Praha“)'],
-    ['seller.ico', 'IČO'],
-    ['seller.email', 'e-mail'],
-    ['seller.phone', 'telefon'],
-    ['seller.web', 'doména obchodu'],
-    ['seller.webUrl', 'adresa obchodu (https://…)'],
-    ['bank.account', 'číslo účtu'],
-    ['vat.status', 'plátce DPH ano/ne'],
-    ['mto.deposit', 'výše zálohy u zakázky'],
-    ['course.cancellation', 'storno podmínky kurzů'],
-    ['course.minAge', 'věk dítěte na kurzu'],
-    ['course.pickupDeadline', 'do kdy vyzvednout výrobek z kurzu'],
-    ['course.organizerCancellation', 'co když kurz zruší lektorka'],
-    ['course.payment', 'jak a kdy se kurz platí'],
-    ['course.children', 'kdo dělá rezervaci za dítě a kdo za něj odpovídá'],
-    ['course.products', 'co se po kurzu děje s výrobky'],
-    ['course.photos', 'fotky z kurzu a souhlas se zveřejněním'],
-    ['voucher.validity', 'platnost dárkového poukazu'],
-    ['voucher.remainder', 'co se stane se zůstatkem poukazu'],
-    ['privacy.newsletterTool', 'nástroj na rozesílku newsletteru'],
-    ['privacy.hosting', 'hosting a jeho sídlo'],
-    ['privacy.analyticsTransfer', 'kde Ahrefs zpracovává data a o co se předání opírá'],
-    ['withdrawal.returnCostEstimate', 'odhad nákladů na vrácení zboží poštou'],
-    ['delivery.dispatchTime', 'dodací lhůta zboží skladem'],
-] as const
+const PRAVNI_UDAJE = LEGAL_FACT_KEYS.map((key) => [key, missingFactLabel(key)] as const)
 
 const ZNACKA_KRATCE = 'Značky: **tučně**, [text odkazu](/cesta#kotva), {{údaj}}, [[DOPLNIT: co chybí]] — celá nápověda je u „Kapitoly".'
 

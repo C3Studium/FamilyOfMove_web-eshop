@@ -8,7 +8,7 @@ import PoukazNenalezen from "@modules/poukaz/PoukazNenalezen"
    (a do sitemap.ts se nepřidává). */
 export const metadata: Metadata = {
   title: "Dárkový poukaz",
-  description: "Dárkový poukaz do Demo Shop.",
+  description: "Dárkový poukaz do Family of Move.",
   robots: { index: false, follow: false },
 }
 

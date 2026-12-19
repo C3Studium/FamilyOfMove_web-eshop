@@ -181,6 +181,7 @@ pub async fn verify_email(State(state): State<Arc<AppState>>, bytes: Bytes) -> A
     data.insert("customerName".into(), Value::from(customer.get("first_name").and_then(Value::as_str).unwrap_or("")));
     email::send_later(
         state.http.clone(),
+        state.db.clone(),
         &state.cfg,
         Email {
             template: "welcome".into(),

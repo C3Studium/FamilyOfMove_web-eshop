@@ -20,7 +20,6 @@ import {
 } from "@lib/util/fragile"
 import { shippingKindAllowed } from "@lib/util/shipping-kinds"
 import {
-  restrictionNotice,
   type DeliveryRestriction,
 } from "@lib/util/fragile"
 import {
@@ -34,7 +33,7 @@ import PremiumActionButton from "@modules/common/components/premium-action-butto
 import { AnimatePresence, motion } from "framer-motion"
 import { useEffect, useMemo, useState } from "react"
 import styles from "../style.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { useText } from "@c3studium/valecms/texts"
 import { DOPRAVA_TEXT_KEY } from "@lib/util/fragile"
 
 /** Pickup se pozná z typu fulfillment setu — stejně jako v běžném checkoutu. */
@@ -75,7 +74,12 @@ export const Shipping = ({
 }: ShippingProps) => {
   const current = cart.shipping_address
   /* Věta o omezení doručení — mění se v administraci (Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+
+    "pokladna.doprava_krehke": useText("pokladna.doprava_krehke"),
+    "pokladna.doprava_zakazka": useText("pokladna.doprava_zakazka"),
+    "pokladna.doprava_cena_po_domluve": useText("pokladna.doprava_cena_po_domluve"),
+  }
   const dopravaVeta = (omezeni: NonNullable<DeliveryRestriction>) =>
     texty[DOPRAVA_TEXT_KEY[omezeni]]
 

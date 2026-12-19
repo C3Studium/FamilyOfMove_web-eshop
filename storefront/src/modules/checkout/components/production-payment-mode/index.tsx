@@ -10,7 +10,7 @@ import type {
 
 import styles from "./style.module.scss"
 import { palette } from "styles/palette.generated"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 
 type Props = {
   initial: ProductionPaymentMode
@@ -41,8 +41,6 @@ export default function ProductionPaymentModeChoice({
   onSelect,
   variant = "checkout",
 }: Props) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   const [state, setState] = useState(initial)
   const [isPending, startTransition] = useTransition()
   const [saveError, setSaveError] = useState(false)
@@ -270,7 +268,7 @@ export default function ProductionPaymentModeChoice({
         <span>
           {outstanding > 0
             ? `zbývá ${money(outstanding)} — doplatíte, až bude hotovo`
-            : texty["checkout.production_payment_mode_1"]}
+            : <EditableText id="checkout.production_payment_mode_1" />}
         </span>
         {/* Částky výš jsou jen za zakázku; balné a běžné zboží jdou k úhradě
             hned. Bez téhle věty souhrn říkal 1 125 a panel 1 075 (13. 11. 2026). */}

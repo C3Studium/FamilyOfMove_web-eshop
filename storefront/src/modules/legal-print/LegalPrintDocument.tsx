@@ -139,9 +139,9 @@ export default function LegalPrintDocument({
         <header className="lp-head">
           <p className="lp-brand">
             <span className="lp-wordmark">
-              Demo <em>Shop</em>
+              Family of Move
             </span>
-            <span className="lp-brand-sub">Provozovna Alex Novak</span>
+            <span className="lp-brand-sub">E-shop · Radek Keclík</span>
           </p>
           <p className="lp-seller">
             <strong>Prodávající: {inline("{{seller.name}}")}</strong>

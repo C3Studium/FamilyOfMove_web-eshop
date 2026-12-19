@@ -13,7 +13,7 @@ import { motion, useInView } from "framer-motion"
 import type { ReactNode } from "react"
 import { Fragment, useCallback, useEffect, useRef, useState } from "react"
 import styles from "./style.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { useText } from "@c3studium/valecms/texts"
 
 /*
  * Právní dokument ze sloučeného registru (`@lib/legal/registry`).
@@ -250,7 +250,9 @@ export default function LegalDocument({
   supplements,
 }: LegalDocumentProps) {
   /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+    "legal.legaldocument_1": useText("legal.legaldocument_1"),
+  }
   const sections = doc.sections
   const chaptersWord = "kapitol"
   const indexHeading = "Obsah"
@@ -333,7 +335,7 @@ export default function LegalDocument({
 
         <div className={styles.heroGrid}>
           <div className={styles.heroTitle}>
-            <p>Demo Shop</p>
+            <p>Family of Move</p>
             <h1 id="legal-document-title">{doc.title}</h1>
             <em>{presentation.accent}</em>
           </div>
@@ -438,7 +440,7 @@ export default function LegalDocument({
           <span>Dokument</span>
           <strong>{presentation.code}</strong>
           <i />
-          <small>Demo Shop</small>
+          <small>Family of Move</small>
         </aside>
       </div>
     </main>

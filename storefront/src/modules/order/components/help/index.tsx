@@ -6,7 +6,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import React from "react"
 import styles from "../styles/help.module.scss"
 
-/** `+420 000 000 000` → `tel:+420 000 000 000`. */
+/** `+420 728 181 288` → `tel:+420 728 181 288`. */
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`
 
 const Help = () => {

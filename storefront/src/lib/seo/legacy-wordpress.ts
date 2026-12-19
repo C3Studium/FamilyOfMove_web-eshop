@@ -1,7 +1,7 @@
 import { LEGACY_CATEGORIES, LEGACY_PRODUCTS } from "./legacy-wordpress-map"
 
 /**
- * Adresy starého webu (WordPress + WooCommerce) na doméně eshop.example.
+ * Adresy starého webu (WordPress + WooCommerce) na doméně familyofmove.cz.
  *
  * Trvalé přesměrování (301) pošle zákazníka na stejný kus a vyhledávači řekne,
  * že stránka se přestěhovala. Obrázky (/wp-content/uploads) a přihlášení do

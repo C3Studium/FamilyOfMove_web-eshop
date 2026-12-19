@@ -39,6 +39,7 @@ import {
   ZERO_PAYMENT_PROVIDER,
   zeroChargeCopy,
 } from "@lib/util/price-on-request"
+import { useText } from "@c3studium/valecms/texts"
 import type { CopyBlock } from "@lib/util/site-copy"
 import { ORDER_BUTTON_LABEL } from "@modules/checkout/components/legal-consent/labels"
 import PreContractInfo, { chargeSplit, describePayment } from "@modules/checkout/components/pre-contract-info"
@@ -120,6 +121,7 @@ export default function ReviewStep({
   const paidByGiftcard = cart?.gift_cards?.length > 0 && cart?.total === 0
   const zeroCharge = isZeroChargeCart(cart, chargeNow)
   const zeroCopy = zeroChargeCopy(cart)
+  const zeroNote = useText(zeroCopy.noteId)
   const session = cart?.payment_collection?.payment_sessions?.find((item: any) => item.status === "pending")
     ?? cart?.payment_collection?.payment_sessions?.[0]
   const providerId: string | undefined = session?.provider_id
@@ -147,7 +149,7 @@ export default function ReviewStep({
   /* Věta pod tlačítkem: čím a kolik se platí (název tlačítka je vždy týž). */
   const amount = ` ${money(chargeNow)}`
   const note = zeroCharge
-    ? zeroCopy.note
+    ? zeroNote
     : comgateMethod
       ? outstanding > 0
         ? `Teď se strhne ${money(chargeNow)} přes platební bránu ComGate, zbývajících ${money(outstanding)} po dokončení zakázky.`

@@ -8,7 +8,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import ContactEmailLink from "@modules/common/components/contact-email"
 
 import styles from "./style.module.scss"
-import { useTexty } from "@lib/context/texty"
+import { useText } from "@c3studium/valecms/texts"
 import { withdrawalLead } from "@lib/util/withdrawal-lead"
 import { withdrawalHref } from "./href"
 
@@ -25,7 +25,7 @@ export { withdrawalHref }
  * ji vykreslují jen klientské stránky (detail objednávky, reklamace,
  * odstoupení) — a serverová funkce volaná při prvním vykreslení klientského
  * stromu je zasekla úplně („Server Functions cannot be called during initial
- * render"). Věty teď bere z `useTexty()`.
+ * render"). Věty teď bere z `useText()`.
  */
 
 export default function WithdrawalEntry({
@@ -41,7 +41,11 @@ export default function WithdrawalEntry({
   variant?: "panel" | "compact"
 }) {
   /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
+  const texty = {
+
+    "order.withdrawal_1": useText("order.withdrawal_1"),
+    "order.withdrawal_2": useText("order.withdrawal_2"),
+  }
   const state = withdrawalEntryState(claims)
   const basis = claims.withdrawal?.takeover_basis ?? claims.takeover_basis
   const claimsHref = token
@@ -51,7 +55,7 @@ export default function WithdrawalEntry({
     ? `/order/${orderId}/refund?token=${encodeURIComponent(token)}&kind=reklamace`
     : null
 
-  const lead = withdrawalLead(state, basis, texty as Record<string, string | undefined>)
+  const lead = withdrawalLead(state, basis, texty)
 
   return (
     <section

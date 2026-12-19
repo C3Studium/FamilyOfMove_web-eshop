@@ -6,7 +6,7 @@ import Image from "next/image"
 import { useRef } from "react"
 import styles from "./style.module.scss"
 import { palette } from "styles/palette.generated"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 
 type ShopHeroProps = {
   productCount: number
@@ -40,8 +40,6 @@ const parallaxSpring = {
 }
 
 export default function ShopHero({ productCount, onExplore }: ShopHeroProps) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
   const progress = useSpring(scrollYProgress, parallaxSpring)
@@ -60,7 +58,7 @@ export default function ShopHero({ productCount, onExplore }: ShopHeroProps) {
       <motion.div className={styles.image} style={{ y: imageY }}>
         <Image
           src="/assets/placeholder.svg"
-          alt="Alex Novak při ruční tvorbě výrobků"
+          alt="Radek Keclík při ruční tvorbě výrobků"
           fill
           priority
           quality={90}
@@ -70,13 +68,13 @@ export default function ShopHero({ productCount, onExplore }: ShopHeroProps) {
       <div className={styles.veil} />
       <motion.div className={styles.copy} style={{ y: copyY }}>
         <motion.p custom={0.05} variants={reveal} initial="hidden" animate="show" className={styles.eyebrow}>
-          Demo Shop · Praha
+          Family of Move · Písek
         </motion.p>
         <motion.h1 id="shop-title" custom={0.12} variants={reveal} initial="hidden" animate="show">
-          Výrobky, která<br />vydrží roky.
+          Výrobky, které<br />vydrží roky.
         </motion.h1>
         <motion.p custom={0.2} variants={reveal} initial="hidden" animate="show" className={styles.intro}>
-          {texty["store.shophero_1"]}</motion.p>
+          <EditableText id="store.shophero_1" /></motion.p>
         <motion.button custom={0.28} variants={reveal} initial="hidden" animate="show" type="button" onClick={onExplore}>
           Prohlédnout {productCount} kusů
           <ArrowRight size={18} color={palette.black03} />

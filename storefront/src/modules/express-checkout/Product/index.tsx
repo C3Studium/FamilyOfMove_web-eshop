@@ -15,7 +15,7 @@ import { useEffect, useMemo, useState } from "react"
 import styles from "../style.module.scss"
 
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
-import { useTexty } from "@lib/context/texty"
+import { useText } from "@c3studium/valecms/texts"
 const optionsAsKeymap = (
   options: HttpTypes.StoreProductVariant["options"] | undefined
 ) =>
@@ -59,7 +59,12 @@ export const Product = ({
 }: ProductProps) => {
   const reduceMotion = useSiteReducedMotion()
   /* Kam doručujeme a jak lze zaplatit (§ 11a ZOS) — stejné věty jako nahoře v košíku. */
-  const texty = useTexty()
+  const texty = {
+    "kosik.doruceni_sk": useText("kosik.doruceni_sk"),
+    "kosik.doruceni_cz": useText("kosik.doruceni_cz"),
+    "kosik.platby_sk": useText("kosik.platby_sk"),
+    "kosik.platby_cz": useText("kosik.platby_cz"),
+  }
   const euroRegion = region.currency_code?.toLowerCase() === "eur"
   const deliveryNote = euroRegion ? texty["kosik.doruceni_sk"] : texty["kosik.doruceni_cz"]
   const paymentNote = euroRegion ? texty["kosik.platby_sk"] : texty["kosik.platby_cz"]
@@ -169,7 +174,7 @@ export const Product = ({
           quality={90}
           priority
         />
-        <span>{bundle ? "Sada z provozovny" : "Z provozovny"}</span>
+        <span>{bundle ? "Sada Family of Move" : "Family of Move"}</span>
       </motion.div>
 
       <div className={styles.productIdentity}>

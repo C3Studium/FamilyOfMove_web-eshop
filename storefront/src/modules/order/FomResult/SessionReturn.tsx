@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation"
 
 import { retrieveOrderIdByPaymentSession } from "@lib/data/made-to-order"
-import { getTexty } from "@lib/data/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 import BalancePaymentNotice from "@modules/order/components/balance-payment-notice"
 
 import Ack from "./Ack"
@@ -21,7 +21,6 @@ export default async function SessionReturn({
   sessionId: string
   outcome: "paid" | "zruseno" | "ceka"
 }) {
-  const texty = await getTexty()
   const orderId = await retrieveOrderIdByPaymentSession(sessionId)
 
   if (orderId) {
@@ -29,7 +28,7 @@ export default async function SessionReturn({
   }
 
   return (
-    <Ack success={outcome === "paid"} description={texty["objednavka.podrobnosti_email"]}>
+    <Ack success={outcome === "paid"} description={<EditableText id="objednavka.podrobnosti_email" />}>
       <BalancePaymentNotice outcome={outcome} inline />
     </Ack>
   )

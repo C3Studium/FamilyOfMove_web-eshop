@@ -9,7 +9,7 @@ import ContactEmailLink from "@modules/common/components/contact-email"
 import styles from "./style.module.scss"
 
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
-import { useTexty } from "@lib/context/texty"
+import { EditableText } from "@c3studium/valecms/texts"
 /**
  * Poškozená zásilka — co udělat, když výrobky dorazí rozbitá.
  *
@@ -85,8 +85,6 @@ export default function CarrierDamageNotice({
   isCarrierDelivery,
   stage = "pending",
 }: Props) {
-  /* Věty z administrace (Právní věci a texty → Texty obchodu). */
-  const texty = useTexty()
   const [otevreno, setOtevreno] = useState(false)
   const bezPohybu = useSiteReducedMotion()
   const idObsahu = useId()
@@ -147,10 +145,10 @@ export default function CarrierDamageNotice({
             <div className={styles.body}>
               {stage === "pending" ? (
                 <p className={styles.lede}>
-                  {texty["objednavka.prevzeti_obal"]}</p>
+                  <EditableText id="objednavka.prevzeti_obal" /></p>
               ) : (
                 <p className={styles.lede}>
-                  {texty["objednavka.prevzeti_stav"]}</p>
+                  <EditableText id="objednavka.prevzeti_stav" /></p>
               )}
 
               <ol className={styles.steps}>
@@ -163,7 +161,7 @@ export default function CarrierDamageNotice({
                   napište nám — vyřídíme ji my.
                 </li>
                 <li>
-                  <strong>{texty["order.carrier_damage_2"]}</strong> —
+                  <strong><EditableText id="order.carrier_damage_2" /></strong> —
                   reklamaci podáte u nás z odkazu v e-mailu u objednávky
                   {orderNumber ? ` (objednávka ${orderNumber})` : ""}, nebo na{" "}
                   <ContactEmailLink role="objednavky" />

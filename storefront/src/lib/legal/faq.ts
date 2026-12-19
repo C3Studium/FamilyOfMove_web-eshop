@@ -11,7 +11,7 @@
  *
  * Řetězce používají stejnou značku jako právní dokumenty (`./types.ts`):
  * `**tučně**`, `[odkaz](/cesta#kotva)`, `{{fakt}}`. Stejně se vykreslují
- * i odpovědi ze Studia (FAQ/index.tsx, `renderInline`).
+ * i odpovědi ze Studia (`renderInline`).
  */
 export type LegalFaqItem = {
   /** Kotva v URL (`/dotazy#id`) — po vydání neměnit. */
@@ -38,8 +38,8 @@ export const LEGAL_FAQ: LegalFaqGroup[] = [
         id: "faq-zakazka-postup",
         question: "Jak probíhá objednávka zakázky?",
         answer: [
-          "Zakázkový výrobek objednáte v obchodě a v pokladně popíšete, co si přejete — text, číslo, motiv, případně přiložíte fotky. Nemáte vybraný konkrétní výrobek? Napište mi přes formulář na stránce [Výroba](/vyroba).",
-          "Zadání vám potvrdím. V den, kdy začnu vyrábět, vám přijde e-mail „Zakázka je ve výrobě“ — od něj běží výrobní lhůta uvedená u výrobku. Před konečným výpalem vám pošlu fotku ke schválení (máte 5 pracovních dnů). Až bude hotovo, doplatíte zbytek ceny a zakázku do 2 pracovních dnů pošlu nebo předám. Shrnutí smlouvy dostanete jako PDF „Potvrzení zakázky“ spolu s potvrzením objednávky.",
+          "Zakázkový výrobek objednáte v obchodě a v pokladně popíšete, co si přejete — text, číslo, motiv, případně přiložíte fotky. Nemáte vybraný konkrétní výrobek? Napište nám přes formulář na stránce [Výroba](/vyroba).",
+          "Zadání vám potvrdíme. V den, kdy začneme vyrábět, vám přijde e-mail „Zakázka je ve výrobě“ — od něj běží výrobní lhůta uvedená u výrobku. Před dokončením vám pošleme fotku ke schválení (máte 5 pracovních dnů). Až bude hotovo, doplatíte zbytek ceny a zakázku do 2 pracovních dnů pošleme nebo předáme. Shrnutí smlouvy dostanete jako PDF „Potvrzení zakázky“ spolu s potvrzením objednávky.",
         ],
       },
       {
@@ -47,14 +47,14 @@ export const LEGAL_FAQ: LegalFaqGroup[] = [
         question: "Kolik se u zakázky platí předem?",
         answer: [
           "Při objednávce zaplatíte zálohu ve výši uvedené u výrobku — podle kusu 25 až 50 % ceny. Platí se předem online — i když si zakázku vyzvednete osobně. Zbytek a dopravu doplatíte, až je hotovo.",
-          "Zrušíte-li zakázku dřív, než vám přijde e-mail „Zakázka je ve výrobě“, vrátím vám všechno. Po něm se záloha nevrací — pokrývá materiál, návrh a práci, které už jsou v kusu, který nikomu jinému neprodám; všechno zaplacené nad zálohu vrátím do 14 dnů. [Podrobnosti v obchodních podmínkách](/smluvni-podminky#vyroba-na-zakazku).",
+          "Zrušíte-li zakázku dřív, než vám přijde e-mail „Zakázka je ve výrobě“, vrátíme vám všechno. Po něm se záloha nevrací — pokrývá materiál, návrh a práci, které už jsou v kusu, který nikomu jinému neprodáme; všechno zaplacené nad zálohu vrátíme do 14 dnů. [Podrobnosti v obchodních podmínkách](/smluvni-podminky#vyroba-na-zakazku).",
         ],
       },
       {
         id: "faq-zakazka-vraceni",
         question: "Můžu zakázku vrátit do 14 dnů?",
         answer: [
-          "Ne. Kus vyrobený podle vašeho zadání (číslo domu, jméno, konkrétní motiv, rozměr na míru) už nikomu jinému neprodám, a proto zákon u takového zboží 14denní odstoupení vylučuje (§ 1837 písm. d) občanského zákoníku). Upozorním vás na to předem a vy to před objednáním potvrdíte.",
+          "Ne. Kus vyrobený podle vašeho zadání (číslo domu, jméno, konkrétní motiv, rozměr na míru) už nikomu jinému neprodáme, a proto zákon u takového zboží 14denní odstoupení vylučuje (§ 1837 písm. d) občanského zákoníku). Upozorníme vás na to předem a vy to před objednáním potvrdíte.",
           "Pokud jste jen vybrali barvu nebo velikost z nabídky, o zakázku nejde a vrátit to můžete jako jiné zboží.",
         ],
       },
@@ -62,8 +62,8 @@ export const LEGAL_FAQ: LegalFaqGroup[] = [
         id: "faq-zakazka-vada",
         question: "Co když má zakázka vadu?",
         answer: [
-          "„Nelíbí se mi to“ vada není — proto podobu schvalujete na fotce ještě před dokončením. Vadou je prasklina, odštěpek, odlupující se glazura, jiný motiv, text nebo rozměr než ve schválené podobě, nebo poškození při přepravě; jiné číslo či text, než jste zadali, je vadou vždy. Reklamovat ji můžete 2 roky jako každé jiné zboží.",
-          "Drobné odchylky v odstínu glazury a struktuře povrchu patří k ruční výrobě a vadou nejsou.",
+          "„Nelíbí se mi to“ vada není — proto podobu schvalujete na fotce ještě před dokončením. Vadou je poškozený materiál nebo šev, jiný motiv, text nebo rozměr než ve schválené podobě, nebo poškození při přepravě; jiné číslo či text, než jste zadali, je vadou vždy. Reklamovat ji můžete 2 roky jako každé jiné zboží.",
+          "Drobný rozdíl odstínu proti fotografii na obrazovce vadou není.",
         ],
       },
     ],
@@ -76,15 +76,15 @@ export const LEGAL_FAQ: LegalFaqGroup[] = [
         id: "faq-kurzy-storno",
         question: "Co když na kurz nemůžu přijít?",
         answer: [
-          "Dejte mi co nejdřív vědět e-mailem nebo telefonem. Platí tyto storno podmínky: {{course.cancellation}}",
-          "Když kurz zruším já, vrátím vám celou částku, nebo si vyberete náhradní termín. [Celé podmínky kurzů](/smluvni-podminky#kurzy).",
+          "Dejte nám co nejdřív vědět e-mailem nebo telefonem. Platí tyto storno podmínky: {{course.cancellation}}",
+          "Když kurz zrušíme my, vrátíme vám celou částku, nebo si vyberete náhradní termín. [Celé podmínky kurzů](/smluvni-podminky#kurzy).",
         ],
       },
       {
         id: "faq-kurzy-odstoupeni",
         question: "Proč u kurzu nejde odstoupit do 14 dnů?",
         answer: [
-          "Kurz má pevný termín a místo, které držím jen pro vás, už nikomu jinému nenabídnu. Zákon proto u služeb volného času s pevným termínem 14denní odstoupení vylučuje (§ 1837 písm. j) občanského zákoníku). Místo něj platí storno podmínky výše.",
+          "Kurz má pevný termín a místo, které držíme jen pro vás, už nikomu jinému nenabídneme. Zákon proto u služeb volného času s pevným termínem 14denní odstoupení vylučuje (§ 1837 písm. j) občanského zákoníku). Místo něj platí storno podmínky výše.",
         ],
       },
       {
@@ -92,7 +92,7 @@ export const LEGAL_FAQ: LegalFaqGroup[] = [
         question: "Můžou na kurz děti?",
         answer: [
           "Ano. Rezervaci za dítě dělá rodič nebo jiný zákonný zástupce. Věk: {{course.minAge}}.",
-          "Během vedené práce se o děti postarám, mimo ni (příchod, přestávky, odchod) za ně odpovídá rodič. Fotky dětí zveřejním jen se souhlasem rodiče.",
+          "Během vedené práce se o děti postaráme, mimo ni (příchod, přestávky, odchod) za ně odpovídá rodič. Fotky dětí zveřejníme jen se souhlasem rodiče.",
         ],
       },
       {
@@ -114,7 +114,7 @@ export const LEGAL_FAQ: LegalFaqGroup[] = [
         question: "Jak dlouho platí dárkový poukaz a jak ho uplatním?",
         answer: [
           "Platnost: {{voucher.validity}} od nákupu; datum konce platnosti najdete na poukazu. Poukaz nejde vyměnit za peníze.",
-          "Uplatnění: kód poukazu zadejte v košíku nebo v pokladně do pole „Slevový kód nebo dárkový poukaz“ — částka se odečte hned (ze zboží, které není ve slevě; poštovné doplatíte). V provozovně ho stačí předložit. Platí na výrobky z obchodu i na zakázky, na kurzy zatím ne. Zbytek hodnoty zůstává na poukazu do konce platnosti a zůstatek vám kdykoli řeknu. Poukaz vám pošlu vytištěný poštou, nebo elektronicky e-mailem — klidně rovnou obdarovanému.",
+          "Uplatnění: kód poukazu zadejte v košíku nebo v pokladně do pole „Slevový kód nebo dárkový poukaz“ — částka se odečte hned (ze zboží, které není ve slevě; poštovné doplatíte). V provozovně ho stačí předložit. Platí na výrobky z obchodu i na zakázky, na kurzy zatím ne. Zbytek hodnoty zůstává na poukazu do konce platnosti a zůstatek vám kdykoli řekneme. Poukaz vám pošleme vytištěný poštou, nebo elektronicky e-mailem — klidně rovnou obdarovanému.",
         ],
       },
       {

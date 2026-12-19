@@ -8,6 +8,14 @@ import ClaimStatus from "@modules/order/components/claim-status"
 import OrderStateShell from "@modules/order/components/order-state-shell"
 import { Metadata } from "next"
 
+/** Věty z Texty obchodu, které jsou vidět jen v některém stavu. */
+const VETY = [
+  "objednavka.prevzeti_obal",
+  "objednavka.prevzeti_stav",
+  "order.carrier_damage_2",
+  "order.claim_status_8",
+] as const
+
 type Props = {
   params: Promise<{ id: string; countryCode: string }>
   searchParams: Promise<{ token?: string }>
@@ -53,6 +61,7 @@ export default async function OrderClaimsPage(props: Props) {
     const tokenOk = Boolean(token && context)
     return (
       <OrderStateShell
+        texts={VETY}
         eyebrow="Objednávka · reklamace"
         kicker={
           tokenOk && context
@@ -85,6 +94,7 @@ export default async function OrderClaimsPage(props: Props) {
 
   return (
     <OrderStateShell
+      texts={VETY}
       eyebrow="Objednávka · reklamace"
       kicker={kicker}
       title={count > 1 ? "Stav vašich žádostí." : "Stav vaší žádosti."}

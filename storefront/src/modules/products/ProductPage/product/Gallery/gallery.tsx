@@ -50,10 +50,10 @@ const ruleTransition = { duration: 1, delay: 0.12, ease: easeMicro }
 
 const captions = [
   ["Celý kus", "Tvar a proporce"],
-  ["Detail povrchu", "Stopa ruky"],
+  ["Detail povrchu", "Materiál zblízka"],
   ["V prostoru", "Měřítko a světlo"],
-  ["Zblízka", "Glazura a materiál"],
-  ["Připraveno pro vás", "Každý kus je originál"],
+  ["Zblízka", "Zpracování"],
+  ["Připraveno pro vás", "Family of Move"],
 ]
 
 const Gallery: React.FC<ProductTemplateProps> = ({ product, bundle, texts, selectedVariant }) => {

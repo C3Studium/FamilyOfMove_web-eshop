@@ -56,7 +56,7 @@ export type GiftVoucherPdfInput = {
   /** Stránka poukazu na webu, nebo prázdné — pak se neuvádí. */
   voucherUrl?: string | null
   sellerName: string
-  /** „Alex Novak“ do věty „v dílně …“; bez něj se odvodí. */
+  /** „Radek Keclík“ do věty „v dílně …“; bez něj se odvodí. */
   sellerNameGenitive?: string | null
   sellerAddress: string
   sellerPhone: string
@@ -100,15 +100,15 @@ const PDF_COPY: Localized<{
     title1: "Dárkový poukaz",
     title2: "na nákup výrobků",
     worth: "v hodnotě",
-    inWorkshop: (genitive) => `v dílně ${genitive}`,
+    inWorkshop: (genitive) => `u ${genitive}`,
     tel: "tel.:",
     validUntilShort: (date) => `platí do ${date}`,
     howToBack: (code) =>
       `Kód ${code} zadejte v košíku do pole pro slevový kód; jeho hodnota se odečte od ceny nákupu. ` +
-      "Uplatnit ho jde i přímo v dílně.",
+      "Uplatnit ho jde i přímo u nás.",
     howToSummary: (code) =>
       `Kód ${code} zadejte v košíku do pole pro slevový kód; jeho hodnota se odečte od ceny nákupu. ` +
-      "Uplatnit ho jde i v dílně — stačí ho ukázat v telefonu nebo vytištěný.",
+      "Uplatnit ho jde i osobně u nás — stačí ho ukázat v telefonu nebo vytištěný.",
     balanceBack: (balance, value) => `Zbývá ${balance} z ${value}.`,
     balanceSummary: (balance, value) => `Na poukazu zbývá ${balance} z ${value}.`,
     remainder: (note) => `Když nákup nedosáhne hodnoty poukazu, ${note}.`,
@@ -318,7 +318,7 @@ const wrap = (text: string, font: PDFFont, size: number, width: number): string[
 
 /**
  * Druhý pád jména majitelky do věty „v dílně …“, jak je na
- * vytištěné kartičce („Alex Novak“).
+ * vytištěné kartičce („Radek Keclík“).
  *
  * Zvládá ženská jména, o která tu jde: `-á` → `-é` (Nová → Nové),
  * `-a` → `-y` (Jana → Jany), `-e`/`-ě` zůstává (majitelka → majitelka). Cokoli
@@ -677,8 +677,8 @@ const FALLBACK_STAMP = new Date("2026-10-30T00:00:00.000Z")
 const setMeta = (doc: PDFDocument, input: GiftVoucherPdfInput, title: string) => {
   doc.setTitle(title)
   doc.setAuthor(input.sellerName)
-  doc.setCreator("Demo Shop")
-  doc.setProducer("Demo Shop")
+  doc.setCreator("Family of Move")
+  doc.setProducer("Family of Move")
   doc.setLanguage(copyOf(input).pdfLang)
   const issued = input.issuedAt ? new Date(input.issuedAt) : null
   const stamp = issued && !Number.isNaN(issued.getTime()) ? issued : FALLBACK_STAMP

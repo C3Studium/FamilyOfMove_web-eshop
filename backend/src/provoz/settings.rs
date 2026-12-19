@@ -74,10 +74,20 @@ fn email_texts(v: &Value) -> Option<Map<String, Value>> {
     Some(m.clone())
 }
 
+/// Vymyšlená adresa ze šablony, kterou si databáze uložila s prvním uložením nastavení.
+/// Nikdy nikomu nepatřila — čte se, jako by uložená nebyla (platí výchozí adresa prodejce).
+pub fn is_placeholder_address(v: &Value) -> bool {
+    let joined = v.as_str().unwrap_or("").split_whitespace().collect::<Vec<_>>().join(" ");
+    matches!(joined.as_str(), "Alex Novak Ulice 1 100 00 Praha" | "Demo Shop Ulice 1 100 00 Praha")
+}
+
 pub fn parse(raw: Option<&Value>) -> MerchantSettings {
     let mut s = MerchantSettings::default();
     let Some(Value::Object(m)) = raw else { return s };
     s.raw = m.clone();
+    if s.raw.get("return_address").is_some_and(is_placeholder_address) {
+        s.raw.remove("return_address");
+    }
     if let Some(v) = m.get("owner_notification_email").and_then(Value::as_str).filter(|v| v.is_empty() || is_email(v)) {
         s.owner_notification_email = v.to_string();
     }
@@ -132,6 +142,14 @@ pub async fn notification_addresses(db: &PgPool, env: &super::Env) -> (Option<St
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn vymyslena_adresa_se_nepouzije() {
+        let raw = json!({ "return_address": "Alex Novak\nUlice 1\n100 00 Praha" });
+        assert!(!parse(Some(&raw)).raw.contains_key("return_address"));
+        let skutecna = json!({ "return_address": "Radek Keclík\nJinde 5" });
+        assert!(parse(Some(&skutecna)).raw.contains_key("return_address"));
+    }
 
     #[test]
     fn invalid_key_falls_back_alone() {

@@ -28,7 +28,7 @@ import {
   variantAvailability,
 } from "@lib/util/availability"
 import { backorderWaitNote } from "@lib/util/backorder"
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import { COMMISSION_CATEGORY_HANDLE } from "@lib/util/commission"
 import { DOBIRKA_COUNTRIES, productAllowsDobirka } from "@lib/util/dobirka"
 import { addToCart } from "@lib/data/cart"
@@ -130,7 +130,9 @@ const ProductDetails: React.FC<ProductTemplateProps> = ({
   /* Věty z administrace (Právní věci a texty → Texty obchodu). Jmenuje se
      `texty`, aby si to nepletlo s `texts` ze Studia — tohle jsou provozní
      věty obchodu, ne obsah webu. */
-  const texty = useTexty()
+  const texty = {
+    "produkt.cekani": useText("produkt.cekani"),
+  }
   const [options, setOptions] = useState<Record<string, string | undefined>>({})
   const [addState, setAddState] = useState<AddToCartState>({ kind: "idle" })
   const [quantity, setQuantity] = useState(1)
@@ -337,7 +339,7 @@ const ProductDetails: React.FC<ProductTemplateProps> = ({
 
   const description =
     product.description?.trim() ||
-    "Ručně vyrobená výrobky z provozovny."
+    "Oblečení a doplňky Family of Move."
   const descriptionWords = description.split(/\s+/).filter(Boolean)
   const hasLongDescription = descriptionWords.length > 25
   const descriptionPreview = hasLongDescription
@@ -640,7 +642,7 @@ const ProductDetails: React.FC<ProductTemplateProps> = ({
                           Poptat výrobu
                         </LocalizedClientLink>
                         <p className="product__details__cta__codNote">
-                          {texty["products.details_3"]}</p>
+                          <EditableText id="products.details_3" /></p>
                       </div>
                     ) : (
                     <CTA

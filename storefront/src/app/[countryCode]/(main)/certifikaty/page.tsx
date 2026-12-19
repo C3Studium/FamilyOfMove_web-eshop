@@ -21,6 +21,6 @@ export const metadata: Metadata = {
 
 export default async function Page() {
   const [facts, certificates] = await Promise.all([getLegalFacts(), getCertificates()])
-  const email = fact("seller.email", facts) ?? "info@eshop.example"
+  const email = fact("seller.email", facts) ?? "eshop@familyofmove.cz"
   return <Certifikaty email={email} certificates={certificates} />
 }

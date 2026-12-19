@@ -663,8 +663,8 @@ fn optout_label(kind: Option<&str>) -> &'static str {
 fn fallback_text(status: &str, kind: Option<&str>) -> String {
     match status {
         "odhlaseno-upozorneni" => format!("Hotovo — {} vám už posílat nebudeme.", optout_label(kind)),
-        "neplatny-odkaz" => "Odkaz pro odhlášení není platný. Napište nám prosím na info@eshop.example.".into(),
-        _ => "Odhlášení se nepodařilo dokončit. Zkuste odkaz otevřít znovu, nebo nám napište na info@eshop.example.".into(),
+        "neplatny-odkaz" => "Odkaz pro odhlášení není platný. Napište nám prosím na eshop@familyofmove.cz.".into(),
+        _ => "Odhlášení se nepodařilo dokončit. Zkuste odkaz otevřít znovu, nebo nám napište na eshop@familyofmove.cz.".into(),
     }
 }
 

@@ -424,7 +424,10 @@ export const madeToOrderBadgeText = ({
  * záloha pro místa bez poskytovatele textů (a jako výchozí znění).
  */
 export const stitekZakazky = (
-  texty: ShopTexty,
+  texty: Pick<
+    ShopTexty,
+    "zakazka.stitek" | "zakazka.stitek_zaloha" | "zakazka.stitek_zaloha_po_domluve" | "zakazka.stitek_vyroba"
+  >,
   {
     depositPercentage,
     maxDays,

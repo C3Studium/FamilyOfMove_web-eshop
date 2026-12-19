@@ -543,7 +543,7 @@ pub async fn packeta_create(http: &reqwest::Client, order: &ProviderOrder, metho
         number: order.display_id.as_ref().filter(|v| !v.is_null()).map(crate::body::js_string).unwrap_or_else(|| order.id.clone()),
         name: text("first_name"),
         surname: text("last_name"),
-        company: "Demo Shop".into(),
+        company: "Family of Move".into(),
         email: order.email.clone().or_else(|| addr_meta.get("email").filter(|v| !v.is_null()).map(crate::body::js_string)),
         phone: text("phone"),
         address_id: address_id as i64,
@@ -551,7 +551,7 @@ pub async fn packeta_create(http: &reqwest::Client, order: &ProviderOrder, metho
         value: if order.total.is_finite() { order.total } else { 0.0 },
         weight: env("PACKETA_DEFAULT_WEIGHT_KG").and_then(|w| w.parse::<f64>().ok()).filter(|w| *w != 0.0 && w.is_finite()).unwrap_or(1.0),
         currency: order.currency_code.clone().filter(|c| !c.is_empty()).map(|c| c.to_uppercase()).unwrap_or_else(|| "CZK".into()),
-        eshop: "eshop.example".into(),
+        eshop: "familyofmove.cz".into(),
     };
     let p = packeta::create_packet(http, &cfg, &a).await.map_err(|e| {
         if e.0.starts_with("Zásilkovna podání odmítla") {

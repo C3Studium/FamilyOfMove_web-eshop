@@ -1,6 +1,6 @@
 "use client"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText, useText } from "@c3studium/valecms/texts"
 import { clearanceInfo, discountFromReference, getProductPrice } from "@lib/util/get-product-price"
 import { packagingPriceCzkOf } from "@lib/util/packaging"
 import { isPriceOnRequest } from "@lib/util/price-on-request"
@@ -114,11 +114,13 @@ export function PriceTag({
 
 /** Povinné věty pod cenou (reference § 12a, kus s vadou, cena po domluvě, balné). */
 export function PriceNotes({ info, className }: { info: PriceInfo; className: string }) {
-  const texty = useTexty()
+  const texty = {
+    "produkt.cena_po_domluve": useText("produkt.cena_po_domluve"),
+  }
   const lines = [
     info.onRequest && texty["produkt.cena_po_domluve"] ? (
       <p key="por" data-testid="price-on-request-note">
-        {texty["produkt.cena_po_domluve"]}
+        <EditableText id="produkt.cena_po_domluve" />
       </p>
     ) : null,
     info.showReference && info.complete ? (
@@ -137,7 +139,7 @@ export function PriceNotes({ info, className }: { info: PriceInfo; className: st
       <p key="pack" data-testid="product-packaging-price">
         {info.packaging > 0
           ? `+ balné ${info.currency.toLowerCase() === "czk" ? money(info.packaging, "czk") : `${info.packaging.toLocaleString("cs-CZ")} Kč`} za kus`
-          : texty["products.price_5"]}
+          : <EditableText id="products.price_5" />}
       </p>
     ) : null,
   ].filter(Boolean)

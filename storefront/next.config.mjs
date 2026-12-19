@@ -139,7 +139,7 @@ const nextConfig = {
       },
         {
           protocol: "https",
-          hostname: "bucket.eshop.example",
+          hostname: "bucket.familyofmove.cz",
         },
       ...(process.env.NEXT_PUBLIC_MINIO_ENDPOINT ? [{ // Note: needed when using MinIO bucket storage for media
         protocol: "https",
@@ -150,7 +150,7 @@ const nextConfig = {
       // NEXT_PUBLIC_MEDIA_HOST jen kdyby se doména změnila.
       {
         protocol: "https",
-        hostname: "media.eshop.example",
+        hostname: "media.familyofmove.cz",
       },
       ...mediaHostPattern(process.env.NEXT_PUBLIC_MEDIA_HOST),
       ...mediaHostPattern(process.env.CMS_MEDIA_HOST), // Knihovna médií ValeCMS

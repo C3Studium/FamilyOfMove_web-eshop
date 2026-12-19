@@ -15,6 +15,33 @@ import OrderStateShell from "@modules/order/components/order-state-shell"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
 
+/** Věty z Texty obchodu, které jsou vidět jen v některém stavu. */
+const VETY = [
+  "order.order_edit_1",
+  "order.order_edit_2",
+  "order.order_edit_3",
+  "order.order_edit_4",
+  "order.order_edit_5",
+  "order.order_edit_6",
+  "order.order_edit_7",
+  "order.order_edit_8",
+  "order.order_edit_9",
+  "order.order_edit_10",
+  "order.order_edit_11",
+  "order.order_edit_12",
+  "order.order_edit_13",
+  "order.order_edit_14",
+  "order.order_edit_15",
+  "order.order_edit_22",
+  "order.order_edit_23",
+  "order.order_edit_24",
+  "order.order_edit_25",
+  "order.order_edit_26",
+  "order.order_edit_27",
+  "order.order_edit_28",
+  "order.order_edit_29",
+] as const
+
 type Props = {
   params: Promise<{ id: string; countryCode: string }>
   searchParams: Promise<{ token?: string }>
@@ -70,6 +97,7 @@ export default async function OrderEditPage(props: Props) {
   if (!token || !context) {
     return (
       <OrderStateShell
+        texts={VETY}
         eyebrow="Objednávka · úprava"
         kicker="Úprava objednávky"
         title="Odkaz nejde otevřít."
@@ -91,6 +119,7 @@ export default async function OrderEditPage(props: Props) {
   if (!ORDER_ITEM_EDITING_ENABLED) {
     return (
       <OrderStateShell
+        texts={VETY}
         eyebrow="Objednávka · úprava"
         kicker={`Objednávka #${context.order.display_id}`}
         title="Potřebujete něco změnit?"
@@ -124,6 +153,7 @@ export default async function OrderEditPage(props: Props) {
 
   return (
     <OrderStateShell
+      texts={VETY}
       eyebrow="Objednávka · úprava"
       kicker={`Objednávka #${context.order.display_id}`}
       title="Upravte si objednávku."

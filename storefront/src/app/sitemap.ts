@@ -64,7 +64,7 @@ async function fetchHandles(path: string, key: string): Promise<HandleRow[]> {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = (process.env.NEXT_PUBLIC_BASE_URL || "https://shop.eshop.example").replace(/\/$/, "")
+  const base = (process.env.NEXT_PUBLIC_BASE_URL || "https://shop.familyofmove.cz").replace(/\/$/, "")
   // Adresy bez kódu země (middleware přepisuje na /cz/… — lib/util/shop-path).
   const prefix = base
   const now = new Date()

@@ -217,7 +217,7 @@ export const generateCommissionConfirmationPdf = async (
       : "Potvrzení kupní smlouvy uzavřené na dálku (§ 1827 odst. 2 OZ)"
   )
   doc.setAuthor(input.seller.brand)
-  doc.setProducer("Demo Shop — e-shop")
+  doc.setProducer("Family of Move — e-shop")
   doc.setCreator("potvrzeni-zakazky (pdf-lib)")
   doc.setCreationDate(stamp)
   doc.setModificationDate(stamp)
@@ -593,7 +593,7 @@ export const generateCommissionConfirmationPdf = async (
   /* Perex nad oddíly. U běžného zboží žádné „zadání" není — ta věta patří
      jen zakázce a do klasické smlouvy by nesedla. */
   place(
-    paragraph([b(zakazka ? "Výrobek podle vašeho zadání" : "Zboží z našeho provozovny")], {
+    paragraph([b(zakazka ? "Výrobek podle vašeho zadání" : "Zboží z našeho e-shopu")], {
       size: 18,
       gapAfter: 4,
     })
@@ -926,15 +926,15 @@ export const generateCommissionConfirmationPdf = async (
       ),
       b("Vadou není"),
       r(
-        " odstín a kresba glazury, drobné nerovnosti a stopy ruční práce ani drobná odchylka rozměru — každý kus vzniká rukama a žádné dva nejsou stejné. "
+        " drobný rozdíl odstínu proti fotografii na obrazovce ani opotřebení, které odpovídá běžnému užívání. "
       ),
       b("Vadou je"),
       /* „Schválená podoba" vzniká až schválením fotografie před dokončením —
          u běžného zboží žádná taková není, tam je měřítkem popis v e-shopu. */
       r(
         zakazka
-          ? " prasklina, odštěpek, odlupující se glazura, jiný motiv, text nebo rozměr než ve schválené podobě, a poškození při přepravě. Při vadě máte právo nejprve na opravu nebo nový kus, pak na slevu nebo vrácení peněz (§ 2169–2171 OZ). Podrobně v "
-          : " prasklina, odštěpek, odlupující se glazura, nesoulad s popisem a fotografiemi v e-shopu, a poškození při přepravě. Při vadě máte právo nejprve na opravu nebo nový kus, pak na slevu nebo vrácení peněz (§ 2169–2171 OZ). Podrobně v "
+          ? " jiný motiv, text nebo rozměr než ve schválené podobě, a poškození při přepravě. Při vadě máte právo nejprve na opravu nebo nový kus, pak na slevu nebo vrácení peněz (§ 2169–2171 OZ). Podrobně v "
+          : " poškozený materiál nebo šev, nesoulad s popisem a fotografiemi v e-shopu, a poškození při přepravě. Při vadě máte právo nejprve na opravu nebo nový kus, pak na slevu nebo vrácení peněz (§ 2169–2171 OZ). Podrobně v "
       ),
       r("Reklamačním řádu", input.links.complaints ? { href: input.links.complaints } : {}),
       r("."),

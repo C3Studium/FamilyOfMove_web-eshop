@@ -1,6 +1,6 @@
 "use client"
 
-import { useTexty } from "@lib/context/texty"
+import { EditableText, TextSlot, useText } from "@c3studium/valecms/texts"
 import { addProductReview } from "@lib/client/reviews"
 import { retrieveCustomer } from "@lib/data/customer"
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
@@ -23,7 +23,11 @@ import s from "./extras.module.scss"
  */
 export default function ReviewForm({ productId, texts }: { productId: string; texts?: CopyBlock }) {
   useEditRerender()
-  const texty = useTexty()
+  const texty = {
+    "produkt.recenze_pravidla": useText("produkt.recenze_pravidla"),
+    "products.product_reviews_1": useText("products.product_reviews_1"),
+    "products.product_reviews_3": useText("products.product_reviews_3"),
+  }
   const id = useId()
   const [customer, setCustomer] = useState<HttpTypes.StoreCustomer | null>(null)
   const [resolved, setResolved] = useState(false)
@@ -131,6 +135,7 @@ export default function ReviewForm({ productId, texts }: { productId: string; te
         {lead}
       </p>
 
+      <TextSlot id="produkt.recenze_pravidla" className={s.rfLead} />
       {status && (
         <p className={status.ok ? s.rfOk : s.rfErr} role={status.ok ? "status" : "alert"}>
           {status.text}
@@ -205,7 +210,7 @@ export default function ReviewForm({ productId, texts }: { productId: string; te
       {policy && (
         <details className={s.rfPolicy}>
           <summary>Jak recenze ověřujeme</summary>
-          <p>{policy}</p>
+          <EditableText id="produkt.recenze_pravidla" as="p" />
         </details>
       )}
     </div>

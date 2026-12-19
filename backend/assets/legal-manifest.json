@@ -2,13 +2,13 @@
   "_generated": "Generuje `pnpm legal:build` (storefront/scripts/legal-build.mjs) z registru storefrontu; URL doplňuje `pnpm legal:upload`. Needitovat ručně.",
   "schema": 1,
   "seller": {
-    "name": "Alex Novak",
-    "address": "Ulice 1, 100 00 Praha",
-    "ico": "12345678",
-    "email": "info@eshop.example",
-    "phone": "+420 000 000 000",
-    "web": "eshop.example",
-    "webUrl": "https://eshop.example"
+    "name": "Radek Keclík",
+    "address": "Mírové náměstí 1396, 397 01 Písek",
+    "ico": "04495233",
+    "email": "eshop@familyofmove.cz",
+    "phone": "+420 728 181 288",
+    "web": "familyofmove.cz",
+    "webUrl": "https://familyofmove.cz"
   },
   "documents": {
     "obchodni-podminky": {
