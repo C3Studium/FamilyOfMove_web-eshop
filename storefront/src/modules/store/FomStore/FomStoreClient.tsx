@@ -10,7 +10,7 @@
  */
 import { editable } from "@c3studium/valecms/edit"
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
-import { jeObnoveniStranky, prisliJsmeZpet } from "@lib/helpers/navigace-zpet"
+import { prisliJsmeZpet } from "@lib/helpers/navigace-zpet"
 import { scrollWithLenis } from "@lib/helpers/scrollWithLenis"
 import { useEditRerender } from "@lib/hooks/use-edit-rerender"
 import { hasEmptyShelf } from "@lib/util/availability"
@@ -264,25 +264,7 @@ export default function FomStoreClient({ countryCode, products, categories, slid
     requestAnimationFrame(toListing)
   }, [initial, toListing])
 
-  /* Příchod s kategorií nebo hledáním (z úvodní stránky, z hledání) → rovnou výpis. */
-  useEffect(() => {
-    if (prisliJsmeZpet() || jeObnoveniStranky()) return
-    if (!initial.k.length && !initial.q) return
-    let b = 0
-    const a = requestAnimationFrame(() => {
-      b = requestAnimationFrame(() => {
-        const shop = shopRef.current
-        if (shop) scrollWithLenis(shop, { immediate: true })
-      })
-    })
-    return () => {
-      cancelAnimationFrame(a)
-      cancelAnimationFrame(b)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
-
-  /* Kolik karet bylo vidět, když člověk odešel na výrobek — po návratu zpět stejně. */
+  /* Kolik karet bylo vidět, když člověk odešel (výrobek, košík, účet) — po návratu zpět stejně. */
   useLayoutEffect(() => {
     if (!prisliJsmeZpet()) return
     try {
@@ -294,19 +276,12 @@ export default function FomStoreClient({ countryCode, products, categories, slid
   }, [])
 
   useEffect(() => {
-    const grid = gridRef.current
-    if (!grid) return
-    const onClick = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement | null)?.closest?.("a[href*='/products/']")) return
-      try {
-        sessionStorage.setItem(VISIBLE_KEY, JSON.stringify({ url: window.location.pathname + window.location.search, n: visible }))
-      } catch {
-        /* nevadí */
-      }
+    try {
+      sessionStorage.setItem(VISIBLE_KEY, JSON.stringify({ url: window.location.pathname + window.location.search, n: visible }))
+    } catch {
+      /* nevadí */
     }
-    grid.addEventListener("click", onClick, true)
-    return () => grid.removeEventListener("click", onClick, true)
-  }, [visible])
+  }, [visible, filters])
 
   /* Občasný drobný glitch náhodné karty v obraze (prototyp: idle micro glitch). */
   useEffect(() => {

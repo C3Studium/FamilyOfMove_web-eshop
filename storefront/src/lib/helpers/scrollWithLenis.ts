@@ -5,6 +5,8 @@ type ScrollTarget = number | string | HTMLElement
 type ScrollWithLenisOptions = {
   duration?: number
   immediate?: boolean
+  /** Posunout i zastavený Lenis (pod závojem mezi stránkami, pod zámkem posunu). */
+  force?: boolean
   offset?: number
   onComplete?: () => void
 }
@@ -33,7 +35,7 @@ export const scrollWithLenis = (
 ) => {
   if (typeof window === "undefined") return
 
-  const { duration = 1.2, immediate = false, onComplete } = options
+  const { duration = 1.2, immediate = false, force = false, onComplete } = options
   // The declared `scroll-margin-top` was ignored because Lenis was always passed offset 0,
   // so every anchor landed underneath the fixed navbar. Read it from the target instead.
   const offset = options.offset ?? -scrollMarginTopOf(target)
@@ -44,6 +46,7 @@ export const scrollWithLenis = (
       duration,
       easing: defaultEasing,
       immediate,
+      force,
       offset,
       onComplete,
     })
