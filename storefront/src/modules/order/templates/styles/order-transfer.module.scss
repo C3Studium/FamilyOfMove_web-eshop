@@ -1,4 +1,9 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+
+.root {
+  @include fom.template-page;
+}
 
 .root {
   position: relative;
@@ -9,7 +14,7 @@
 }
 
 .container {
-  width: min(96vw, 1640px);
+  width: min(100%, 1640px);
   margin-inline: auto;
 }
 
@@ -21,6 +26,8 @@
   gap: 1rem;
   padding-block: .85rem;
   border-block: 1px solid var(--wf-line);
+  color: var(--fom-mute);
+  @include fom.label;
 }
 
 .status {
@@ -42,6 +49,8 @@
 .actionPanel > div > p,
 .result > div > p {
   margin: 0 0 1.25rem;
+  color: var(--fom-mute);
+  @include fom.label;
 }
 
 .copy h1 {
@@ -73,7 +82,8 @@
 
 .mark > span {
   position: absolute;
-  border: 1px solid var(--wf-line);
+  border: 1.5px solid var(--wf-line);
+  border-radius: 50%;
 }
 
 .mark > span:nth-child(1) { inset: 0; }
@@ -87,7 +97,9 @@
   width: 18%;
   aspect-ratio: 1;
   place-items: center;
-  background: var(--wf-surface);
+  border-radius: 50%;
+  background: var(--fom-acid);
+  color: var(--fom-black);
 }
 
 .facts {
@@ -108,6 +120,8 @@
 .facts span {
   display: block;
   margin-bottom: .75rem;
+  color: var(--fom-mute);
+  @include fom.label;
 }
 
 .facts strong {
@@ -212,21 +226,7 @@
 }
 
 .resultActions a {
-  display: inline-flex;
-  min-height: 3rem;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding: .55rem .75rem .55rem 1.2rem;
-  border: 1px solid var(--wf-line);
-}
-
-.resultActions a span {
-  display: grid;
-  width: 1.85rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--wf-line);
+  @include fom.button;
 }
 
 .footer {

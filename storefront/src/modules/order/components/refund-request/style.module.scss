@@ -1,4 +1,5 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
 
 .root {
   display: flex;
@@ -21,6 +22,7 @@
 
 .legend {
   padding: 0 0 0.4rem;
+  font-weight: 700;
 }
 
 .kind {
@@ -409,18 +411,11 @@
 }
 
 .submit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 0 1.75rem;
-  border: 1px solid var(--wf-line);
-  background: var(--wf-surface);
-  cursor: pointer;
-}
+  @include fom.button(acid);
 
-.submit:disabled {
-  cursor: not-allowed;
+  &:disabled {
+    cursor: not-allowed;
+  }
 }
 
 .legal {

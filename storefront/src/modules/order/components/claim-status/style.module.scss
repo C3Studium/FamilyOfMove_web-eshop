@@ -1,4 +1,5 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
 
 .root {
   display: flex;
@@ -305,14 +306,7 @@
 }
 
 .trackingSubmit {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0 1.3rem;
-  border: 1px solid var(--wf-line);
-  background: var(--wf-surface);
-  cursor: pointer;
+  @include fom.button(ink);
 
   &:disabled {
     cursor: not-allowed;
@@ -358,35 +352,23 @@
 }
 
 .protocol,
-.allLink,
-.cta,
-.summaryLink,
-.summaryGhost {
+.summaryLink {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   white-space: nowrap;
-
-  i {
-    display: grid;
-    width: 1.5rem;
-    aspect-ratio: 1;
-    place-items: center;
-    border: 1px solid var(--wf-line);
-  }
+  font-weight: 700;
 }
 
 .allLink,
-.cta,
 .summaryGhost {
   align-self: flex-start;
-  min-height: 44px;
-  padding: 0 1.25rem;
-  border: 1px solid var(--wf-line);
+  @include fom.button;
 }
 
 .cta {
-  background: var(--wf-surface);
+  align-self: flex-start;
+  @include fom.button(acid);
 }
 .summary {
   display: flex;

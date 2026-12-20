@@ -1,10 +1,15 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
 $card-index: clamp(1.6rem, 2.1vw, 2.4rem);
 $card-arrow: clamp(2rem, 2.6vw, 2.9rem);
 $card-gap: clamp(1rem, 2.2vw, 1.9rem);
 $card-photo: clamp(6rem, 12vw, 9rem);
 $card-photo-lead: clamp(8.5rem, 11.5vw, 15.5rem);
 $star: clamp(0.94rem, 1.12vw, 1.05rem);
+
+.accountReviewsRoot {
+  @include fom.template-page;
+}
 
 .accountReviewsRoot {
   display: grid;
@@ -24,6 +29,8 @@ $star: clamp(0.94rem, 1.12vw, 1.05rem);
 .accountReviewIndex,
 .accountReviewProduct {
   margin: 0;
+  color: var(--fom-mute);
+  @include fom.label;
 }
 
 .accountReviewsHeading {

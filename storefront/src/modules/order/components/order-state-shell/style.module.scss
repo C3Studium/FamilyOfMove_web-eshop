@@ -1,9 +1,14 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
 @mixin state-row {
   grid-template-columns: repeat(3, 1fr);
 
   span:nth-child(2) { text-align: center; }
   span:last-child { text-align: right; }
+}
+
+.root {
+  @include fom.template-page;
 }
 
 .root {
@@ -44,6 +49,8 @@
   gap: 1rem;
   padding-block: .8rem;
   border-block: 1px solid var(--wf-line);
+  color: var(--fom-mute);
+  @include fom.label(0.18em);
   @include h(phs) { padding-block: .5rem; }
   @include v(sm) { grid-template-columns: 1fr 1fr; }
 }
@@ -69,6 +76,7 @@
     gap: clamp(3rem, 9vw, 11rem);
     padding-block: 0;
     &[data-panels="ano"] {
+      padding-block: clamp(2rem, 5vh, 3.5rem);
       grid-template-columns: minmax(20rem, 1.15fr) minmax(16rem, .85fr);
       align-items: start;
       gap: clamp(2rem, 5vw, 5rem);
@@ -106,7 +114,9 @@
 
 .mark span {
   position: absolute;
-  inset: calc(var(--ring, 0) * 12%)
+  inset: calc(var(--ring, 0) * 12%);
+  border: 1.5px solid var(--wf-line);
+  border-radius: 50%;
 }
 
 .mark span:nth-child(1) { --ring: 0; }
@@ -118,7 +128,10 @@
   place-items: center;
   width: 22%;
   aspect-ratio: 1;
-  background: var(--wf-surface);
+  border-radius: 50%;
+  background: var(--fom-acid);
+  color: var(--fom-black);
+  font-weight: 700;
 }
 
 .copy {
@@ -149,6 +162,8 @@
 
 .kicker {
   margin: 0 0 clamp(1rem, 2.5vh, 1.8rem);
+  color: var(--fom-mute);
+  @include fom.label;
   @include h(phs) { margin-bottom: clamp(.3rem, 1.4vh, .5rem); }
 }
 
@@ -180,28 +195,12 @@
   @include h(phs) { margin-top: clamp(.85rem, 2.9vh, 1.25rem); }
 }
 
-.primary,
-.secondary {
-  min-height: 3.15rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  border: 1px solid var(--wf-line);
-  padding: .75rem 1.1rem .75rem 1.3rem;
-  @include touch { min-height: max(3.15rem, 44px); }
-}
-
 .primary {
-  background: var(--wf-surface);
+  @include fom.button(acid);
 }
 
-.primary i {
-  width: 1.9rem;
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  background: var(--wf-surface);
+.secondary {
+  @include fom.button;
 }
 
 .footer {

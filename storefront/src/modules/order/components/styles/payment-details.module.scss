@@ -16,7 +16,7 @@
 
 .colLeft,
 .colRight {
-  min-height: 142px;
+  min-height: 0;
   padding: 24px;
 }
 
@@ -26,6 +26,7 @@
 }
 
 .label {
+  font-weight: 700;
   margin: 0 0 18px;
 }
 
@@ -46,6 +47,10 @@
   height: 42px;
   place-items: center;
   border: 1px solid var(--wf-line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--wf-ink);
 }
 
 .divider {

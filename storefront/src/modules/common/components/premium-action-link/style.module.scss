@@ -1,4 +1,5 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
 .root {
   position: relative;
   isolation: isolate;
@@ -10,15 +11,17 @@
   gap: 1.2rem;
   padding: .45rem .55rem .45rem 1.25rem;
   overflow: hidden;
-  border: 1px solid var(--wf-line);
+  border: 1.5px solid var(--fom-ink);
   width: 100%;
+  text-decoration: none;
+  @include fom.label;
 }
 
 .surface {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--wf-surface);
+  background: var(--fom-acid);
 }
 
 .label,

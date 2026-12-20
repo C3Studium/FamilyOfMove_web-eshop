@@ -1,4 +1,9 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+.accountOrderDetailsRoot {
+  @include fom.template-page;
+}
+
 .accountOrderDetailsRoot {
   container: account-order / inline-size;
   display: grid;
@@ -17,6 +22,8 @@
 .accountOrderDetailsSection > span,
 .accountOrderDetailsAside > span {
   margin: 0;
+  color: var(--fom-mute);
+  @include fom.label;
 }
 
 .accountOrderDetailsHeading {
@@ -104,21 +111,7 @@
 
 .accountOrderEditLink {
   justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: .75rem;
-  min-height: 46px;
-  padding: 0 .4rem 0 1.2rem;
-  border: 1px solid var(--wf-line);
-  background: var(--wf-surface);
-
-  i {
-    display: grid;
-    width: 1.9rem;
-    aspect-ratio: 1;
-    place-items: center;
-    background: var(--wf-surface);
-  }
+  @include fom.button;
 }
 
 @container account-order (max-width: 980px) {
@@ -148,13 +141,8 @@
 }
 
 .accountOrderClaimsToggle > summary {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: .625rem 1.25rem;
-  border: 1px solid var(--wf-line);
   list-style: none;
-  cursor: pointer;
+  @include fom.button;
 }
 
 .accountOrderClaimsToggle[open] > summary {

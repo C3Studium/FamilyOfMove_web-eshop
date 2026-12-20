@@ -1,4 +1,9 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+.accountWishlistRoot {
+  @include fom.template-page;
+}
+
 .accountWishlistRoot {
   display: grid;
   gap: clamp(2.5rem, 6vh, 4.5rem);
@@ -17,6 +22,8 @@
 .accountWishlistInfo > span,
 .accountWishlistImage > span {
   margin: 0;
+  color: var(--fom-mute);
+  @include fom.label;
 }
 
 .accountWishlistHeading {

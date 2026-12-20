@@ -3,6 +3,11 @@
   width: 100%;
   border-bottom: 1px solid var(--wf-line);
   background: transparent;
+
+  // tabulka z knihovny řádek pod myší podbarvuje
+  &:hover {
+    background: transparent;
+  }
 }
 
 .cellThumb,
@@ -10,6 +15,13 @@
 .cellPrice {
   padding-block: 18px !important;
   background: transparent !important;
+  color: var(--fom-ink) !important;
+  font: 400 14px/1.45 var(--fom-font-body);
+
+  // texty z knihovny mají vlastní (světlou) barvu, v tmavém vzhledu nečitelnou
+  :where(p, span) {
+    color: inherit !important;
+  }
 }
 
 .cellThumb {
@@ -46,6 +58,9 @@
 
 .name {
   margin: 0 0 6px;
+  color: var(--fom-ink);
+  font-size: 16px;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 

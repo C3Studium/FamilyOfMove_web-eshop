@@ -1,4 +1,5 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
 
 .root {
   container: order-edit / inline-size;
@@ -66,6 +67,7 @@
 .sectionTitle,
 .title {
   margin: 0;
+  font-weight: 700;
 }
 
 .sectionLead,
@@ -265,22 +267,12 @@
   }
 }
 .pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  min-height: 2.5rem;
-  padding: 0 1rem;
-  border: 1px solid var(--wf-line);
-  background: transparent;
-  cursor: pointer;
   white-space: nowrap;
+  @include fom.button;
 
   &:disabled {
     cursor: not-allowed;
   }
-
-  @include touch { min-height: 44px; }
 }
 .addLink {
   align-self: flex-start;
@@ -344,15 +336,7 @@
 
 .save {
   flex: 1 1 11rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0.5rem 1.5rem;
-  border: 1px solid var(--wf-line);
-  background: var(--wf-surface);
-  cursor: pointer;
-  text-align: center;
+  @include fom.button(acid);
 
   &:disabled {
     cursor: not-allowed;
@@ -537,30 +521,20 @@
 .tileDiff {
   margin-top: auto
 }
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.75rem;
-  padding: 0 1.25rem;
-  cursor: pointer;
+.primary {
+  @include fom.button(acid);
 
   &:disabled {
     cursor: not-allowed;
   }
-
-  @include touch { min-height: 44px; }
-}
-
-.primary {
-  border: 1px solid var(--wf-line);
-  background: var(--wf-surface);
 }
 
 .secondary {
-  border: 1px solid var(--wf-line);
-  background: none;
+  @include fom.button;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
 }
 .deliveryForm {
   display: grid;

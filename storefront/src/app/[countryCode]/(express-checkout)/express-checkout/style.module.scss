@@ -1,4 +1,9 @@
 @use "../../../../styles/system/_shortcuts.scss" as *;
+@use "../../../../styles/fom/brand" as fom;
+.shell {
+  @include fom.template-page;
+}
+
 .shell {
   --x-pad-y: 0rem;
   --x-pad-x: 0rem;
@@ -73,8 +78,8 @@
     min-height: 2.75rem;
   }
   img {
-    width: clamp(2.1rem, max(2.6vw, 2.87vh), 2.75rem);
-    height: auto;
+    width: auto;
+    height: clamp(34px, 5vh, 44px);
   }
 }
 

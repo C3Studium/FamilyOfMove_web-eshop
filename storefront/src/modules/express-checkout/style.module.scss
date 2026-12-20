@@ -1,4 +1,5 @@
 @use "../../styles/system/_shortcuts.scss" as *;
+@use "../../styles/fom/brand" as fom;
 $step: min(100%, 31.25rem);
 $radio: clamp(1rem, 1.333vw, 1.167rem);
 $mini: clamp(3rem, 4.4vw, 3.625rem);
@@ -29,6 +30,12 @@ $consent-pull: calc((#{$consent} - 2.75rem) / 2);
 .intro h1 em {
   display: inline;
   margin: 0;
+}
+
+.eyebrow,
+.introLine {
+  color: var(--fom-mute);
+  @include fom.label;
 }
 
 .intro p {

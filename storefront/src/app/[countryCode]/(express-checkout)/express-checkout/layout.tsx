@@ -34,14 +34,13 @@ export default async function Layout ({
               aria-label="Family of Move — zpět do obchodu"
             >
               <Image
-                src="/assets/icons/logo.svg"
+                src="/fom/logo/fom-lockup.svg"
                 alt=""
-                width={54}
-                height={32}
+                width={516}
+                height={228}
+                unoptimized
+                data-fom-logo
               />
-              <span>
-                Family of Move
-              </span>
             </Link>
           </header>
           <div className={styles.flow}>

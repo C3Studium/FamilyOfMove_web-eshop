@@ -1,6 +1,10 @@
 @use "../../styles/system/_shortcuts.scss" as *;
+@use "../../styles/fom/brand" as fom;
 .page {
+  @include fom.template-page;
+}
 
+.page {
   display: grid;
   justify-items: center;
   align-content: center;
@@ -8,7 +12,6 @@
   min-height: 100svh;
   padding: clamp(6.875rem, 16vh, 11.875rem) clamp(1rem, calc(3 * var(--fvw)), 3rem)
     clamp(5rem, 12vh, 8.75rem);
-  background: var(--wf-surface);
 }
 
 .panel {
@@ -125,4 +128,9 @@
   .notice {
     display: none !important;
   }
+}
+
+.eyebrow {
+  color: var(--fom-mute);
+  @include fom.label;
 }
