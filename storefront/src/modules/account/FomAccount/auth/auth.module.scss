@@ -467,3 +467,39 @@
     margin-top: 14px;
   }
 }
+
+// Střední notebook: registrace se celá vejde nad lištu FAQ.
+@include h(ltm) {
+  .auth {
+    padding-top: 0;
+  }
+
+  .card {
+    padding-block: 20px 18px;
+
+    form > * + * {
+      margin-top: 10px;
+    }
+  }
+
+  .tabs {
+    margin-bottom: 14px;
+  }
+
+  .or {
+    margin: 14px 0 10px;
+  }
+
+  .foot {
+    margin-top: 12px;
+    padding-top: 10px;
+  }
+
+  .perks {
+    margin-top: 26px;
+  }
+
+  .tnote {
+    margin-top: 22px;
+  }
+}

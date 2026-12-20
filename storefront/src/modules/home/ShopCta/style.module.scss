@@ -123,6 +123,11 @@ $edge: clamp(24px, 3vw, 56px);
     min-height: 0;
   }
 
+  // Střední notebook: jen mezi hlavičkou a lištou FAQ, jinak lišta ukrojí tlačítko.
+  @include h(ltm) {
+    height: calc(100svh - var(--fom-nav) - var(--fom-bar));
+  }
+
   // h(lt): výška na konci souboru (blok „Nízký laptop")
 
   @include reduced-motion {

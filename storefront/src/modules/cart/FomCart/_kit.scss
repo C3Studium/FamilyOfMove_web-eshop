@@ -31,6 +31,8 @@ $torn-track: polygon(0 20%, 10% 0, 30% 15%, 50% 0, 70% 12%, 90% 0, 100% 18%, 100
     clip-path: $torn-hl;
     transform: skewX(-8deg);
   }
+
+  @include fom.dark-mark;
 }
 
 /// Tlačítko `.cta`: obrys, popisek verzálkami, při najetí zajede žlutá.

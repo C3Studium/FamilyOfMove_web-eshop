@@ -272,6 +272,22 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     @include stage;
   }
 
+  // Střední notebook: plocha vyplní okno mezi hlavičkou a lištou FAQ, karty větší.
+  @include h(ltm) {
+    .pin {
+      height: calc(100svh - var(--fom-nav) - var(--fom-bar));
+    }
+
+    // Pod štítkem REC a nad řadou kapitol v rohu.
+    .head {
+      top: 46px;
+    }
+
+    .route {
+      bottom: 44px;
+    }
+  }
+
   // Nízký laptop: karty jsou nízké, popis na lístku na dva řádky, ať fotka dýchá.
   // Plocha jen mezi hlavičkou a lištou FAQ (jinak by spodek karet zajel pod
   // lištu); nadpis pod štítkem REC, hlavička těsnější, ať karty mají výšku.
@@ -654,9 +670,13 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
 }
 
 .title {
-  margin-top: 8px;
   @include fom.display;
   @include font(fom-display);
+
+  & {
+    // Háček „Č" sahá nad řádek, štítek nad nadpisem potřebuje místo.
+    margin-top: 0.3em;
+  }
 }
 
 .u {
@@ -1588,10 +1608,14 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
   }
 }
 
-// Tablet naležato: malý řádek „Aktivity · 5 možností" se tlačil mezi řádek
-// REC (ten kapitolu už jmenuje) a háček nadpisu.
-@include tablet-land {
-  .root .kicker {
+// Tablet naležato a nízký laptop: malý řádek „Aktivity · 5 možností" se tlačil
+// mezi řádek REC (ten kapitolu už jmenuje) a háček nadpisu.
+.root .kicker {
+  @include tablet-land {
+    display: none;
+  }
+
+  @include h(lt) {
     display: none;
   }
 }

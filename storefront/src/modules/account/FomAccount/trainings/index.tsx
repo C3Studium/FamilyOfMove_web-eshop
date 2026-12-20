@@ -160,17 +160,19 @@ export default function Trainings() {
             })}
         </div>
       </section>
-      <section className={ui.blk}>
-        <SectionHead n={4} title="Kdy netrénujeme" />
-        <dl className={ui.dlist}>
-          {a.data.daysOff.map((o) => (
-            <div key={o.label}>
-              <dt>{+o.from === +o.to ? df(o.from, true) : `${df(o.from)} – ${df(o.to, true)}`}</dt>
-              <dd>{o.label}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {a.data.daysOff.length ? (
+        <section className={ui.blk}>
+          <SectionHead n={4} title="Kdy netrénujeme" />
+          <dl className={ui.dlist}>
+            {a.data.daysOff.map((o) => (
+              <div key={o.label}>
+                <dt>{+o.from === +o.to ? df(o.from, true) : `${df(o.from)} – ${df(o.to, true)}`}</dt>
+                <dd>{o.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
     </>
   )
 }

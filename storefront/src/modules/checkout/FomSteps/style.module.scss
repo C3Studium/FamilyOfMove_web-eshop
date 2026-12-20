@@ -89,6 +89,8 @@ $torn: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 4
     transition: transform 0.6s var(--fom-ease);
   }
 
+  @include fom.dark-mark(-0.28em);
+
   @include h(sm) {
     display: inline;
   }

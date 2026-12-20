@@ -145,6 +145,7 @@ export default function Filters({
       className={cx(s.filters, open && s.on)}
       aria-label={t("nadpis", "Filtry")}
       tabIndex={-1}
+      data-bg-keep=""
       style={{ "--nc": tornNote(203) } as CSSProperties}
     >
       <div className={s.fhd}>

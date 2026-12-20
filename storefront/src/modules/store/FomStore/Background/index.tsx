@@ -130,7 +130,9 @@ function Background({ version }: { version: string }) {
       raf = requestAnimationFrame(() => {
         const keep = Array.from(scope.querySelectorAll<HTMLElement>("[data-bg-keep]")).map((el) => {
           const r = el.getBoundingClientRect()
-          return [r.left - 12, r.top - 12, r.right + 12, r.bottom + 12]
+          // Lepivý prvek (filtry) projede celý svůj sloupec, ne jen místo, kde stojí teď.
+          const run = getComputedStyle(el).position === "sticky" && el.parentElement ? el.parentElement.getBoundingClientRect() : r
+          return [r.left - 12, run.top - 12, r.right + 12, run.bottom + 12]
         })
         root.querySelectorAll<HTMLElement>("[data-it]").forEach((el) => {
           if (el.dataset.it === "w") return

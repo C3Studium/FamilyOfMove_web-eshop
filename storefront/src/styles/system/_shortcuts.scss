@@ -67,6 +67,7 @@
 @mixin phs-h  { @include h(phs)  { @content; } }  // phone landscape, from 568×320
 @mixin phl-h  { @include h(phl)  { @content; } }  // phone landscape, from 844×390
 @mixin lt-h   { @include h(lt)   { @content; } }  // short laptop, 1280×720 / 1220×660
+@mixin ltm-h  { @include h(ltm)  { @content; } }  // medium laptop, 1512×860 (MacBook Pro 14)
 
 // Tablet naležato (900–1199 px, ne telefon): 1024×694, 1133×670, 1180×746.
 // Řada šířek od 1200 px je počítač, tenhle dotaz na ni nesahá.

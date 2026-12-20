@@ -58,7 +58,9 @@ export default function ChapterRail({
     const show = (ch: HTMLElement | null) => {
       // pod poslední kapitolou (patička) není žádná — hit-test vrátí null
       const de = document.documentElement
-      const found = ch ? itemsRef.current.findIndex((it) => it.el === ch) : -1
+      // ani když patička vyjíždí zespodu — řada by ležela přes její odkazy
+      const footer = root.getBoundingClientRect().bottom < de.clientHeight
+      const found = ch && !footer ? itemsRef.current.findIndex((it) => it.el === ch) : -1
       setCur(found)
       const tone = found >= 0 ? itemsRef.current[found]?.el.dataset.tone : undefined
       setLook(tone === "dark" || (tone === "auto" && de.dataset.theme === "dark") ? "dark" : "light")

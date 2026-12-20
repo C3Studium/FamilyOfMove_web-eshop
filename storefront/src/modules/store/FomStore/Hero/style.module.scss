@@ -122,6 +122,10 @@ $edge: clamp(24px, 3vw, 56px);
     min-height: 440px;
   }
 
+  @include h(ltm) {
+    height: calc(100svh - var(--fom-nav) - var(--fom-bar));
+  }
+
   @include reduced-motion {
     *,
     *::before,

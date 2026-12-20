@@ -184,6 +184,8 @@
     transform: skewX(-8deg);
     clip-path: var(--hl-edge);
   }
+
+  @include fom.dark-mark;
 }
 
 .meta {

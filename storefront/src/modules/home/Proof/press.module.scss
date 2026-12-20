@@ -167,7 +167,8 @@
 
   @include p.layout using ($m) {
     @if $m == desk {
-      grid-template-columns: clamp(110px, 9vw, 150px) minmax(0, 1fr);
+      // 128 px: „Naši sponzoři" i s tečkou na jeden řádek.
+      grid-template-columns: clamp(128px, 9vw, 150px) minmax(0, 1fr);
       column-gap: clamp(12px, 1.4vw, 22px);
       row-gap: 0;
       align-items: center;
@@ -180,13 +181,20 @@
   }
 }
 
+// Štítek první řady vedle pásky v rohu papíru, ne pod ní.
+.row:first-child .tag {
+  @include p.layout using ($m) {
+    right: if($m == desk, 128px, 14px);
+  }
+}
+
 .rowSpons {
   border-top: 1px dashed rgb(var(--fom-ink-rgb) / 0.28);
 }
 
 .rowSpons .title {
   @include p.layout using ($m) {
-    font-size: if($m == desk, clamp(20px, 2.6svh, 29px), clamp(23px, 6vw, 29px));
+    font-size: if($m == desk, clamp(20px, min(2.6svh, 1.4vw), 29px), clamp(23px, 6vw, 29px));
   }
 }
 

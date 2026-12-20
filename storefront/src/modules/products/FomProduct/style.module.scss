@@ -314,6 +314,8 @@ $sticky: calc(var(--fom-nav) + 20px);
       transform: skewX(-8deg);
       clip-path: var(--hlEdge);
     }
+
+    @include fom.dark-mark;
   }
 }
 

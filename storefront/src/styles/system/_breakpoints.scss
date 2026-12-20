@@ -1,9 +1,9 @@
 // Horizontal (landscape) min-width breakpoints (bp → up), ordered smallest → largest.
 //
-// The first nine are a plain width ladder. The last three are device-qualified: they add a
+// The first nine are a plain width ladder. The last four are device-qualified: they add a
 // height constraint, because width alone cannot tell a phone in landscape from a tablet, nor a
 // short laptop from a desktop. A 932×430 phone matches `sm` (900px) on width alone even though
-// `sm` is written for tablets. These three sit last in the layer order (_layers.scss) so they
+// `sm` is written for tablets. These four sit last in the layer order (_layers.scss) so they
 // override the width-only stop they overlap.
 $h: (
   xxs: 400px,
@@ -34,7 +34,12 @@ $h: (
   // Low window: short laptops (1280×720, 1220×660, 1366×768, 1440×800) and, since
   // 17 Dec 2026, landscape tablets under Safari's bars (1024×694, 1133×670, 1180×746).
   // The FAQ bar and the header leave both ~540 px, so both need the compact heights.
-  lt:  900px
+  lt:  900px,
+
+  // Střední notebook (MacBook Pro 14: 1512×~860, 1440×860, 1536×864): nad `lt`
+  // výškou, pod 16" notebookem. Šířkou dostane celou desktopovou úpravu, ale
+  // sekce „na celé okno" musí počítat s hlavičkou a lištou FAQ.
+  ltm: 1200px
 );
 
 // Extra constraints stay beside the breakpoint configuration instead of being
@@ -60,6 +65,11 @@ $h-constraints: (
     // Keeps phones (phs, up to 520px tall) out.
     min-height: 521px,
     max-height: 800px
+  ),
+  ltm: (
+    max-width: 1729.98px,
+    min-height: 800.02px,
+    max-height: 940px
   ),
   // Poměr stran drží ultrawide stranou: 3440x1440 je širší, ale ne vyšší, a
   // kompozice psaná pro 16:9 mu nesedí. 2552x1351 je 1.889:1, tedy s rezervou

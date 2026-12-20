@@ -246,6 +246,12 @@ $torn: polygon(
     font: 700 11px/1 var(--fom-font-body);
     letter-spacing: 0.24em;
     text-transform: uppercase;
+
+    // Užší sloupce: „Family of Move" na jeden řádek, ať seznamy začínají stejně vysoko.
+    @include h(lt) {
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+    }
   }
 
   ul {

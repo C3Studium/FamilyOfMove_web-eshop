@@ -302,6 +302,8 @@
 .quote {
   position: relative;
   margin: 0 0 0.45em;
+  // háčky a čárky prvního řádku by jinak uřízl okraj `.fit`
+  padding-top: 0.22em;
   isolation: isolate;
   color: var(--fom-card);
   @include fom.display(1.06);
@@ -329,6 +331,11 @@
   line-height: 1;
   pointer-events: none;
   user-select: none;
+
+  // Nízký laptop: citace bývá na jeden řádek, velké uvozovky by ležely pod textem.
+  @include h(lt) {
+    font-size: 2.2em;
+  }
 }
 
 .excerpt {
