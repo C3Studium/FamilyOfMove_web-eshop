@@ -76,6 +76,12 @@
 
       span {
         background: linear-gradient(var(--fom-acid), var(--fom-acid)) 0 88% / 100% 0.55em no-repeat;
+
+        // Tmavý vzhled: světlé písmo by na žluté zaniklo.
+        :global(html[data-theme="dark"]) & {
+          background-size: 100% 100%;
+          color: var(--fom-black);
+        }
       }
     }
 

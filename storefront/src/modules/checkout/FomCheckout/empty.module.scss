@@ -1,0 +1,77 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+@use "../../../styles/fom/brand" as fom;
+@use "../../cart/FomCart/kit" as kit;
+
+// Prázdná pokladna (Empty.tsx): skica, nadpis, věta, tlačítko.
+
+.empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 60svh;
+  padding: 24px 20px 48px;
+  color: var(--fom-ink);
+  text-align: center;
+
+  h1 {
+    margin: 26px 0 0;
+    @include fom.display(1);
+    @include font(fom-display);
+  }
+
+  p {
+    margin: 8px 0 24px;
+    font-family: var(--fom-font-brush);
+    font-size: 19px;
+    line-height: 1.3;
+  }
+
+  // Telefon naležato: kresba vlevo, text vedle ní.
+  @include h(phs) {
+    grid-template-columns: 210px auto;
+    grid-template-rows: auto auto auto;
+    justify-content: center;
+    justify-items: start;
+    column-gap: 36px;
+    padding-block: 12px 20px;
+    text-align: left;
+
+    h1 {
+      margin: 0;
+    }
+
+    p {
+      margin-bottom: 16px;
+    }
+  }
+}
+
+.sketch {
+  width: min(78vw, 320px);
+
+  @include v(md) {
+    width: 400px;
+  }
+
+  @include h(sm) {
+    width: clamp(300px, 46svh, 440px);
+  }
+
+  @include h(phs) {
+    grid-row: 1 / -1;
+    align-self: center;
+    width: 210px;
+  }
+}
+
+.back {
+  @include kit.cta;
+
+  svg {
+    width: 22px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+}

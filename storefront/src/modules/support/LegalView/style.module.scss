@@ -438,7 +438,8 @@ $l4: rgb(var(--fom-ink-rgb) / 0.27);
   }
 }
 
-.table {
+.table,
+.supplement table {
   width: 100%;
   min-width: 520px;
   margin: 4px 0;
@@ -728,5 +729,34 @@ $l4: rgb(var(--fom-ink-rgb) / 0.27);
 
   b {
     color: var(--fom-ink);
+  }
+}
+
+/* ── tisk: jen znění dokumentu ── */
+
+@media print {
+  .lg {
+    display: block;
+  }
+
+  .toc,
+  .aside,
+  .cookies,
+  .downloads {
+    display: none;
+  }
+
+  .body {
+    max-width: none;
+  }
+
+  .sec h2,
+  .form dl > div,
+  .box {
+    break-inside: avoid;
+  }
+
+  .sec h2 {
+    break-after: avoid;
   }
 }

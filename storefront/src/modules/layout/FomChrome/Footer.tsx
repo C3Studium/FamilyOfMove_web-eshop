@@ -151,7 +151,7 @@ export default function Footer() {
   }, [])
 
   return (
-    <div className={f.reveal} data-reveal={reveal || undefined} style={{ "--fh": `${fh}px` } as CSSProperties}>
+    <div className={f.reveal} data-fom-footer data-reveal={reveal || undefined} style={{ "--fh": `${fh}px` } as CSSProperties}>
       <div className={f.slide}>
     <footer ref={footRef} className={f.foot}>
       {/* Vlastní scéna přes celou patičku (100 % šířky i výšky). Podklad pod ní

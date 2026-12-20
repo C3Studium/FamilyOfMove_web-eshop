@@ -27,11 +27,15 @@
  *                      upravit         „Upravit"
  *                      vraceni         „Vrácení do 14 dnů od převzetí" (jen bez zakázky)
  *                      doprava         „Doprava a platba — lhůty a ceny"
+ *   pokladna.prazdno   prazdno.nadpis  „Košík je prázdný"
+ *                      prazdno.text    „Zatím kolem něj lítá jen moucha."
+ *                      prazdno.zpet    „Zpět do e-shopu"
  */
 export const POKLADNA_BLOCKS = {
   uvod: "pokladna.uvod",
   kroky: "pokladna.kroky",
   souhrn: "pokladna.souhrn",
+  prazdno: "pokladna.prazdno",
 } as const
 
 export const DEFAULTS = {
@@ -53,6 +57,9 @@ export const DEFAULTS = {
   upravit: "Upravit",
   vraceni: "Vrácení do 14 dnů od převzetí",
   doprava: "Doprava a platba — lhůty a ceny",
+  "prazdno.nadpis": "Košík je prázdný",
+  "prazdno.text": "Zatím kolem něj lítá jen moucha.",
+  "prazdno.zpet": "Zpět do e-shopu",
 } as const
 
 export type CopyKey = keyof typeof DEFAULTS

@@ -31,6 +31,8 @@ $red: var(--fom-red);
     transform: skewX(-8deg);
     clip-path: $torn-hl;
   }
+
+  @include fom.dark-mark;
 }
 
 /// Ručně psaný řádek pod nadpisem (prototyp `.mkr`).
@@ -94,6 +96,22 @@ $red: var(--fom-red);
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
+}
+
+/// Rámeček s akcí v právním textu (odstoupení online, protokol ke stažení).
+@mixin action-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 18px 20px;
+  border: 1.5px solid var(--fom-ink);
+  background: var(--fom-card);
+
+  @media print {
+    display: none;
+  }
 }
 
 /// Popisek pole (prototyp `.fd label`).
@@ -189,4 +207,52 @@ $red: var(--fom-red);
   stroke: currentColor;
   stroke-width: 1.8;
   pointer-events: none;
+}
+
+/* ── nadpis se skicou ──
+   Telefon: skica vpravo vedle ručně psaného řádku. Od tabletu stojí vpravo
+   přes celou hlavičku, takže ji nezvýší. */
+
+@mixin sketch-beside {
+  grid-template-areas:
+    "title sketch"
+    "marker sketch"
+    "rest sketch";
+}
+
+@mixin sketch-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title title"
+    "marker sketch"
+    "rest rest";
+  column-gap: 20px;
+
+  @include v(md) {
+    @include sketch-beside;
+  }
+
+  @include h(xs) {
+    @include sketch-beside;
+    column-gap: clamp(24px, 4vw, 80px);
+  }
+}
+
+@mixin sketch {
+  grid-area: sketch;
+  align-self: end;
+  width: 112px;
+
+  @include v(md) {
+    width: 200px;
+  }
+
+  @include h(xs) {
+    width: clamp(160px, 22vw, 340px);
+  }
+
+  @include h(lt) {
+    width: 230px;
+  }
 }

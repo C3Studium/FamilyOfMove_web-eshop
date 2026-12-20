@@ -1,0 +1,15 @@
+@use "../../../../../styles/fom/brand" as fom;
+@use "../../../../../modules/support/ui" as ui;
+
+.download {
+  @include ui.action-box;
+}
+
+.eyebrow {
+  color: var(--fom-mute);
+  @include fom.label;
+}
+
+.button {
+  @include fom.button(acid);
+}

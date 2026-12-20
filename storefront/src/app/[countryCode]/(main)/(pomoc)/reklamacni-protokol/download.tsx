@@ -28,7 +28,7 @@ export default function ProtocolDownload({ pdfHref }: { pdfHref: string | null }
       ) : (
         <button
           type="button"
-          className={`${styles.button} ${styles.printButton}`}
+          className={styles.button}
           onClick={() => window.print()}
         >
           Vytisknout formulář

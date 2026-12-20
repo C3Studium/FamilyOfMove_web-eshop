@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { legalMetadata } from "@modules/legal/LegalPage"
+import { legalMetadata } from "@modules/legal/page-data"
 import LegalView from "@modules/support/LegalView"
 
 /*
@@ -24,7 +24,7 @@ export default async function Page(props: { params: Promise<{ countryCode: strin
       tab="obchodni-podminky"
       slug="obchodni-podminky"
       countryCode={countryCode}
-      presentation={{ code: "01", eyebrow: "Pravidla nákupu", accent: "Bez drobného písma." }}
+      presentation={{ eyebrow: "Pravidla nákupu", accent: "Bez drobného písma." }}
     />
   )
 }

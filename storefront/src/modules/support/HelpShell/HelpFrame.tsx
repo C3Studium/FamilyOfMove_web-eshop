@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation"
 import { useSiteReducedMotion } from "@lib/context/MotionPreferenceProvider"
 import { useCallback, useEffect, useRef, useState, useTransition, type ReactNode } from "react"
 
-import { helpPageOf, helpTabOf, type HelpTab } from "../tabs"
+import { activeHelpTab, helpPageOf, helpTabOf, type HelpTab } from "../tabs"
 import HelpNav from "./HelpNav"
 import HelpSkeleton from "./HelpSkeleton"
 import s from "./style.module.scss"
@@ -85,7 +85,7 @@ type Pending = { from: string; to: HelpTab }
 export default function HelpFrame({ block, children }: { block: CopyBlock | null; children: ReactNode }) {
   const router = useRouter()
   const pathname = usePathname() ?? "/podpora"
-  const here = helpTabOf(withoutCountry(pathname)) ?? "podpora"
+  const here = activeHelpTab(withoutCountry(pathname))
   const [, startTransition] = useTransition()
 
   const reduced = useSiteReducedMotion()

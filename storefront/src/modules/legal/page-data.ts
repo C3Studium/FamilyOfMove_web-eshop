@@ -14,21 +14,17 @@ import {
 } from "@lib/legal/registry"
 import type { LegalDocumentVersion, LegalSlug } from "@lib/legal/types"
 import { printedText } from "@modules/legal-print/meta"
-import LegalDocument, {
-  type LegalNotice,
-  type LegalPresentation,
-  type LegalVersionLink,
-} from "@modules/legal/LegalDocument"
+import type { LegalNotice, LegalPageData, LegalPresentation, LegalVersionLink } from "@modules/legal/types"
 
 /**
- * Stránka právního dokumentu — serverová půlka.
+ * Data stránky právního dokumentu (server); vykreslí je `@modules/support/LegalView`.
  *
  * Vybere znění ze sloučeného registru (`getLegalRegistry()`: kopie v repu +
  * Studio + manifest PDF — platné, nebo konkrétní verzi pro archivní adresu),
  * spočítá upozornění („od … platí nové znění", „archivní znění"), odkazy na
  * ostatní znění, PDF z manifestu a fakty, se kterými se znění vykreslí (u
- * vydaného otisk z manifestu, jinak živé z administrace), a klientskému
- * `LegalDocument` pošle jen hotová data.
+ * vydaného otisk z manifestu, jinak živé z administrace), a vrátí
+ * hotová data — do prohlížeče se tak netahají texty všech dokumentů.
  *
  * Znění píše majitelka ve Studiu (typ „Právní dokumenty"); vydané znění (se
  * zveřejněným PDF) se bere jen z repa — viz `@lib/legal/registry`. Ze Studia
@@ -102,7 +98,7 @@ export const legalMetadata = async (slug: LegalSlug, version?: string): Promise<
   }
 }
 
-type LegalPageProps = {
+export type LegalPageProps = {
   slug: LegalSlug
   countryCode: string
   /** Konkrétní znění (archivní adresa); bez něj platné znění. */
@@ -111,13 +107,13 @@ type LegalPageProps = {
   supplements?: Record<string, ReactNode>
 }
 
-export default async function LegalPage({
+export async function legalPageData({
   slug,
   countryCode,
   version,
   presentation,
   supplements,
-}: LegalPageProps) {
+}: LegalPageProps): Promise<LegalPageData> {
   // `stranka` souboru ve Studiu = cesta dokumentu bez lomítka (`smluvni-podminky`).
   const [registry, liveFacts, files] = await Promise.all([
     getLegalRegistry(),
@@ -194,24 +190,22 @@ export default async function LegalPage({
   const entry = doc.pdf ? registry.pdfEntry(slug, doc.version) : null
   const pdf = entry && isPublishedPdfUrl(entry.url) ? entry : null
 
-  return (
-    <LegalDocument
-      doc={doc}
-      facts={registry.factsFor(doc.slug, doc.version, liveFacts)}
-      presentation={presentation}
-      effectiveLabel={effectiveLabelOf(doc, today)}
-      countryCode={countryCode}
-      notices={notices}
-      pdf={pdf ? { href: pdf.url, fileName: pdf.file, bytes: pdf.bytes } : null}
-      versions={versions}
-      files={files.map((file) => ({
-        href: file.url,
-        title: file.nazev,
-        description: file.popis || undefined,
-        bytes: file.size || undefined,
-        mime: file.mime,
-      }))}
-      supplements={supplements}
-    />
-  )
+  return {
+    doc,
+    facts: registry.factsFor(doc.slug, doc.version, liveFacts),
+    presentation,
+    effectiveLabel: effectiveLabelOf(doc, today),
+    countryCode,
+    notices,
+    pdf: pdf ? { href: pdf.url, fileName: pdf.file, bytes: pdf.bytes } : null,
+    versions,
+    files: files.map((file) => ({
+      href: file.url,
+      title: file.nazev,
+      description: file.popis || undefined,
+      bytes: file.size || undefined,
+      mime: file.mime,
+    })),
+    supplements,
+  }
 }

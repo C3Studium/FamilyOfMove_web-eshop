@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { legalMetadata } from "@modules/legal/LegalPage"
+import { legalMetadata } from "@modules/legal/page-data"
 import LegalView from "@modules/support/LegalView"
 import ShippingPrices from "@modules/legal/ShippingPrices"
 import PaymentLogos from "@modules/common/components/payment-logos"
@@ -24,7 +24,7 @@ export default async function Page(props: { params: Promise<{ countryCode: strin
       tab="doprava"
       slug="doprava-a-platba"
       countryCode={countryCode}
-      presentation={{ code: "SERVIS · 04", eyebrow: "Od nás k vám", accent: "Zabalíme a pošleme." }}
+      presentation={{ eyebrow: "Od nás k vám", accent: "Zabalíme a pošleme." }}
       supplements={{
         cenik: <ShippingPrices countryCode={countryCode} />,
         // Loga plateb pod kapitolou „Jak můžete zaplatit" (znění dokumentu se nemění).

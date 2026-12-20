@@ -1,13 +1,13 @@
 import type { Metadata } from "next"
 
-import { legalMetadata } from "@modules/legal/LegalPage"
+import { legalMetadata } from "@modules/legal/page-data"
 import LegalView from "@modules/support/LegalView"
 
 /*
  * Konkrétní znění obchodních podmínek podle data účinnosti, např.
  * `/cz/smluvni-podminky/2015-01-01`. Zůstává dostupné kvůli objednávkám,
  * které se podle něj uzavíraly (verze je v `order.metadata.terms_version`
- * a odkazuje na ni potvrzovací e-mail). Neznámá verze → 404 (`LegalPage`
+ * a odkazuje na ni potvrzovací e-mail). Neznámá verze → 404 (`legalPageData`
  * volá `notFound()`); archivní znění se neindexuje (`legalMetadata`).
  */
 export const revalidate = 3600
@@ -28,7 +28,7 @@ export default async function Page(props: { params: Promise<Params> }) {
       slug="obchodni-podminky"
       countryCode={countryCode}
       version={version}
-      presentation={{ code: "01", eyebrow: "Pravidla nákupu", accent: "Bez drobného písma." }}
+      presentation={{ eyebrow: "Pravidla nákupu", accent: "Bez drobného písma." }}
     />
   )
 }

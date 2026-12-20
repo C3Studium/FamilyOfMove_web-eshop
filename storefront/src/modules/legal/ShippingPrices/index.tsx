@@ -9,8 +9,8 @@ import styles from "./style.module.scss"
  * odporovaly). Když backend neodpoví, ukáže se věta s odkazem do košíku:
  * ceník, který si vymýšlí, je horší než žádný.
  *
- * Vykresluje se jako `supplement` kapitoly `cenik` uvnitř `LegalDocument`,
- * takže tabulky přebírají styl dokumentu (`.chapterBody table`).
+ * Vykresluje se jako `supplement` kapitoly `cenik` uvnitř `LegalView`,
+ * takže tabulky přebírají styl dokumentu (`.supplement table`).
  */
 
 const COUNTRY_NAMES: Record<string, string> = {

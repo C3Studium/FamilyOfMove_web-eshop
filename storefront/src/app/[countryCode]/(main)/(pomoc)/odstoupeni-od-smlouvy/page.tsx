@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
-import LegalPage, { legalMetadata } from "@modules/legal/LegalPage"
+import { legalMetadata } from "@modules/legal/page-data"
+import LegalView from "@modules/support/LegalView"
 
 import PublicWithdrawalForm from "./form"
 
@@ -20,10 +21,11 @@ export default async function Page(props: { params: Promise<{ countryCode: strin
   const { countryCode } = await props.params
 
   return (
-    <LegalPage
+    <LegalView
+      tab="reklamace"
       slug="odstoupeni-od-smlouvy"
       countryCode={countryCode}
-      presentation={{ code: "FORM · 03", eyebrow: "Vrácení zboží", accent: "Krok za krokem." }}
+      presentation={{ eyebrow: "Vrácení zboží", accent: "Krok za krokem." }}
       /* Odstoupení i bez účtu a bez odkazu z e-mailu (§ 1830a, právní brief D1). */
       supplements={{ online: <PublicWithdrawalForm /> }}
     />

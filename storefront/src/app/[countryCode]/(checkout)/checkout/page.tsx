@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import { notFound, redirect } from "next/navigation"
+import { redirect } from "next/navigation"
 
 import { retrieveCart } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
@@ -7,6 +7,8 @@ import { getProductionPaymentMode } from "@lib/data/made-to-order"
 import { getPageContentFull, getPageSeo } from "@lib/data/site-copy"
 import { cartNeedsVoucherSetup, GIFT_VOUCHER_SETUP_ID } from "@lib/util/gift-voucher-setup"
 import FomCheckout from "@modules/checkout/FomCheckout"
+import { POKLADNA_BLOCKS } from "@modules/checkout/FomCheckout/copy"
+import EmptyCheckout from "@modules/checkout/FomCheckout/Empty"
 
 // Titulek a popis z bloku `pokladna.seo`; tohle je záloha pro prázdné CMS.
 export async function generateMetadata(): Promise<Metadata> {
@@ -20,14 +22,15 @@ export async function generateMetadata(): Promise<Metadata> {
  * Pokladna (`/checkout?step=address|delivery|brief|payment|review`).
  *
  * Kroky, souhrn a texty: `@modules/checkout/FomCheckout` (bloky Studia
- * `pokladna.*` jsou popsané tam). Bez košíku 404, nenastavený dárkový poukaz
- * zpátky do košíku — stejně jako stará pokladna.
+ * `pokladna.*` jsou popsané tam). Bez zboží skica prázdného košíku s cestou do
+ * obchodu, nenastavený dárkový poukaz zpátky do košíku.
  */
 export default async function Checkout(props: { params: Promise<{ countryCode: string }> }) {
   const { countryCode } = await props.params
   const cart = await retrieveCart()
-  if (!cart) {
-    return notFound()
+  if (!cart?.items?.length) {
+    const copy = await getPageContentFull("pokladna")
+    return <EmptyCheckout block={copy[POKLADNA_BLOCKS.prazdno]} />
   }
 
   /* Hodnotu a podobu dárkového poukazu volí zákazník v košíku; pokladna na

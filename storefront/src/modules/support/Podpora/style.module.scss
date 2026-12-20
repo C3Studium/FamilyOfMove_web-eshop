@@ -34,7 +34,25 @@
   }
 }
 
+.sketch {
+  @include ui.sketch;
+
+  // Vedle nadpisu je ještě hledání — skica se vejde jen menší.
+  @include v(lg) {
+    width: 130px;
+  }
+
+  @include h(sm) {
+    width: min(13vw, 300px);
+  }
+
+  @include h(lt) {
+    width: 13vw;
+  }
+}
+
 .h1 {
+  grid-area: title;
   margin: 0;
   @include fom.display(0.82);
   @include font(fom-display-xl);
@@ -63,11 +81,16 @@
 }
 
 .marker {
+  grid-area: marker;
+  // Řádek je natočený kolem středu — v celé šířce sloupce by začátek klesl.
+  justify-self: start;
+  align-self: start;
   margin: 12px 0 0;
   @include ui.marker;
 }
 
 .hl {
+  white-space: nowrap;
   @include ui.hl;
 }
 
@@ -292,7 +315,8 @@
 
   b {
     font-weight: 400;
-    @include fom.display(0.95);
+    // Dvouřádkové názvy: háčky a čárky verzálek potřebují místo.
+    @include fom.display(1.14);
     @include font(fom-display-s);
   }
 
@@ -476,6 +500,8 @@
 }
 
 .hubTitle {
+  @include ui.sketch-head;
+
   // Nadpis „Podpora" opakuje aktivní záložku 01 — zůstává pro čtečky.
   @include h(phs) {
     @include fom.visually-hidden;

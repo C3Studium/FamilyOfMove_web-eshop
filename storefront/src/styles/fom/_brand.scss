@@ -102,6 +102,14 @@
   }
 }
 
+/// Žlutá za slovem v tmavém vzhledu přes celou výšku písmen: písmo na ní je
+/// tmavé, takže by horní půlka nad zvýrazňovačem splynula s pozadím.
+@mixin dark-mark($top: 0.02em) {
+  :global(html[data-theme="dark"]) &::before {
+    top: $top;
+  }
+}
+
 /// Tmavý motiv sekce (prototyp: `[data-theme=dark]`).
 @mixin dark-theme {
   --fom-paper: var(--fom-dark-bg);
@@ -170,6 +178,76 @@
         border-color: var(--fom-ball);
       }
     }
+  }
+}
+
+/// Barvy modulů po původní šabloně (`--wf-*`) z palety Family of Move.
+@mixin template-colors($surface: var(--fom-card)) {
+  --wf-surface: #{$surface};
+  --wf-line: rgb(var(--fom-ink-rgb) / 0.2);
+  --wf-ink: var(--fom-ink);
+  --premium-link-ink: var(--fom-ink);
+  --premium-link-active-ink: var(--fom-black);
+  --premium-button-ink: var(--fom-ink);
+  --premium-button-active-ink: var(--fom-black);
+}
+
+/// Stránka po původní šabloně ve vzhledu Family of Move: barvy, písmo a
+/// nadpisy pro všechno uvnitř (moduly pod ní mají jen rozvržení). Patří na
+/// kořen stránky; popisky a hlavní tlačítka si modul bere z `label` / `button`.
+@mixin template-page {
+  @include template-colors;
+  color: var(--fom-ink);
+  font-family: var(--fom-font-body);
+  font-size: 16px;
+  line-height: 1.55;
+
+  h1 {
+    @include display(1.04);
+    @include font(fom-display-xl);
+
+    em {
+      width: fit-content;
+      margin-top: 0.1em;
+      line-height: 1.15;
+      font-style: normal;
+      text-transform: none;
+      rotate: -2deg;
+      @include font(fom-brush);
+
+      & {
+        font-size: 0.46em;
+      }
+    }
+  }
+
+  h2 {
+    @include display(1.04);
+    @include font(fom-display-s);
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  a:not([class]) {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid var(--fom-ball);
+  }
+
+  :where(input, textarea, select) {
+    border-radius: 0;
+    color: var(--fom-ink);
+    font: 500 16px var(--fom-font-body);
+    accent-color: var(--fom-ink);
+  }
+
+  :where(small) {
+    color: var(--fom-mute);
+    font-size: 12.5px;
   }
 }
 

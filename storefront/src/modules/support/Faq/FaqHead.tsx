@@ -13,6 +13,7 @@ export default function FaqHead({ block }: { block: CopyBlock | null }) {
 
   return (
     <PageHead
+      tab="faq"
       title={block?.title?.trim() || "Časté otázky"}
       titleEdit={ed("title")}
       marker={[

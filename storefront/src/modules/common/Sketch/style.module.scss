@@ -1,0 +1,77 @@
+@use "../../../styles/system/_shortcuts.scss" as *;
+
+.sketch {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+
+  path {
+    fill: none;
+    stroke: var(--fom-ink);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    animation: draw 0.5s var(--at) ease-out backwards;
+  }
+
+  .thin {
+    stroke-width: 1.3;
+    opacity: 0.75;
+  }
+
+  .acid {
+    stroke: var(--fom-ball);
+    stroke-width: 4;
+  }
+
+  // Žlutá plocha vedle obrysu, jako tisk mimo rejstřík.
+  .fill {
+    fill: var(--fom-acid);
+    stroke: none;
+    stroke-dasharray: none;
+    animation-name: show;
+
+    // Tmavý vzhled: světlé čáry by na plné žluté zanikly.
+    :global(html[data-theme="dark"]) & {
+      fill-opacity: 0.3;
+    }
+  }
+}
+
+.text {
+  fill: var(--fom-ink);
+  font-family: var(--fom-font-brush);
+  animation: show 0.3s 0.9s ease-out backwards;
+}
+
+.still path,
+.still .text {
+  animation: none;
+}
+
+.sketch path,
+.text {
+  @include reduced-motion {
+    animation: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    opacity: 0;
+    stroke-dashoffset: 1;
+  }
+
+  1% {
+    opacity: 1;
+  }
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+  }
+}

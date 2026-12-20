@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 
 import { getLegalRegistry } from "@lib/data/legal-registry"
 import { isPublishedPdfUrl } from "@lib/legal/pdf-published"
-import LegalPage, { legalMetadata } from "@modules/legal/LegalPage"
+import { legalMetadata } from "@modules/legal/page-data"
+import LegalView from "@modules/support/LegalView"
 
 import ProtocolDownload from "./download"
 
@@ -27,10 +28,11 @@ export default async function Page(props: { params: Promise<{ countryCode: strin
   const pdf = entry && isPublishedPdfUrl(entry.url) ? entry : null
 
   return (
-    <LegalPage
+    <LegalView
+      tab="reklamace"
       slug="reklamacni-protokol"
       countryCode={countryCode}
-      presentation={{ code: "06", eyebrow: "Reklamace · postup", accent: "Když něco není v pořádku." }}
+      presentation={{ eyebrow: "Reklamace · postup", accent: "Když něco není v pořádku." }}
       supplements={{ formular: <ProtocolDownload pdfHref={pdf?.url ?? null} /> }}
     />
   )

@@ -52,6 +52,16 @@ export const helpTabOf = (path: string): HelpTab | null => {
   return HELP_TABS.find((tab) => tab.href === segment)?.key ?? null
 }
 
+/** Stránky bez vlastní záložky, které patří pod jinou. */
+const SUBPAGES: Record<string, HelpTab> = {
+  "/reklamacni-protokol": "reklamace",
+  "/odstoupeni-od-smlouvy": "reklamace",
+}
+
+/** Záložka, která svítí na stránce `path` (bez kódu země). */
+export const activeHelpTab = (path: string): HelpTab =>
+  helpTabOf(path) ?? SUBPAGES[path.replace(/\/+$/, "")] ?? "podpora"
+
 /** Hodnota `data-fom-page` rámu (podpora, dotazy, pravni). */
 export const helpPageOf = (tab: HelpTab): string =>
   tab === "podpora" ? "podpora" : tab === "faq" ? "dotazy" : "pravni"

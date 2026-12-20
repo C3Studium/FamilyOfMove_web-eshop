@@ -230,7 +230,8 @@ const textPages: ReturnType<typeof definePage>[] = [
     /**
      * Pokladna — jen úvodní věty, nic z toho, co se k objednávce váže.
      *
-     * Bez košíku je pokladna 404, takže se bloky upravují ve formuláři.
+     * Bez zboží je v pokladně jen prázdný košík (`pokladna.prazdno`), ostatní
+     * bloky se tedy upravují ve formuláři.
      *
      * Bloky: `pokladna.uvod` (hlavička: `title` + zvýrazněný `headline`, věta
      * `body`, položka `zpet` — odkaz do košíku; počet výrobků je údaj),
@@ -282,7 +283,7 @@ const legalPages: ReturnType<typeof definePage>[] = [
     /*
      * Konkrétní znění obchodních podmínek (`/cz/smluvni-podminky/2026-10-15`) —
      * archiv pro objednávky uzavřené podle staršího znění. Jediný dokument,
-     * který stránku po verzích má (`VERSIONED_SLUGS` v `LegalPage`).
+     * který stránku po verzích má (`VERSIONED_SLUGS` v `modules/legal/page-data.ts`).
      */
     definePage({
         route: '/cz/smluvni-podminky/[version]',

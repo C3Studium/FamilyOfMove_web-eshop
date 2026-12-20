@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { legalMetadata } from "@modules/legal/LegalPage"
+import { legalMetadata } from "@modules/legal/page-data"
 import LegalView from "@modules/support/LegalView"
 
 /* Zásady ochrany osobních údajů — znění ze sloučeného registru (Studio + repo, `@lib/legal/registry`). */
@@ -18,7 +18,7 @@ export default async function Page(props: { params: Promise<{ countryCode: strin
       tab="gdpr"
       slug="ochrana-osobnich-udaju"
       countryCode={countryCode}
-      presentation={{ code: "GDPR · 02", eyebrow: "Soukromí", accent: "Vaše údaje zůstávají vaše." }}
+      presentation={{ eyebrow: "Soukromí", accent: "Vaše údaje zůstávají vaše." }}
     />
   )
 }

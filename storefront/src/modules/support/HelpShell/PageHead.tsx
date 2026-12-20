@@ -1,8 +1,10 @@
 "use client"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Sketch from "@modules/common/Sketch"
 import type { ReactNode } from "react"
 
+import type { HelpTab } from "../tabs"
 import s from "./style.module.scss"
 
 type Attrs = Record<string, string | undefined>
@@ -13,6 +15,8 @@ type Attrs = Record<string, string | undefined>
  * zvýrazněným koncem a řádek údajů (platnost, kapitoly, čtení).
  */
 export default function PageHead({
+  tab,
+  still,
   title,
   titleId,
   titleEdit,
@@ -21,6 +25,10 @@ export default function PageHead({
   meta = [],
   children,
 }: {
+  /** Záložka — vybere skicu vedle nadpisu. */
+  tab: HelpTab
+  /** Kostra: skica stojí hotová, nakreslí se až na stránce. */
+  still?: boolean
   title: string
   titleId?: string
   titleEdit?: Attrs
@@ -48,14 +56,19 @@ export default function PageHead({
             {marker[0]} {marker[1] ? <b className={s.hl}>{marker[1]}</b> : null}
           </p>
         ) : null}
-        {meta.length ? (
-          <div className={s.meta}>
-            {meta.map((item, index) => (
-              <span key={index}>{item}</span>
-            ))}
+        <Sketch name={tab} still={still} className={s.sketch} />
+        {meta.length || children ? (
+          <div className={s.rest}>
+            {meta.length ? (
+              <div className={s.meta}>
+                {meta.map((item, index) => (
+                  <span key={index}>{item}</span>
+                ))}
+              </div>
+            ) : null}
+            {children}
           </div>
         ) : null}
-        {children}
       </header>
     </>
   )

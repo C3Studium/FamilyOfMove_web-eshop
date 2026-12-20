@@ -10,24 +10,20 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
 
-  table {
-    min-width: 28rem;
-  }
   td:nth-of-type(1) {
     white-space: nowrap;
   }
 }
-@media (max-width: 599.98px) {
-  .prices .tableScroll table {
-    min-width: 0;
-  }
+
+// Tři krátké sloupce se vejdou i na telefon.
+.prices .tableScroll table {
+  min-width: 0;
 }
 
 .fallback {
   margin: 1.5rem 0 2rem;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--wf-line);
-  border-left: 1px solid var(--wf-line);
+  border: 1px solid var(--fom-line);
 
   p {
     margin: 0 !important;

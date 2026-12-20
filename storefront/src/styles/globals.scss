@@ -736,3 +736,13 @@ html[data-about-open] [data-fom-content] {
   min-width: min(360px, calc(100vw - 32px)) !important;
   max-width: min(440px, calc(100vw - 32px)) !important;
 }
+
+/* Tisk stránky: bez hlavičky, patičky, lišt a oken obchodu (FomChrome). */
+@media print {
+  [data-fom-header],
+  [data-fom-footer],
+  body > [aria-hidden="true"],
+  [data-fom-content] ~ * {
+    display: none !important;
+  }
+}

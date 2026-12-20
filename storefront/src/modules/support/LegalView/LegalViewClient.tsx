@@ -2,17 +2,10 @@
 
 import { EditableText, TextSlot } from "@c3studium/valecms/texts"
 import { scrollWithLenis } from "@lib/helpers/scrollWithLenis"
-import type { LegalFacts } from "@lib/legal/facts"
 import { renderInline } from "@lib/legal/inline"
-import type { LegalBlock, LegalDocumentVersion } from "@lib/legal/types"
+import type { LegalBlock } from "@lib/legal/types"
 import { openCookiePreferences } from "@lib/util/cookie-consent"
-import type {
-  LegalNotice,
-  LegalPdfLink,
-  LegalPresentation,
-  LegalVersionLink,
-} from "@modules/legal/LegalDocument"
-import type { LegalExtraFile } from "@modules/legal/Downloads"
+import type { LegalPageData } from "@modules/legal/types"
 import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 
 import PageHead from "../HelpShell/PageHead"
@@ -21,27 +14,14 @@ import type { HelpTab } from "../tabs"
 import s from "./style.module.scss"
 
 /*
- * Klientská půlka právní stránky ve FoM podobě. Dostává přesně data, která
- * `LegalPage` posílá do `LegalDocument` (viz `./index.tsx`), a znění vykresluje
- * stejnými pravidly: odstavec, odrážky, číslovaný seznam, tabulka (první buňka
+ * Klientská půlka právní stránky: dostává hotová data z `legalPageData` (viz
+ * `./index.tsx`) a znění vykresluje po blocích: odstavec, odrážky, číslovaný seznam, tabulka (první buňka
  * řádku = záhlaví řádku), rámeček, formulář k vyplnění; vnořená značka přes
  * `renderInline` s fakty verze. Klientská je kvůli obsahu, který sleduje
  * čtení, a tlačítku tisku.
  */
 
-type Props = {
-  doc: LegalDocumentVersion
-  facts: LegalFacts
-  presentation: LegalPresentation
-  effectiveLabel: string
-  countryCode: string
-  notices?: LegalNotice[]
-  pdf?: LegalPdfLink | null
-  versions?: LegalVersionLink[]
-  files?: LegalExtraFile[]
-  supplements?: Record<string, ReactNode>
-  tab: HelpTab
-}
+type Props = LegalPageData & { tab: HelpTab }
 
 type Inline = (text: string) => ReactNode[]
 
@@ -63,6 +43,7 @@ const RELATED: Partial<Record<HelpTab, [string, string][]>> = {
     ["/smluvni-podminky", "Obchodní podmínky"],
   ],
   reklamace: [
+    ["/reklamacni-rad", "Reklamační řád"],
     ["/reklamacni-protokol", "Reklamační protokol"],
     ["/odstoupeni-od-smlouvy", "Formulář pro odstoupení"],
     ["/smluvni-podminky", "Obchodní podmínky"],
@@ -189,7 +170,7 @@ function Block({ block, inline }: { block: LegalBlock; inline: Inline }) {
   }
 }
 
-/** Velikost v jednotkách, které se čtou (jako `@modules/legal/Downloads`). */
+/** Velikost v jednotkách, které se čtou. */
 function formatSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
   if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} kB`
@@ -205,10 +186,10 @@ export default function LegalViewClient({
   presentation,
   effectiveLabel,
   countryCode,
-  notices = [],
-  pdf = null,
-  versions = [],
-  files = [],
+  notices,
+  pdf,
+  versions,
+  files,
   supplements,
   tab,
 }: Props) {
@@ -228,7 +209,7 @@ export default function LegalViewClient({
     [countryCode, facts]
   )
 
-  /* Aktivní kapitola v obsahu (jako `LegalDocument`). */
+  /* Aktivní kapitola v obsahu . */
   useEffect(() => {
     const elements = sections
       .map(({ id }) => document.getElementById(id))
@@ -286,11 +267,12 @@ export default function LegalViewClient({
   const accent = presentation.accent.trim()
   const split = accent.lastIndexOf(" ")
   const marker: [string, string] = split > 0 ? [accent.slice(0, split), accent.slice(split + 1)] : ["", accent]
-  const related = RELATED[tab] ?? []
+  const related = (RELATED[tab] ?? []).filter(([href]) => href !== `/${doc.slug}`)
 
   return (
     <>
       <PageHead
+        tab={tab}
         title={doc.title}
         titleId="legal-document-title"
         marker={marker}
@@ -379,7 +361,7 @@ export default function LegalViewClient({
               </h2>
               <Blocks blocks={section.blocks} inline={inline} />
               {supplements?.[section.id] ? (
-                <Fragment key={`${section.id}-supplement`}>{supplements[section.id]}</Fragment>
+                <div className={s.supplement}>{supplements[section.id]}</div>
               ) : null}
             </section>
           ))}

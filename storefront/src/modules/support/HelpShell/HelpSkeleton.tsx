@@ -1,5 +1,7 @@
 "use client"
 
+import Sketch from "@modules/common/Sketch"
+
 import faq from "../Faq/style.module.scss"
 import legal from "../LegalView/style.module.scss"
 import hub from "../Podpora/style.module.scss"
@@ -97,6 +99,7 @@ function Podpora() {
           <p className={hub.marker}>
             jak ti můžeme <b className={hub.hl}>pomoct?</b>
           </p>
+          <Sketch name="podpora" still className={hub.sketch} />
         </div>
         <div className={hub.search} aria-hidden="true">
           <span className={k.line} style={{ width: "44%", marginBottom: 10 }} />
@@ -144,6 +147,8 @@ export default function HelpSkeleton({ tab }: { tab: HelpTab }) {
       {head ? (
         <>
           <PageHead
+            tab={tab}
+            still
             title={head[0]}
             marker={[head[1], head[2]]}
             meta={tab === "faq" ? [] : [<span key="m" className={k.line} style={{ width: 260 }} />]}

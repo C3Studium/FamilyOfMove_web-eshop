@@ -6,6 +6,7 @@ import useEditRerender from "@lib/hooks/use-edit-rerender"
 import type { CopyBlock } from "@lib/util/site-copy"
 import { itemFieldPath } from "@lib/util/site-copy"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Sketch from "@modules/common/Sketch"
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react"
 
 import ContactForm from "../ContactForm"
@@ -88,6 +89,7 @@ export default function PodporaClient({
               {accent1}
             </b>
           </p>
+          <Sketch name="podpora" className={s.sketch} />
         </div>
         <SupportSearch block={search} index={index} />
       </div>

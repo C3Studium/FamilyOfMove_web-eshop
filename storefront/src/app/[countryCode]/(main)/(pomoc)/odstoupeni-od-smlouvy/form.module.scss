@@ -1,0 +1,53 @@
+@use "../../../../../styles/fom/brand" as fom;
+@use "../../../../../modules/support/ui" as ui;
+
+.box {
+  @include ui.action-box;
+}
+
+.eyebrow {
+  color: var(--fom-mute);
+  @include fom.label;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+
+  span {
+    line-height: 1.4;
+    @include ui.field-label;
+  }
+
+  input,
+  textarea {
+    @include ui.field-input;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.error {
+  color: var(--fom-red);
+  font-size: 14px;
+}
+
+.button {
+  @include fom.button(acid);
+
+  &:disabled {
+    cursor: progress;
+  }
+}

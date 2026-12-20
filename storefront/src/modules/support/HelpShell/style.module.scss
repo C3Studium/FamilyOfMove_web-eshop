@@ -168,6 +168,8 @@
       transform-origin: left;
       transition: transform 0.55s var(--fom-ease);
     }
+
+    @include fom.dark-mark(-0.28em);
   }
 
   &[aria-current="page"] {
@@ -268,10 +270,21 @@
 }
 
 .head {
+  @include ui.sketch-head;
   margin-bottom: clamp(26px, 3vw, 44px);
 }
 
+.sketch {
+  @include ui.sketch;
+}
+
+.rest {
+  grid-area: rest;
+  min-width: 0;
+}
+
 .title {
+  grid-area: title;
   max-width: 14ch;
   margin: 0;
   overflow-wrap: anywhere;
@@ -317,11 +330,16 @@
 }
 
 .marker {
+  grid-area: marker;
+  // Řádek je natočený kolem středu — v celé šířce sloupce by začátek klesl.
+  justify-self: start;
+  align-self: start;
   margin: 12px 0 0;
   @include ui.marker;
 }
 
 .hl {
+  white-space: nowrap;
   @include ui.hl;
 }
 
@@ -339,5 +357,17 @@
 
   b {
     color: var(--fom-ink);
+  }
+}
+
+@media print {
+  .nav,
+  .crumbs,
+  .sketch {
+    display: none;
+  }
+
+  .view {
+    animation: none;
   }
 }
