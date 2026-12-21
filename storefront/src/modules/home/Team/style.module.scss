@@ -392,6 +392,11 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   max-width: 2200px;
   margin: 0 auto;
 
+  // Nejmenší telefon: fotky přes celou šířku, „NÁŠ TÝM" za nimi (.side).
+  @include below(mini) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   @include v(md) {
     grid-template-columns: 72px minmax(0, 1fr);
     column-gap: 16px;
@@ -428,6 +433,13 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
   justify-content: center;
   height: 100%;
   padding-left: 8px;
+
+  @include below(mini) {
+    position: absolute;
+    inset: 0 auto 0 0;
+    padding-left: 0;
+    pointer-events: none;
+  }
 
   @include desk {
     --vfs: calc(100cqh * 0.995 / var(--vk, 3.4));
@@ -512,17 +524,20 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
 .board {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  // Telefon na výšku: jeden sloupec, fotky stejně velké.
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 30px 10px;
+  gap: 34px;
   padding-top: 96px;
 
   @include v(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 44px 22px;
     padding-top: 130px;
   }
 
   @include h(xs) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 34px 22px;
     padding-top: 110px;
   }
@@ -692,7 +707,17 @@ $note-shadow: 0 10px 20px -8px rgb(0 0 0 / 0.6);
     opacity 0.7s var(--fom-out),
     translate 0.9s var(--fom-out);
 
-  // Telefon: velká fotka napřed, široká pod ní přes oba sloupce.
+  aspect-ratio: 4 / 3;
+
+  @include v(md) {
+    aspect-ratio: var(--ar);
+  }
+
+  @include h(xs) {
+    aspect-ratio: var(--ar);
+  }
+
+  // Tablet na výšku: velká fotka napřed, široká pod ní přes oba sloupce.
   &[data-slot="3"] {
     order: 0;
     grid-column: 1 / -1;

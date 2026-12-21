@@ -38,6 +38,11 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
     margin: 0;
     @include fom.display(0.9);
     @include font(fom-display);
+
+    // Dva řádky na telefonu: háčky a čárky jinak lezou do řádku nad nimi.
+    @include below(ph) {
+      line-height: 1.12;
+    }
   }
 }
 

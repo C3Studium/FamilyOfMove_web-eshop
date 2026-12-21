@@ -174,6 +174,42 @@ $torn: polygon(0 8%, 9% 0, 22% 6%, 37% 1%, 52% 7%, 66% 0, 81% 5%, 100% 2%, 99% 4
   }
 }
 
+// Telefon na výšku: i pátý krok „Souhrn“ na stejném řádku.
+@include below(ph) {
+  .steps,
+  .step {
+    gap: 7px;
+  }
+
+  .dash {
+    width: 9px;
+  }
+}
+
+// Nejužší telefon: pět kroků i s názvem toho aktuálního na jednom řádku.
+@include below(mini) {
+  .steps,
+  .step {
+    gap: 5px;
+  }
+
+  .steps {
+    letter-spacing: 0.06em;
+  }
+
+  .num {
+    font-size: 19px;
+  }
+
+  .num::after {
+    margin-left: 2px;
+  }
+
+  .dash {
+    width: 6px;
+  }
+}
+
 // Telefon na šířku (568×320): kroky jako tenký řádek nad obsahem.
 @include h(phs) {
   .steps {

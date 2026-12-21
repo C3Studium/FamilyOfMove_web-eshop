@@ -693,6 +693,9 @@
 
     span {
       max-width: 34vw;
+      // Místo pro háčky a čárky (DĚTI, PŘIHLÁŠENÍ), jinak je ořez uřízne.
+      margin-top: -0.35em;
+      padding-top: 0.35em;
       overflow: hidden;
       text-overflow: ellipsis;
     }
@@ -710,6 +713,15 @@
 
   @include h(phs) {
     display: inline-flex;
+  }
+
+  @include below(mini) {
+    padding-inline: 9px;
+    letter-spacing: 0.1em;
+
+    svg {
+      display: none;
+    }
   }
 }
 

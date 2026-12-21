@@ -296,6 +296,13 @@
     white-space: nowrap;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
+
+    // Nejmenší telefon: dlaždice jsou nízké, delší název (WORKSHOPY)
+    // by vjel do čísla a uřízl se — písmo podle výšky i délky slova.
+    @include below(mini) {
+      font-size: clamp(9px, calc((100cqh - 34px) / 5.4), 24px);
+      letter-spacing: 0;
+    }
   }
   &[data-k="eshop"] .ti,
   &[data-k="eshop"] .no {

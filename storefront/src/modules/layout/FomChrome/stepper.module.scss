@@ -91,6 +91,15 @@ $torn: polygon(
   .layer[data-on] & {
     translate: 0 0;
   }
+
+  // Nejmenší telefon: celý obsah okna (nadpis, čísla kroků, texty, mezery)
+  // menší v jednom poměru, ať se nic neroztahuje přes několik řádků.
+  // Okno samo zůstává přes celou obrazovku.
+  > * {
+    @include below(mini) {
+      zoom: 0.8;
+    }
+  }
 }
 
 /* ── hlavička ─────────────────────────────────────────────────── */
@@ -281,6 +290,13 @@ $torn: polygon(
 
   li[data-state="done"] button {
     color: rgb(var(--fom-dark-ink-rgb) / 0.75);
+  }
+
+  // telefon: aktuální krok s popiskem se neusekne, ostatní čísla se srovnají
+  li[data-state="now"] {
+    @include below(sm) {
+      flex: none;
+    }
   }
 
   li[data-state="now"] button {
@@ -1796,6 +1812,10 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
     font-size: 16px;
     font-weight: 700;
     line-height: 1.35;
+
+    @include below(mini) {
+      line-height: 1.15;
+    }
   }
 
   li:first-child {

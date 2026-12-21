@@ -45,6 +45,7 @@ export default function HomeShopCta({
         cta={button(copy, "index.eshop")}
         ctaLabel={buttonLabel(copy, "index.eshop", "Do e-shopu")}
         slides={slides}
+        fallback={FALLBACK_SLIDES}
       />
     </section>
   )

@@ -56,7 +56,8 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--rail);
   height: calc(100svh - var(--fom-nav) - var(--hero-bot));
-  min-height: 500px;
+  // 320 × 568: 568 − hlavička − pás − dok = 386 px, tlačítko se musí vejít.
+  min-height: 360px;
   max-height: none;
   background: var(--fom-paper);
 

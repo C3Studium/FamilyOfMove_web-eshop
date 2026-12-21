@@ -34,6 +34,8 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
 .cx {
   position: relative;
   isolation: isolate;
+  // Pevná lišta s cenou (.mbar) musí ležet nad patičkou pokladny.
+  z-index: 1;
   width: 100%;
   max-width: min(1640px, 100%);
   margin: 0 auto;
@@ -328,6 +330,13 @@ $bar-edge: polygon(0 6%, 12% 0, 38% 4%, 63% 0, 88% 5%, 100% 1%, 99% 96%, 74% 100
         transform: translateX(4px);
       }
     }
+  }
+
+  // „Pokračovat na doručení“ na jeden řádek i na 320 px.
+  @include below(mini) {
+    gap: 10px;
+    padding: 0 16px;
+    letter-spacing: 0.08em;
   }
 
   @include h(sm) {

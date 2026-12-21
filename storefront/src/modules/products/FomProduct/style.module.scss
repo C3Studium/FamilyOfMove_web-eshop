@@ -76,6 +76,11 @@ $sticky: calc(var(--fom-nav) + 20px);
   position: relative;
   padding: clamp(28px, 5vw, 80px) var(--pad) clamp(40px, 6vw, 90px);
   isolation: isolate;
+  // Měkký papír pod sloupci (.lft/.rgt::before) přesahuje o 56 px — bez ořezu
+  // rozšíří stránku na telefonu a s ní i pevnou lištu „Do košíku“.
+  overflow-x: clip;
+  // Pevná lišta „Do košíku" (.mbar) musí ležet nad sekcemi pod detailem.
+  z-index: 1;
   color: var(--fom-ink);
 
   @include v(lg) {
@@ -825,7 +830,6 @@ $phs-photo: 45vw;
 @media (min-width: 900px) and (max-width: 1199.98px) and (min-height: 521px) and (orientation: landscape) {
   .pdp {
     padding-top: clamp(20px, 3svh, 36px);
-    overflow-x: clip;
   }
 
   .pdp .cols {

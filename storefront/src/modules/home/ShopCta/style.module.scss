@@ -4,7 +4,7 @@
 // Výzva e-shopu („Přidejte se do klanu") — port z prototypu 01-hlavni-stranka (blok `eshop`).
 //
 // Dvě rozvržení:
-//   stack (výchozí) — telefon, tablet na výšku, telefon na šířku: film nahoře, text pod ním na papíře.
+//   stack (výchozí) — telefon, tablet na výšku, telefon na šířku: text nahoře na papíře, film pod ním.
 //   split (h(sm) a výš, kromě telefonů na šířku) — film přes celou výšku okna, text vlevo
 //         dole končí přesně tam, kde začíná obří ESHOP (`--wx`, `--wb`, `--hfs` dopočítává engine).
 // Engine se ptá na rozvržení přes `--e-stack` na `.sheet`, aby JS a CSS měly jednu hranici.
@@ -14,6 +14,8 @@ $edge: clamp(24px, 3vw, 56px);
 
 @mixin stack-layout {
   --e-stack: 1;
+  display: flex;
+  flex-direction: column;
   height: auto;
 
   .shd { display: none; }
@@ -28,8 +30,9 @@ $edge: clamp(24px, 3vw, 56px);
     position: relative;
     left: auto;
     bottom: auto;
+    order: -1;
     width: auto;
-    padding: 30px 8px 20px;
+    padding: 8px 8px 30px;
     color: var(--fom-ink);
     text-align: left;
     align-items: flex-start;
@@ -58,6 +61,7 @@ $edge: clamp(24px, 3vw, 56px);
 }
 
 @mixin split-layout {
+  display: block;
   --e-stack: 0;
   height: 100%;
 
@@ -114,18 +118,13 @@ $edge: clamp(24px, 3vw, 56px);
   scroll-margin-top: var(--fom-nav);
 
   @include h(sm) {
-    height: 100svh;
+    height: calc(100svh - var(--fom-nav) - var(--fom-bar));
     min-height: 620px;
   }
 
   @include h(phs) {
     height: auto;
     min-height: 0;
-  }
-
-  // Střední notebook: jen mezi hlavičkou a lištou FAQ, jinak lišta ukrojí tlačítko.
-  @include h(ltm) {
-    height: calc(100svh - var(--fom-nav) - var(--fom-bar));
   }
 
   // h(lt): výška na konci souboru (blok „Nízký laptop")
@@ -143,6 +142,50 @@ $edge: clamp(24px, 3vw, 56px);
 .sheet {
   position: relative;
   @include stack-layout;
+
+  // Telefon na výšku: na filmu nahoře jen štítek E-SHOP a tlačítko (nadpis
+  // zůstává pro čtečky); film se vejde mezi hlavičku a dok, cenovka výš
+  // a přepínač záběrů pod ní.
+  @include below(ph) {
+    @media (orientation: portrait) {
+      .copy {
+        position: absolute;
+        top: 34px;
+        left: 18px;
+        right: 18px;
+        padding: 0;
+        color: var(--fom-light);
+      }
+
+      .kick { margin-bottom: 14px; }
+
+      .kick > :not(.chip),
+      .sub,
+      .cats,
+      .trust,
+      .reelTl { display: none; }
+
+      .heading { @include fom.visually-hidden; }
+      // tmavý podklad: přes obličej na fotce by obrys s textem nebyl čitelný
+      .cta {
+        border-color: var(--fom-light);
+        background: rgb(var(--fom-dark-bg-rgb) / 0.72);
+      }
+
+      .shade {
+        background:
+          linear-gradient(180deg, rgb(var(--fom-dark-bg-rgb) / 0.65) 0%, rgb(var(--fom-dark-bg-rgb) / 0) 32%),
+          linear-gradient(0deg, rgb(var(--fom-dark-bg-rgb) / 0.7) 0%, rgb(var(--fom-dark-bg-rgb) / 0) 45%);
+      }
+
+      .stage {
+        height: min(118vw, calc(100svh - var(--fom-nav, 52px) - var(--fom-dock, 42px) - 24px));
+        min-height: 360px;
+      }
+
+      .tag1 { bottom: 60px; }
+    }
+  }
 
   @include h(sm) {
     @include split-layout;
@@ -429,6 +472,9 @@ $edge: clamp(24px, 3vw, 56px);
   font-variant-numeric: tabular-nums;
 
   & { letter-spacing: 0.16em; }
+
+  // Nejužší telefon: vedle přepínače záběrů na ni není místo.
+  @include below(mini) { display: none; }
 }
 
 .rec {

@@ -283,6 +283,34 @@
   }
 }
 
+// Nízký telefon na výšku (320 × 568 … 375 × 667): celé menu i s „Můj účet"
+// na jednu obrazovku.
+@media (orientation: portrait) and (max-height: 700px) {
+  .menu .inner {
+    padding-bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .menu .big {
+    margin-top: 0;
+
+    a,
+    button {
+      padding: 6px 0;
+      font-size: clamp(38px, 8svh, 53px);
+    }
+  }
+
+  .menu .memo {
+    margin-top: 20px;
+    padding: 12px 14px;
+    font-size: 18px;
+  }
+
+  .menu .foot {
+    padding-top: 14px;
+  }
+}
+
 // „Můj účet": `.full a { color: inherit }` mu dávalo šedou patičky na černé.
 .menu .foot a[class] {
   color: var(--fom-paper);

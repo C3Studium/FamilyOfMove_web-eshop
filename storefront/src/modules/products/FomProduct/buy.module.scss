@@ -932,7 +932,8 @@ $text-2: rgb(var(--fom-ink-rgb) / 0.8);
 .addIc { display: none; }
 .addLong {}
 
-@container buy (max-width: 350px) {
+// 385 px: i telefony 390–412 px, kde z popisku zbylo „Do košík…“.
+@container buy (max-width: 385px) {
   .add {
     justify-content: center;
     gap: 10px;

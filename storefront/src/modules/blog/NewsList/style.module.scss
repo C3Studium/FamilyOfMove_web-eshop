@@ -571,6 +571,14 @@
     transition: transform 0.45s var(--fom-ease);
   }
 
+  @include below(mini) {
+    padding-inline: 10px;
+
+    em {
+      margin-left: 5px;
+    }
+  }
+
   @include v(md) {
     padding: var(--cta-py) var(--cta-px);
     font-size: var(--cta-fs);

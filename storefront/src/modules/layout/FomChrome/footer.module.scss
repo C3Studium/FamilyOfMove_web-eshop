@@ -194,7 +194,7 @@ $torn: polygon(
 
     em {
       display: block;
-      margin-top: 0.1em;
+      margin-top: 0.34em;
       color: var(--fom-acid);
       font: 400 0.66em / 1 var(--fom-font-brush);
       text-transform: none;
@@ -284,6 +284,39 @@ $torn: polygon(
       transform: scaleX(1);
       transform-origin: left;
     }
+  }
+}
+
+// Telefon na výšku: třetí skupina (Family of Move, poslední <nav>) by zbyla
+// sama v půlce řádku — přes celou šířku, odkazy 2 × 2.
+.col:last-of-type {
+  grid-column: 1 / -1;
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px clamp(24px, 3vw, 56px);
+  }
+
+  // Od tabletu (a telefonu naležato) má každá skupina svůj sloupec jako .top.
+  @mixin own-column {
+    grid-column: auto;
+
+    ul {
+      display: flex;
+    }
+  }
+
+  @include v(md) {
+    @include own-column;
+  }
+
+  @include h(xs) {
+    @include own-column;
+  }
+
+  @include h(phs) {
+    @include own-column;
   }
 }
 

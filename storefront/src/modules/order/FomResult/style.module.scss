@@ -75,6 +75,8 @@
 
   > span {
     display: inline-block;
+    // Jméno na druhém řádku: háčky nesmí do řádku nad ním.
+    line-height: 1.08;
     animation: rise 1s var(--fom-out) both;
   }
 

@@ -272,8 +272,8 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
     @include stage;
   }
 
-  // Střední notebook: plocha vyplní okno mezi hlavičkou a lištou FAQ, karty větší.
-  @include h(ltm) {
+  // Počítač: plocha vyplní okno mezi hlavičkou a lištou FAQ, karty větší.
+  @include h(md) {
     .pin {
       height: calc(100svh - var(--fom-nav) - var(--fom-bar));
     }
@@ -730,6 +730,7 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
 
 .arrow {
   display: grid;
+  flex: none; // v úzké řadě s odkazem se nesmí smáčknout do oválu
   place-items: center;
   width: 46px;
   height: 46px;
@@ -1597,9 +1598,10 @@ $shadow-rgb: var(--fom-dark-bg-rgb);
       margin-top: 6px;
     }
 
+    // 44 px = nejmenší dotyková plocha (menší výšku stejně nepustí)
     .arrow {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
     }
 
     .track {

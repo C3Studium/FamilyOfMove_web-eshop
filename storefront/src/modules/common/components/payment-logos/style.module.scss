@@ -21,6 +21,11 @@
   align-items: center;
   gap: 4px 10px;
   margin: 0;
+
+  // Nejmenší telefon: všech pět log v jedné řadě.
+  @include below(mini) {
+    gap: 4px 6px;
+  }
   padding: 0;
   list-style: none;
 }
@@ -30,6 +35,11 @@
   place-items: center;
   width: 54px;
   height: 34px;
+
+  @include below(mini) {
+    width: 44px;
+    height: 28px;
+  }
   opacity: 0.92;
   transition: opacity 0.25s, transform 0.25s;
 

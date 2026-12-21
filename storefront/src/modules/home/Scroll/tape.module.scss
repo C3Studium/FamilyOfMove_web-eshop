@@ -69,28 +69,28 @@
     top: 0;
     left: 0;
     border-width: 1.5px 0 0 1.5px;
-    translate: -10px -10px;
+    translate: -6px -6px;
   }
 
   &[data-c="tr"] {
     top: 0;
     right: 0;
     border-width: 1.5px 1.5px 0 0;
-    translate: 10px -10px;
+    translate: 6px -6px;
   }
 
   &[data-c="bl"] {
     bottom: 0;
     left: 0;
     border-width: 0 0 1.5px 1.5px;
-    translate: -10px 10px;
+    translate: -6px 6px;
   }
 
   &[data-c="br"] {
     right: 0;
     bottom: 0;
     border-width: 0 1.5px 1.5px 0;
-    translate: 10px 10px;
+    translate: 6px 6px;
   }
 
   .frame[data-on] & {

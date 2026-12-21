@@ -30,6 +30,14 @@ $torn-r: polygon(0 0, 100% 0, 97% 12%, 100% 26%, 98% 41%, 100% 58%, 97% 73%, 100
     transform: none;
   }
 
+  // Nejmenší telefon: obsah okna menší v jednom poměru (jako průvodce
+  // přihláškou, stepper.module.scss); okno samo zůstává přes celou obrazovku.
+  > * {
+    @include below(mini) {
+      zoom: 0.8;
+    }
+  }
+
   @include desk {
     inset: auto;
     top: 50%;

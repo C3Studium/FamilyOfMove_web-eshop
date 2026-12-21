@@ -136,6 +136,8 @@
   @include font(fom-display-xl);
 
   & { letter-spacing: -0.005em; }
+
+  @include below(ph) { line-height: 1.08; }
 }
 
 .hot { animation: glitchH 0.45s steps(1, end) 1; }

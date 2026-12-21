@@ -70,12 +70,15 @@ export default function ShopCtaClient({
   block,
   cta,
   ctaLabel,
-  slides,
+  slides: given,
+  fallback,
 }: {
   block?: CopyBlock
   cta?: CopyButton
   ctaLabel: string
   slides: ShopSlide[]
+  /** Záběry z prototypu, když se nenačte fotka žádného výrobku. */
+  fallback: ShopSlide[]
 }) {
   useEditRerender()
   const { go: gateGo } = useGate()
@@ -109,6 +112,13 @@ export default function ShopCtaClient({
   const [hot, setHot] = useState(false)
   const [marks, setMarks] = useState<Marks>({ W: 0, H: 0, arrow: null })
 
+  /* Výrobek, jehož fotka se nenačetla, vypadne (i z čísel záběrů); když
+     nezbude žádný, nastoupí záběry z prototypu. Klíč = adresa výřezu. */
+  const [broken, setBroken] = useState<ReadonlySet<string>>(() => new Set())
+  const slides = useMemo(() => {
+    const ok = given.filter((slide) => !broken.has(slide.cut))
+    return ok.length ? ok : fallback
+  }, [given, fallback, broken])
   const count = slides.length
   const multi = count > 1
   const live = heavy && !reduced
@@ -338,6 +348,11 @@ export default function ShopCtaClient({
       isStack: () => getComputedStyle(sheet).getPropertyValue("--e-stack").trim() !== "0",
       onSwap: (i) => handlers.current.onSwap(i),
       onLayout: (layout) => handlers.current.onLayout(layout),
+      onBroken: (indices) =>
+        setBroken((prev) => {
+          const add = indices.map((i) => slides[i]?.cut).filter((cut): cut is string => !!cut && !prev.has(cut))
+          return add.length ? new Set([...Array.from(prev), ...add]) : prev
+        }),
     })
     filmRef.current = film
     return () => {
@@ -345,6 +360,12 @@ export default function ShopCtaClient({
       filmRef.current = null
     }
   }, [near, filmSlides])
+
+  /* Nová sada záběrů (vypadl výrobek) = nový film od prvního záběru. */
+  useEffect(() => {
+    setCur(0)
+    setTagIdx(0)
+  }, [filmSlides])
 
   useEffect(() => {
     filmRef.current?.setLive(live)

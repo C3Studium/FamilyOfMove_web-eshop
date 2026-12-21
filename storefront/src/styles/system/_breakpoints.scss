@@ -93,7 +93,11 @@ $h-max: (
   // Only half the answer on its own: a phone in landscape is 932px wide and
   // matches no max-width a tablet does not. `below-with-phone()` in _mixins.scss
   // is what pairs this with `phs`.
-  ph: 560px
+  ph: 560px,
+
+  // Nejužší telefony (iPhone SE 1. generace 320 × 568): hlavička, spodní lišta
+  // a kroky pokladny se do 320 px vejdou jen s menšími mezerami.
+  mini: 360px
 );
 
 // Vertical (portrait) min-width breakpoints (bp → up), ordered smallest → largest.

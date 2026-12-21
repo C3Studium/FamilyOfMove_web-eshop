@@ -110,6 +110,10 @@
       transform: none;
     }
   }
+
+  @include below(mini) {
+    right: 6px;
+  }
 }
 
 .shade {

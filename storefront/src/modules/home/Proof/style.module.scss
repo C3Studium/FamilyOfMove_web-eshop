@@ -72,6 +72,11 @@
       overflow: hidden;
     }
   }
+
+  // Nejmenší telefon: papír co nejširší.
+  @include below(mini) {
+    padding-inline: 8px;
+  }
 }
 
 /* textura, zrno, praskliny, ulice — vrstvy pod obsahem */

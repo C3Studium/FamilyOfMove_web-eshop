@@ -22,6 +22,8 @@
   overflow: hidden;
   overflow: clip;
 
+  @include below(ph) { padding-top: clamp(2rem, 6vh, 4rem); }
+
   @include h(xs) {
     --bar-safe: 0rem;
     padding-inline: clamp(1.25rem, 5vw, 6rem);
@@ -30,7 +32,7 @@
   @include h(phs) {
     --bar-safe: 5rem;
     padding:
-      5.25rem
+      1.5rem
       clamp(1.5rem, 4vw, 3rem)
       calc(clamp(1.5rem, 7.5vh, 1.75rem) + var(--bar-safe));
   }
@@ -148,9 +150,15 @@
   justify-self: stretch;
 }
 @include h(xs) {
+  // Nadpis podle šířky svého sloupce — „Potřebujete“ se jinak zlomilo uprostřed.
   .content[data-panels="ano"] .copy {
     grid-column: 2;
     grid-row: 1;
+    container-type: inline-size;
+
+    h1 {
+      font-size: 18cqi;
+    }
   }
 
   .content[data-panels="ano"] .panels {
@@ -160,6 +168,27 @@
   }
 }
 
+// Formuláře (reklamace, úprava, odstoupení) na telefonu naležato a tabletu na
+// výšku pod text: vedle něj na ně nezbyla šířka a vyjely za pravý okraj.
+@mixin panels-below {
+  .content[data-panels="ano"] {
+    grid-template-columns: minmax(0, 1fr);
+
+    .copy,
+    .panels {
+      grid-column: 1;
+      grid-row: auto;
+    }
+  }
+}
+
+@include h(phs) {
+  @include panels-below;
+
+  .content[data-panels="ano"] .copy h1 { font-size: clamp(42px, 7vw, 53px); }
+}
+@include v(lg) { @include panels-below; }
+
 .kicker {
   margin: 0 0 clamp(1rem, 2.5vh, 1.8rem);
   color: var(--fom-mute);
@@ -168,7 +197,8 @@
 }
 
 .copy h1 {
-  margin: 0;
+  // Kroužek nad Ů a háčky jinak leží na štítku nad nadpisem.
+  margin: 0.16em 0 0;
   overflow-wrap: break-word
 }
 

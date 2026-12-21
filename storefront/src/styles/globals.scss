@@ -321,6 +321,15 @@ body {
   }
 }
 
+/* Velké monitory (2K, 4K): 1rem je při 1920 px přesně 16 px a dál roste s oknem;
+   menší z šířky a výšky, ať ultraširoký monitor nemá obří písmo. Px ze stylů
+   převádí na rem postcss-px-na-rem.js. Studio si drží vlastní velikost. */
+@include xxl-h {
+  html:not([data-app="studio"]) {
+    font-size: max(16px, min(0.8333vw, 1.6svh));
+  }
+}
+
 /* Jen na `html`: na `body` by přestaly držet všechny `position: sticky`. */
 html {
   overflow-x: hidden;

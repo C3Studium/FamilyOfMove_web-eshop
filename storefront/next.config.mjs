@@ -86,6 +86,17 @@ const nextConfig = {
     includePaths: [path.join(__dirname, "src")],
   },
   webpack: (config) => {
+    // Zpracování CSS (PostCSS) je součást klíče mezipaměti: bez toho by build po
+    // změně pluginu použil staré styly a přepočítal jen soubory, které se změnily.
+    if (config.cache && typeof config.cache === "object" && config.cache.type === "filesystem") {
+      config.cache.buildDependencies = {
+        ...config.cache.buildDependencies,
+        postcss: ["postcss.config.js", "postcss-stare-safari.js", "postcss-px-na-rem.js"].map((soubor) =>
+          path.join(__dirname, soubor)
+        ),
+      }
+    }
+
     config.resolve = config.resolve || {}
     config.resolve.alias = {
       ...(config.resolve.alias || {}),

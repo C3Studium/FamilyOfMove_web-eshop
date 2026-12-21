@@ -46,6 +46,8 @@ export type FilmOptions = {
   timecode?: HTMLElement | null
   onSwap: (index: number) => void
   onLayout: (layout: FilmLayout) => void
+  /** Záběry, jejichž fotka se nenačetla (indexy) — jinak by zůstalo prázdné plátno. */
+  onBroken?: (indices: number[]) => void
 }
 
 export type Film = {
@@ -339,9 +341,13 @@ export function createFilm(opts: FilmOptions): Film {
     ctx!.restore()
   }
 
+  function loaded(S: SlideState) {
+    return !!S.bgImg.naturalWidth && !!S.cuImg.naturalWidth
+  }
+
   function base(t: number, animated: boolean): boolean {
     const S = slides[cur]
-    if (!S.bgImg.naturalWidth || !S.cuImg.naturalWidth) return false
+    if (!loaded(S)) return false
     if (S.kind === "person" && S.sharp.width < 2) prep(S)
     const r0 = rectOf(S, t)
     /* vrstvy v hloubce: fotka místa → slovo → postava (nejblíž oku) */
@@ -612,6 +618,8 @@ export function createFilm(opts: FilmOptions): Film {
     await Promise.all(slides.map(detectPrint))
     if (destroyed || ready) return
     ready = true
+    const broken = slides.flatMap((S, i) => (loaded(S) ? [] : [i]))
+    if (broken.length) opts.onBroken?.(broken)
     size()
     sync()
     still()

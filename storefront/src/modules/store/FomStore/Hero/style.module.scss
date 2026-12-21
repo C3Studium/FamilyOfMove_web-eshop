@@ -107,7 +107,8 @@ $edge: clamp(24px, 3vw, 56px);
   overflow-x: clip;
 
   @include h(sm) {
-    height: calc(100svh - var(--fom-nav));
+    // Jen mezi hlavičkou a lištou FAQ, jinak spodek zajede pod ni.
+    height: calc(100svh - var(--fom-nav) - var(--fom-bar));
     min-height: 600px;
   }
 
@@ -116,14 +117,8 @@ $edge: clamp(24px, 3vw, 56px);
     min-height: 0;
   }
 
-  // Nízké okno: jen mezi hlavičkou a lištou FAQ, jinak spodek zajede pod ni.
   @include h(lt) {
-    height: calc(100svh - var(--fom-nav) - var(--fom-bar));
     min-height: 440px;
-  }
-
-  @include h(ltm) {
-    height: calc(100svh - var(--fom-nav) - var(--fom-bar));
   }
 
   @include reduced-motion {
@@ -284,6 +279,9 @@ $edge: clamp(24px, 3vw, 56px);
   font-variant-numeric: tabular-nums;
 
   & { letter-spacing: 0.16em; }
+
+  // Nejužší telefon: vedle přepínače záběrů na ni není místo.
+  @include below(mini) { display: none; }
 }
 
 .rec {
