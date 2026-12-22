@@ -4,9 +4,9 @@
 // Stránka výrobku — prototyp 05-produkt (`.pdp`, `.cols`, `.lft`, `.faq`, `.mbar`).
 //
 // Rozvržení:
-//   stack (výchozí: telefon, tablet na výšku do 1000 px) — jeden sloupec:
+//   stack (výchozí: telefon na výšku) — jeden sloupec:
 //         co to je, pás fotek, nákup; dole lišta „Do košíku".
-//   two   (velký tablet na výšku v(lg), tablet na šířku h(xs)/h(sm), telefon
+//   two   (tablet na výšku v(md), tablet na šířku h(xs)/h(sm), telefon
 //         na šířku h(phs)) — nahoře celá šířka „co to je", pod tím galerie
 //         a vedle lepicí nákup (prototyp ≤ 1100 px).
 //   three (počítač h(md)) — tři sloupce, oba krajní se lepí.
@@ -83,7 +83,7 @@ $sticky: calc(var(--fom-nav) + 20px);
   z-index: 1;
   color: var(--fom-ink);
 
-  @include v(lg) {
+  @include v(md) {
     @include two-layout;
   }
 
@@ -658,7 +658,7 @@ $sticky: calc(var(--fom-nav) + 20px);
     transition: none;
   }
 
-  @include v(lg) {
+  @include v(md) {
     display: none;
   }
 

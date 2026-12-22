@@ -622,6 +622,11 @@
   object-position: center bottom;
 }
 
+/* výrobek bez fotky: kreslená ikona jako v mřížce obchodu */
+.uicon {
+  composes: icon from "../../store/FomStore/ProductCard/style.module.scss";
+}
+
 .uname {
   display: block;
   color: inherit;

@@ -13,6 +13,8 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import { normalizeSearch, rankBySearch } from "@lib/util/search-rank"
 import { itemText } from "@lib/util/site-copy"
 import { editableItem } from "@modules/common/components/cms-text"
+import { iconOf, type FomIcon } from "@modules/store/FomStore/catalogue"
+import { ProductIcon } from "@modules/store/FomStore/ProductCard/icons"
 import { editable } from "@c3studium/valecms/edit"
 
 import { activityFromHash } from "./activities"
@@ -25,7 +27,13 @@ import { SearchIcon } from "./icons"
 import s from "./style.module.scss"
 import m from "./menu.module.scss"
 
-type Hit = { kicker: string; text: string; href: string; keywords?: string; img?: string; price?: string }
+type Hit = { kicker: string; text: string; href: string; keywords?: string; img?: string; icon?: FomIcon; price?: string }
+
+/** Fotka výrobku, bez ní kreslená ikona jako v mřížce obchodu. */
+function HitPic({ hit }: { hit: Hit }) {
+  if (hit.img) return <img src={hit.img} alt="" loading="lazy" />
+  return hit.icon ? <ProductIcon icon={hit.icon} className={m.pic} /> : null
+}
 
 const PRODUCT_LIMIT = 5
 const FEATURED_LIMIT = 6
@@ -85,6 +93,7 @@ export default function Search() {
       text: product.title ?? "",
       href: `/products/${product.handle}`,
       img: product.thumbnail || product.images?.[0]?.url || undefined,
+      icon: iconOf(product, (product.categories ?? []).flatMap((category) => (category?.handle ? [category.handle] : []))),
       price,
     }
   }
@@ -221,7 +230,7 @@ export default function Search() {
               >
                 {hit.img !== undefined || hit.price ? (
                   <span className={m.thumb} aria-hidden="true">
-                    {hit.img ? <img src={hit.img} alt="" loading="lazy" /> : null}
+                    <HitPic hit={hit} />
                   </span>
                 ) : null}
                 <span className={m.hitText}>
@@ -251,7 +260,7 @@ export default function Search() {
               {featured.map((hit) => (
                 <ChromeLink key={hit.href} to={hit.href} className={m.featCard} data-testid="search-featured">
                   <span className={m.featImg} aria-hidden="true">
-                    {hit.img ? <img src={hit.img} alt="" loading="lazy" /> : null}
+                    <HitPic hit={hit} />
                   </span>
                   <span className={m.featName}>{hit.text}</span>
                   {hit.price ? <b>{hit.price}</b> : null}

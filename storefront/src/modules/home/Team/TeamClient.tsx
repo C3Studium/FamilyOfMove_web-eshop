@@ -252,7 +252,8 @@ function PhotoAndNote({
             src={m.img}
             alt=""
             fill
-            sizes="(orientation: landscape) and (min-width: 900px) 40vw, (min-width: 600px) 46vw, 92vw"
+            // sloty 0 a 3 jdou na tabletu na výšku přes oba sloupce (style.module.scss)
+            sizes={`(orientation: landscape) and (min-width: 900px) 40vw, (min-width: 600px) ${slotIndex === 0 || slotIndex === 3 ? "92vw" : "46vw"}, 92vw`}
             style={{ objectPosition: m.op }}
           />
         </span>

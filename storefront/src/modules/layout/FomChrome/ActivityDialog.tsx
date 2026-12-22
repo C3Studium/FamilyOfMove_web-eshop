@@ -300,6 +300,17 @@ function Schedule({ activity, plan, view, live }: { activity: ActivityKey; plan:
     )
   }
 
+  // Živá nabídka bez skupin/termínů: místo prázdného místa pod přepínačem vzkaz s kontaktem.
+  if (plan.kind === "weekly" ? !plan.groups.length : !plan.terms.length) {
+    return (
+      <ChromeLink to="/podpora" className={a.special}>
+        <b>Termíny právě chystáme</b>
+        <span>Rozvrh zveřejníme co nejdřív. Napiš nám a dáme ti vědět, jakmile bude.</span>
+        <i aria-hidden="true">Napsat nám →</i>
+      </ChromeLink>
+    )
+  }
+
   if (plan.kind === "weekly") {
     const go = (g: Group) =>
       !live ? signUpHref(activity, `${g.name} · ${groupWhen(g)}`) : activity === "treninky" ? `/zkusebni-trenink?skupina=${g.id}` : `/prihlaska/${g.id}`

@@ -257,7 +257,10 @@ export default function Activities({ block, cards, button, buttonLabel, buttonHr
     if (isStage) {
       side.style.setProperty("--vfs", "100px")
       const k = H / (sideV.getBoundingClientRect().height || 1)
-      side.style.setProperty("--vfs", `${(100 * k * 0.96).toFixed(1)}px`)
+      // na výšku (velký tablet) by slovo podle výšky sebralo kartám čtvrtinu šířky
+      const vfs = 100 * k * 0.96
+      const portrait = window.matchMedia("(orientation: portrait)").matches
+      side.style.setProperty("--vfs", `${(portrait ? Math.min(vfs, W * 0.13) : vfs).toFixed(1)}px`)
       const sideW = side.getBoundingClientRect().width + W * 0.015
       const padL = Math.max(20, W * 0.035)
       pin.style.setProperty("--sideW", `${sideW}px`)

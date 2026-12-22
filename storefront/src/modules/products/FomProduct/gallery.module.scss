@@ -3,9 +3,9 @@
 
 // Galerie výrobku — prototyp 05-produkt (`.galwrap`, `.thumbs`, `.gal`, `.fig.f1|f2|f3`).
 //
-// Telefon a tablet na výšku (≤ v(md)), telefon na šířku (h(phs)): vodorovný
-// pás listů se snapováním, náhledy pod ním. Velký tablet na výšku, tablet na
-// šířku a počítač: listy pod sebou, vlevo lepicí lišta náhledů.
+// Telefon na výšku a na šířku (h(phs)): vodorovný pás listů se snapováním,
+// náhledy pod ním. Tablet na výšku i na šířku a počítač: listy pod sebou,
+// vlevo lepicí lišta náhledů.
 
 $sticky-top: calc(var(--fom-nav) + 20px);
 
@@ -129,7 +129,7 @@ $sticky-top: calc(var(--fom-nav) + 20px);
   min-width: 0;
   @include strip-layout;
 
-  @include v(lg) {
+  @include v(md) {
     @include rail-layout;
   }
 

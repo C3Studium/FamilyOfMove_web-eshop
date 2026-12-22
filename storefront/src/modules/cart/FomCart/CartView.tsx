@@ -17,6 +17,7 @@ import type { ShippingFrom } from "@modules/cart/shipping-from"
 import { editableItem } from "@modules/common/components/cms-text"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { packagingFor } from "@modules/common/components/packaging-line"
+import { ProductIcon } from "@modules/store/FomStore/ProductCard/icons"
 
 import { ACCOUNT, EMPTY, FREE, HEAD, kus, LINES, PROMO, UPSELL } from "./copy"
 import type { Availability } from "@lib/util/availability"
@@ -331,7 +332,9 @@ function Upsell({
               >
                 {product.thumbnail ? (
                   <Image src={product.thumbnail} alt="" fill sizes="78px" className={s.uimg} />
-                ) : null}
+                ) : (
+                  <ProductIcon icon={product.icon} className={s.uicon} />
+                )}
               </LocalizedClientLink>
               <div>
                 <LocalizedClientLink href={`/products/${product.handle}`} className={s.uname}>

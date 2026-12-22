@@ -187,6 +187,22 @@ $edge: clamp(24px, 3vw, 56px);
     }
   }
 
+  // Velký tablet na výšku: nadpis přes celou šířku, popis a výhody vlevo,
+  // tlačítko s kategoriemi vpravo (jinak prázdná pravá půlka papíru).
+  @include v(lg) {
+    .copy {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 48px;
+      align-items: start;
+    }
+
+    .kick,
+    .heading { grid-column: 1 / -1; }
+
+    .act { grid-column: 2; grid-row: 3 / span 2; }
+  }
+
   @include h(sm) {
     @include split-layout;
   }
@@ -788,6 +804,10 @@ $edge: clamp(24px, 3vw, 56px);
 
   @include v(md) {
     --hfs: 60px;
+  }
+
+  @include v(lg) {
+    --hfs: 84px;
   }
 
   @include h(sm) {

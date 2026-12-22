@@ -168,8 +168,9 @@ $edge: clamp(24px, 3vw, 56px);
   isolation: isolate;
   clip-path: var(--tear);
 
+  // tablet na výšku: film nesmí zabrat celou první obrazovku, nadpis a zboží pod ním
   @include v(md) {
-    height: min(118vw, 84svh);
+    height: min(80vw, 60svh);
   }
 
   @include h(xxs) {

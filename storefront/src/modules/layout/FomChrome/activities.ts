@@ -341,8 +341,9 @@ export function liveFacts(key: ActivityKey, live: Live | null): { facts?: [strin
         ["Věk", ages.length ? ages.join(" · ") : "děti a mládež"],
         ["Kdy", uniq(g.flatMap((x) => (x.days as number[]).map((d) => WEEKDAYS[d]))).join(" · ")],
         ["Kde", uniq(g.map((x) => x.place.split(" · ")[0])).join(" · ")],
-        ["Cena", g[0].price],
-      ],
+        // první skupina nemusí mít cenu vyplněnou; bez ceny řádek vynechat
+        ["Cena", g.find((x) => x.price)?.price ?? ""],
+      ].filter(([, value]) => value) as [string, string][],
     }
   }
   if (key === "tabory" && live?.tabory?.terms.length) {

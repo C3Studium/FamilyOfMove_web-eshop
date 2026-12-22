@@ -422,13 +422,14 @@ html[data-app="studio"] body {
 }
 
 
-/* Dotyk: nejmenší cíl 44 px. */
+/* Dotyk: nejmenší cíl 44 px. Zmenšené okno (`zoom`) si `--tap` zvětší, aby po
+   zmenšení zůstalo 44 px (stepper.module.scss, activity.module.scss). */
 @include touch {
   button,
   [role="button"],
   input[type="submit"],
   input[type="button"] {
-    min-height: 44px !important;
+    min-height: var(--tap, 44px) !important;
   }
 }
 

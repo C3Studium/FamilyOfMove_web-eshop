@@ -32,9 +32,11 @@ $torn-r: polygon(0 0, 100% 0, 97% 12%, 100% 26%, 98% 41%, 100% 58%, 97% 73%, 100
 
   // Nejmenší telefon: obsah okna menší v jednom poměru (jako průvodce
   // přihláškou, stepper.module.scss); okno samo zůstává přes celou obrazovku.
+  // `--tap` (globals.scss): dotykový cíl po zmenšení zase 44 px.
   > * {
     @include below(mini) {
       zoom: 0.8;
+      --tap: 55px;
     }
   }
 
@@ -165,6 +167,12 @@ $torn-r: polygon(0 0, 100% 0, 97% 12%, 100% 26%, 98% 41%, 100% 58%, 97% 73%, 100
   width: 40px;
   height: 40px;
   font-size: 16px;
+
+  // obsah okna je tu na 0,8 (viz .sheet) — po zmenšení zase ≥ 44 px pro prst
+  @include below(mini) {
+    width: 56px;
+    height: 56px;
+  }
 }
 
 /* ── horní půlka: fotka · popis ─────────────────────────────── */

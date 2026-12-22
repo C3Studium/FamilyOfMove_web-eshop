@@ -476,7 +476,13 @@
   }
 }
 
+/* výrobek bez fotky: kreslená ikona jako v mřížce obchodu (Search.tsx HitPic) */
+.pic {
+  composes: icon from "../../store/FomStore/ProductCard/style.module.scss";
+}
+
 .thumb {
+  position: relative;
   flex: none;
   width: 52px;
   aspect-ratio: 1;
@@ -565,6 +571,7 @@
 }
 
 .featImg {
+  position: relative;
   display: block;
   aspect-ratio: 1;
   overflow: hidden;

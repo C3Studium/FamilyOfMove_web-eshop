@@ -52,7 +52,9 @@ export function sizeGhost(refs: MorphRefs, w: number, h: number) {
   if (!ghost || !gs || !sub) return
   const fs = Math.min(w * 0.118, h * 0.21, 210)
   ghost.style.setProperty("--hfs", fs.toFixed(1) + "px")
-  const k = Math.min(1.5, Math.max(1.15, (fs / 150) * 1.35))
+  // Zvětšený odstavec nesmí přes levé ~40 % filmu — vpravo je skákající postava
+  // a písmena ESHOP (na 1920+ by jinak text ležel na botě).
+  const k = Math.min(1.5, Math.max(1.15, (fs / 150) * 1.35), (w * 0.4) / (sub.offsetWidth || 1))
   const cs = getComputedStyle(sub)
   const size = parseFloat(cs.fontSize) || 16
   const lh = cs.lineHeight === "normal" ? 1.4 : parseFloat(cs.lineHeight) / size

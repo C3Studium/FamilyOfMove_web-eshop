@@ -99,7 +99,8 @@ export type FomIcon = "cap" | "bag" | "band" | "stick" | "voucher" | "mark"
 
 const ICONS: FomIcon[] = ["cap", "bag", "band", "stick", "voucher", "mark"]
 
-const iconOf = (product: HttpTypes.StoreProduct, handles: string[]): FomIcon => {
+/** Kreslená ikona výrobku bez fotky — mřížka obchodu i „Přihoď k tomu" v košíku. */
+export const iconOf = (product: HttpTypes.StoreProduct, handles: string[]): FomIcon => {
   const meta = (product.metadata ?? {}) as Record<string, unknown>
   const own = typeof meta.ikona === "string" ? (meta.ikona as FomIcon) : null
   if (own && ICONS.includes(own)) return own

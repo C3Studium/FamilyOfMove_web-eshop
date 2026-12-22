@@ -7,8 +7,9 @@
 //
 // Prototyp má dvě rozvržení: koláž na výšku 80 % okna (nad 900 px) a pod ní
 // sloupec (telefon, tablet na výšku). Tady:
-// - sloupec = základ (telefon na výšku) a tablet do 999 px na výšku / 899 px na šířku;
-// - koláž = tablet na šířku od 900 px a výš (`h(sm)`), velký tablet na výšku (`v(lg)`);
+// - sloupec = základ (telefon na výšku), každý tablet na výšku (na 1024 px šířky
+//   je koláž stísněná) a tablet do 899 px na šířku;
+// - koláž = tablet na šířku od 900 px a výš (`h(sm)`);
 // - telefon na šířku (`h(phs)`) zůstává sloupec, i když je širší než 900 px —
 //   koláž s min. výškou 640 px se do 430 px nevejde.
 //
@@ -17,9 +18,6 @@
 // a koláž tam musí přebít celou.
 @mixin desk {
   @include h(sm) {
-    @content;
-  }
-  @include v(lg) {
     @content;
   }
 }

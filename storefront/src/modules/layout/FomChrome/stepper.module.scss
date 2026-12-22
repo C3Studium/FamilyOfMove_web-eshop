@@ -95,9 +95,11 @@ $torn: polygon(
   // Nejmenší telefon: celý obsah okna (nadpis, čísla kroků, texty, mezery)
   // menší v jednom poměru, ať se nic neroztahuje přes několik řádků.
   // Okno samo zůstává přes celou obrazovku.
+  // `--tap` (globals.scss): dotykový cíl po zmenšení zase 44 px.
   > * {
     @include below(mini) {
       zoom: 0.8;
+      --tap: 55px;
     }
   }
 }
@@ -199,6 +201,13 @@ $torn: polygon(
   width: 48px;
   height: 48px;
   border: 1.5px solid rgb(var(--fom-dark-ink-rgb) / 0.3);
+
+  // obsah okna je tu na 0,8 (viz .sheet) — po zmenšení zase ≥ 44 px pro prst
+  @include below(mini) {
+    width: 56px;
+    height: 56px;
+  }
+
   background: none;
   color: var(--fom-dark-ink);
   font-size: 18px;
@@ -286,16 +295,27 @@ $torn: polygon(
     @include below(sm) {
       display: none;
     }
+
+    // tablet na výšku má pro popisky všech kroků místo
+    @include v(md) {
+      display: inline;
+    }
   }
 
   li[data-state="done"] button {
     color: rgb(var(--fom-dark-ink-rgb) / 0.75);
   }
 
-  // telefon: aktuální krok s popiskem se neusekne, ostatní čísla se srovnají
+  // telefon: aktuální krok s popiskem se neusekne a nelepí se na další číslo, ostatní čísla se srovnají
   li[data-state="now"] {
     @include below(sm) {
       flex: none;
+      margin-right: 10px;
+    }
+
+    @include v(md) {
+      flex: 1;
+      margin-right: 0;
     }
   }
 
@@ -1461,15 +1481,25 @@ $torn: polygon(
 
 $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%, 97.6% 90%, 100% 100%, 0 100%);
 
+// Fotka vlevo, text vpravo: od tabletu naležato a na velkém tabletu na výšku
+// (pod textem by fotka zajela pod spodní lištu).
+@mixin intro-split {
+  @include h(sm) {
+    @content;
+  }
+  @include v(lg) {
+    @content;
+  }
+}
+
 .intro {
   display: grid;
   gap: 26px;
   max-width: 1240px;
   margin: 0 auto;
 
-  // od tabletu naležato fotka vlevo, text vpravo (dřív až od 1200 px —
-  // tablet 1024 px měl prázdnou pravou půlku)
-  @include h(sm) {
+  // dřív až od 1200 px — tablet 1024 px měl prázdnou pravou půlku
+  @include intro-split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(28px, 3.6vw, 64px);
     align-items: center;
@@ -1638,7 +1668,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
     pointer-events: none;
   }
 
-  @include h(sm) {
+  @include intro-split {
     order: -1;
     justify-self: end;
     width: 100%;
@@ -2359,10 +2389,21 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
   }
 }
 
+// Nízké okno na šířku. Výška v dotazu je v px, ale nad 1920 px šířky roste
+// písmo (rem rampa) — QHD 2552×1351 je proto "nízké" stejně jako 1920×1080.
+@mixin low-land {
+  @media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+    @content;
+  }
+  @include h(qhd) {
+    @content;
+  }
+}
+
 /* ── nízké okno na šířku (notebook 1280×720 … 1600×900, ≤ 1000 px na výšku)
    Stejný princip jako telefon naležato: název, kroky a zavírání v jedné
    řádce, štíhlá lišta dole — obsah kroku je to hlavní. */
-@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+@include low-land {
   .sheet {
     grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-rows: auto minmax(0, 1fr) auto;
@@ -2432,7 +2473,7 @@ $torn-r: polygon(0 0, 97% 0, 99.2% 14%, 97.4% 29%, 99.6% 45%, 97% 60%, 99.4% 76%
 
 /* Úvod na nízkém tabletu / notebooku naležato: celý úvod na jednu obrazovku
    (hlavička ~64 px + spodní lišta ~70 px). Fotka se drží výšky, text je hustší. */
-@media (min-width: 900px) and (min-height: 521px) and (max-height: 1200px) and (orientation: landscape) {
+@include low-land {
   // Vlevo fotka (vezme, co zbude) a pod ní „Jak začít", vpravo text — nic
   // nepřetéká pod lištu, na úvod se nescrolluje.
   .body:has(.intro) {

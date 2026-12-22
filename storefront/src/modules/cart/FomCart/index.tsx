@@ -32,6 +32,7 @@ import { listCartOptions, listProductionLeadTimes } from "@lib/data/cart"
 import { listCartShippingMethods } from "@lib/data/fulfillment"
 import { getMerchantIdentity } from "@lib/data/merchant"
 import { listProducts } from "@lib/data/products"
+import { iconOf } from "@modules/store/FomStore/catalogue"
 import { EditableText } from "@c3studium/valecms/texts"
 import type { ShopTextKey } from "@lib/constants/texty"
 import { getTexty } from "@lib/data/texty"
@@ -257,6 +258,7 @@ async function upsellOf(
       handle: product.handle ?? "",
       title: product.title ?? "",
       thumbnail: product.thumbnail ?? product.images?.[0]?.url ?? null,
+      icon: iconOf(product, (product.categories ?? []).flatMap((category) => (category?.handle ? [category.handle] : []))),
       price: price!.calculated_price,
       from: (product.variants?.length ?? 0) > 1,
       variantId: buyable.length === 1 && (product.variants?.length ?? 0) === 1 ? buyable[0].id : null,

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import type { CopyBlock } from "@lib/util/site-copy"
+import type { FomIcon } from "@modules/store/FomStore/catalogue"
 
 export type FreeShipping = {
   reached: boolean
@@ -16,6 +17,8 @@ export type UpsellProduct = {
   handle: string
   title: string
   thumbnail: string | null
+  /** Kreslená ikona místo fotky, když výrobek žádnou nemá (jako v obchodě). */
+  icon: FomIcon
   /** Naformátovaná nejnižší cena. */
   price: string
   /** Víc variant → „od …". */

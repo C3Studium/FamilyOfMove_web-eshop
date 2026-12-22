@@ -878,9 +878,35 @@
   }
 }
 
-/* Telefon naležato: všech šest zdí v jedné řadě (4 + 2 nechávaly díru
-   a druhá řada se nevešla do výšky okna). Menší čísla i popisky. */
+/* Všech šest zdí v jedné řadě (4 + 2 nebo 5 + 1 nechávaly díru). Šířka podle
+   obsahu (nejdelší slovo popisku), zbytek rozdělí řada; pořadová čísla by se
+   na úzkých zdech lepila na popisky. */
+@mixin one-row($gap) {
+  .wrow {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: $gap;
+  }
+
+  .wall {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .order {
+    display: none;
+  }
+}
+
+/* Tablet na výšku */
+@include v(md) {
+  @include one-row(8px);
+}
+
+/* Telefon naležato: druhá řada se nevešla do výšky okna. Menší čísla i popisky. */
 @include h(phs) {
+  @include one-row(6px);
+
   .panel {
     row-gap: 6px;
     padding-top: 28px;
@@ -891,16 +917,7 @@
     padding-top: 30px;
   }
 
-  .wrow {
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 6px;
-  }
-
-  /* Šířka podle obsahu (nejdelší slovo popisku), zbytek rozdělí řada. */
   .wall {
-    flex: 1 1 auto;
-    min-width: 0;
     padding: calc(var(--rise, 40px) * 0.7 + 12px) 7px 10px;
   }
 
@@ -912,9 +929,5 @@
     margin-top: 5px;
     font-size: 9px;
     letter-spacing: 0.05em;
-  }
-
-  .order {
-    display: none;
   }
 }
