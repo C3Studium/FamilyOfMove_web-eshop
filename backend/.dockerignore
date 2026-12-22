@@ -1,5 +1,6 @@
 target
-tools
+tools/*
+!tools/activities-seed-fom.sql
 .env
 .env.*
 !.env.example

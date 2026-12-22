@@ -288,6 +288,15 @@ const writeOutbox = async (
   throw new Error("Do složky outbox nejde zapsat — 50 souborů se stejným časem.")
 }
 
+/**
+ * Ukázková data (`backend-rs demo seed`) mají adresy na vyhrazené doméně
+ * `ukazka.test` (RFC 2606, neexistuje). Upomínky a potvrzení k nim se
+ * neposílají ani nepíšou nanečisto — jen se ohlásí jako přeskočené.
+ */
+export const DEMO_EMAIL_DOMAIN = "ukazka.test"
+export const isDemoRecipient = (to: string): boolean =>
+  to.trim().toLowerCase().endsWith(`@${DEMO_EMAIL_DOMAIN}`)
+
 export const sendEmail = async (
   request: SendEmailRequest,
   deps: SendEmailDeps = {}
@@ -295,6 +304,10 @@ export const sendEmail = async (
   const env = deps.env ?? process.env
   const now = deps.now ?? (() => new Date())
   const data = (request.data ?? {}) as Record<string, unknown>
+
+  if (isDemoRecipient(request.to)) {
+    return { id: null, status: "skipped", subject: "" }
+  }
 
   const key = request.idempotency_key?.trim() || null
   if (key) {

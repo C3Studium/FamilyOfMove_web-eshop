@@ -7,6 +7,7 @@
 //!   cargo run -- jobs         # joby: které umí Rust, rozvrh, další běh
 //!   cargo run -- job <název>  # pustí job hned (pod zámkem, zapíše do deníku)
 //!   cargo run -- scheduler    # jen plánovač jobů, bez API
+//!   cargo run -- demo seed    # ukázková data: demo status | seed | remove
 
 mod activities;
 mod admin;
@@ -18,6 +19,7 @@ mod body;
 mod config;
 mod customers;
 mod db;
+mod demo;
 mod email;
 mod error;
 mod fields;
@@ -291,6 +293,11 @@ async fn run() -> Result<()> {
                 }
             }
         }
+        "demo" => {
+            let action = std::env::args().nth(2).unwrap_or_else(|| "status".into());
+            let pool = db::connect(&cfg, 2).await?;
+            demo::run(&pool, cfg.writes, &action).await?;
+        }
         "scheduler" => {
             if !cfg.writes {
                 eprintln!("Joby zapisují: spusť s ENGINE_WRITE=1 (jen nad místní databází).");
@@ -339,7 +346,7 @@ async fn run() -> Result<()> {
                 .await?;
         }
         other => {
-            eprintln!("Neznámý příkaz {other}. Použij: serve | status | check | migrate | jobs | job <název> | scheduler");
+            eprintln!("Neznámý příkaz {other}. Použij: serve | status | check | migrate | jobs | job <název> | scheduler | demo [status|seed|remove]");
             std::process::exit(2);
         }
     }

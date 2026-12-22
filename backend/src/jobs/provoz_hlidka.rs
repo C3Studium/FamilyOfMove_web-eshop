@@ -228,7 +228,7 @@ impl Objednavka {
 async fn objednavky_pred(ctx: &Ctx, hranice: DateTime<Utc>, doprava: bool) -> Result<Vec<Objednavka>> {
     let rows = sqlx::query(
         r#"select id, display_id, created_at, currency_code, status::text as status, metadata, version
-             from "order" where deleted_at is null and created_at < $1
+             from "order" where deleted_at is null and created_at < $1 and coalesce(metadata->>'demo', '') <> 'true'
             order by created_at desc limit 200"#,
     )
     .bind(hranice)
